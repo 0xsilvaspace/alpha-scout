@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 659 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-11-28T00:05:40.467Z): same ids, titles, tracks, estimated values,
+ * The 662 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-11-28T22:59:29.095Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -10592,6 +10592,54 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open rosettacommons.org/postbacs. 2. Review eligibility and projects. 3. Apply before 1 Mar 2027.",
     verification: "pending",
     riskNote: "NEW FIND: spotted while checking the Rosetta REU; 1-year fellowship, apply by 1 Mar 2027 — NSF-funded, check US citizenship/residency rules before applying.",
+    status: "active",
+  },
+  {
+    id: 1111,
+    title: "Aspire Leaders Program 2027 (Cohort 1)",
+    track: "scholarships",
+    estimatedValue: "Free 6-week fully funded online leadership programme founded inside Harvard: live masterclasses, mentorship, free certificate; alumni grants up to $200 and Community Action Awards up to $5,000",
+    valueUsd: null,
+    eligibility: "Open worldwide incl. Nigeria (195 countries); aged 18-29; enrolled in or recently graduated from a university programme; limited-income background OR first-generation to attend university. Self-identified, no documentation.",
+    costType: "truly-free",
+    expiresOn: "2027-01-10",
+    sourceUrl: "https://www.aspireleaders.org/program/aspire-leaders-program/",
+    requirements: "Aged 18-29; enrolled in or graduated from a university programme; limited-income background or first-generation university student; 3-5 hours per week for 6 weeks (21 Jan-4 Mar 2027); no essays, no recommendation letters.",
+    actionSteps: "1. Open https://www.aspireleaders.org/program/aspire-leaders-program/ and read the eligibility criteria. 2. Register your profile on the Aspire application portal (10-minute application, no essays or recommendation letters). 3. Submit before 10 Jan 2027; decisions 14-15 Jan 2027; Cohort 1 runs 21 Jan-4 Mar 2027.",
+    verification: "verified",
+    riskNote: "",
+    status: "active",
+  },
+  {
+    id: 1112,
+    title: "International Programme on AI Evaluation: Capabilities & Safety 2027",
+    track: "scholarships",
+    estimatedValue: "Fully funded 5-month online diploma (ValgrAI Expert Diploma) for 40 participants; tuition covered by Coefficient Giving scholarship; no stipend; optional Valencia capstone week if funded",
+    valueUsd: null,
+    eligibility: "Open worldwide, no nationality restriction on official page; graduate/PhD students, early-career researchers and professionals with AI/ML expertise; some technical literacy expected; English B2/IELTS 6.5 recommended, no test scores required.",
+    costType: "truly-free",
+    expiresOn: "2026-12-11",
+    sourceUrl: "https://www.ai-evaluation.org/apply",
+    requirements: "Graduate/PhD student, early-career researcher or professional with AI/ML expertise and motivation to work on AI evaluation and safety; CV and motivation statements; 12-16 hours per week, 1 Feb-25 Jun 2027; at least one live session per week (Tue/Thu, CET).",
+    actionSteps: "1. Open https://www.ai-evaluation.org/apply and read the selection criteria and dates. 2. Prepare CV and motivation statements. 3. Submit the application form before 11 Dec 2026, 23:59 Anywhere on Earth. 4. Decisions 15 Jan 2027; programme starts 1 Feb 2027.",
+    verification: "verified",
+    riskNote: "",
+    status: "active",
+  },
+  {
+    id: 1113,
+    title: "Better Futures Fellowship Winter 2026/27 (AI Safety Collab by ENAIS)",
+    track: "scholarships",
+    estimatedValue: "Free 9-week remote part-time fellowship (12 Jan-13 Mar 2027): facilitated discussion plus guided project, certificate and up to GBP 100 of books; facilitators paid $1,500 per group",
+    valueUsd: null,
+    eligibility: "Age 18+; no country restriction stated ('You don't need to be a student or in the UK'); no technical background or prior AI safety knowledge required per the live announcement.",
+    costType: "truly-free",
+    expiresOn: "2026-12-06",
+    sourceUrl: "https://forum.effectivealtruism.org/posts/QwyzyXmShdjoK5Z45/applications-open-better-futures-fellowship-winter-2026-27",
+    requirements: "Age 18+; good English; about 5 hours per week during the 5-week learning stage and 5-10 hours per week during the 4-week project stage; genuine interest in the long-term future of humanity and advanced AI.",
+    actionSteps: "1. Open the ENAIS announcement at https://forum.effectivealtruism.org/posts/QwyzyXmShdjoK5Z45/applications-open-better-futures-fellowship-winter-2026-27 and read the details. 2. Apply as a participant or as a facilitator via the Airtable forms linked on that page. 3. Submit before 6 Dec 2026, 23:59 UTC; decisions 11 Dec 2026; programme runs 12 Jan-13 Mar 2027.",
+    verification: "verified",
+    riskNote: "Deadline discrepancy: the live EA Forum announcement read as 'Sunday, 7 December 2026', but 7 Dec 2026 is a Monday and four independent sources give 6 Dec 2026 23:59 UTC (6 Dec is the Sunday). Filed as 6 Dec; apply by 6 Dec to be safe.",
     status: "active",
   },
 ];
