@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 662 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-11-28T22:59:29.095Z): same ids, titles, tracks, estimated values,
+ * The 661 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-11-29T00:04:57.202Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -1904,22 +1904,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the Devpost page. 2. Register. 3. Submit by 11 Feb 2027.",
     verification: "pending",
     riskNote: "",
-    status: "active",
-  },
-  {
-    id: 288,
-    title: "Global AI Builder's Challenge Hackathon",
-    track: "software",
-    estimatedValue: "Hackathon prizes (amount not stated on listing)",
-    valueUsd: null,
-    eligibility: "Open to builders worldwide; free to enter",
-    costType: "truly-free",
-    expiresOn: "2026-11-28",
-    sourceUrl: "https://global-ai-builders-challenge.devpost.com/",
-    requirements: "Build an AI project per the challenge brief; submit on Devpost",
-    actionSteps: "1. Open the Devpost page. 2. Register and build. 3. Submit before 28 Nov 2026.",
-    verification: "pending",
-    riskNote: "Not directly re-checked this scan; deadline still in future.",
     status: "active",
   },
   {
