@@ -1,0 +1,234 @@
+/**
+ * Deterministic checks between the AI and the database. The AI proposes;
+ * this code decides. Nothing here calls a model.
+ */
+import type { Deal } from "../lib/deals";
+import type { Extracted } from "./extract";
+import type { OpportunityRow } from "./db";
+
+/* ---------------- fingerprints (dedupe) ---------------- */
+
+const STOP = new Set([
+  "the", "a", "an", "for", "of", "in", "and", "to", "at", "on", "by", "with", "&",
+  "fully", "funded", "programme", "program", "call", "applications", "apply", "now", "open",
+  "new", "edition", "cohort", "intake", "round",
+]);
+
+/** A loose key for "same opportunity": years, punctuation and filler removed. */
+export function fingerprint(title: string): string {
+  return title
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/\b(19|20)\d\d(\s*[/-]\s*(19|20)?\d\d)?\b/g, " ")
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .split(/\s+/)
+    .filter((w) => w && !STOP.has(w))
+    .join(" ")
+    .trim();
+}
+
+/**
+ * Same programme, worded differently? Exact fingerprint match, or the
+ * shorter title is the longer one minus at most two extra words (and
+ * has at least four words itself). Different words on both sides
+ * ("Welo Hausa" vs "Welo Igbo") never match.
+ */
+export function sameProgramme(a: string, b: string): boolean {
+  if (a === b) return a.length > 0;
+  const ta = new Set(a.split(" ").filter(Boolean));
+  const tb = new Set(b.split(" ").filter(Boolean));
+  const [small, big] = ta.size <= tb.size ? [ta, tb] : [tb, ta];
+  if (small.size < 4 || big.size - small.size > 2) return false;
+  for (const t of small) if (!big.has(t)) return false;
+  return true;
+}
+
+export function normalizeUrl(url: string): string {
+  try {
+    const u = new URL(url);
+    u.hash = "";
+    for (const k of [...u.searchParams.keys()]) {
+      if (/^(utm_|fbclid|gclid|ref$|source$)/i.test(k)) u.searchParams.delete(k);
+    }
+    return `${u.hostname.replace(/^www\./, "")}${u.pathname.replace(/\/+$/, "")}${u.search}`.toLowerCase();
+  } catch {
+    return url.toLowerCase();
+  }
+}
+
+/* ---------------- cheap pre-filter (saves AI calls) ---------------- */
+
+const OTHER_NATIONALITY =
+  /\bfor (young |emerging |early[- ]career |aspiring )*(south africans?|kenyans?|ghanaians?|ugandans?|rwandans?|tanzanians?|zambians?|zimbabweans?|ethiopians?|egyptians?|moroccans?|indians?|pakistanis?|bangladeshis?|filipinos?|indonesians?|americans?|us citizens|u\.s\. citizens|canadians?|australians?|uk residents|europeans?|eu citizens)\b/i;
+const OPEN_HINT = /nigeria|africa|worldwide|international|global|all countries|developing countries/i;
+const NOT_AN_OPPORTUNITY =
+  /^(\d+\s+)?(tips|ways|reasons|pieces of evidence|things|mistakes|steps)\b|^how to\b|^why\b|^what\b|\bwinners? announced\b|\bshortlist(ed)?\b|\bresults? (are )?out\b/i;
+
+/** Returns a reason to skip without calling the AI, or null to send it on. */
+export function prefilter(title: string, published: string | null, maxAgeDays: number): string | null {
+  if (published) {
+    const ageDays = (Date.now() - new Date(published).getTime()) / 86_400_000;
+    if (ageDays > maxAgeDays) return `older than ${maxAgeDays} days`;
+  }
+  if (OTHER_NATIONALITY.test(title) && !OPEN_HINT.test(title.replace(OTHER_NATIONALITY, " ")))
+    return "limited to another country";
+  if (NOT_AN_OPPORTUNITY.test(title.trim())) return "article, not an opportunity";
+  return null;
+}
+
+/* ---------------- deciding what to keep ---------------- */
+
+export interface Decision {
+  keep: boolean;
+  status: "active" | "quarantined";
+  reason: string;
+  row?: Omit<OpportunityRow, "id">;
+}
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function cleanText(s: unknown, max: number): string {
+  return String(s ?? "")
+    .replace(/\s+/g, " ")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+    .trim()
+    .slice(0, max);
+}
+
+export function decide(
+  ex: Extracted,
+  ctx: {
+    itemUrl: string;
+    allowedLinks: string[];
+    sourceRole: "official" | "lead";
+    sourceName: string;
+    sourceId: number;
+    today: string;
+  },
+): Decision {
+  if (!ex.relevant) return { keep: false, status: "quarantined", reason: ex.rejectReason || "not relevant" };
+  if (ex.feeRequired) return { keep: false, status: "quarantined", reason: "requires a fee" };
+  if (ex.openToNigerians === "no") return { keep: false, status: "quarantined", reason: "not open to Nigerians" };
+
+  const title = cleanText(ex.title, 140);
+  if (title.length < 8) return { keep: false, status: "quarantined", reason: "no usable title" };
+
+  let expires: string | null = null;
+  if (ex.deadline && DATE_RE.test(ex.deadline) && !Number.isNaN(new Date(ex.deadline).getTime())) {
+    expires = ex.deadline;
+    if (expires < ctx.today) return { keep: false, status: "quarantined", reason: "deadline passed" };
+  }
+
+  // The official link must be one we actually saw in the content; this
+  // stops the AI from making a URL up.
+  const allowed = new Set(ctx.allowedLinks.map(normalizeUrl));
+  const official =
+    ex.officialUrl && /^https?:\/\//.test(ex.officialUrl) && allowed.has(normalizeUrl(ex.officialUrl))
+      ? ex.officialUrl
+      : "";
+  const sourceUrl = official || ctx.itemUrl;
+  const confirmedOfficial = ctx.sourceRole === "official" || Boolean(official);
+
+  const steps = (ex.actionSteps ?? []).map((s) => cleanText(s, 200)).filter(Boolean).slice(0, 5);
+  if (steps.length === 0) steps.push("Open the official page and read the full terms.", "Apply before the deadline.");
+
+  const notes: string[] = [];
+  if (ex.riskNote) notes.push(cleanText(ex.riskNote, 220));
+  if (!confirmedOfficial) notes.push(`Found via ${ctx.sourceName}; check the funder's own page before applying.`);
+  if (ex.openToNigerians === "unclear") notes.push("Eligibility for Nigerians is not stated clearly.");
+
+  // Unclear eligibility: keep it, but hold it back from the site until
+  // the Verifier (next stage) confirms it on the funder's page.
+  const status: Decision["status"] = ex.openToNigerians === "yes" ? "active" : "quarantined";
+
+  return {
+    keep: true,
+    status,
+    reason: status === "active" ? "ok" : "eligibility unclear",
+    row: {
+      title,
+      track: ex.track,
+      estimated_value: cleanText(ex.estimatedValue, 200) || title,
+      value_usd: ex.valueUsd > 0 ? Math.round(ex.valueUsd) : null,
+      eligibility: cleanText(ex.eligibility, 400) || "Check the official page for eligibility.",
+      cost_type: ex.costType ?? "truly-free",
+      expires_on: expires,
+      source_url: sourceUrl,
+      requirements: cleanText(ex.requirements, 400) || "See the official page for what to prepare.",
+      action_steps: steps.map((s, i) => `${i + 1}. ${s.replace(/^\d+[.)]\s*/, "").replace(/\.?$/, ".")}`).join(" "),
+      verification: "pending",
+      risk_note: notes.join(" "),
+      status,
+      status_reason: status === "active" ? null : "eligibility unclear",
+      pinned: false,
+      fingerprint: fingerprint(title),
+      origin: "pipeline",
+      source_id: ctx.sourceId,
+      lead_url: ctx.itemUrl,
+    },
+  };
+}
+
+/* ---------------- DB row <-> site Deal ---------------- */
+
+export function rowToDeal(r: OpportunityRow): Deal {
+  return {
+    id: Number(r.id),
+    title: r.title,
+    track: r.track as Deal["track"],
+    estimatedValue: r.estimated_value,
+    valueUsd: r.value_usd == null ? null : Number(r.value_usd),
+    eligibility: r.eligibility,
+    costType: r.cost_type,
+    expiresOn: r.expires_on,
+    sourceUrl: r.source_url,
+    requirements: r.requirements,
+    actionSteps: r.action_steps,
+    verification: r.verification,
+    riskNote: r.risk_note,
+    status: "active",
+  };
+}
+
+export function dealToRow(d: Deal): Omit<OpportunityRow, "source_id" | "lead_url"> {
+  return {
+    id: d.id,
+    title: d.title,
+    track: d.track,
+    estimated_value: d.estimatedValue,
+    value_usd: d.valueUsd,
+    eligibility: d.eligibility,
+    cost_type: d.costType,
+    expires_on: d.expiresOn,
+    source_url: d.sourceUrl,
+    requirements: d.requirements,
+    action_steps: d.actionSteps,
+    verification: d.verification,
+    risk_note: d.riskNote,
+    status: "active",
+    status_reason: null,
+    pinned: false,
+    fingerprint: fingerprint(d.title),
+    origin: "muse",
+  };
+}
+
+/** Same checks the site runs on the live feed (lib/feed.ts isValidDeal). */
+export function isValidDeal(o: any): boolean {
+  return (
+    typeof o === "object" && o !== null &&
+    typeof o.id === "number" &&
+    typeof o.title === "string" && o.title.length > 0 &&
+    typeof o.track === "string" &&
+    typeof o.sourceUrl === "string" && /^https?:\/\//.test(o.sourceUrl) &&
+    typeof o.estimatedValue === "string" &&
+    typeof o.eligibility === "string" &&
+    typeof o.costType === "string" &&
+    typeof o.actionSteps === "string" &&
+    typeof o.verification === "string" &&
+    (o.valueUsd === null || typeof o.valueUsd === "number") &&
+    (o.expiresOn === null || typeof o.expiresOn === "string")
+  );
+}

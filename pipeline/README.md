@@ -1,0 +1,72 @@
+# Alpha Scout pipeline
+
+The code that keeps the listings fresh with nobody involved. It replaces the Muse sync.
+
+```
+GitHub Actions, daily 00:17 WAT
+  └─ Harvester  reads sources → skips anything unchanged → rules drop obvious misses
+  │              → AI (Gemini Flash-Lite) reads only new posts → code accepts / holds back / rejects
+  │              → duplicates merged → source health updated
+  └─ Guardian   builds the feed from Supabase → compares with the live deals.json
+                 → holds mass deletions, keeps pins, drops expired → writes deals.json
+                 → daily report (GitHub run summary, Telegram if set up)
+```
+
+The site doesn't change. It still reads `deals.json` from GitHub raw.
+
+## What it costs to run
+
+- **GitHub Actions:** free on a public repo. A run takes a few minutes.
+- **Gemini:** capped at `PIPELINE_MAX_AI_CALLS` (default 120) per run. Unchanged sources cost **zero** calls, because they return a 304 response or the same page hash, and posts already seen are skipped by content hash. Devpost is mapped by code with no AI. A normal day should use a few dozen calls.
+- **Supabase:** a few thousand rows, well inside the free tier.
+
+## One-time setup
+
+1. **Supabase → SQL editor:** run `supabase/pipeline.sql`.
+2. **GitHub → repo Settings → Secrets and variables → Actions → Secrets:**
+   - `SUPABASE_URL`: the same value as `NEXT_PUBLIC_SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY`: Supabase → Project Settings → API → `service_role`. Put it only here, never in Vercel or the site.
+   - `GEMINI_PIPELINE_KEY`: a Gemini key for the pipeline. If you use your existing key, the pipeline and Ask Scout share one daily quota.
+   - Optional `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, for the daily report.
+3. **Same page → Variables:** `PIPELINE_MODE` = `shadow`.
+4. **Seed the database once:** Actions → *Alpha Scout seed* → Run workflow. Or locally: `npm run pipeline:seed` with the three secrets in your environment.
+5. **Actions → *Alpha Scout pipeline* → Run workflow**, to check the first run without waiting for midnight.
+
+## Shadow mode, then switch over
+
+In `shadow` mode the pipeline does everything except publish. It writes `pipeline-output/deals.json` as a run artifact, the report compares it with Muse's live feed, and the site stays on Muse.
+
+When a few days of reports look right:
+
+1. Stop Muse's sync.
+2. Run the seed again, to pick up Muse's last feed.
+3. Set `PIPELINE_MODE` = `live`.
+
+From then on the pipeline commits `deals.json` itself. `vercel.json` has an `ignoreCommand`, so these feed-only commits don't trigger a Vercel rebuild; the site reads the feed at runtime anyway.
+
+## Day to day: nothing
+
+Here is what handles itself:
+
+- **Expired listings** drop off automatically.
+- **Broken sources:** after 3 failures in a row a source is paused and retried on Mondays. A trial source that fails 3 times, or finds nothing in 5 changed runs, is retired.
+- **New sources:** a trial (`candidate`) source becomes `active` after 3 good runs that found something.
+- **A bad run can't empty the site.** More than 5 (or 3%) unexplained removals are held. A feed that would shrink below 70% isn't published at all, and the run fails, which makes GitHub email you.
+- **Listings with unclear eligibility** are saved as `quarantined` and stay off the site.
+
+## Optional controls (all in Supabase, table editor)
+
+- **Pin a listing:** `opportunities.pinned = true`.
+- **Ban a listing forever:** add its id to `banned_ids`.
+- **Add a source:** insert into `sources` with `kind` (`rss` / `html` / `devpost`), `role` (`official` for the funder's own site, `lead` for blogs) and `status = candidate`.
+- **Remove a listing on purpose:** set `status = archived` and give a `status_reason`.
+
+## Tests
+
+`npm run pipeline:test` runs unit tests and a full end-to-end run (seed → harvest → guardian → harvest again) against fixtures, with no network and no real database. The workflow runs this before every real run.
+
+## Next stages (not built yet)
+
+- **Verifier:** opens each listing's funder page to confirm the deadline, eligibility and no fee, and promotes `pending` → `verified`.
+- **Re-checker:** rechecks every listing weekly (daily for closing soon) and archives dead or closed ones.
+- **Scout:** weekly discovery of new grant sources through search and funder links, plus the EU Funding & Tenders API.

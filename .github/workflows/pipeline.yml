@@ -1,0 +1,75 @@
+name: Alpha Scout pipeline
+
+# Runs the whole loop every day with nobody involved:
+# Harvester -> Guardian -> (live mode) commit deals.json -> site reads it.
+on:
+  schedule:
+    - cron: "17 23 * * *" # 00:17 WAT every day
+  workflow_dispatch: {}   # "Run workflow" button for a manual run
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alpha-scout-pipeline
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PIPELINE_MODE: ${{ vars.PIPELINE_MODE || 'shadow' }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      GEMINI_PIPELINE_KEY: ${{ secrets.GEMINI_PIPELINE_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Self-test
+        run: npm run pipeline:test
+
+      # If the Harvester fails, the Guardian still runs, so expired
+      # listings still drop off and the report still goes out.
+      - name: Harvester
+        id: harvest
+        continue-on-error: true
+        run: npm run pipeline:harvest
+
+      - name: Guardian
+        run: npm run pipeline:guardian
+
+      - name: Publish feed (live mode only)
+        if: env.PIPELINE_MODE == 'live'
+        run: |
+          git config user.name "alpha-scout-pipeline"
+          git config user.email "alpha-scout-pipeline@users.noreply.github.com"
+          git add deals.json
+          if git diff --cached --quiet; then
+            echo "Feed unchanged."
+          else
+            git commit -m "feed: daily pipeline update"
+            git push
+          fi
+
+      - name: Keep run output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-output
+          path: pipeline-output/
+          retention-days: 14
+
+      - name: Flag a failed harvest
+        if: steps.harvest.outcome == 'failure'
+        run: |
+          echo "::warning::The Harvester failed; the Guardian published from existing data. See the Harvester step log."

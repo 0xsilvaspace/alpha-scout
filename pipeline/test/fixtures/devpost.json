@@ -1,0 +1,5 @@
+{"hackathons":[
+ {"id":1,"title":"Open Online AI Hackathon","url":"https://open-ai-hack.devpost.com/","open_state":"open","invite_only":false,"submission_period_dates":"Nov 01 - __DEVPOST_END__","prize_amount":"$<span data-currency-value>50,000</span>","organization_name":"Example Org","themes":[{"name":"Machine Learning/AI"}],"displayed_location":{"location":"Online"}},
+ {"id":2,"title":"Invite Only Hack","url":"https://invite.devpost.com/","open_state":"open","invite_only":true,"submission_period_dates":"Nov 01 - Dec 30, 2026","prize_amount":"$1,000","displayed_location":{"location":"Online"}},
+ {"id":3,"title":"Boston In-Person Hack","url":"https://boston.devpost.com/","open_state":"open","invite_only":false,"submission_period_dates":"Nov 01 - Dec 30, 2026","prize_amount":"$1,000","displayed_location":{"location":"Boston, MA"}}
+],"meta":{"total_count":3,"per_page":9}}

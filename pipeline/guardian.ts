@@ -1,0 +1,197 @@
+/**
+ * The Guardian: the only thing that decides what the website shows.
+ *
+ * It builds the feed from Supabase, compares it with the feed that is
+ * live now (deals.json), and refuses to let a bad run hurt the site:
+ *   - expired listings drop off (expected);
+ *   - listings archived on purpose by a pipeline stage drop off (expected);
+ *   - any other disappearance is "unexplained". A few are allowed; above
+ *     MAX_SILENT_REMOVALS they are all carried over from the live feed
+ *     and flagged in the report instead;
+ *   - pinned listings are always carried over unless expired;
+ *   - if the feed would shrink below MIN_FEED_RATIO of the live one, or
+ *     any listing fails the site's validity check, nothing is written
+ *     and the run fails (GitHub emails the repo owner).
+ *
+ * shadow mode: writes pipeline-output/deals.json only (the live site is
+ *   untouched, Muse keeps running), so the two can be compared.
+ * live mode: writes deals.json; the workflow commits it.
+ */
+import fs from "node:fs";
+import type { Deal } from "../lib/deals";
+import {
+  MAX_SILENT_REMOVALS,
+  MIN_FEED_RATIO,
+  MODE,
+  requireEnv,
+  todayLagos,
+} from "./config";
+import { finishRun, selectAll, startRun, type OpportunityRow } from "./db";
+import { isValidDeal, rowToDeal } from "./normalize";
+import { sendReport } from "./report";
+
+const LIVE_FEED_PATH = "deals.json";
+const OUT_PATH = MODE === "live" ? "deals.json" : "pipeline-output/deals.json";
+
+export interface GuardianResult {
+  ok: boolean;
+  mode: string;
+  published: boolean;
+  previousCount: number;
+  count: number;
+  added: Deal[];
+  expiredRemoved: number;
+  intentionalRemoved: number;
+  unexplainedRemoved: Deal[];
+  carriedOver: Deal[];
+  held: boolean;
+  invalid: { id: number; title: string }[];
+  quarantined: number;
+  byTrack: Record<string, number>;
+  verified: number;
+  error?: string;
+}
+
+/** Pure decision logic, separated so it can be tested without a database. */
+export function buildFeed(
+  rows: OpportunityRow[],
+  banned: Set<number>,
+  previous: Deal[],
+  today: string,
+): GuardianResult & { deals: Deal[] } {
+  const expired = (d: { expiresOn: string | null }) => d.expiresOn !== null && d.expiresOn < today;
+  const rowById = new Map(rows.map((r) => [Number(r.id), r]));
+
+  const fresh: Deal[] = [];
+  const invalid: { id: number; title: string }[] = [];
+  for (const r of rows) {
+    if (r.status !== "active" || banned.has(Number(r.id))) continue;
+    const d = rowToDeal(r);
+    if (expired(d)) continue;
+    if (!isValidDeal(d)) {
+      invalid.push({ id: d.id, title: d.title });
+      continue;
+    }
+    fresh.push(d);
+  }
+  const freshIds = new Set(fresh.map((d) => d.id));
+  const prevIds = new Set(previous.map((d) => d.id));
+
+  let expiredRemoved = 0;
+  let intentionalRemoved = 0;
+  const unexplained: Deal[] = [];
+  const pinnedCarry: Deal[] = [];
+  for (const p of previous) {
+    if (freshIds.has(p.id)) continue;
+    if (banned.has(p.id)) {
+      intentionalRemoved++;
+      continue;
+    }
+    if (expired(p)) {
+      expiredRemoved++;
+      continue;
+    }
+    const row = rowById.get(p.id);
+    if (row?.pinned && !invalid.some((i) => i.id === p.id)) {
+      pinnedCarry.push(p);
+      continue;
+    }
+    // Archived or held back on purpose by a pipeline stage: expected.
+    if (row && (row.status === "archived" || row.status === "quarantined") && row.status_reason) {
+      intentionalRemoved++;
+      continue;
+    }
+    unexplained.push(p);
+  }
+
+  const threshold = Math.max(MAX_SILENT_REMOVALS, Math.ceil(previous.length * 0.03));
+  const held = unexplained.length > threshold;
+  const carriedOver = [...pinnedCarry, ...(held ? unexplained : [])].filter(isValidDeal);
+  const deals = [...fresh, ...carriedOver].sort((a, b) => a.id - b.id);
+
+  const byTrack: Record<string, number> = {};
+  for (const d of deals) byTrack[d.track] = (byTrack[d.track] ?? 0) + 1;
+
+  return {
+    ok: true,
+    mode: MODE,
+    published: false,
+    previousCount: previous.length,
+    count: deals.length,
+    added: fresh.filter((d) => !prevIds.has(d.id)),
+    expiredRemoved,
+    intentionalRemoved,
+    unexplainedRemoved: unexplained,
+    carriedOver,
+    held,
+    invalid,
+    quarantined: rows.filter((r) => r.status === "quarantined").length,
+    byTrack,
+    verified: deals.filter((d) => d.verification === "verified").length,
+    deals,
+  };
+}
+
+function readPrevious(): Deal[] {
+  try {
+    const json = JSON.parse(fs.readFileSync(LIVE_FEED_PATH, "utf8"));
+    return Array.isArray(json?.deals) ? json.deals : [];
+  } catch {
+    return [];
+  }
+}
+
+async function main() {
+  requireEnv("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY");
+  const runId = await startRun("guardian");
+  const today = todayLagos();
+  const rows = await selectAll<OpportunityRow>("opportunities");
+  const banned = new Set((await selectAll<{ id: number }>("banned_ids", "id")).map((b) => Number(b.id)));
+  const previous = readPrevious();
+
+  const result = buildFeed(rows, banned, previous, today);
+  const { deals } = result;
+
+  if (previous.length > 0 && deals.length < previous.length * MIN_FEED_RATIO) {
+    result.ok = false;
+    result.error = `feed would shrink from ${previous.length} to ${deals.length} listings; nothing was published`;
+  } else if (deals.length === 0) {
+    result.ok = false;
+    result.error = "feed would be empty; nothing was published";
+  }
+
+  if (result.ok) {
+    fs.mkdirSync("pipeline-output", { recursive: true });
+    fs.writeFileSync(
+      OUT_PATH,
+      JSON.stringify({ generatedAt: new Date().toISOString(), count: deals.length, deals }, null, 2) + "\n",
+    );
+    result.published = MODE === "live";
+  }
+
+  let harvest: any = null;
+  try {
+    harvest = JSON.parse(fs.readFileSync("pipeline-output/harvest-stats.json", "utf8"));
+  } catch {}
+
+  const { deals: _omit, ...summary } = result;
+  await finishRun(runId, result.ok, {
+    ...summary,
+    added: result.added.map((d) => d.id),
+    unexplainedRemoved: result.unexplainedRemoved.map((d) => d.id),
+    carriedOver: result.carriedOver.map((d) => d.id),
+  });
+  await sendReport(result, harvest);
+
+  if (!result.ok) {
+    console.error(result.error);
+    process.exit(1);
+  }
+}
+
+if (process.argv[1]?.endsWith("guardian.ts")) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

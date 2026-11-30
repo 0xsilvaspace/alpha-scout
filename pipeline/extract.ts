@@ -1,0 +1,203 @@
+/**
+ * The Extractor: one AI call reads a batch of posts (or one official
+ * page) and returns structured listings. Only new or changed content
+ * ever reaches this file. Every call is counted against MAX_AI_CALLS.
+ */
+import { AI_CALL_GAP_MS, GEMINI_KEY, GEMINI_MODELS, MAX_AI_CALLS, todayLagos } from "./config";
+
+export const EXTRACT_TRACKS = [
+  "scholarships",
+  "grants",
+  "internships",
+  "jobs",
+  "hackathons",
+  "competitions",
+  "ai-tools",
+  "cloud",
+  "software",
+  "banking",
+  "crypto",
+] as const;
+export type ExtractTrack = (typeof EXTRACT_TRACKS)[number];
+
+export interface ExtractInput {
+  ref: string;
+  title: string;
+  url: string;
+  published: string | null;
+  text: string;
+  links: string[];
+}
+
+export interface Extracted {
+  ref: string;
+  relevant: boolean;
+  rejectReason: string;
+  title: string;
+  track: ExtractTrack;
+  estimatedValue: string;
+  valueUsd: number;
+  eligibility: string;
+  openToNigerians: "yes" | "no" | "unclear";
+  costType: "truly-free" | "free-tier" | "free-trial-card";
+  feeRequired: boolean;
+  deadline: string;
+  officialUrl: string;
+  requirements: string;
+  actionSteps: string[];
+  riskNote: string;
+}
+
+const SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    opportunities: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: {
+          ref: { type: "STRING" },
+          relevant: { type: "BOOLEAN" },
+          rejectReason: { type: "STRING" },
+          title: { type: "STRING" },
+          track: { type: "STRING", enum: [...EXTRACT_TRACKS] },
+          estimatedValue: { type: "STRING" },
+          valueUsd: { type: "NUMBER" },
+          eligibility: { type: "STRING" },
+          openToNigerians: { type: "STRING", enum: ["yes", "no", "unclear"] },
+          costType: { type: "STRING", enum: ["truly-free", "free-tier", "free-trial-card"] },
+          feeRequired: { type: "BOOLEAN" },
+          deadline: { type: "STRING" },
+          officialUrl: { type: "STRING" },
+          requirements: { type: "STRING" },
+          actionSteps: { type: "ARRAY", items: { type: "STRING" } },
+          riskNote: { type: "STRING" },
+        },
+        required: [
+          "ref", "relevant", "rejectReason", "title", "track", "estimatedValue", "valueUsd",
+          "eligibility", "openToNigerians", "costType", "feeRequired", "deadline",
+          "officialUrl", "requirements", "actionSteps", "riskNote",
+        ],
+      },
+    },
+  },
+  required: ["opportunities"],
+};
+
+function systemPrompt(mode: "posts" | "page"): string {
+  return `You extract opportunities for Alpha Scout, a free directory of opportunities for Nigerians.
+Today is ${todayLagos()} (Africa/Lagos).
+
+${mode === "posts"
+    ? "You get several posts. Return exactly one object per post, with the post's ref."
+    : "You get one official web page that may list several programmes or calls. Return one object per distinct programme or call on the page that is open now or opening soon, each with the page's ref. Return an empty list if nothing is open."}
+
+An object is relevant only if ALL of these hold:
+- It is a concrete opportunity a person or startup can apply for or claim: scholarship, grant, fellowship with funding, internship, job, hackathon, competition or prize, accelerator that gives non-repayable money, or a free tool, cloud credit, software or banking offer. News, listicles, tips, "how to" articles and closed calls are NOT relevant.
+- It is free to apply. If any application, processing, deposit or activation fee is required, set feeRequired=true and relevant=false.
+- It has not closed: if the deadline is before today, relevant=false.
+
+openToNigerians: "yes" if the text says Nigeria/Nigerians, Africa/African countries, sub-Saharan Africa, developing/low- and middle-income countries, "all countries", "worldwide", "international applicants" or "global". "no" if it is limited to other named countries or citizens. "unclear" otherwise.
+
+track: pick the best fit. Use "grants" for non-repayable funding to people, organisations or startups (including funds, prizes framed as funding, and accelerators with grant money). Use "scholarships" for study funding and funded fellowships for study or research. Use "hackathons" for hackathons, "competitions" for contests and challenges.
+
+Fields:
+- title: the programme's real name and year, no site branding, no emoji, at most 110 characters.
+- estimatedValue: one short line on what the person gets (e.g. "Up to US$50,000 grant plus mentorship"). valueUsd: the largest cash amount converted to US dollars, or 0 if none or unknown.
+- eligibility: one or two plain sentences on who can apply.
+- deadline: YYYY-MM-DD if a closing date is stated, otherwise "".
+- officialUrl: the funder's own application or programme page, chosen ONLY from the links provided for that item. If none of the links is the funder's own page, use "".
+- requirements: one sentence on what applicants must prepare.
+- actionSteps: 3 to 5 short, specific steps to apply, taken from the text. No generic filler.
+- riskNote: one short sentence on anything to watch (partial funding, region limits, unclear terms), or "".
+- rejectReason: when relevant=false, a few words on why; otherwise "".
+Write in plain, neutral English. Never invent amounts, dates or links that are not in the text.`;
+}
+
+export class AiBudgetExhausted extends Error {}
+
+let callsUsed = 0;
+let lastCallAt = 0;
+export function aiCallsUsed(): number {
+  return callsUsed;
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Exposed for tests. */
+export function buildUserContent(inputs: ExtractInput[]): string {
+  return inputs
+    .map((it) =>
+      [
+        `### ref: ${it.ref}`,
+        `title: ${it.title}`,
+        `url: ${it.url}`,
+        it.published ? `published: ${it.published.slice(0, 10)}` : "",
+        it.links.length ? `links:\n${it.links.map((l) => `- ${l}`).join("\n")}` : "links: (none)",
+        `text:\n${it.text}`,
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    )
+    .join("\n\n");
+}
+
+export async function extract(inputs: ExtractInput[], mode: "posts" | "page"): Promise<Extracted[]> {
+  if (!inputs.length) return [];
+  if (callsUsed >= MAX_AI_CALLS) throw new AiBudgetExhausted(`AI call budget of ${MAX_AI_CALLS} used`);
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: systemPrompt(mode) }] },
+    contents: [{ role: "user", parts: [{ text: buildUserContent(inputs) }] }],
+    generationConfig: {
+      temperature: 0.1,
+      maxOutputTokens: 8192,
+      responseMimeType: "application/json",
+      responseSchema: SCHEMA,
+    },
+  });
+
+  let lastErr = "";
+  for (const model of GEMINI_MODELS) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const wait = lastCallAt + AI_CALL_GAP_MS - Date.now();
+      if (wait > 0) await sleep(wait);
+      if (callsUsed >= MAX_AI_CALLS) throw new AiBudgetExhausted(`AI call budget of ${MAX_AI_CALLS} used`);
+      callsUsed++;
+      lastCallAt = Date.now();
+      let res: Response;
+      try {
+        res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY },
+            body,
+            signal: AbortSignal.timeout(90_000),
+          },
+        );
+      } catch (e) {
+        lastErr = `${model}: ${(e as Error).message}`;
+        continue;
+      }
+      if (res.status === 429 || res.status >= 500) {
+        lastErr = `${model}: HTTP ${res.status}`;
+        await sleep(attempt === 0 ? 20_000 : 0);
+        continue;
+      }
+      if (!res.ok) {
+        lastErr = `${model}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`;
+        break; // 400/404: this model won't work, try the next one
+      }
+      const json = (await res.json()) as any;
+      const text: string = json?.candidates?.[0]?.content?.parts?.map((p: any) => p.text ?? "").join("") ?? "";
+      try {
+        const parsed = JSON.parse(text) as { opportunities?: Extracted[] };
+        return Array.isArray(parsed.opportunities) ? parsed.opportunities : [];
+      } catch {
+        lastErr = `${model}: reply was not valid JSON (finish: ${json?.candidates?.[0]?.finishReason})`;
+        break;
+      }
+    }
+  }
+  throw new Error(`extraction failed: ${lastErr}`);
+}

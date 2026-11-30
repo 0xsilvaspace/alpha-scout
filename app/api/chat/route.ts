@@ -612,7 +612,7 @@ export async function POST(req: Request) {
     );
     return NextResponse.json({ reply });
   }
-  // Per-user quota (10 model questions a day, at most 1 a minute).
+  // Per-user quota (5 model questions a day, at most 1 a minute).
   // The deterministic answers above never reach this check and are
   // free: only a model call consumes quota.
   const quota = await checkModelQuota(supabase, user.id);

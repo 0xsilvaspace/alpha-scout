@@ -26,3 +26,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# pipeline run output (uploaded as a GitHub Actions artifact)
+/pipeline-output/

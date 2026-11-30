@@ -1,0 +1,64 @@
+/**
+ * The Reporter: a short daily digest. Information only; nothing waits
+ * on anyone. Goes to the GitHub run summary always, and to Telegram when
+ * TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set.
+ */
+import fs from "node:fs";
+import type { GuardianResult } from "./guardian";
+
+export function formatReport(r: GuardianResult, harvest: any): string {
+  const lines: string[] = [];
+  const status = !r.ok ? "❌ NOT published" : r.mode === "live" ? "✅ Published" : "🧪 Shadow run (site untouched)";
+  lines.push(`Alpha Scout daily run — ${status}`);
+  if (r.error) lines.push(`Reason: ${r.error}`);
+  lines.push(`Listings: ${r.count} (was ${r.previousCount}) · verified ${r.verified} · held back ${r.quarantined}`);
+  lines.push(
+    `Removed: ${r.expiredRemoved} expired, ${r.intentionalRemoved} archived on purpose, ${r.unexplainedRemoved.length} unexplained`,
+  );
+  if (r.held) {
+    lines.push(`⚠️ ${r.unexplainedRemoved.length} unexplained removals were held: those listings stay on the site.`);
+  }
+  if (harvest) {
+    lines.push(
+      `Harvest: ${harvest.sourcesChecked} sources (${harvest.sourcesUnchanged} unchanged), ${harvest.itemsSeen} posts seen, ${harvest.itemsUnchanged} already known, ${harvest.itemsPrefiltered} skipped by rules, ${harvest.sentToAi} read by AI in ${harvest.aiCalls} calls${harvest.aiBudgetHit ? " (daily AI budget reached)" : ""}`,
+    );
+    if (harvest.sourcesFailed?.length) {
+      lines.push(`Sources failing: ${harvest.sourcesFailed.map((f: any) => `${f.name} (${f.error})`).join("; ")}`);
+    }
+    if (harvest.sourcesPromoted?.length) lines.push(`Promoted to active: ${harvest.sourcesPromoted.join(", ")}`);
+    if (harvest.sourcesPaused?.length) lines.push(`Paused: ${harvest.sourcesPaused.join(", ")}`);
+  }
+  const tracks = Object.entries(r.byTrack)
+    .sort((a, b) => b[1] - a[1])
+    .map(([t, n]) => `${t} ${n}`)
+    .join(", ");
+  lines.push(`By track: ${tracks}`);
+  if (r.added.length) {
+    lines.push(`New on the feed (${r.added.length}):`);
+    for (const d of r.added.slice(0, 15)) lines.push(`• [${d.track}] ${d.title}`);
+    if (r.added.length > 15) lines.push(`…and ${r.added.length - 15} more`);
+  }
+  if (r.invalid.length) lines.push(`Invalid rows skipped: ${r.invalid.map((i) => i.id).join(", ")}`);
+  return lines.join("\n");
+}
+
+export async function sendReport(r: GuardianResult, harvest: any): Promise<void> {
+  const text = formatReport(r, harvest);
+  console.log(text);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## ${text.split("\n")[0]}\n\n${text.split("\n").slice(1).join("\n\n")}` + "\n");
+  }
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chat = process.env.TELEGRAM_CHAT_ID;
+  if (token && chat) {
+    try {
+      await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: chat, text: text.slice(0, 4000), disable_web_page_preview: true }),
+      });
+    } catch (e) {
+      console.warn(`Telegram report failed: ${(e as Error).message}`);
+    }
+  }
+}

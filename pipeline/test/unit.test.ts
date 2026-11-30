@@ -1,0 +1,151 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { parseFeed, htmlToText, extractLinks } from "../parse";
+import { parseRobots } from "../http";
+import { decide, fingerprint, normalizeUrl, sameProgramme, prefilter, dealToRow, rowToDeal } from "../normalize";
+import { devpostEndDate, devpostPrize, mapDevpost } from "../adapters/devpost";
+import { buildFeed } from "../guardian";
+import type { Extracted } from "../extract";
+import type { OpportunityRow } from "../db";
+
+const ROOT = path.join(__dirname, "..", "..");
+const fixture = (n: string) => fs.readFileSync(path.join(__dirname, "fixtures", n), "utf8");
+
+test("RSS parsing keeps title, link, text and outbound links", () => {
+  const items = parseFeed(fixture("ofa-feed.xml").replaceAll("__RECENT__", new Date().toUTCString()));
+  assert.equal(items.length, 9);
+  assert.match(items[0].title, /Africa Youth Innovation Grant/);
+  assert.match(items[0].text, /US\$10,000/);
+  assert.deepEqual(items[0].links, ["https://funder.example.org/apply?utm_source=ofa"]); // facebook dropped
+});
+
+test("Atom parsing", () => {
+  const atom = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><title>A Grant</title><link rel="alternate" href="https://x.org/a"/><updated>2026-11-01T00:00:00Z</updated><summary>Hi</summary></entry></feed>`;
+  const items = parseFeed(atom);
+  assert.equal(items.length, 1);
+  assert.equal(items[0].url, "https://x.org/a");
+});
+
+test("htmlToText strips scripts, nav and entities", () => {
+  const t = htmlToText(`<nav>menu</nav><script>evil()</script><p>Fish &amp; chips&nbsp;&#8211; yes</p>`);
+  assert.equal(t, "Fish & chips – yes");
+  assert.deepEqual(extractLinks(`<a href="/x">in</a><a href="https://y.org/z">out</a>`, "https://a.org/"), ["https://y.org/z"]);
+});
+
+test("robots.txt rules", () => {
+  const rules = parseRobots("User-agent: Googlebot\nDisallow: /g\n\nUser-agent: *\nDisallow: /feed/\nAllow: /\n");
+  assert.deepEqual(rules, ["/feed/"]);
+});
+
+test("fingerprints match the same programme across years and wording", () => {
+  assert.equal(
+    fingerprint("Erasmus Mundus Joint Masters 2027 - Fully Funded Masters in Europe"),
+    fingerprint("Erasmus Mundus Joint Masters 2026 – Fully-Funded Masters in Europe"),
+  );
+  assert.notEqual(fingerprint("UNDP timbuktoo Launchpad Grant - AgriTech"), fingerprint("UNDP timbuktoo Launchpad Grant - EdTech"));
+  assert.ok(sameProgramme(fingerprint("Erasmus Mundus Joint Masters 2027"), fingerprint("Erasmus Mundus Joint Masters 2027 - Fully Funded Masters in Europe")));
+  assert.ok(!sameProgramme(fingerprint("Welo Hausa Transcription Project"), fingerprint("Welo Igbo Transcription Project")));
+  assert.ok(!sameProgramme(fingerprint("Google Grant"), fingerprint("Google Cloud Grant")));
+  assert.equal(normalizeUrl("https://www.x.org/a/?utm_source=z#top"), "x.org/a");
+});
+
+test("prefilter drops other-country posts, articles and old posts without AI", () => {
+  assert.equal(prefilter("The Cell C Emerging Talent Programme 2027 for young South Africans.", null, 45), "limited to another country");
+  assert.equal(prefilter("Mastercard Scholarship for Kenyans and other Africans", null, 45), null);
+  assert.equal(prefilter("6 Pieces of Evidence Worth Saving From Day One", null, 45), "article, not an opportunity");
+  assert.equal(prefilter("Some Grant", "2020-01-01T00:00:00Z", 45), "older than 45 days");
+  assert.equal(prefilter("Africa Youth Innovation Grant 2027", new Date().toISOString(), 45), null);
+});
+
+const ex = (o: Partial<Extracted>): Extracted => ({
+  ref: "p0", relevant: true, rejectReason: "", title: "Test Grant 2027", track: "grants",
+  estimatedValue: "US$5,000", valueUsd: 5000, eligibility: "Nigerians", openToNigerians: "yes",
+  costType: "truly-free", feeRequired: false, deadline: "", officialUrl: "", requirements: "",
+  actionSteps: ["Read", "Apply"], riskNote: "", ...o,
+});
+const ctx = {
+  itemUrl: "https://blog.example.com/post", allowedLinks: ["https://funder.org/apply"],
+  sourceRole: "lead" as const, sourceName: "Blog", sourceId: 1, today: "2026-11-30",
+};
+
+test("decide: only links seen in the post can become the official URL", () => {
+  const real = decide(ex({ officialUrl: "https://funder.org/apply" }), ctx);
+  assert.equal(real.row?.source_url, "https://funder.org/apply");
+  assert.doesNotMatch(real.row!.risk_note, /Found via/);
+  const fake = decide(ex({ officialUrl: "https://invented.org/x" }), ctx);
+  assert.equal(fake.row?.source_url, ctx.itemUrl);
+  assert.match(fake.row!.risk_note, /Found via Blog/);
+});
+
+test("decide: fees, closed deadlines, other countries and unclear eligibility", () => {
+  assert.equal(decide(ex({ feeRequired: true }), ctx).keep, false);
+  assert.equal(decide(ex({ deadline: "2026-11-01" }), ctx).keep, false);
+  assert.equal(decide(ex({ openToNigerians: "no" }), ctx).keep, false);
+  const unclear = decide(ex({ openToNigerians: "unclear" }), ctx);
+  assert.equal(unclear.keep, true);
+  assert.equal(unclear.status, "quarantined");
+  const ok = decide(ex({ deadline: "2027-01-15", actionSteps: ["1. Read the call", "Submit"] }), ctx);
+  assert.equal(ok.row?.expires_on, "2027-01-15");
+  assert.equal(ok.row?.action_steps, "1. Read the call. 2. Submit.");
+  assert.equal(decide(ex({ deadline: "15 Jan 2027" }), ctx).row?.expires_on, null);
+});
+
+test("devpost mapping needs no AI", () => {
+  assert.equal(devpostEndDate("Oct 01 - Dec 05, 2026"), "2026-12-05");
+  assert.equal(devpostEndDate("Nov 10, 2026 - Jan 15, 2027"), "2027-01-15");
+  assert.deepEqual(devpostPrize("$<span data-currency-value>50,000</span>"), { text: "$50,000", usd: 50000 });
+  const base = { id: 1, title: "X Hack", url: "https://x.devpost.com/", open_state: "open", invite_only: false, submission_period_dates: "Nov 01 - Dec 30, 2026", prize_amount: "$100" };
+  assert.ok(mapDevpost({ ...base, displayed_location: { location: "Online" } }, 1, "2026-11-30"));
+  assert.equal(mapDevpost({ ...base, displayed_location: { location: "Boston" } }, 1, "2026-11-30"), null);
+  assert.equal(mapDevpost({ ...base, invite_only: true, displayed_location: { location: "Online" } }, 1, "2026-11-30"), null);
+  assert.equal(mapDevpost({ ...base, displayed_location: { location: "Online" } }, 1, "2027-01-01"), null);
+});
+
+/* ---------------- Guardian ---------------- */
+
+const live = JSON.parse(fs.readFileSync(path.join(ROOT, "deals.json"), "utf8")).deals;
+const asRows = (): OpportunityRow[] =>
+  live.map((d: any) => ({ ...dealToRow(d), source_id: null, lead_url: null }) as OpportunityRow);
+
+test("guardian: rows imported from the live feed reproduce it exactly", () => {
+  const today = "2026-11-30";
+  const r = buildFeed(asRows(), new Set(), live, today);
+  const stillOpen = live.filter((d: any) => !d.expiresOn || d.expiresOn >= today);
+  assert.equal(r.count, stillOpen.length);
+  assert.equal(r.unexplainedRemoved.length, 0);
+  assert.equal(r.held, false);
+  assert.deepEqual(r.deals.map((d) => d.id), stillOpen.map((d: any) => d.id).sort((a: number, b: number) => a - b));
+  // The output round-trips to the same listings the site shows now.
+  const sample = r.deals.find((d) => d.id === live[0].id)!;
+  assert.deepEqual(sample, { ...live[0] });
+  assert.deepEqual(rowToDeal(asRows()[0]), live[0]);
+});
+
+test("guardian: a few unexplained removals pass, a mass deletion is held", () => {
+  const today = "2026-11-30";
+  const rows = asRows().filter((r) => !r.expires_on || r.expires_on >= today);
+  const few = buildFeed(rows.slice(3), new Set(), live, today);
+  assert.equal(few.held, false);
+  assert.equal(few.unexplainedRemoved.length, 3);
+  const many = buildFeed(rows.slice(60), new Set(), live, today);
+  assert.equal(many.held, true);
+  assert.equal(many.count, few.count + 3); // everything carried over
+});
+
+test("guardian: intentional archive, bans and pins", () => {
+  const today = "2026-11-30";
+  const rows = asRows().filter((r) => !r.expires_on || r.expires_on >= today);
+  for (const r of rows.slice(0, 40)) Object.assign(r, { status: "archived", status_reason: "dead link" });
+  const r = buildFeed(rows, new Set([rows[50].id]), live, today);
+  assert.equal(r.held, false);
+  assert.equal(r.intentionalRemoved, 41);
+  assert.ok(!r.deals.some((d) => d.id === rows[50].id));
+  // A pinned listing missing from the database is kept.
+  const pinnedRows = asRows().filter((x) => !x.expires_on || x.expires_on >= today);
+  const victim = pinnedRows[5];
+  Object.assign(victim, { status: "archived", status_reason: null, pinned: true });
+  const p = buildFeed(pinnedRows, new Set(), live, today);
+  assert.ok(p.deals.some((d) => d.id === victim.id));
+});

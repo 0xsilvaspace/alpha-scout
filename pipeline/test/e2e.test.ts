@@ -1,0 +1,98 @@
+/**
+ * End to end, with no network and no real database: seed -> harvest ->
+ * guardian -> harvest again -> guardian again, as separate processes
+ * sharing a fake database file, with fetch and Gemini mocked.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+
+const ROOT = path.join(__dirname, "..", "..");
+const TSX = path.join(ROOT, "node_modules", ".bin", "tsx");
+const MOCK = path.join(__dirname, "mock-fetch.ts");
+
+function run(script: string, cwd: string, env: Record<string, string>) {
+  return execFileSync(TSX, ["--import", MOCK, path.join(ROOT, "pipeline", script)], {
+    cwd,
+    env: { ...process.env, ...env, GITHUB_STEP_SUMMARY: "", TELEGRAM_BOT_TOKEN: "", TELEGRAM_CHAT_ID: "" },
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+}
+
+test("full pipeline run, twice", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "alpha-scout-e2e-"));
+  fs.copyFileSync(path.join(ROOT, "deals.json"), path.join(dir, "deals.json"));
+  const dbFile = path.join(dir, "db.json");
+  const fetchLog = path.join(dir, "fetch.log");
+  const env = {
+    PIPELINE_FAKE_DB: dbFile,
+    MOCK_FETCH_LOG: fetchLog,
+    SUPABASE_URL: "http://fake",
+    SUPABASE_SERVICE_ROLE_KEY: "fake",
+    GEMINI_PIPELINE_KEY: "fake",
+    PIPELINE_AI_GAP_MS: "1",
+    PIPELINE_MODE: "shadow",
+  };
+
+  run("seed.ts", dir, env);
+  const afterSeed = JSON.parse(fs.readFileSync(dbFile, "utf8"));
+  const liveCount = JSON.parse(fs.readFileSync(path.join(dir, "deals.json"), "utf8")).count;
+  assert.equal(afterSeed.opportunities.length, liveCount);
+  assert.ok(afterSeed.sources.length >= 15);
+
+  run("harvest.ts", dir, env);
+  const h1 = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "harvest-stats.json"), "utf8"));
+  const addedTitles = h1.added.map((a: any) => a.title);
+  assert.ok(addedTitles.includes("Africa Youth Innovation Grant 2027"), "grant added");
+  assert.ok(addedTitles.includes("Global Climate Hackathon 2027"), "hackathon added");
+  assert.ok(addedTitles.includes("John G. Bene Fellowship 2026"), "official page call added");
+  assert.ok(addedTitles.includes("Open Online AI Hackathon"), "devpost added without AI");
+  assert.ok(!addedTitles.some((t: string) => /Invite Only|Boston|South Africans|Old Leaders|Paid Application|Erasmus/.test(t)));
+  assert.equal(h1.merged >= 1, true, "Erasmus merged into the existing listing");
+  assert.equal(h1.itemsPrefiltered, 3, "3 posts skipped without AI");
+  assert.ok(h1.sourcesFailed.some((f: any) => f.name === "Opportunity Desk" && /robots/.test(f.error)));
+  // RSS: 5 posts in one batch -> 1 call; one official page -> 1 call.
+  assert.equal(h1.aiCalls, 3, "AI calls: 2 batches (5 + 1 posts) and 1 page");
+
+  const db1 = JSON.parse(fs.readFileSync(dbFile, "utf8"));
+  const grant = db1.opportunities.find((o: any) => o.title === "Africa Youth Innovation Grant 2027");
+  assert.equal(grant.track, "grants");
+  assert.equal(grant.source_url, "https://funder.example.org/apply?utm_source=ofa");
+  const hack = db1.opportunities.find((o: any) => o.title === "Global Climate Hackathon 2027");
+  assert.match(hack.source_url, /opportunitiesforafricans\.com/, "invented official URL rejected");
+  const unclear = db1.opportunities.find((o: any) => /Unclear Eligibility/.test(o.title));
+  assert.equal(unclear.status, "quarantined");
+
+  run("guardian.ts", dir, env);
+  const out = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "deals.json"), "utf8"));
+  const live = JSON.parse(fs.readFileSync(path.join(dir, "deals.json"), "utf8"));
+  assert.equal(live.count, liveCount, "shadow mode leaves deals.json alone");
+  assert.ok(out.deals.some((d: any) => d.title === "Africa Youth Innovation Grant 2027" && d.track === "grants"));
+  assert.ok(!out.deals.some((d: any) => /Unclear Eligibility/.test(d.title)), "held-back listing not published");
+
+  // Second run: nothing changed, so no AI calls at all.
+  fs.writeFileSync(fetchLog, "");
+  run("harvest.ts", dir, env);
+  const h2 = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "harvest-stats.json"), "utf8"));
+  assert.equal(h2.aiCalls, 0, "unchanged sources cost no AI calls");
+  assert.equal(h2.added.length, 0);
+  assert.ok(h2.sourcesUnchanged >= 2);
+
+  // Live mode writes the real deals.json.
+  run("guardian.ts", dir, { ...env, PIPELINE_MODE: "live" });
+  const published = JSON.parse(fs.readFileSync(path.join(dir, "deals.json"), "utf8"));
+  assert.ok(published.deals.some((d: any) => d.title === "Africa Youth Innovation Grant 2027"));
+
+  // Sources that 404 three runs in a row get retired (candidates) or paused (active).
+  run("harvest.ts", dir, env);
+  const db3 = JSON.parse(fs.readFileSync(dbFile, "utf8"));
+  const wellcome = db3.sources.find((s: any) => s.name === "Wellcome funding schemes");
+  assert.equal(wellcome.status, "paused");
+  const smedan = db3.sources.find((s: any) => s.name === "SMEDAN");
+  assert.equal(smedan.status, "retired");
+  fs.rmSync(dir, { recursive: true, force: true });
+});

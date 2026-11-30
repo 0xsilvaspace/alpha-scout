@@ -1,0 +1,154 @@
+[
+  {
+    "name": "Devpost (open hackathons)",
+    "url": "https://devpost.com/api/hackathons?status[]=open",
+    "kind": "devpost",
+    "role": "official",
+    "status": "active",
+    "track_hint": "hackathons",
+    "notes": "Public JSON; mapped by code, no AI calls."
+  },
+  {
+    "name": "IDRC funding calls",
+    "url": "https://www.idrc-crdi.ca/en/funding",
+    "kind": "html",
+    "role": "official",
+    "status": "active",
+    "track_hint": "grants",
+    "notes": "Lists open and closed calls with deadlines. Checked 2026-11-30."
+  },
+  {
+    "name": "Wellcome funding schemes",
+    "url": "https://wellcome.org/research-funding/schemes",
+    "kind": "html",
+    "role": "official",
+    "status": "active",
+    "track_hint": "grants",
+    "notes": "Scheme list with open/closed status. Checked 2026-11-30."
+  },
+  {
+    "name": "IKI Small Grants",
+    "url": "https://iki-small-grants.de/",
+    "kind": "html",
+    "role": "official",
+    "status": "active",
+    "track_hint": "grants",
+    "notes": "Announces each international call for proposals. Checked 2026-11-30."
+  },
+  {
+    "name": "AECF funding opportunities",
+    "url": "https://www.aecfafrica.org/im-looking-to/see-aecfs-funding-opportunities/",
+    "kind": "html",
+    "role": "official",
+    "status": "active",
+    "track_hint": "grants",
+    "notes": "Linked from the AECF homepage as its open calls page."
+  },
+  {
+    "name": "TWAS opportunities",
+    "url": "https://twas.org/opportunities",
+    "kind": "html",
+    "role": "official",
+    "status": "active",
+    "track_hint": "grants",
+    "notes": "Fellowships and grants for developing countries with deadlines. Checked 2026-11-30."
+  },
+  {
+    "name": "Gates Grand Challenges",
+    "url": "https://gcgh.grandchallenges.org/grant-opportunities",
+    "kind": "html",
+    "role": "official",
+    "status": "active",
+    "track_hint": "grants",
+    "notes": "No open calls on 2026-11-30; the page hash check costs nothing until one opens."
+  },
+  {
+    "name": "AECF competitions",
+    "url": "https://www.aecfafrica.org/approach/competitions/",
+    "kind": "html",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants"
+  },
+  {
+    "name": "The Pollination Project",
+    "url": "https://thepollinationproject.org/",
+    "kind": "html",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants"
+  },
+  {
+    "name": "CODESRIA",
+    "url": "https://codesria.org/",
+    "kind": "html",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants"
+  },
+  {
+    "name": "SMEDAN",
+    "url": "https://smedan.gov.ng/",
+    "kind": "html",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants"
+  },
+  {
+    "name": "Africa's Business Heroes",
+    "url": "https://www.africabusinessheroes.org/",
+    "kind": "html",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants"
+  },
+  {
+    "name": "Opportunities for Africans",
+    "url": "https://www.opportunitiesforafricans.com/feed/",
+    "kind": "rss",
+    "role": "lead",
+    "status": "active",
+    "notes": "RSS checked 2026-11-30; many Nigeria-specific posts."
+  },
+  {
+    "name": "Opportunity Desk",
+    "url": "https://opportunitydesk.org/feed/",
+    "kind": "rss",
+    "role": "lead",
+    "status": "active",
+    "notes": "RSS checked 2026-11-30."
+  },
+  {
+    "name": "Opportunities for Youth",
+    "url": "https://www.opportunitiesforyouth.org/feed/",
+    "kind": "rss",
+    "role": "lead",
+    "status": "active",
+    "notes": "RSS checked 2026-11-30; includes startup grants."
+  },
+  {
+    "name": "Opportunities Circle",
+    "url": "https://www.opportunitiescircle.com/feed/",
+    "kind": "rss",
+    "role": "lead",
+    "status": "active",
+    "notes": "RSS checked 2026-11-30; mostly scholarships."
+  },
+  {
+    "name": "Opportunities Corners",
+    "url": "https://opportunitiescorners.com/feed/",
+    "kind": "rss",
+    "role": "lead",
+    "status": "active",
+    "notes": "RSS checked 2026-11-30; mostly scholarships."
+  },
+  {
+    "name": "fundsforNGOs",
+    "url": "https://www2.fundsforngos.org/feed/",
+    "kind": "rss",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Main feed is mostly articles; kept on trial, the pre-filter drops listicles."
+  }
+]
