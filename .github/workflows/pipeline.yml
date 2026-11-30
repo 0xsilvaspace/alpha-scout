@@ -20,7 +20,8 @@ jobs:
     timeout-minutes: 45
     env:
       PIPELINE_MODE: ${{ vars.PIPELINE_MODE || 'shadow' }}
-      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      # The project URL is public, so it has a default; override with a secret if it ever changes.
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://acypvrksprubtcekabzq.supabase.co' }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       GEMINI_PIPELINE_KEY: ${{ secrets.GEMINI_PIPELINE_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

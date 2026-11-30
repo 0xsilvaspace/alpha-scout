@@ -24,7 +24,7 @@ The site doesn't change. It still reads `deals.json` from GitHub raw.
 
 1. **Supabase → SQL editor:** run `supabase/pipeline.sql`.
 2. **GitHub → repo Settings → Secrets and variables → Actions → Secrets:**
-   - `SUPABASE_URL`: the same value as `NEXT_PUBLIC_SUPABASE_URL`
+   - `SUPABASE_URL`: optional; it defaults to the alpha-scout project
    - `SUPABASE_SERVICE_ROLE_KEY`: Supabase → Project Settings → API → `service_role`. Put it only here, never in Vercel or the site.
    - `GEMINI_PIPELINE_KEY`: a Gemini key for the pipeline. If you use your existing key, the pipeline and Ask Scout share one daily quota.
    - Optional `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, for the daily report.

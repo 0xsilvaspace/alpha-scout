@@ -11,7 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      # The project URL is public, so it has a default; override with a secret if it ever changes.
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://acypvrksprubtcekabzq.supabase.co' }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
     steps:
       - uses: actions/checkout@v4

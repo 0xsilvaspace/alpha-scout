@@ -23,7 +23,7 @@ import {
 import { db, finishRun, selectAll, startRun, type OpportunityRow, type SourceRow } from "./db";
 import { AiBudgetExhausted, aiCallsUsed, extract, type ExtractInput } from "./extract";
 import { politeFetch, sha256 } from "./http";
-import { decide, normalizeUrl, prefilter, sameProgramme } from "./normalize";
+import { decide, fingerprint, normalizeUrl, prefilter, sameProgramme } from "./normalize";
 import { extractAllLinks, htmlToText, mainHtml, parseFeed, type RawItem } from "./parse";
 import { fetchDevpost, mapDevpost } from "./adapters/devpost";
 
@@ -59,12 +59,15 @@ const byFingerprint = new Map<string, number>();
 const byUrl = new Map<string, number>();
 
 async function loadIndex() {
-  const rows = await selectAll<Pick<OpportunityRow, "id" | "fingerprint" | "source_url" | "lead_url">>(
+  const rows = await selectAll<Pick<OpportunityRow, "id" | "title" | "source_url" | "lead_url">>(
     "opportunities",
-    "id,fingerprint,source_url,lead_url",
+    "id,title,source_url,lead_url",
   );
   for (const r of rows) {
-    if (r.fingerprint) byFingerprint.set(r.fingerprint, r.id);
+    // Recomputed from the title, so rows added by SQL or by hand dedupe
+    // exactly like rows added by the pipeline.
+    const fp = fingerprint(r.title);
+    if (fp) byFingerprint.set(fp, r.id);
     byUrl.set(normalizeUrl(r.source_url), r.id);
     if (r.lead_url) byUrl.set(normalizeUrl(r.lead_url), r.id);
   }
