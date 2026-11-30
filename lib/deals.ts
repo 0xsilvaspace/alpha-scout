@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 661 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-11-30T00:02:00.889Z): same ids, titles, tracks, estimated values,
+ * The 662 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-11-30T23:00:21.920Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -10629,6 +10629,22 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the official KPMG listing at kpmg.seamlesshiring.com/job/view/281 and read the requirements. 2. Click Apply and create an account with an email and phone you check daily. 3. Complete the application with personal and academic details exactly as on your WAEC/NECO, JAMB and university records. 4. Submit before 10 Dec 2026 (deadline per the KPMG LinkedIn announcement and secondary sources; the official portal shows only a relative expiry, 'Expires 1 week from now' as seen 29 Nov).",
     verification: "verified",
     riskNote: "Deadline 10 Dec 2026 per the KPMG LinkedIn announcement and secondary sources; the official portal shows only a relative expiry ('Expires 1 week from now' as seen 29 Nov), no calendar date. Award amount not stated on the official page.",
+    status: "active",
+  },
+  {
+    id: 1119,
+    title: "JSPS-UNU Postdoctoral Fellowship Programme 2027",
+    track: "scholarships",
+    estimatedValue: "JPY 362,000/month maintenance allowance for 24 months, plus round-trip airfare, JPY 200,000 settling-in allowance, overseas travel insurance and a research grant",
+    valueUsd: 55000,
+    eligibility: "Citizens of countries with diplomatic relations with Japan (Nigeria qualifies); PhD on or after 2 Apr 2021 or expected by end Jul 2027; Japanese nationals and permanent residents not eligible; previous JSPS Standard/Pathway fellows not eligible; host researcher in Japan must be confirmed first.",
+    costType: "truly-free",
+    expiresOn: "2027-01-31",
+    sourceUrl: "https://unu.edu/ias/postdoctoral-fellowships",
+    requirements: "PhD (not ABD) in a sustainability-related field, received on or after 2 Apr 2021 or expected by end Jul 2027; confirmed host researcher at a Japanese institution (UNU-IAS researchers not eligible as hosts); policy-relevant research proposal in one of four themes (Governance for Climate Change and Sustainable Development, Biodiversity and Society, Water and Resource Management, Innovation and Education) incorporating gender issues; fluency in English.",
+    actionSteps: "1. Find and confirm a host researcher at an eligible Japanese institution. 2. Prepare a policy-relevant research proposal in one of the four themes, incorporating gender issues. 3. Complete the online application form in English via the official UNU page once applications open on 1 December 2026. 4. Submit by 31 January 2027, 23:59 JST.",
+    verification: "verified",
+    riskNote: "Applications open 1 December 2026 (tomorrow); the form is not live yet. A host researcher must be confirmed before applying. Value in USD is approximate: JPY 8,688,000 over 24 months at the official page's own rate of JPY 158 per US dollar.",
     status: "active",
   },
 ];
