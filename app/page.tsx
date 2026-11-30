@@ -207,8 +207,10 @@ export default function Home() {
   // Deals start as the baked-in snapshot; the GitHub live feed replaces
   // them in place when it loads. Any feed failure keeps the snapshot.
   const [deals, setDeals] = useState<Deal[]>(ALL_DEALS);
-  const [feedSource, setFeedSource] = useState<"live" | "snapshot">(
-    "snapshot",
+  // "checking" until the live fetch settles, so the first render (and
+  // search engines) never show "Offline snapshot" while the feed is fine.
+  const [feedSource, setFeedSource] = useState<"live" | "snapshot" | "checking">(
+    "checking",
   );
 
   // Saved opportunities (the Archive): kept in localStorage on this
@@ -490,10 +492,13 @@ export default function Home() {
     });
 
   useEffect(() => {
-    setLastSync(formatSync(new Date()));
     let cancelled = false;
     fetchLiveFeed().then((feed) => {
-      if (cancelled || !feed) return;
+      if (cancelled) return;
+      if (!feed) {
+        setFeedSource("snapshot");
+        return;
+      }
       setDeals(feed.deals);
       setFeedSource("live");
       setLastSync(formatSync(new Date(feed.generatedAt)));
@@ -794,7 +799,11 @@ export default function Home() {
                 (feedSource === "live" ? "bg-green-700" : "bg-stone-400")
               }
             />
-            {feedSource === "live" ? "Live feed" : "Offline snapshot"}
+            {feedSource === "live"
+              ? "Live feed"
+              : feedSource === "checking"
+                ? "Checking feed"
+                : "Offline snapshot"}
             {lastSync ? (
               <span className="hidden text-stone-400 sm:inline">
                 · Updated {lastSync}

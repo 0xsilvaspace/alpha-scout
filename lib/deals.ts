@@ -22,7 +22,12 @@ export type Track =
   | "nfts"
   | "banking"
   | "cloud"
-  | "software";
+  | "software"
+  // Raw tracks written by the autonomous pipeline (pipeline/), which
+  // classifies at extraction time instead of relying on title words.
+  | "grants"
+  | "hackathons"
+  | "competitions";
 
 export type CostType = "truly-free" | "free-tier" | "free-trial-card";
 export type Verification = "verified" | "pending";

@@ -206,7 +206,7 @@ const AI_HINT_RE =
   /artificial intelligence|\bAI\b|machine learning|large language|\bLLM\b|neural|generative ai|ai agent/i;
 /** Chain-foundation / ecosystem funders: their builder grants are Crypto, not Grants. */
 const CHAIN_FUNDER_RE =
-  /solana|ethereum|bnb|near|okx|superteam|base|arbitrum|polygon|avalanche|chainlink/i;
+  /\b(solana|ethereum|bnb|near|okx|superteam|base|arbitrum|polygon|avalanche|chainlink)\b/i;
 
 /** [pattern, display name]: first match wins. */
 const FUNDERS: [RegExp, string][] = [
@@ -401,6 +401,18 @@ export function internshipIndustryFor(deal: Deal): InternshipIndustry {
 
 export function resolveDeal(deal: Deal): ResolvedDeal {
   const base = { ...deal, rawTrack: deal.track, funder: funderName(deal) };
+
+  // Raw tracks set by the autonomous pipeline (pipeline/) were chosen by
+  // reading the whole listing, so they win over the title-word rules.
+  if (deal.track === "hackathons") {
+    return { ...base, track: "hackathons", hackathonKind: hackathonKindFor(deal) };
+  }
+  if (deal.track === "competitions") {
+    return { ...base, track: "competitions", competitionKind: competitionKindFor(deal) };
+  }
+  if (deal.track === "grants") {
+    return { ...base, track: "grants", grantKind: grantKindFor(deal) };
+  }
 
   // Hackathons win over everything, including competitions.
   if (HACKATHON_RE.test(deal.title)) {

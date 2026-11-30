@@ -1,0 +1,24 @@
+name: Alpha Scout seed
+
+# Manual only: imports deals.json and the starting source list into
+# Supabase. Run once after creating the tables, and once more on the
+# day the site switches from Muse to the pipeline. Safe to repeat.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # The project URL is public, so it has a default; override with a secret if it ever changes.
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://acypvrksprubtcekabzq.supabase.co' }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run pipeline:seed

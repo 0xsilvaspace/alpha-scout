@@ -7,7 +7,7 @@ interface StatsBarProps {
   verifiedCount: number;
   lastSync: string;
   /** "live" = deals came from the GitHub feed; "snapshot" = baked-in fallback. */
-  feedSource: "live" | "snapshot";
+  feedSource: "live" | "snapshot" | "checking";
 }
 
 export default function StatsBar({
@@ -54,7 +54,11 @@ export default function StatsBar({
               (feedSource === "live" ? "bg-green-700" : "bg-stone-400")
             }
           />
-          {feedSource === "live" ? "Live feed" : "Offline snapshot"}
+          {feedSource === "live"
+              ? "Live feed"
+              : feedSource === "checking"
+                ? "Checking feed"
+                : "Offline snapshot"}
         </div>
         <div className="mt-1 text-xs text-stone-500">
           Last updated: {lastSync}

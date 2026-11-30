@@ -1,0 +1,86 @@
+/**
+ * Replaces global fetch for the end-to-end test: source URLs return the
+ * fixtures, Gemini returns rule-based answers, everything else is 404.
+ * Loaded with: tsx --import ./pipeline/test/mock-fetch.ts <script>
+ */
+import fs from "node:fs";
+import path from "node:path";
+
+const FIX = path.join(__dirname, "fixtures");
+const day = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+const DEADLINE = day(45);
+const RECENT = new Date(Date.now() - 2 * 86_400_000).toUTCString();
+const devEnd = new Date(Date.now() + 20 * 86_400_000);
+const DEVPOST_END = `${devEnd.toLocaleString("en-US", { month: "short", timeZone: "UTC" })} ${String(devEnd.getUTCDate()).padStart(2, "0")}, ${devEnd.getUTCFullYear()}`;
+
+function fixture(name: string): string {
+  return fs
+    .readFileSync(path.join(FIX, name), "utf8")
+    .replaceAll("__DEADLINE__", DEADLINE)
+    .replaceAll("__RECENT__", RECENT)
+    .replaceAll("__DEVPOST_END__", DEVPOST_END);
+}
+
+const log = (process.env.MOCK_FETCH_LOG ?? "") as string;
+function record(url: string) {
+  if (log) fs.appendFileSync(log, url + "\n");
+}
+
+function base(title: string, ref: string, extra: Record<string, unknown> = {}) {
+  return {
+    ref, relevant: true, rejectReason: "", title, track: "grants", estimatedValue: "Funding",
+    valueUsd: 0, eligibility: "Open to Nigerians.", openToNigerians: "yes", costType: "truly-free",
+    feeRequired: false, deadline: "", officialUrl: "", requirements: "A short proposal.",
+    actionSteps: ["Read the call", "Prepare a proposal", "Submit online"], riskNote: "", ...extra,
+  };
+}
+
+function fakeGemini(body: any) {
+  const text: string = body.contents[0].parts[0].text;
+  const blocks = text.split(/^### ref: /m).slice(1);
+  const out = blocks.flatMap((b) => {
+    const ref = b.split("\n")[0].trim();
+    const title = (b.match(/^title: (.*)$/m)?.[1] ?? "").trim();
+    const links = [...b.matchAll(/^- (https?:\/\/\S+)$/gm)].map((m) => m[1]);
+    if (/Africa Youth Innovation/.test(title))
+      return [base("Africa Youth Innovation Grant 2027", ref, { valueUsd: 10000, deadline: DEADLINE, officialUrl: links[0] ?? "", estimatedValue: "US$10,000 grant" })];
+    if (/Old Leaders/.test(title)) return [base(title, ref, { relevant: false, rejectReason: "deadline passed", deadline: "2026-10-01" })];
+    if (/Paid Application/.test(title)) return [base(title, ref, { feeRequired: true, relevant: false, rejectReason: "fee" })];
+    if (/Climate Hackathon/.test(title))
+      return [base("Global Climate Hackathon 2027", ref, { track: "hackathons", officialUrl: "https://made-up.example.com/apply" })];
+    if (/Erasmus Mundus Joint/.test(title)) return [base("Erasmus Mundus Joint Masters 2027", ref, { track: "scholarships" })];
+    if (/Unclear Eligibility/.test(title)) return [base(title, ref, { openToNigerians: "unclear" })];
+    if (ref === "page" && /Bene/.test(b))
+      return [base("John G. Bene Fellowship 2026", ref, { track: "scholarships", deadline: DEADLINE, officialUrl: links.find((l) => /bene/.test(l)) ?? "" })];
+    return [base(title, ref, { relevant: false, rejectReason: "not an opportunity" })];
+  });
+  return {
+    candidates: [{ content: { parts: [{ text: JSON.stringify({ opportunities: out }) }] }, finishReason: "STOP" }],
+  };
+}
+
+const json = (o: unknown, status = 200) =>
+  new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
+
+globalThis.fetch = (async (input: any, init?: any) => {
+  const url = typeof input === "string" ? input : input.url;
+  record(url);
+  const u = new URL(url);
+  if (u.pathname === "/robots.txt") {
+    if (u.hostname === "opportunitydesk.org") return new Response("User-agent: *\nDisallow: /feed/\n");
+    return new Response("User-agent: *\nDisallow: /wp-admin/\n");
+  }
+  if (u.hostname.includes("generativelanguage.googleapis.com")) return json(fakeGemini(JSON.parse(init.body)));
+  if (u.hostname === "api.telegram.org") return json({ ok: true });
+  if (u.hostname === "www.opportunitiesforafricans.com" && u.pathname === "/feed/") {
+    const etag = '"ofa-v1"';
+    const headers = init?.headers ?? {};
+    if (headers["If-None-Match"] === etag) return new Response(null, { status: 304 });
+    return new Response(fixture("ofa-feed.xml"), { headers: { etag, "content-type": "application/rss+xml" } });
+  }
+  if (u.hostname === "www.idrc-crdi.ca") return new Response(fixture("idrc.html"), { headers: { "content-type": "text/html" } });
+  if (u.hostname === "devpost.com") {
+    return u.searchParams.get("page") === "1" ? json(JSON.parse(fixture("devpost.json"))) : json({ hackathons: [] });
+  }
+  return new Response("not found", { status: 404 });
+}) as typeof fetch;
