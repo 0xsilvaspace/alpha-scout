@@ -169,10 +169,15 @@ async function main() {
     result.published = MODE === "live";
   }
 
-  let harvest: any = null;
-  try {
-    harvest = JSON.parse(fs.readFileSync("pipeline-output/harvest-stats.json", "utf8"));
-  } catch {}
+  const readStats = (name: string) => {
+    try {
+      return JSON.parse(fs.readFileSync(`pipeline-output/${name}`, "utf8"));
+    } catch {
+      return null;
+    }
+  };
+  const harvest = readStats("harvest-stats.json");
+  const verify = readStats("verify-stats.json");
 
   const { deals: _omit, ...summary } = result;
   await finishRun(runId, result.ok, {
@@ -181,7 +186,7 @@ async function main() {
     unexplainedRemoved: result.unexplainedRemoved.map((d) => d.id),
     carriedOver: result.carriedOver.map((d) => d.id),
   });
-  await sendReport(result, harvest);
+  await sendReport(result, harvest, verify);
 
   if (!result.ok) {
     console.error(result.error);

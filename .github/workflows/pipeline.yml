@@ -39,12 +39,23 @@ jobs:
       - name: Self-test
         run: npm run pipeline:test
 
+      # Fails fast with a plain explanation if a key is missing or wrong.
+      - name: Check keys
+        run: npm run pipeline:check-keys
+
       # If the Harvester fails, the Guardian still runs, so expired
       # listings still drop off and the report still goes out.
       - name: Harvester
         id: harvest
         continue-on-error: true
         run: npm run pipeline:harvest
+
+      # Verifier + Re-checker: confirms pending listings on the funder's
+      # page and archives dead or closed ones. Same failure rule as above.
+      - name: Verifier
+        id: verify
+        continue-on-error: true
+        run: npm run pipeline:verify
 
       - name: Guardian
         run: npm run pipeline:guardian
@@ -70,7 +81,7 @@ jobs:
           path: pipeline-output/
           retention-days: 14
 
-      - name: Flag a failed harvest
-        if: steps.harvest.outcome == 'failure'
+      - name: Flag a failed stage
+        if: steps.harvest.outcome == 'failure' || steps.verify.outcome == 'failure'
         run: |
-          echo "::warning::The Harvester failed; the Guardian published from existing data. See the Harvester step log."
+          echo "::warning::Harvester: ${{ steps.harvest.outcome }}, Verifier: ${{ steps.verify.outcome }}. The Guardian published from existing data; see the step logs."

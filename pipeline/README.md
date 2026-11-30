@@ -7,6 +7,9 @@ GitHub Actions, daily 00:17 WAT
   └─ Harvester  reads sources → skips anything unchanged → rules drop obvious misses
   │              → AI (Gemini Flash-Lite) reads only new posts → code accepts / holds back / rejects
   │              → duplicates merged → source health updated
+  └─ Verifier   opens each due listing's page → dead twice = archived; unchanged = no AI
+  │              → AI reads new/changed pages → verified / archived (closed, fee, not for Nigerians)
+  │              / moved to the funder's link / left as it is
   └─ Guardian   builds the feed from Supabase → compares with the live deals.json
                  → holds mass deletions, keeps pins, drops expired → writes deals.json
                  → daily report (GitHub run summary, Telegram if set up)
@@ -17,7 +20,7 @@ The site doesn't change. It still reads `deals.json` from GitHub raw.
 ## What it costs to run
 
 - **GitHub Actions:** free on a public repo. A run takes a few minutes.
-- **Gemini:** capped at `PIPELINE_MAX_AI_CALLS` (default 120) per run. Unchanged sources cost **zero** calls, because they return a 304 response or the same page hash, and posts already seen are skipped by content hash. Devpost is mapped by code with no AI. A normal day should use a few dozen calls.
+- **Gemini:** capped at `PIPELINE_MAX_AI_CALLS` (default 120) for the Harvester and `VERIFY_MAX_AI_CALLS` (default 60, 3 pages per call) for the Verifier. Unchanged sources cost **zero** calls, because they return a 304 response or the same page hash, and posts already seen are skipped by content hash. Devpost is mapped by code with no AI. A normal day should use a few dozen calls.
 - **Supabase:** a few thousand rows, well inside the free tier.
 
 ## One-time setup
@@ -65,8 +68,29 @@ Here is what handles itself:
 
 `npm run pipeline:test` runs unit tests and a full end-to-end run (seed → harvest → guardian → harvest again) against fixtures, with no network and no real database. The workflow runs this before every real run.
 
-## Next stages (not built yet)
+## Verifier and Re-checker
 
-- **Verifier:** opens each listing's funder page to confirm the deadline, eligibility and no fee, and promotes `pending` → `verified`.
-- **Re-checker:** rechecks every listing weekly (daily for closing soon) and archives dead or closed ones.
+Every live or held-back listing has a `next_check_at`. Each run checks up to `VERIFY_MAX_CHECKS` (default 150) due listings, most urgent first:
+
+1. New pipeline listings.
+2. Listings closing within 7 days.
+3. Held-back listings.
+4. Pending listings.
+5. Verified listings.
+
+How each check ends:
+
+- **Verified:** the funder's own page says it's open, Nigerians are eligible and there's no fee. The listing becomes `verified`, the deadline is filled in, and the "Found via…" note is removed. Held-back listings go live.
+- **Archived:** the page says it's closed, asks for a fee, or (on the official page) excludes Nigerians. A 404/410 or a missing domain also archives it, but only on two checks in a row.
+- **Moved:** a blog page that links to the funder. The listing switches to the funder's link and is checked again the next night.
+- **Left alone:** anything unclear, including 403s, timeouts, robots.txt blocks and JavaScript-only pages. These are retried later, never archived.
+
+The schedule is daily when closing within 7 days, every 3 days while pending, and weekly once verified. A page whose text hasn't changed costs no AI call.
+
+Pinned listings are checked but never archived. A run archives at most 8% of live listings (minimum 10); the rest wait for the next run.
+
+`check_note` on each listing says what the last check found.
+
+## Next stage (not built yet)
+
 - **Scout:** weekly discovery of new grant sources through search and funder links, plus the EU Funding & Tenders API.

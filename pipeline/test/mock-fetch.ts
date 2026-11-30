@@ -35,8 +35,26 @@ function base(title: string, ref: string, extra: Record<string, unknown> = {}) {
   };
 }
 
+function fakeVerify(text: string) {
+  const blocks = text.split(/^### ref: /m).slice(1);
+  const checks = blocks.map((b) => {
+    const ref = b.split("\n")[0].trim();
+    const page = b.split("page text:\n")[1] ?? "";
+    const r = {
+      ref, pageMatches: false, isOfficialPage: false, state: "unclear", deadline: "",
+      openToNigerians: "unclear", feeRequired: false, officialUrl: "", note: "",
+    };
+    if (/Applications are open/.test(page))
+      return { ...r, pageMatches: true, isOfficialPage: true, state: "open", deadline: DEADLINE, openToNigerians: "yes" };
+    if (/Applications have closed/.test(page)) return { ...r, pageMatches: true, isOfficialPage: true, state: "closed" };
+    return r;
+  });
+  return { candidates: [{ content: { parts: [{ text: JSON.stringify({ checks }) }] }, finishReason: "STOP" }] };
+}
+
 function fakeGemini(body: any) {
   const text: string = body.contents[0].parts[0].text;
+  if (/^### ref: l\d/m.test(text)) return fakeVerify(text);
   const blocks = text.split(/^### ref: /m).slice(1);
   const out = blocks.flatMap((b) => {
     const ref = b.split("\n")[0].trim();
@@ -78,6 +96,12 @@ globalThis.fetch = (async (input: any, init?: any) => {
     if (headers["If-None-Match"] === etag) return new Response(null, { status: 304 });
     return new Response(fixture("ofa-feed.xml"), { headers: { etag, "content-type": "application/rss+xml" } });
   }
+  const page = (t: string) =>
+    new Response(`<html><body><main><h1>Programme</h1><p>${t}</p><p>${"Details about the programme, who can apply and how. ".repeat(8)}</p></main></body></html>`, {
+      headers: { "content-type": "text/html" },
+    });
+  if (u.hostname === "funder.example.org") return page("Applications are open to young founders in Nigeria and across Africa.");
+  if (u.hostname === "closed.example.org") return page("Applications have closed for this year.");
   if (u.hostname === "www.idrc-crdi.ca") return new Response(fixture("idrc.html"), { headers: { "content-type": "text/html" } });
   if (u.hostname === "devpost.com") {
     return u.searchParams.get("page") === "1" ? json(JSON.parse(fixture("devpost.json"))) : json({ hackathons: [] });

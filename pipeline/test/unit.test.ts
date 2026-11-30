@@ -149,3 +149,68 @@ test("guardian: intentional archive, bans and pins", () => {
   const p = buildFeed(pinnedRows, new Set(), live, today);
   assert.ok(p.deals.some((d) => d.id === victim.id));
 });
+
+/* ---------------- Verifier ---------------- */
+import { judge, nextCheck, priority, type Reading, type Row } from "../verify";
+
+const vrow = (o: Partial<Row> = {}): Row => ({
+  ...(asRows()[0] as any), id: 1, title: "Some Grant 2027", status: "active", verification: "pending",
+  expires_on: null, pinned: false, origin: "pipeline", source_url: "https://blog.example.com/p",
+  lead_url: null, last_checked_at: null, next_check_at: null, page_hash: null, dead_checks: 0,
+  check_note: null, last_verified_at: null,
+  risk_note: "Partial funding. Found via Blog; check the funder's own page before applying.", ...o,
+});
+const reading = (o: Partial<Reading> = {}): Reading => ({
+  ref: "l0", pageMatches: true, isOfficialPage: true, state: "open", deadline: "", openToNigerians: "yes",
+  feeRequired: false, officialUrl: "", note: "", ...o,
+});
+const ok = { kind: "ok" as const, html: "", finalUrl: "" };
+const T = "2026-11-30";
+const NOW = new Date("2026-11-30T00:00:00Z").getTime();
+
+test("verifier: official open page verifies and cleans the lead note", () => {
+  const j = judge(vrow({ status: "quarantined" }), ok, reading({ deadline: "2027-02-01" }), "h", [], T, NOW);
+  assert.equal(j.outcome, "verified");
+  assert.equal(j.patch.verification, "verified");
+  assert.equal(j.patch.expires_on, "2027-02-01");
+  assert.equal(j.patch.status, "active");
+  assert.equal(j.patch.risk_note, "Partial funding.");
+});
+
+test("verifier: closed, fee and not-eligible archive; blogs are not trusted for eligibility", () => {
+  assert.equal(judge(vrow(), ok, reading({ state: "closed" }), "h", [], T, NOW).archive, true);
+  assert.equal(judge(vrow(), ok, reading({ state: "unclear", deadline: "2026-10-01" }), "h", [], T, NOW).archive, true);
+  assert.equal(judge(vrow(), ok, reading({ feeRequired: true }), "h", [], T, NOW).reason, "asks applicants for a fee");
+  assert.equal(judge(vrow(), ok, reading({ openToNigerians: "no" }), "h", [], T, NOW).outcome, "not-eligible");
+  assert.equal(judge(vrow(), ok, reading({ openToNigerians: "no", isOfficialPage: false }), "h", [], T, NOW).archive, false);
+});
+
+test("verifier: moves to the funder link only if the link is on the page", () => {
+  const moved = judge(vrow(), ok, reading({ isOfficialPage: false, state: "unclear", officialUrl: "https://funder.org/apply" }), "h", ["https://funder.org/apply"], T, NOW);
+  assert.equal(moved.outcome, "moved-to-official");
+  assert.equal(moved.patch.source_url, "https://funder.org/apply");
+  assert.equal(moved.patch.lead_url, "https://blog.example.com/p");
+  const invented = judge(vrow(), ok, reading({ isOfficialPage: false, state: "unclear", officialUrl: "https://made-up.org" }), "h", [], T, NOW);
+  assert.equal(invented.outcome, "unclear");
+});
+
+test("verifier: dead links need two strikes; flaky sites never archive", () => {
+  const first = judge(vrow(), { kind: "dead", detail: "HTTP 404" }, null, null, [], T, NOW);
+  assert.equal(first.archive, false);
+  assert.equal(first.patch.dead_checks, 1);
+  assert.equal(judge(vrow({ dead_checks: 1 }), { kind: "dead", detail: "HTTP 404" }, null, null, [], T, NOW).archive, true);
+  for (const kind of ["transient", "blocked"] as const) {
+    assert.equal(judge(vrow({ dead_checks: 5 }), { kind, detail: "HTTP 403" }, null, null, [], T, NOW).archive, false);
+  }
+  const back = judge(vrow({ dead_checks: 1 }), ok, null, "h", [], T, NOW);
+  assert.equal(back.patch.dead_checks, 0);
+});
+
+test("verifier: schedule and priority", () => {
+  const days = (iso: string) => Math.round((new Date(iso).getTime() - NOW) / 86_400_000);
+  assert.equal(days(nextCheck({ expires_on: "2026-12-03", verification: "verified" }, T, NOW)), 1);
+  assert.equal(days(nextCheck({ expires_on: null, verification: "pending" }, T, NOW)), 3);
+  assert.equal(days(nextCheck({ expires_on: "2027-06-01", verification: "verified" }, T, NOW)), 7);
+  assert.ok(priority(vrow(), T) < priority(vrow({ origin: "muse" }), T));
+  assert.ok(priority(vrow({ origin: "muse", expires_on: "2026-12-02" }), T) < priority(vrow({ origin: "muse", verification: "verified", last_checked_at: "x" }), T));
+});

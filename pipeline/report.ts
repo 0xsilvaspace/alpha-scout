@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import type { GuardianResult } from "./guardian";
 
-export function formatReport(r: GuardianResult, harvest: any): string {
+export function formatReport(r: GuardianResult, harvest: any, verify: any = null): string {
   const lines: string[] = [];
   const status = !r.ok ? "❌ NOT published" : r.mode === "live" ? "✅ Published" : "🧪 Shadow run (site untouched)";
   lines.push(`Alpha Scout daily run — ${status}`);
@@ -28,6 +28,14 @@ export function formatReport(r: GuardianResult, harvest: any): string {
     if (harvest.sourcesPromoted?.length) lines.push(`Promoted to active: ${harvest.sourcesPromoted.join(", ")}`);
     if (harvest.sourcesPaused?.length) lines.push(`Paused: ${harvest.sourcesPaused.join(", ")}`);
   }
+  if (verify) {
+    const o = verify.outcomes ?? {};
+    lines.push(
+      `Verifier: ${verify.checked} checked (${verify.aiRead} read by AI in ${verify.aiCalls} calls${verify.aiBudgetHit ? ", AI budget reached" : ""}) · ${verify.newlyVerified.length} newly verified · ${verify.archived.length} archived · ${verify.expiredArchived} expired · ${(o["dead-once"] ?? 0)} dead links on first strike · ${(o.transient ?? 0) + (o.blocked ?? 0)} sites unreachable for now${verify.archiveDeferred ? ` · ${verify.archiveDeferred} archives deferred by the safety cap` : ""}`,
+    );
+    for (const a of verify.archived.slice(0, 10)) lines.push(`  − ${a.title} (${a.reason})`);
+    if (verify.archived.length > 10) lines.push(`  …and ${verify.archived.length - 10} more archived`);
+  }
   const tracks = Object.entries(r.byTrack)
     .sort((a, b) => b[1] - a[1])
     .map(([t, n]) => `${t} ${n}`)
@@ -42,8 +50,8 @@ export function formatReport(r: GuardianResult, harvest: any): string {
   return lines.join("\n");
 }
 
-export async function sendReport(r: GuardianResult, harvest: any): Promise<void> {
-  const text = formatReport(r, harvest);
+export async function sendReport(r: GuardianResult, harvest: any, verify: any = null): Promise<void> {
+  const text = formatReport(r, harvest, verify);
   console.log(text);
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## ${text.split("\n")[0]}\n\n${text.split("\n").slice(1).join("\n\n")}` + "\n");
