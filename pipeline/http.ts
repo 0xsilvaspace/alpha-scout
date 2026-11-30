@@ -62,34 +62,56 @@ export async function politeFetch(
 
 /* ---------------- robots.txt ---------------- */
 
-const robotsCache = new Map<string, string[]>();
+export interface RobotsRule {
+  allow: boolean;
+  pattern: string;
+}
 
-/** Disallow rules that apply to us (User-agent: * or AlphaScoutBot). */
-export function parseRobots(text: string): string[] {
-  const rules: string[] = [];
-  let applies = false;
-  let sawRuleInGroup = false;
+/**
+ * Rules that apply to us: the most specific group naming AlphaScoutBot,
+ * otherwise the "*" group. Groups for other bots (GPTBot, AhrefsBot…)
+ * are ignored, as the standard says.
+ */
+export function parseRobots(text: string): RobotsRule[] {
+  const groups: { agents: string[]; rules: RobotsRule[] }[] = [];
+  let current: { agents: string[]; rules: RobotsRule[] } | null = null;
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.replace(/#.*/, "").trim();
-    if (!line) continue;
     const idx = line.indexOf(":");
     if (idx < 0) continue;
     const key = line.slice(0, idx).trim().toLowerCase();
     const value = line.slice(idx + 1).trim();
     if (key === "user-agent") {
-      if (sawRuleInGroup) {
-        applies = false;
-        sawRuleInGroup = false;
+      if (!current || current.rules.length > 0) {
+        current = { agents: [], rules: [] };
+        groups.push(current);
       }
-      const ua = value.toLowerCase();
-      if (ua === "*" || ua.includes("alphascoutbot")) applies = true;
-    } else if (key === "disallow" || key === "allow") {
-      sawRuleInGroup = true;
-      if (applies && key === "disallow" && value) rules.push(value);
+      current.agents.push(value.toLowerCase());
+    } else if ((key === "allow" || key === "disallow") && current) {
+      if (value) current.rules.push({ allow: key === "allow", pattern: value });
     }
   }
-  return rules;
+  const mine = groups.filter((g) => g.agents.some((a) => a.includes("alphascoutbot")));
+  const chosen = mine.length ? mine : groups.filter((g) => g.agents.includes("*"));
+  return chosen.flatMap((g) => g.rules);
 }
+
+/** Google-style matching: * is any run of characters, $ anchors the end; longest rule wins, Allow wins ties. */
+export function robotsAllows(rules: RobotsRule[], path: string): boolean {
+  let best: RobotsRule | null = null;
+  for (const r of rules) {
+    const anchored = r.pattern.endsWith("$");
+    const body = anchored ? r.pattern.slice(0, -1) : r.pattern;
+    const re = new RegExp(
+      "^" + body.split("*").map((p) => p.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*") + (anchored ? "$" : ""),
+    );
+    if (!re.test(path)) continue;
+    if (!best || r.pattern.length > best.pattern.length || (r.pattern.length === best.pattern.length && r.allow)) best = r;
+  }
+  return best ? best.allow : true;
+}
+
+const robotsCache = new Map<string, RobotsRule[]>();
 
 export async function robotsAllow(url: string): Promise<boolean> {
   let u: URL;
@@ -100,24 +122,17 @@ export async function robotsAllow(url: string): Promise<boolean> {
   }
   const origin = u.origin;
   if (!robotsCache.has(origin)) {
-    let rules: string[] = [];
+    let rules: RobotsRule[] = [];
     try {
-      const controller = new AbortController();
-      const t = setTimeout(() => controller.abort(), 8000);
       const res = await fetch(`${origin}/robots.txt`, {
         headers: { "User-Agent": USER_AGENT },
-        signal: controller.signal,
+        signal: AbortSignal.timeout(8000),
       });
-      clearTimeout(t);
       if (res.ok) rules = parseRobots(await res.text());
     } catch {
       rules = [];
     }
     robotsCache.set(origin, rules);
   }
-  const path = u.pathname + u.search;
-  return !robotsCache.get(origin)!.some((rule) => {
-    const prefix = rule.replace(/\*.*$/, "").replace(/\$$/, "");
-    return prefix === "/" ? true : prefix.length > 0 && path.startsWith(prefix);
-  });
+  return robotsAllows(robotsCache.get(origin)!, u.pathname + u.search);
 }

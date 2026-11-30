@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { parseFeed, htmlToText, extractLinks } from "../parse";
-import { parseRobots } from "../http";
+import { parseRobots, robotsAllows } from "../http";
 import { decide, fingerprint, normalizeUrl, sameProgramme, prefilter, dealToRow, rowToDeal } from "../normalize";
 import { devpostEndDate, devpostPrize, mapDevpost } from "../adapters/devpost";
 import { buildFeed } from "../guardian";
@@ -36,7 +36,23 @@ test("htmlToText strips scripts, nav and entities", () => {
 
 test("robots.txt rules", () => {
   const rules = parseRobots("User-agent: Googlebot\nDisallow: /g\n\nUser-agent: *\nDisallow: /feed/\nAllow: /\n");
-  assert.deepEqual(rules, ["/feed/"]);
+  assert.deepEqual(rules.map((r) => r.pattern), ["/feed/", "/"]);
+  assert.equal(robotsAllows(rules, "/feed/x"), false);
+  assert.equal(robotsAllows(rules, "/en/funding"), true);
+  // The bug from the first run: a wildcard rule must not block the whole site.
+  const idrc = parseRobots("User-agent: *\nDisallow: /core/\nDisallow: /*/researcher-name/\nDisallow: /*?replytocom\nCrawl-delay: 5\n");
+  assert.equal(robotsAllows(idrc, "/en/funding"), true);
+  assert.equal(robotsAllows(idrc, "/en/researcher-name/bob"), false);
+  assert.equal(robotsAllows(idrc, "/post/?replytocom=5"), false);
+  // Bans aimed at other bots (AI crawlers, SEO crawlers) don't apply to us.
+  const oy = parseRobots("User-agent: GPTBot\nDisallow: /\n\nUser-agent: ClaudeBot\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n");
+  assert.equal(robotsAllows(oy, "/feed/"), true);
+  assert.equal(robotsAllows(oy, "/wp-admin/x"), false);
+  assert.equal(robotsAllows(oy, "/wp-admin/admin-ajax.php"), true);
+  // A ban that names us is honoured.
+  assert.equal(robotsAllows(parseRobots("User-agent: AlphaScoutBot\nDisallow: /\n\nUser-agent: *\nAllow: /\n"), "/x"), false);
+  assert.equal(robotsAllows(parseRobots("User-agent: *\nDisallow: /*.pdf$\n"), "/a.pdf"), false);
+  assert.equal(robotsAllows(parseRobots("User-agent: *\nDisallow: /*.pdf$\n"), "/a.pdf?x=1"), true);
 });
 
 test("fingerprints match the same programme across years and wording", () => {
@@ -48,6 +64,9 @@ test("fingerprints match the same programme across years and wording", () => {
   assert.ok(sameProgramme(fingerprint("Erasmus Mundus Joint Masters 2027"), fingerprint("Erasmus Mundus Joint Masters 2027 - Fully Funded Masters in Europe")));
   assert.ok(!sameProgramme(fingerprint("Welo Hausa Transcription Project"), fingerprint("Welo Igbo Transcription Project")));
   assert.ok(!sameProgramme(fingerprint("Google Grant"), fingerprint("Google Cloud Grant")));
+  assert.ok(sameProgramme(fingerprint("Kiroween 2026"), fingerprint("Kiroween 2026 Hackathon")));
+  assert.ok(sameProgramme(fingerprint("IKI Small Grants 8th International Call for Proposals"), fingerprint("IKI Small Grants 2027: 8th Call for Proposals on Nature-based Solutions")));
+  assert.ok(!sameProgramme(fingerprint("UNDP timbuktoo Launchpad Grant - AgriTech"), fingerprint("UNDP timbuktoo Launchpad Grant - EdTech")));
   assert.equal(normalizeUrl("https://www.x.org/a/?utm_source=z#top"), "x.org/a");
 });
 
@@ -74,6 +93,8 @@ test("decide: only links seen in the post can become the official URL", () => {
   const real = decide(ex({ officialUrl: "https://funder.org/apply" }), ctx);
   assert.equal(real.row?.source_url, "https://funder.org/apply");
   assert.doesNotMatch(real.row!.risk_note, /Found via/);
+  const root = decide(ex({ officialUrl: "https://funder.org/index.php/" }), { ...ctx, allowedLinks: ["https://funder.org/index.php/"] });
+  assert.equal(root.row?.source_url, ctx.itemUrl, "a homepage is not an official page");
   const fake = decide(ex({ officialUrl: "https://invented.org/x" }), ctx);
   assert.equal(fake.row?.source_url, ctx.itemUrl);
   assert.match(fake.row!.risk_note, /Found via Blog/);
@@ -96,7 +117,10 @@ test("devpost mapping needs no AI", () => {
   assert.equal(devpostEndDate("Oct 01 - Dec 05, 2026"), "2026-12-05");
   assert.equal(devpostEndDate("Nov 10, 2026 - Jan 15, 2027"), "2027-01-15");
   assert.deepEqual(devpostPrize("$<span data-currency-value>50,000</span>"), { text: "$50,000", usd: 50000 });
-  const base = { id: 1, title: "X Hack", url: "https://x.devpost.com/", open_state: "open", invite_only: false, submission_period_dates: "Nov 01 - Dec 30, 2026", prize_amount: "$100" };
+  const base = { id: 1, title: "X Hack", url: "https://x.devpost.com/", open_state: "open", invite_only: false, submission_period_dates: "Nov 01 - Dec 30, 2026", prize_amount: "$5,000" };
+  assert.equal(mapDevpost({ ...base, prize_amount: "$300", displayed_location: { location: "Online" } }, 1, "2026-11-30"), null, "tiny prize skipped");
+  assert.equal(mapDevpost({ ...base, prize_amount: "", displayed_location: { location: "Online" } }, 1, "2026-11-30"), null, "no prize skipped");
+  assert.equal(mapDevpost({ ...base, submission_period_dates: "Nov 01 - Dec 01, 2026", displayed_location: { location: "Online" } }, 1, "2026-11-30"), null, "closing tomorrow skipped");
   assert.ok(mapDevpost({ ...base, displayed_location: { location: "Online" } }, 1, "2026-11-30"));
   assert.equal(mapDevpost({ ...base, displayed_location: { location: "Boston" } }, 1, "2026-11-30"), null);
   assert.equal(mapDevpost({ ...base, invite_only: true, displayed_location: { location: "Online" } }, 1, "2026-11-30"), null);

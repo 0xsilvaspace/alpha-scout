@@ -28,6 +28,13 @@ export function devpostPrize(html: string): { text: string; usd: number | null }
   return { text, usd };
 }
 
+/** Devpost hackathons below this total prize (US$) are skipped. */
+export const MIN_PRIZE_USD = 1000;
+
+function addDays(day: string, n: number): string {
+  return new Date(new Date(day).getTime() + n * 86_400_000).toISOString().slice(0, 10);
+}
+
 export interface DevpostHackathon {
   id: number;
   title: string;
@@ -47,8 +54,11 @@ export function mapDevpost(h: DevpostHackathon, sourceId: number, today: string)
   const online = /online/i.test(location);
   if (!online && !/nigeria|lagos|abuja/i.test(location)) return null;
   const expires = devpostEndDate(h.submission_period_dates ?? "");
-  if (expires && expires < today) return null;
+  // Needs at least 2 days left to be worth listing.
+  if (expires && expires < addDays(today, 2)) return null;
   const prize = devpostPrize(h.prize_amount);
+  // Quality bar: Devpost lists many tiny local or practice events.
+  if (!prize.usd || prize.usd < MIN_PRIZE_USD) return null;
   const themes = (h.themes ?? []).map((t) => t.name).slice(0, 3).join(", ");
   const title = h.title.replace(/\s+/g, " ").trim().slice(0, 140);
   return {

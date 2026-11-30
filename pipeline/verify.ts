@@ -25,7 +25,7 @@ import { requireEnv, todayLagos, USER_AGENT } from "./config";
 import { db, finishRun, selectAll, startRun, type OpportunityRow } from "./db";
 import { AiBudgetExhausted, aiCallsUsed, callGemini, setAiBudget } from "./extract";
 import { robotsAllow, sha256 } from "./http";
-import { normalizeUrl } from "./normalize";
+import { isSiteRoot, normalizeUrl } from "./normalize";
 import { extractAllLinks, htmlToText, mainHtml } from "./parse";
 
 function int(name: string, fallback: number): number {
@@ -260,7 +260,11 @@ export function judge(
 
   if (!reading.isOfficialPage && reading.officialUrl) {
     const allowed = new Set(links.map(normalizeUrl));
-    if (allowed.has(normalizeUrl(reading.officialUrl)) && normalizeUrl(reading.officialUrl) !== normalizeUrl(row.source_url)) {
+    if (
+      allowed.has(normalizeUrl(reading.officialUrl)) &&
+      !isSiteRoot(reading.officialUrl) &&
+      normalizeUrl(reading.officialUrl) !== normalizeUrl(row.source_url)
+    ) {
       return {
         outcome: "moved-to-official", archive: false, reason: "points to the funder's page",
         patch: {

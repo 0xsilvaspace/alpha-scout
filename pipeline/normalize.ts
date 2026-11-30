@@ -11,7 +11,7 @@ import type { OpportunityRow } from "./db";
 const STOP = new Set([
   "the", "a", "an", "for", "of", "in", "and", "to", "at", "on", "by", "with", "&",
   "fully", "funded", "programme", "program", "call", "applications", "apply", "now", "open",
-  "new", "edition", "cohort", "intake", "round",
+  "new", "edition", "cohort", "intake", "round", "hackathon", "international", "global", "annual",
 ]);
 
 /** A loose key for "same opportunity": years, punctuation and filler removed. */
@@ -31,7 +31,7 @@ export function fingerprint(title: string): string {
 
 /**
  * Same programme, worded differently? Exact fingerprint match, or the
- * shorter title is the longer one minus at most two extra words (and
+ * shorter title is the longer one minus at most four extra words (and
  * has at least four words itself). Different words on both sides
  * ("Welo Hausa" vs "Welo Igbo") never match.
  */
@@ -40,7 +40,7 @@ export function sameProgramme(a: string, b: string): boolean {
   const ta = new Set(a.split(" ").filter(Boolean));
   const tb = new Set(b.split(" ").filter(Boolean));
   const [small, big] = ta.size <= tb.size ? [ta, tb] : [tb, ta];
-  if (small.size < 4 || big.size - small.size > 2) return false;
+  if (small.size < 4 || big.size - small.size > 4) return false;
   for (const t of small) if (!big.has(t)) return false;
   return true;
 }
@@ -89,6 +89,16 @@ export interface Decision {
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
+/** A homepage is not a useful "official page" for a listing. */
+export function isSiteRoot(url: string): boolean {
+  try {
+    const p = new URL(url).pathname.replace(/\/+$/, "");
+    return p === "" || /^\/(index\.(php|html?)|home|en|fr)$/i.test(p);
+  } catch {
+    return true;
+  }
+}
+
 function cleanText(s: unknown, max: number): string {
   return String(s ?? "")
     .replace(/\s+/g, " ")
@@ -125,7 +135,10 @@ export function decide(
   // stops the AI from making a URL up.
   const allowed = new Set(ctx.allowedLinks.map(normalizeUrl));
   const official =
-    ex.officialUrl && /^https?:\/\//.test(ex.officialUrl) && allowed.has(normalizeUrl(ex.officialUrl))
+    ex.officialUrl &&
+    /^https?:\/\//.test(ex.officialUrl) &&
+    allowed.has(normalizeUrl(ex.officialUrl)) &&
+    !isSiteRoot(ex.officialUrl)
       ? ex.officialUrl
       : "";
   const sourceUrl = official || ctx.itemUrl;
