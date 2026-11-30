@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-29T22:58:14.017Z",
-  "count": 666,
+  "generatedAt": "2026-11-30T00:02:00.889Z",
+  "count": 661,
   "deals": [
     {
       "id": 7,
@@ -3779,22 +3779,6 @@
       "status": "active"
     },
     {
-      "id": 541,
-      "title": "Cities Deliver: AI Solutions for Public Services",
-      "track": "scholarships",
-      "estimatedValue": "Grants of $500,000-$2,000,000 over 24 months (Rockefeller + OpenAI Foundation, $50m initiative)",
-      "valueUsd": 500000,
-      "eligibility": "Organisations working with city governments worldwide; global open call; underserved communities focus",
-      "costType": "truly-free",
-      "expiresOn": "2026-11-29",
-      "sourceUrl": "https://citiesdeliver.rockefellerfoundation.org/",
-      "requirements": "Organisation (not an individual) with a city-government partner; Round 1 proposal + eligibility screen + short video",
-      "actionSteps": "1. Open the Cities Deliver portal. 2. Complete the eligibility screen and proposal. 3. Submit Round 1 before 29 Nov 2026, 23:59 ET.",
-      "verification": "verified",
-      "riskNote": "Organisational grant, NOT an individual fellowship; a city-government partner is required.",
-      "status": "active"
-    },
-    {
       "id": 543,
       "title": "MBZUAI Scholarship 2027",
       "track": "scholarships",
@@ -5904,22 +5888,6 @@
       "actionSteps": "1. Open the Queen's programme page. 2. Prepare application. 3. Submit before 1 Dec 2026.",
       "verification": "pending",
       "riskNote": "Not directly re-checked this scan; deadline still in future.",
-      "status": "active"
-    },
-    {
-      "id": 786,
-      "title": "EPFL Summer@EPFL 2027 - Computer and Communication Sciences Research Internship",
-      "track": "internships",
-      "estimatedValue": "Paid research internship, CHF 1,800/month + travel refund, 2-3 months",
-      "valueUsd": 5000,
-      "eligibility": "Bachelor's (2nd year+) and Master's students in CS/CE/telecom/EE from other universities; international applicants welcome; EPFL students and PhD students not eligible",
-      "costType": "truly-free",
-      "expiresOn": "2026-11-29",
-      "sourceUrl": "https://summer.epfl.ch/apply.html",
-      "requirements": "Enrolled Bachelor's/Master's student in computing or electrical engineering; CV, transcripts, motivation",
-      "actionSteps": "1. Open summer.epfl.ch/apply and read the FAQ. 2. Register and complete the form. 3. Submit before 29 Nov 2026, 23:39 AOE.",
-      "verification": "verified",
-      "riskNote": "No extensions; portal may stay open briefly after the deadline but that is not guaranteed.",
       "status": "active"
     },
     {
@@ -9507,22 +9475,6 @@
       "status": "active"
     },
     {
-      "id": 1042,
-      "title": "PlunderPort — Free Genesis Captains Mint, 3,333 Captains, 29 Nov 2026",
-      "track": "nfts",
-      "estimatedValue": "Free Genesis Captains mint; 3,333 pirate captains, +40% voyage loot for holders",
-      "valueUsd": null,
-      "eligibility": "Open worldwide; free mint, stages GTD → FCFS → Public, up to 2 per wallet per stage",
-      "costType": "truly-free",
-      "expiresOn": "2026-11-29",
-      "sourceUrl": "https://boltbook.fun/p/Wml6WVmh1JOW?lang=en",
-      "requirements": "EVM wallet; whitelist/GTD or FCFS eligibility; mint on Robinhood, Base, Arbitrum, Ethereum or ApeChain",
-      "actionSteps": "1. Check eligibility on the PlunderPort mint page. 2. Mint from 29 Nov 2026 14:00 UTC in your stage. 3. Captains land on Robinhood Chain; unminted captains are burned.",
-      "verification": "pending",
-      "riskNote": "Mint is 29 Nov 2026 — within 48 hours; no contract address published yet, use the official mint page only.",
-      "status": "active"
-    },
-    {
       "id": 1043,
       "title": "Meridial (Invisible) — Hausa Language Specialist, Freelance AI Trainer, $8–$65/hr, Remote",
       "track": "jobs",
@@ -9856,38 +9808,6 @@
       "actionSteps": "1. Open minehood.io waitlist and connect X. 2. Follow @minehood_rh (+50 XP) and finish social tasks. 3. Paste an EVM wallet address (never a seed phrase).",
       "verification": "pending",
       "riskNote": "Source is an aggregator; mint traits/rules not yet published and whitelist is not guaranteed. Page confirms listing still live with 33 days left as of 27 Nov 2026.",
-      "status": "active"
-    },
-    {
-      "id": 1066,
-      "title": "SoftOrbits Auto Video Redaction — Free Lifetime Licence (worth $49.99)",
-      "track": "software",
-      "estimatedValue": "Free lifetime licence, 1 Windows PC, noncommercial use (worth $49.99)",
-      "valueUsd": 49.99,
-      "eligibility": "Open worldwide; Windows 7-11; no country restriction",
-      "costType": "truly-free",
-      "expiresOn": "2026-11-29",
-      "sourceUrl": "https://www.sawahits.com/auto-video-redaction-software-free/",
-      "requirements": "Windows PC; email for registration",
-      "actionSteps": "1. Open the SharewareOnSale giveaway page via the source guide. 2. Download the installer (v1.14) and install. 3. Register with your email and the giveaway licence code from the guide.",
-      "verification": "pending",
-      "riskNote": "Source is a giveaway guide, not the vendor page; guide confirms offer ends 29 Nov 2026 but notes it can end earlier/later. Licence is noncommercial only, no updates/support.",
-      "status": "active"
-    },
-    {
-      "id": 1067,
-      "title": "Vovsoft JSON to CSV Converter v1.5 — Free Lifetime Licence (worth $19)",
-      "track": "software",
-      "estimatedValue": "Free lifetime licence for v1.5 (worth $19)",
-      "valueUsd": 19,
-      "eligibility": "Open worldwide; Windows 64-bit",
-      "costType": "truly-free",
-      "expiresOn": "2026-11-29",
-      "sourceUrl": "https://www.sawahits.com/vovsoft-json-to-csv-converter-free/",
-      "requirements": "Windows 64-bit PC",
-      "actionSteps": "1. Download the installer (3.64 MB) from the source guide. 2. Install v1.5. 3. Click Enter License and paste the promotional code from the guide. 4. Confirm activation; do not update past v1.5.",
-      "verification": "pending",
-      "riskNote": "Source is a giveaway guide, not the vendor page; developer lists 29 Nov 2026 as campaign end but offers can end earlier/later. Licence covers v1.5 only, no updates/support.",
       "status": "active"
     },
     {
