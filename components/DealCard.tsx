@@ -112,7 +112,7 @@ export default function DealCard({ deal, saved = false, onToggleSave }: DealCard
     <article
       className={
         "flex flex-col rounded-lg border bg-white p-4 shadow-sm transition-shadow hover:shadow-md " +
-        (closingSoon ? "border-red-300" : "border-stone-200")
+        (closingSoon ? "border-amber-300" : "border-stone-200")
       }
     >
       <div className="flex flex-wrap items-center gap-1.5">
@@ -202,7 +202,7 @@ export default function DealCard({ deal, saved = false, onToggleSave }: DealCard
           className={
             "flex items-center gap-1.5 text-[13px] " +
             (closingSoon
-              ? "font-semibold text-red-700"
+              ? "font-semibold text-amber-800"
               : dLeft === null
                 ? "text-stone-500"
                 : "font-medium text-amber-800")

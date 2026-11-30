@@ -33,17 +33,27 @@ import {
   DISPLAY_LABELS,
   GRANT_KIND_LABELS,
   HACKATHON_KIND_LABELS,
+  INTERNSHIP_INDUSTRY_LABELS,
+  INTERNSHIP_SCOPE_LABELS,
   prepareDeals,
   type CompetitionKind,
   type DisplayTrack,
   type GrantKind,
   type HackathonKind,
+  type InternshipIndustry,
+  type InternshipScope,
   type ResolvedDeal,
 } from "@/lib/classify";
 import { fetchLiveFeed } from "@/lib/feed";
+import {
+  ALL_INTEREST_IDS,
+  loadInterests,
+  saveInterests,
+} from "@/lib/preferences";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import AuthPanel from "@/components/AuthPanel";
 import Chatbot from "@/components/Chatbot";
+import InterestPicker from "@/components/InterestPicker";
 import StatsBar from "@/components/StatsBar";
 import FilterBar, { EMPTY_FILTERS, type Filters } from "@/components/FilterBar";
 import DealCard from "@/components/DealCard";
@@ -60,7 +70,7 @@ const TABS: { id: Tab; label: string; icon: typeof LayoutGrid }[] = [
   { id: "all", label: "All", icon: LayoutGrid },
   { id: "scholarships", label: "Scholarships", icon: GraduationCap },
   { id: "grants", label: "Grants", icon: HandCoins },
-  { id: "internships", label: "International Internships", icon: Globe },
+  { id: "internships", label: "Internships", icon: Globe },
   { id: "ai-tools", label: "AI Tools", icon: Bot },
   { id: "hackathons", label: "Hackathons", icon: Trophy },
   { id: "competitions", label: "Competitions", icon: Medal },
@@ -152,15 +162,15 @@ function SubFilters<T extends string>({
 const HOW_IT_WORKS: { title: string; text: string }[] = [
   {
     title: "1. Sourced",
-    text: "We scan official sources for free scholarships, grants, international internships, hackathons, competitions, jobs and tools that are open to Nigeria.",
+    text: "We scan official sources for free scholarships, grants, internships, hackathons, competitions, jobs and tools that are open to Nigerians.",
   },
   {
     title: "2. Checked",
-    text: "Each listing is checked for eligibility, cost and deadline before it appears here. Nothing on this page requires payment.",
+    text: "Each listing is checked for eligibility, cost and deadline before it appears here. Nothing listed requires payment to take part.",
   },
   {
     title: "3. Updated",
-    text: "The list refreshes every 24 hours. Save an opportunity to your archive if you want to keep it for later.",
+    text: "The list refreshes every 24 hours. Save an opportunity to your archive to keep it for later.",
   },
 ];
 
@@ -174,6 +184,26 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
   const [lastSync, setLastSync] = useState("");
+  // Personal dashboard: null = the signed-in user has never chosen
+  // interests yet (show onboarding). An empty list is a real choice:
+  // show the empty state, not onboarding again.
+  const [interests, setInterests] = useState<DisplayTrack[] | null>(null);
+  const [prefsLoaded, setPrefsLoaded] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [justSignedUp, setJustSignedUp] = useState(false);
+  // Starting point shown in the onboarding picker: new accounts
+  // start empty and choose for themselves; existing users start
+  // with every category selected, so their dashboard is unchanged
+  // until they unselect something.
+  const [onboardingInitial, setOnboardingInitial] = useState<DisplayTrack[]>(
+    [],
+  );
+  // Internships tab: Nigerian vs International, then industry
+  // inside the Nigerian view.
+  const [internshipScope, setInternshipScope] =
+    useState<"all" | InternshipScope>("all");
+  const [internshipIndustry, setInternshipIndustry] =
+    useState<"all" | InternshipIndustry>("all");
   // Deals start as the baked-in snapshot; the GitHub live feed replaces
   // them in place when it loads. Any feed failure keeps the snapshot.
   const [deals, setDeals] = useState<Deal[]>(ALL_DEALS);
@@ -320,6 +350,65 @@ export default function Home() {
     return () => sub.subscription.unsubscribe();
   }, []);
 
+  // Personal dashboard interests: load once the account is known.
+  // Signed out: nothing to load. A brand-new account has no row
+  // yet, so onboarding shows. Existing users see onboarding once,
+  // with all categories pre-selected, so their dashboard is
+  // unchanged until they unselect something.
+  useEffect(() => {
+    if (!userId) {
+      setInterests(null);
+      setPrefsLoaded(false);
+      return;
+    }
+    let cancelled = false;
+    setPrefsLoaded(false);
+    loadInterests(getBrowserSupabase(), userId).then((loaded) => {
+      if (cancelled) return;
+      setInterests(loaded);
+      if (loaded === null) {
+        let isNewAccount = justSignedUp;
+        try {
+          if (
+            window.localStorage.getItem("alpha-scout-just-signed-up") ===
+            "1"
+          ) {
+            isNewAccount = true;
+            window.localStorage.removeItem("alpha-scout-just-signed-up");
+          }
+        } catch {
+          // Ignore: fall back to the justSignedUp state.
+        }
+        setOnboardingInitial(
+          isNewAccount ? [] : [...ALL_INTEREST_IDS],
+        );
+      }
+      setPrefsLoaded(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId]);
+
+  const handleSaveInterests = (selected: DisplayTrack[]) => {
+    setInterests(selected);
+    setPickerOpen(false);
+    setJustSignedUp(false);
+    // Do not leave the user on a tab they just unselected.
+    if (
+      tab !== "all" &&
+      tab !== "expiring" &&
+      tab !== "archive" &&
+      !selected.includes(tab as DisplayTrack)
+    ) {
+      setTab("all");
+    }
+    if (userId) {
+      void saveInterests(getBrowserSupabase(), userId, selected);
+    }
+  };
+
   // On sign-in, merge the cloud archive with this device's saved list:
   // anything saved here that is not in the cloud gets uploaded.
   useEffect(() => {
@@ -420,6 +509,21 @@ export default function Home() {
   const prepared: ResolvedDeal[] = useMemo(() => prepareDeals(deals), [deals]);
 
   const activeDeals = useMemo(() => prepared.filter(isActive), [prepared]);
+  // Personal dashboard: every number on the page (total, closing
+  // soon, verified, tab counts) counts only the categories the
+  // signed-in user selected. Signed out, there is no selection, so
+  // the general list is shown in full. Signed in but not yet
+  // chosen, onboarding shows instead, so this is empty.
+  const signedIn = userEmail !== null;
+  const filteredActive = useMemo(
+    () =>
+      !signedIn
+        ? activeDeals
+        : interests === null
+          ? []
+          : activeDeals.filter((d) => interests.includes(d.track)),
+    [activeDeals, interests, signedIn],
+  );
   // The Archive is the user's saved list, not expired deals. Expired
   // deals simply leave the active list; saved ones stay here even after
   // their closing date passes.
@@ -454,27 +558,72 @@ export default function Home() {
     );
   }, [tab, search, archivedDeals]);
   const expiringCount = useMemo(
-    () => activeDeals.filter(isExpiringSoon).length,
-    [activeDeals],
+    () => filteredActive.filter(isExpiringSoon).length,
+    [filteredActive],
   );
   const verifiedCount = useMemo(
-    () => activeDeals.filter((d) => d.verification === "verified").length,
-    [activeDeals],
+    () => filteredActive.filter((d) => d.verification === "verified").length,
+    [filteredActive],
   );
 
   const counts = useMemo(() => {
     const map = new Map<Tab, number>();
-    map.set("all", activeDeals.length);
+    map.set("all", filteredActive.length);
     map.set("expiring", expiringCount);
     map.set("archive", savedDeals.length + archivedDeals.length);
     (Object.keys(DISPLAY_LABELS) as DisplayTrack[]).forEach((t) => {
-      map.set(t, activeDeals.filter((d) => d.track === t).length);
+      map.set(t, filteredActive.filter((d) => d.track === t).length);
     });
     return map;
-  }, [activeDeals, savedDeals, archivedDeals, expiringCount]);
+  }, [filteredActive, savedDeals, archivedDeals, expiringCount]);
+
+  // Tabs the user actually sees. Signed out: every category.
+  // Signed in: only their selected categories, plus All, Expiring
+  // soon and Archive. In both cases a tab with no deals in it is
+  // not shown at all until something is added there.
+  const visibleTabs = useMemo(
+    () =>
+      TABS.filter((t) => {
+        if ((counts.get(t.id) ?? 0) === 0) return false;
+        if (t.id === "all" || t.id === "expiring" || t.id === "archive")
+          return true;
+        if (!signedIn) return true;
+        return interests !== null && interests.includes(t.id as DisplayTrack);
+      }),
+    [interests, counts, signedIn],
+  );
+
+  // If the tab the user is on disappears (its last deal expired,
+  // or the last saved deal was removed), move them to All instead
+  // of leaving them on a hidden tab.
+  useEffect(() => {
+    if (!visibleTabs.some((t) => t.id === tab)) setTab("all");
+  }, [visibleTabs, tab]);
+
+  const internshipCounts = useMemo(() => {
+    const list = filteredActive.filter((d) => d.track === "internships");
+    const countScope = (scope: InternshipScope) =>
+      list.filter((d) => d.internshipScope === scope).length;
+    const countIndustry = (industry: InternshipIndustry) =>
+      list.filter(
+        (d) =>
+          d.internshipScope === "nigerian" &&
+          d.internshipIndustry === industry,
+      ).length;
+    return {
+      all: list.length,
+      nigerian: countScope("nigerian"),
+      international: countScope("international"),
+      "oil-gas": countIndustry("oil-gas"),
+      engineering: countIndustry("engineering"),
+      "ai-tech": countIndustry("ai-tech"),
+      "banking-finance": countIndustry("banking-finance"),
+      other: countIndustry("other"),
+    };
+  }, [filteredActive]);
 
   const grantCounts = useMemo(() => {
-    const grants = activeDeals.filter((d) => d.track === "grants");
+    const grants = filteredActive.filter((d) => d.track === "grants");
     const count = (kind: GrantKind) =>
       grants.filter((d) => d.grantKind === kind).length;
     return {
@@ -488,10 +637,10 @@ export default function Home() {
       development: count("development"),
       other: count("other"),
     };
-  }, [activeDeals]);
+  }, [filteredActive]);
 
   const hackathonCounts = useMemo(() => {
-    const hackathons = activeDeals.filter((d) => d.track === "hackathons");
+    const hackathons = filteredActive.filter((d) => d.track === "hackathons");
     const count = (kind: HackathonKind) =>
       hackathons.filter((d) => d.hackathonKind === kind).length;
     return {
@@ -503,10 +652,10 @@ export default function Home() {
       software: count("software"),
       other: count("other"),
     };
-  }, [activeDeals]);
+  }, [filteredActive]);
 
   const competitionCounts = useMemo(() => {
-    const competitions = activeDeals.filter(
+    const competitions = filteredActive.filter(
       (d) => d.track === "competitions",
     );
     const count = (kind: CompetitionKind) =>
@@ -519,27 +668,27 @@ export default function Home() {
       research: count("research"),
       other: count("other"),
     };
-  }, [activeDeals]);
+  }, [filteredActive]);
 
   /** Funders of the grants currently in the feed, in first-seen order,
    * computed from the feed data at render time, never hardcoded. */
   const grantFunders = useMemo(() => {
     const seen = new Set<string>();
-    activeDeals
+    filteredActive
       .filter((d) => d.track === "grants")
       .forEach((d) => seen.add(d.funder));
     return [...seen];
-  }, [activeDeals]);
+  }, [filteredActive]);
 
   const visible = useMemo(() => {
     let base =
       tab === "all"
-        ? activeDeals
+        ? filteredActive
         : tab === "expiring"
-          ? activeDeals.filter(isExpiringSoon)
+          ? filteredActive.filter(isExpiringSoon)
           : tab === "archive"
             ? savedDeals
-            : activeDeals.filter((d) => d.track === tab);
+            : filteredActive.filter((d) => d.track === tab);
 
     if (tab === "grants" && grantFilter !== "all") {
       base = base.filter((d) => d.grantKind === grantFilter);
@@ -549,6 +698,16 @@ export default function Home() {
     }
     if (tab === "competitions" && competitionFilter !== "all") {
       base = base.filter((d) => d.competitionKind === competitionFilter);
+    }
+    if (tab === "internships") {
+      if (internshipScope !== "all") {
+        base = base.filter((d) => d.internshipScope === internshipScope);
+      }
+      if (internshipScope === "nigerian" && internshipIndustry !== "all") {
+        base = base.filter(
+          (d) => d.internshipIndustry === internshipIndustry,
+        );
+      }
     }
 
     const q = search.trim().toLowerCase();
@@ -566,7 +725,7 @@ export default function Home() {
     if (filters.expiringSoon) base = base.filter(isExpiringSoon);
     if (filters.vettedOnly) base = base.filter((d) => d.verification === "verified");
     return base;
-  }, [tab, grantFilter, hackathonFilter, competitionFilter, search, filters, activeDeals, savedDeals]);
+  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, search, filters, filteredActive, savedDeals]);
 
   const toggleFilter = (key: keyof Filters) =>
     setFilters((f) => ({ ...f, [key]: !f[key] }));
@@ -586,6 +745,15 @@ export default function Home() {
           <div className="ml-auto flex items-center gap-2 text-xs text-stone-500">
             {userEmail ? (
               <>
+                {interests !== null ? (
+                  <button
+                    type="button"
+                    onClick={() => setPickerOpen(true)}
+                    className="rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:border-stone-400"
+                  >
+                    Edit my choices
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   onClick={() => setAuthOpen(true)}
@@ -602,6 +770,9 @@ export default function Home() {
                     setUserEmail(null);
                     setUserId(null);
                     setCloudReady(false);
+                    setInterests(null);
+                    setPrefsLoaded(false);
+                    setPickerOpen(false);
                   }}
                   className="rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-600 hover:border-stone-400"
                 >
@@ -638,13 +809,13 @@ export default function Home() {
         <section className="grid items-center gap-6 py-10 md:grid-cols-2 md:py-14">
           <div>
             <p className="text-sm font-medium text-green-800">
-              Free opportunities, open to Nigeria
+              Free opportunities, open to Nigerians
             </p>
             <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight text-stone-900 md:text-5xl">
               Free opportunities, verified and up to date.
             </h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-stone-600">
-              Scholarships, grants, international internships, hackathons,
+              Scholarships, grants, internships, hackathons,
               competitions, remote jobs and free tools, checked against
               official sources and updated every 24 hours.
             </p>
@@ -663,36 +834,59 @@ export default function Home() {
                 How it works
               </a>
             </div>
-            <p className="mt-4 text-sm text-stone-500">
-              {activeDeals.length} active opportunities ·{" "}
-              <span className="inline-flex items-center gap-1 font-semibold text-red-700">
-                <Timer className="h-3.5 w-3.5" />
-                {expiringCount} closing soon
-              </span>
-            </p>
+            {signedIn && interests === null ? null : (
+              <p className="mt-4 text-sm text-stone-500">
+                {filteredActive.length} active opportunities
+                {signedIn ? " in your categories" : ""} ·{" "}
+                <span className="inline-flex items-center gap-1 font-semibold text-amber-800">
+                  <Timer className="h-3.5 w-3.5" />
+                  {expiringCount} closing soon
+                </span>
+              </p>
+            )}
           </div>
           <div>
             <Hero3D />
           </div>
         </section>
 
-        {/* Stats */}
-        <StatsBar
-          activeCount={activeDeals.length}
-          expiringCount={expiringCount}
-          savedCount={savedDeals.length + archivedDeals.length}
-          verifiedCount={verifiedCount}
-          lastSync={lastSync}
-          feedSource={feedSource}
-        />
+        {/* The opportunities are public: anyone visiting sees the
+            general list. Signing in only adds the personal
+            dashboard: the category picker, filtered counts, the
+            synced archive and the chatbot. */}
+        {signedIn && !prefsLoaded ? (
+          <p className="py-8 text-center text-sm text-stone-500">
+            Loading your dashboard…
+          </p>
+        ) : signedIn && interests === null ? (
+          <section className="pt-4">
+            <InterestPicker
+              initial={onboardingInitial}
+              heading="What are you interested in?"
+              intro="Choose the categories you want to see on your dashboard. Select as many as you like, or none at all. You can change this at any time from “Edit my choices”."
+              saveLabel="Continue to my dashboard"
+              onSave={handleSaveInterests}
+            />
+          </section>
+        ) : (
+          <>
+            {/* Stats: totals count only the selected categories. */}
+            <StatsBar
+              activeCount={filteredActive.length}
+              expiringCount={expiringCount}
+              savedCount={savedDeals.length + archivedDeals.length}
+              verifiedCount={verifiedCount}
+              lastSync={lastSync}
+              feedSource={feedSource}
+            />
 
-        {/* Opportunities */}
-        <section id="opportunities" className="scroll-mt-20 pt-8">
+            {/* Opportunities */}
+            <section id="opportunities" className="scroll-mt-20 pt-8">
           <nav
             aria-label="Categories"
             className="flex flex-wrap gap-1 border-b border-stone-200 max-sm:flex-nowrap max-sm:overflow-x-auto"
           >
-            {TABS.map(({ id, label, icon: Icon }) => {
+            {visibleTabs.map(({ id, label, icon: Icon }) => {
               const active = tab === id;
               const count = counts.get(id) ?? 0;
               return (
@@ -704,6 +898,10 @@ export default function Home() {
                     if (id !== "grants") setGrantFilter("all");
                     if (id !== "hackathons") setHackathonFilter("all");
                     if (id !== "competitions") setCompetitionFilter("all");
+                    if (id !== "internships") {
+                      setInternshipScope("all");
+                      setInternshipIndustry("all");
+                    }
                   }}
                   aria-pressed={active}
                   className={
@@ -762,6 +960,104 @@ export default function Home() {
             </div>
           ) : null}
 
+          {tab === "internships" && internshipCounts.nigerian > 0 ? (
+            <div className="mt-4">
+              <div
+                className="flex flex-wrap gap-2"
+                role="group"
+                aria-label="Internship location"
+              >
+                {(
+                  [
+                    { id: "all", label: "All Internships" },
+                    { id: "nigerian", label: INTERNSHIP_SCOPE_LABELS.nigerian },
+                    {
+                      id: "international",
+                      label: INTERNSHIP_SCOPE_LABELS.international,
+                    },
+                  ] as const
+                ).map(({ id, label }) => {
+                  const count =
+                    id === "all"
+                      ? internshipCounts.all
+                      : internshipCounts[id];
+                  const active = internshipScope === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        setInternshipScope(id);
+                        setInternshipIndustry("all");
+                      }}
+                      className={
+                        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium " +
+                        (active
+                          ? "border-green-800 bg-green-800 text-white"
+                          : "border-stone-300 bg-white text-stone-600 hover:border-stone-400")
+                      }
+                    >
+                      {label}
+                      <span className="text-[11px] opacity-70">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              {internshipScope === "nigerian" &&
+              internshipCounts.nigerian > 0 ? (
+                <div
+                  className="mt-2 flex flex-wrap gap-2"
+                  role="group"
+                  aria-label="Nigerian internship industries"
+                >
+                  {(
+                    [
+                      { id: "all", label: "All Industries" },
+                      ...(Object.keys(
+                        INTERNSHIP_INDUSTRY_LABELS,
+                      ) as InternshipIndustry[]).map((kind) => ({
+                        id: kind as "all" | InternshipIndustry,
+                        label: INTERNSHIP_INDUSTRY_LABELS[kind],
+                      })),
+                    ] as { id: "all" | InternshipIndustry; label: string }[]
+                  )
+                    .filter(
+                      (f) =>
+                        f.id === "all" ||
+                        (internshipCounts[f.id] ?? 0) > 0,
+                    )
+                    .map(({ id, label }) => {
+                      const count =
+                        id === "all"
+                          ? internshipCounts.nigerian
+                          : internshipCounts[id];
+                      const active = internshipIndustry === id;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setInternshipIndustry(id)}
+                          className={
+                            "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium " +
+                            (active
+                              ? "border-green-800 bg-green-800 text-white"
+                              : "border-stone-300 bg-white text-stone-600 hover:border-stone-400")
+                          }
+                        >
+                          {label}
+                          <span className="text-[11px] opacity-70">
+                            {count}
+                          </span>
+                        </button>
+                      );
+                    })}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
           <div className="mt-4">
             <FilterBar
               search={search}
@@ -786,13 +1082,34 @@ export default function Home() {
             </div>
           ) : visible.length === 0 && archivedVisible.length === 0 ? (
             <div className="mt-4 rounded-lg border border-dashed border-stone-300 bg-white p-8 text-center">
-              <h2 className="text-sm font-semibold text-stone-900">
-                No opportunities match this view
-              </h2>
-              <p className="mx-auto mt-1 max-w-md text-sm text-stone-500">
-                Try clearing a filter, switching tabs, or searching for a
-                different keyword.
-              </p>
+              {interests !== null && interests.length === 0 ? (
+                <>
+                  <h2 className="text-sm font-semibold text-stone-900">
+                    You have not selected any categories yet
+                  </h2>
+                  <p className="mx-auto mt-1 max-w-md text-sm text-stone-500">
+                    Choose the categories you want to see, and your
+                    dashboard will fill with matching opportunities.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setPickerOpen(true)}
+                    className="mt-4 rounded-md bg-green-800 px-4 py-2 text-sm font-medium text-white hover:bg-green-900"
+                  >
+                    Choose categories
+                  </button>
+                </>
+              ) : (
+                <>
+                  <h2 className="text-sm font-semibold text-stone-900">
+                    No opportunities match this view
+                  </h2>
+                  <p className="mx-auto mt-1 max-w-md text-sm text-stone-500">
+                    Try clearing a filter, switching tabs, or searching
+                    for a different keyword.
+                  </p>
+                </>
+              )}
             </div>
           ) : (
             <>
@@ -833,6 +1150,8 @@ export default function Home() {
             </>
           )}
         </section>
+          </>
+        )}
 
         {/* How it works */}
         <section id="how-it-works" className="scroll-mt-20 border-t border-stone-200 py-10">
@@ -866,6 +1185,28 @@ export default function Home() {
         </footer>
       </main>
 
+      {pickerOpen && interests !== null ? (
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-stone-900/40 p-4 pt-16"
+          role="dialog"
+          aria-label="Edit my choices"
+          onClick={() => setPickerOpen(false)}
+        >
+          <div
+            className="w-full max-w-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <InterestPicker
+              initial={interests}
+              heading="Edit my choices"
+              intro="Choose the categories you want to see on your dashboard. Select as many as you like, or none at all. Your dashboard, including the total and the number closing soon, will only count the categories you select here."
+              onSave={handleSaveInterests}
+              onClose={() => setPickerOpen(false)}
+            />
+          </div>
+        </div>
+      ) : null}
+
       <AuthPanel
         open={authOpen}
         onClose={() => setAuthOpen(false)}
@@ -874,7 +1215,11 @@ export default function Home() {
           setUserEmail(null);
           setUserId(null);
           setCloudReady(false);
+          setInterests(null);
+          setPrefsLoaded(false);
+          setPickerOpen(false);
         }}
+        onSignedUp={() => setJustSignedUp(true)}
       />
       <Chatbot signedIn={userEmail !== null} />
     </div>

@@ -30,18 +30,20 @@ export default function StatsBar({
         </div>
       </div>
 
-      <div className="rounded-lg border border-red-300 border-l-4 border-l-red-600 bg-red-50 p-4">
-        <div className="flex items-center gap-1.5 text-xs font-medium text-red-700">
-          <Timer className="h-3.5 w-3.5" />
-          Closing soon
+      {expiringCount > 0 ? (
+        <div className="rounded-lg border border-amber-200 border-l-4 border-l-amber-600 bg-amber-50 p-4">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-amber-800">
+            <Timer className="h-3.5 w-3.5" />
+            Closing soon
+          </div>
+          <div className="mt-1 text-3xl font-semibold text-amber-800">
+            {expiringCount}
+          </div>
+          <div className="mt-1 text-xs text-stone-500">
+            Deals closing within 48 hours
+          </div>
         </div>
-        <div className="mt-1 text-3xl font-semibold text-red-700">
-          {expiringCount}
-        </div>
-        <div className="mt-1 text-xs text-stone-500">
-          Deals closing within 48 hours
-        </div>
-      </div>
+      ) : null}
 
       <div className="col-span-2 rounded-lg border border-stone-200 bg-white p-4 lg:col-span-1">
         <div className="text-xs font-medium text-stone-500">Feed status</div>
