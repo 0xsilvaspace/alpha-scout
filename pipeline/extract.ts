@@ -142,17 +142,23 @@ export function buildUserContent(inputs: ExtractInput[]): string {
     .join("\n\n");
 }
 
-export async function extract(inputs: ExtractInput[], mode: "posts" | "page"): Promise<Extracted[]> {
-  if (!inputs.length) return [];
-  if (callsUsed >= MAX_AI_CALLS) throw new AiBudgetExhausted(`AI call budget of ${MAX_AI_CALLS} used`);
+let budget = MAX_AI_CALLS;
+/** Each stage runs in its own process and can set its own ceiling. */
+export function setAiBudget(n: number) {
+  budget = n;
+}
+
+/** One Gemini call with structured JSON output, budget, pacing and model fallback. */
+export async function callGemini<T>(system: string, user: string, schema: object): Promise<T> {
+  if (callsUsed >= budget) throw new AiBudgetExhausted(`AI call budget of ${budget} used`);
   const body = JSON.stringify({
-    systemInstruction: { parts: [{ text: systemPrompt(mode) }] },
-    contents: [{ role: "user", parts: [{ text: buildUserContent(inputs) }] }],
+    systemInstruction: { parts: [{ text: system }] },
+    contents: [{ role: "user", parts: [{ text: user }] }],
     generationConfig: {
       temperature: 0.1,
       maxOutputTokens: 8192,
       responseMimeType: "application/json",
-      responseSchema: SCHEMA,
+      responseSchema: schema,
     },
   });
 
@@ -161,7 +167,7 @@ export async function extract(inputs: ExtractInput[], mode: "posts" | "page"): P
     for (let attempt = 0; attempt < 2; attempt++) {
       const wait = lastCallAt + AI_CALL_GAP_MS - Date.now();
       if (wait > 0) await sleep(wait);
-      if (callsUsed >= MAX_AI_CALLS) throw new AiBudgetExhausted(`AI call budget of ${MAX_AI_CALLS} used`);
+      if (callsUsed >= budget) throw new AiBudgetExhausted(`AI call budget of ${budget} used`);
       callsUsed++;
       lastCallAt = Date.now();
       let res: Response;
@@ -191,13 +197,22 @@ export async function extract(inputs: ExtractInput[], mode: "posts" | "page"): P
       const json = (await res.json()) as any;
       const text: string = json?.candidates?.[0]?.content?.parts?.map((p: any) => p.text ?? "").join("") ?? "";
       try {
-        const parsed = JSON.parse(text) as { opportunities?: Extracted[] };
-        return Array.isArray(parsed.opportunities) ? parsed.opportunities : [];
+        return JSON.parse(text) as T;
       } catch {
         lastErr = `${model}: reply was not valid JSON (finish: ${json?.candidates?.[0]?.finishReason})`;
         break;
       }
     }
   }
-  throw new Error(`extraction failed: ${lastErr}`);
+  throw new Error(`AI call failed: ${lastErr}`);
+}
+
+export async function extract(inputs: ExtractInput[], mode: "posts" | "page"): Promise<Extracted[]> {
+  if (!inputs.length) return [];
+  const parsed = await callGemini<{ opportunities?: Extracted[] }>(
+    systemPrompt(mode),
+    buildUserContent(inputs),
+    SCHEMA,
+  );
+  return Array.isArray(parsed.opportunities) ? parsed.opportunities : [];
 }

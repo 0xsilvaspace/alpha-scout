@@ -31,7 +31,8 @@
     "pipeline:seed": "tsx pipeline/seed.ts",
     "pipeline:harvest": "tsx pipeline/harvest.ts",
     "pipeline:guardian": "tsx pipeline/guardian.ts",
-    "pipeline:test": "tsx --test pipeline/test/*.test.ts"
+    "pipeline:test": "tsx --test pipeline/test/*.test.ts",
+    "pipeline:verify": "tsx pipeline/verify.ts"
   },
   "version": "1.0.0"
 }

@@ -134,3 +134,13 @@ alter table public.opportunities enable row level security;
 alter table public.banned_ids enable row level security;
 alter table public.source_items enable row level security;
 alter table public.pipeline_runs enable row level security;
+
+-- 6. Verifier / Re-checker columns (added 2026-11-30, migration
+-- pipeline_verifier_columns).
+alter table public.opportunities
+  add column if not exists last_checked_at timestamptz,
+  add column if not exists next_check_at timestamptz,
+  add column if not exists page_hash text,
+  add column if not exists dead_checks integer not null default 0,
+  add column if not exists check_note text;
+create index if not exists opportunities_next_check_idx on public.opportunities (next_check_at);

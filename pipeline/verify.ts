@@ -1,0 +1,412 @@
+/**
+ * The Verifier and Re-checker. Run daily between the Harvester and the
+ * Guardian.
+ *
+ * Every live (or held-back) listing has a next_check_at. Each run takes
+ * the listings that are due, most urgent first, and opens their page:
+ *
+ *   - dead link (404/410 or unknown domain) twice in a row -> archived;
+ *   - blocked, rate-limited or slow sites are NOT treated as dead, just
+ *     retried later;
+ *   - page unchanged since the last check -> no AI call, rescheduled;
+ *   - page new or changed -> the AI reads it, then judge() decides:
+ *       official page, open, open to Nigerians, no fee -> verified
+ *       closed / deadline passed / fee / not for Nigerians -> archived
+ *       a blog page that links to the funder -> listing moves to the
+ *         funder's link and is checked again next run
+ *       anything unclear -> left as it is, checked again in a week.
+ *
+ * Schedule: closing within 7 days -> daily; pending -> every 3 days;
+ * verified -> weekly. Pinned listings are checked but never archived.
+ * A run never archives more than ARCHIVE_CAP listings; the rest wait.
+ */
+import fs from "node:fs";
+import { requireEnv, todayLagos, USER_AGENT } from "./config";
+import { db, finishRun, selectAll, startRun, type OpportunityRow } from "./db";
+import { AiBudgetExhausted, aiCallsUsed, callGemini, setAiBudget } from "./extract";
+import { robotsAllow, sha256 } from "./http";
+import { normalizeUrl } from "./normalize";
+import { extractAllLinks, htmlToText, mainHtml } from "./parse";
+
+function int(name: string, fallback: number): number {
+  const v = Number(process.env[name]);
+  return Number.isFinite(v) && v > 0 ? v : fallback;
+}
+export const MAX_CHECKS = int("VERIFY_MAX_CHECKS", 150);
+export const MAX_VERIFY_AI_CALLS = int("VERIFY_MAX_AI_CALLS", 60);
+export const VERIFY_BATCH = int("VERIFY_AI_BATCH", 3);
+
+export type Row = OpportunityRow & {
+  last_checked_at: string | null;
+  next_check_at: string | null;
+  page_hash: string | null;
+  dead_checks: number;
+  check_note: string | null;
+  last_verified_at: string | null;
+};
+
+/* ---------------- fetching ---------------- */
+
+export type PageCheck =
+  | { kind: "ok"; html: string; finalUrl: string }
+  | { kind: "dead"; detail: string }
+  | { kind: "transient"; detail: string }
+  | { kind: "blocked"; detail: string };
+
+export async function checkPage(url: string): Promise<PageCheck> {
+  try {
+    if (!(await robotsAllow(url))) return { kind: "blocked", detail: "robots.txt" };
+  } catch {
+    // robots.txt unreachable: carry on, the page fetch decides.
+  }
+  try {
+    const res = await fetch(url, {
+      headers: { "User-Agent": USER_AGENT, Accept: "text/html,application/xhtml+xml,*/*;q=0.8" },
+      redirect: "follow",
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (res.status === 404 || res.status === 410) return { kind: "dead", detail: `HTTP ${res.status}` };
+    if (!res.ok) return { kind: "transient", detail: `HTTP ${res.status}` };
+    const type = res.headers.get("content-type") ?? "";
+    if (type && !/html|xml|text/i.test(type)) return { kind: "transient", detail: `not a web page (${type.split(";")[0]})` };
+    return { kind: "ok", html: (await res.text()).slice(0, 1_500_000), finalUrl: res.url || url };
+  } catch (e) {
+    const err = e as Error & { cause?: { code?: string } };
+    const code = err.cause?.code ?? "";
+    if (code === "ENOTFOUND") return { kind: "dead", detail: "domain not found" };
+    return { kind: "transient", detail: err.name === "TimeoutError" ? "timed out" : code || err.message.slice(0, 80) };
+  }
+}
+
+/* ---------------- AI reading ---------------- */
+
+export interface Reading {
+  ref: string;
+  pageMatches: boolean;
+  isOfficialPage: boolean;
+  state: "open" | "upcoming" | "closed" | "unclear";
+  deadline: string;
+  openToNigerians: "yes" | "no" | "unclear";
+  feeRequired: boolean;
+  officialUrl: string;
+  note: string;
+}
+
+const SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    checks: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: {
+          ref: { type: "STRING" },
+          pageMatches: { type: "BOOLEAN" },
+          isOfficialPage: { type: "BOOLEAN" },
+          state: { type: "STRING", enum: ["open", "upcoming", "closed", "unclear"] },
+          deadline: { type: "STRING" },
+          openToNigerians: { type: "STRING", enum: ["yes", "no", "unclear"] },
+          feeRequired: { type: "BOOLEAN" },
+          officialUrl: { type: "STRING" },
+          note: { type: "STRING" },
+        },
+        required: ["ref", "pageMatches", "isOfficialPage", "state", "deadline", "openToNigerians", "feeRequired", "officialUrl", "note"],
+      },
+    },
+  },
+  required: ["checks"],
+};
+
+function system(): string {
+  return `You check listings for Alpha Scout, a free directory of opportunities for Nigerians. Today is ${todayLagos()} (Africa/Lagos).
+For each listing you get what Alpha Scout says about it and the text of the web page it links to. Return one object per listing, with its ref.
+- pageMatches: true only if the page is clearly about this same opportunity.
+- isOfficialPage: true only if the page is published by the organisation that runs or funds the opportunity (not a blog, aggregator or news site).
+- state: "open" if applications are open now; "upcoming" if it says it will open; "closed" if it says applications closed, the deadline passed, or the programme ended; otherwise "unclear".
+- deadline: the closing date as YYYY-MM-DD if the page states one, otherwise "".
+- openToNigerians: "yes" if Nigeria, Africa, developing countries, worldwide or all countries are eligible; "no" if the page limits it to other countries; otherwise "unclear".
+- feeRequired: true if the page asks applicants to pay any application, processing or activation fee.
+- officialUrl: if this is not the official page, the official page's URL chosen ONLY from the links listed; otherwise "".
+- note: a few words on anything important, or "".
+Judge only from the page text. If the page is empty, a login wall, or about something else, set pageMatches=false and state="unclear".`;
+}
+
+export async function readPages(
+  items: { ref: string; row: Row; text: string; links: string[] }[],
+): Promise<Reading[]> {
+  const user = items
+    .map((it) =>
+      [
+        `### ref: ${it.ref}`,
+        `listing title: ${it.row.title}`,
+        `listing says: ${it.row.estimated_value} | eligibility: ${it.row.eligibility} | deadline: ${it.row.expires_on ?? "none given"}`,
+        `page url: ${it.row.source_url}`,
+        it.links.length ? `links:\n${it.links.map((l) => `- ${l}`).join("\n")}` : "links: (none)",
+        `page text:\n${it.text}`,
+      ].join("\n"),
+    )
+    .join("\n\n");
+  const out = await callGemini<{ checks?: Reading[] }>(system(), user, SCHEMA);
+  return Array.isArray(out.checks) ? out.checks : [];
+}
+
+/* ---------------- decisions (pure, tested) ---------------- */
+
+export type Outcome =
+  | "verified"
+  | "still-verified"
+  | "closed"
+  | "fee"
+  | "not-eligible"
+  | "moved-to-official"
+  | "unclear"
+  | "dead"
+  | "dead-once"
+  | "transient"
+  | "blocked"
+  | "unchanged";
+
+export interface Judgement {
+  outcome: Outcome;
+  archive: boolean;
+  reason: string;
+  patch: Record<string, unknown>;
+}
+
+const DAY = 86_400_000;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function nextCheck(row: Pick<Row, "expires_on" | "verification">, today: string, now = Date.now()): string {
+  const soon =
+    row.expires_on !== null &&
+    (new Date(row.expires_on).getTime() - new Date(today).getTime()) / DAY <= 7;
+  const days = soon ? 1 : row.verification === "verified" ? 7 : 3;
+  return new Date(now + days * DAY - 3_600_000).toISOString(); // an hour early, so a daily run never just misses it
+}
+
+function stripLeadNotes(note: string): string {
+  return note
+    .replace(/\s*Found via [^;]+; check the funder's own page before applying\./g, "")
+    .replace(/\s*Eligibility for Nigerians is not stated clearly\./g, "")
+    .trim();
+}
+
+export function judge(
+  row: Row,
+  check: PageCheck,
+  reading: Reading | null,
+  pageHash: string | null,
+  links: string[],
+  today: string,
+  now = Date.now(),
+): Judgement {
+  const checkedAt = new Date(now).toISOString();
+  const base = { last_checked_at: checkedAt };
+
+  if (check.kind === "dead") {
+    const dead = row.dead_checks + 1;
+    if (dead >= 2) {
+      return { outcome: "dead", archive: true, reason: `dead link (${check.detail}, twice)`, patch: { ...base, dead_checks: dead, check_note: check.detail } };
+    }
+    return {
+      outcome: "dead-once", archive: false, reason: check.detail,
+      patch: { ...base, dead_checks: dead, check_note: `${check.detail}; rechecking`, next_check_at: new Date(now + 2 * DAY - 3_600_000).toISOString() },
+    };
+  }
+  if (check.kind === "transient" || check.kind === "blocked") {
+    return {
+      outcome: check.kind, archive: false, reason: check.detail,
+      patch: { ...base, check_note: check.detail, next_check_at: new Date(now + 3 * DAY - 3_600_000).toISOString() },
+    };
+  }
+
+  const schedule = { ...base, dead_checks: 0, page_hash: pageHash };
+  if (!reading) {
+    return { outcome: "unchanged", archive: false, reason: "page unchanged", patch: { ...schedule, next_check_at: nextCheck(row, today, now) } };
+  }
+
+  const deadline = DATE_RE.test(reading.deadline) && !Number.isNaN(new Date(reading.deadline).getTime()) ? reading.deadline : null;
+
+  if (reading.pageMatches) {
+    if (reading.state === "closed" || (deadline && deadline < today && reading.state !== "open" && reading.state !== "upcoming")) {
+      return { outcome: "closed", archive: true, reason: "closed per its page", patch: { ...schedule, check_note: reading.note || "closed" } };
+    }
+    if (reading.feeRequired) {
+      return { outcome: "fee", archive: true, reason: "asks applicants for a fee", patch: { ...schedule, check_note: reading.note || "fee" } };
+    }
+    if (reading.isOfficialPage && reading.openToNigerians === "no") {
+      return { outcome: "not-eligible", archive: true, reason: "not open to Nigerians per the official page", patch: { ...schedule, check_note: reading.note || "not eligible" } };
+    }
+    if (reading.isOfficialPage && (reading.state === "open" || reading.state === "upcoming") && reading.openToNigerians === "yes") {
+      const expires = deadline && deadline >= today ? deadline : row.expires_on;
+      const patched = { ...row, expires_on: expires, verification: "verified" as const };
+      return {
+        outcome: row.verification === "verified" ? "still-verified" : "verified",
+        archive: false,
+        reason: "confirmed on the official page",
+        patch: {
+          ...schedule,
+          verification: "verified",
+          last_verified_at: checkedAt,
+          expires_on: expires,
+          risk_note: stripLeadNotes(row.risk_note),
+          check_note: reading.note || null,
+          ...(row.status === "quarantined" ? { status: "active", status_reason: null, status_changed_at: checkedAt } : {}),
+          next_check_at: nextCheck(patched, today, now),
+        },
+      };
+    }
+  }
+
+  if (!reading.isOfficialPage && reading.officialUrl) {
+    const allowed = new Set(links.map(normalizeUrl));
+    if (allowed.has(normalizeUrl(reading.officialUrl)) && normalizeUrl(reading.officialUrl) !== normalizeUrl(row.source_url)) {
+      return {
+        outcome: "moved-to-official", archive: false, reason: "points to the funder's page",
+        patch: {
+          ...schedule, page_hash: null, source_url: reading.officialUrl,
+          lead_url: row.lead_url ?? row.source_url, check_note: "moved to the official link",
+          next_check_at: checkedAt, // check the funder's page on the next run
+        },
+      };
+    }
+  }
+
+  return {
+    outcome: "unclear", archive: false, reason: reading.note || "could not confirm",
+    patch: { ...schedule, check_note: reading.note || "could not confirm", next_check_at: new Date(now + 7 * DAY - 3_600_000).toISOString() },
+  };
+}
+
+/** Most urgent first: never checked, closing soon, held back, pending, verified. */
+export function priority(r: Row, today: string): number {
+  const soon = r.expires_on !== null && (new Date(r.expires_on).getTime() - new Date(today).getTime()) / DAY <= 7;
+  if (!r.last_checked_at && r.origin === "pipeline") return 0;
+  if (soon) return 1;
+  if (r.status === "quarantined") return 2;
+  if (r.verification === "pending") return r.last_checked_at ? 4 : 3;
+  return 5;
+}
+
+/* ---------------- main ---------------- */
+
+interface Stats {
+  due: number;
+  checked: number;
+  aiRead: number;
+  aiCalls: number;
+  aiBudgetHit: boolean;
+  outcomes: Record<string, number>;
+  archived: { id: number; title: string; reason: string }[];
+  newlyVerified: { id: number; title: string }[];
+  archiveDeferred: number;
+  expiredArchived: number;
+}
+
+async function main() {
+  requireEnv("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "GEMINI_PIPELINE_KEY");
+  setAiBudget(MAX_VERIFY_AI_CALLS);
+  const runId = await startRun("verify");
+  const today = todayLagos();
+  const nowIso = new Date().toISOString();
+  const stats: Stats = {
+    due: 0, checked: 0, aiRead: 0, aiCalls: 0, aiBudgetHit: false, outcomes: {},
+    archived: [], newlyVerified: [], archiveDeferred: 0, expiredArchived: 0,
+  };
+
+  const rows = await selectAll<Row>("opportunities", "*", (q) => q.in("status", ["active", "quarantined"]));
+
+  // Expired listings: archive without fetching anything.
+  const expired = rows.filter((r) => r.expires_on !== null && r.expires_on < today);
+  for (let i = 0; i < expired.length; i += 100) {
+    const ids = expired.slice(i, i + 100).map((r) => r.id);
+    await db().from("opportunities")
+      .update({ status: "archived", status_reason: "expired", status_changed_at: nowIso })
+      .in("id", ids);
+  }
+  stats.expiredArchived = expired.length;
+
+  const live = rows.filter((r) => !(r.expires_on !== null && r.expires_on < today));
+  const due = live
+    .filter((r) => !r.next_check_at || r.next_check_at <= nowIso)
+    .sort((a, b) => priority(a, today) - priority(b, today) || (a.last_checked_at ?? "").localeCompare(b.last_checked_at ?? "") || a.id - b.id)
+    .slice(0, MAX_CHECKS);
+  stats.due = due.length;
+  const archiveCap = Math.max(10, Math.floor(live.length * 0.08));
+
+  // 1. Fetch pages, four at a time.
+  const fetched: { row: Row; check: PageCheck; hash: string | null; text: string; links: string[] }[] = [];
+  for (let i = 0; i < due.length; i += 4) {
+    const group = due.slice(i, i + 4);
+    const results = await Promise.all(group.map((r) => checkPage(r.source_url)));
+    group.forEach((row, j) => {
+      const check = results[j];
+      if (check.kind !== "ok") return fetched.push({ row, check, hash: null, text: "", links: [] });
+      const main = mainHtml(check.html);
+      const text = htmlToText(main).slice(0, 5000);
+      fetched.push({ row, check, hash: sha256(text), text, links: extractAllLinks(main, check.finalUrl).slice(0, 40) });
+    });
+  }
+
+  // 2. AI-read only pages that are new or changed since the last check.
+  const readings = new Map<number, Reading>();
+  const toRead = fetched.filter((f) => f.check.kind === "ok" && f.hash !== f.row.page_hash && f.text.length >= 200);
+  try {
+    for (let i = 0; i < toRead.length; i += VERIFY_BATCH) {
+      const batch = toRead.slice(i, i + VERIFY_BATCH);
+      const out = await readPages(batch.map((f, j) => ({ ref: `l${j}`, row: f.row, text: f.text, links: f.links })));
+      batch.forEach((f, j) => {
+        const r = out.find((o) => o.ref === `l${j}`);
+        if (r) readings.set(f.row.id, r);
+      });
+      stats.aiRead += batch.length;
+    }
+  } catch (e) {
+    if (!(e instanceof AiBudgetExhausted)) throw e;
+    stats.aiBudgetHit = true;
+  }
+
+  // 3. Decide and write.
+  for (const f of fetched) {
+    const needsReading = f.check.kind === "ok" && f.hash !== f.row.page_hash && f.text.length >= 200;
+    const reading = readings.get(f.row.id) ?? null;
+    if (needsReading && !reading) continue; // AI budget ran out; stays due for the next run
+    const tooThin = f.check.kind === "ok" && f.text.length < 200;
+    const j = tooThin
+      ? { outcome: "unclear" as Outcome, archive: false, reason: "page has almost no text (JavaScript site?)", patch: { last_checked_at: new Date().toISOString(), dead_checks: 0, check_note: "page has almost no readable text", next_check_at: new Date(Date.now() + 7 * DAY).toISOString() } }
+      : judge(f.row, f.check, reading, f.hash, f.links, today);
+    stats.checked++;
+    let patch = j.patch;
+    let outcome = j.outcome;
+    if (j.archive) {
+      if (f.row.pinned) {
+        outcome = "unclear";
+        patch = { ...patch, check_note: `pinned; would archive: ${j.reason}` };
+      } else if (stats.archived.length >= archiveCap) {
+        stats.archiveDeferred++;
+        patch = { last_checked_at: patch.last_checked_at, check_note: `archive deferred (run limit): ${j.reason}` };
+        outcome = "unclear";
+      } else {
+        patch = { ...patch, status: "archived", status_reason: j.reason, status_changed_at: new Date().toISOString() };
+        stats.archived.push({ id: f.row.id, title: f.row.title, reason: j.reason });
+      }
+    }
+    if (outcome === "verified") stats.newlyVerified.push({ id: f.row.id, title: f.row.title });
+    stats.outcomes[outcome] = (stats.outcomes[outcome] ?? 0) + 1;
+    const { error } = await db().from("opportunities").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", f.row.id);
+    if (error) throw new Error(`update ${f.row.id}: ${error.message}`);
+  }
+
+  stats.aiCalls = aiCallsUsed();
+  await finishRun(runId, true, stats);
+  fs.mkdirSync("pipeline-output", { recursive: true });
+  fs.writeFileSync("pipeline-output/verify-stats.json", JSON.stringify(stats, null, 2));
+  console.log(JSON.stringify({ ...stats, archived: stats.archived.length, newlyVerified: stats.newlyVerified.length }, null, 2));
+}
+
+if (process.argv[1]?.endsWith("verify.ts")) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

@@ -67,6 +67,28 @@ test("full pipeline run, twice", () => {
   const unclear = db1.opportunities.find((o: any) => /Unclear Eligibility/.test(o.title));
   assert.equal(unclear.status, "quarantined");
 
+  // Verifier: point one Muse listing at a closed page, then verify.
+  const dbv = JSON.parse(fs.readFileSync(dbFile, "utf8"));
+  const closedRow = dbv.opportunities.find((o: any) => o.origin === "muse" && !o.expires_on && !o.pinned);
+  closedRow.source_url = "https://closed.example.org/call";
+  closedRow.last_checked_at = null;
+  fs.writeFileSync(dbFile, JSON.stringify(dbv));
+  run("verify.ts", dir, { ...env, VERIFY_MAX_CHECKS: "700" });
+  const v1 = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "verify-stats.json"), "utf8"));
+  assert.ok(v1.newlyVerified.some((n: any) => n.title === "Africa Youth Innovation Grant 2027"), "grant verified on funder page");
+  assert.ok(v1.outcomes["dead-once"] > 100, "unknown pages are a first strike, not an archive");
+  assert.equal(v1.archived.length, 1, "only the closed listing archived");
+  const dbv2 = JSON.parse(fs.readFileSync(dbFile, "utf8"));
+  const g2 = dbv2.opportunities.find((o: any) => o.title === "Africa Youth Innovation Grant 2027");
+  assert.equal(g2.verification, "verified");
+  assert.doesNotMatch(g2.risk_note, /Found via/);
+  assert.equal(dbv2.opportunities.find((o: any) => o.id === closedRow.id).status, "archived");
+  // Nothing is due again straight away, so a second verify run reads nothing.
+  run("verify.ts", dir, env);
+  const v2 = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "verify-stats.json"), "utf8"));
+  assert.equal(v2.checked, 0);
+  assert.equal(v2.aiCalls, 0);
+
   run("guardian.ts", dir, env);
   const out = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "deals.json"), "utf8"));
   const live = JSON.parse(fs.readFileSync(path.join(dir, "deals.json"), "utf8"));

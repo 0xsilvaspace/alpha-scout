@@ -91,7 +91,7 @@ export function parseRobots(text: string): string[] {
   return rules;
 }
 
-async function robotsAllow(url: string): Promise<boolean> {
+export async function robotsAllow(url: string): Promise<boolean> {
   let u: URL;
   try {
     u = new URL(url);
