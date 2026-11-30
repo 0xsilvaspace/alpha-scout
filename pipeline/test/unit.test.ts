@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { parseFeed, htmlToText, extractLinks } from "../parse";
-import { parseRobots } from "../http";
+import { parseRobots, robotsAllows } from "../http";
 import { decide, fingerprint, normalizeUrl, sameProgramme, prefilter, dealToRow, rowToDeal } from "../normalize";
 import { devpostEndDate, devpostPrize, mapDevpost } from "../adapters/devpost";
 import { buildFeed } from "../guardian";
@@ -36,7 +36,23 @@ test("htmlToText strips scripts, nav and entities", () => {
 
 test("robots.txt rules", () => {
   const rules = parseRobots("User-agent: Googlebot\nDisallow: /g\n\nUser-agent: *\nDisallow: /feed/\nAllow: /\n");
-  assert.deepEqual(rules, ["/feed/"]);
+  assert.deepEqual(rules.map((r) => r.pattern), ["/feed/", "/"]);
+  assert.equal(robotsAllows(rules, "/feed/x"), false);
+  assert.equal(robotsAllows(rules, "/en/funding"), true);
+  // The bug from the first run: a wildcard rule must not block the whole site.
+  const idrc = parseRobots("User-agent: *\nDisallow: /core/\nDisallow: /*/researcher-name/\nDisallow: /*?replytocom\nCrawl-delay: 5\n");
+  assert.equal(robotsAllows(idrc, "/en/funding"), true);
+  assert.equal(robotsAllows(idrc, "/en/researcher-name/bob"), false);
+  assert.equal(robotsAllows(idrc, "/post/?replytocom=5"), false);
+  // Bans aimed at other bots (AI crawlers, SEO crawlers) don't apply to us.
+  const oy = parseRobots("User-agent: GPTBot\nDisallow: /\n\nUser-agent: ClaudeBot\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n");
+  assert.equal(robotsAllows(oy, "/feed/"), true);
+  assert.equal(robotsAllows(oy, "/wp-admin/x"), false);
+  assert.equal(robotsAllows(oy, "/wp-admin/admin-ajax.php"), true);
+  // A ban that names us is honoured.
+  assert.equal(robotsAllows(parseRobots("User-agent: AlphaScoutBot\nDisallow: /\n\nUser-agent: *\nAllow: /\n"), "/x"), false);
+  assert.equal(robotsAllows(parseRobots("User-agent: *\nDisallow: /*.pdf$\n"), "/a.pdf"), false);
+  assert.equal(robotsAllows(parseRobots("User-agent: *\nDisallow: /*.pdf$\n"), "/a.pdf?x=1"), true);
 });
 
 test("fingerprints match the same programme across years and wording", () => {
