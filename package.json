@@ -32,7 +32,8 @@
     "pipeline:harvest": "tsx pipeline/harvest.ts",
     "pipeline:guardian": "tsx pipeline/guardian.ts",
     "pipeline:test": "tsx --test pipeline/test/*.test.ts",
-    "pipeline:verify": "tsx pipeline/verify.ts"
+    "pipeline:verify": "tsx pipeline/verify.ts",
+    "pipeline:check-keys": "tsx pipeline/check-keys.ts"
   },
   "version": "1.0.0"
 }

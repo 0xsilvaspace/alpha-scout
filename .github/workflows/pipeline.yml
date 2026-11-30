@@ -39,6 +39,10 @@ jobs:
       - name: Self-test
         run: npm run pipeline:test
 
+      # Fails fast with a plain explanation if a key is missing or wrong.
+      - name: Check keys
+        run: npm run pipeline:check-keys
+
       # If the Harvester fails, the Guardian still runs, so expired
       # listings still drop off and the report still goes out.
       - name: Harvester
