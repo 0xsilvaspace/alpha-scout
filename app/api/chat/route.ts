@@ -41,16 +41,30 @@ import {
   availableProviders,
   CEREBRAS_MODEL,
   CEREBRAS_URL,
+  fallbackProviders,
+  GROQ_MODEL,
+  GROQ_URL,
+  NVIDIA_NIM_URL,
+  nvidiaFallbackOrder,
   OPENAI_MODEL,
   OPENAI_URL,
   openRouterFallbackOrder,
+  pickNvidiaModel,
   pickOpenRouterModel,
+  type NvidiaNimModel,
   type OpenRouterFreeModel,
   type ProviderName,
 } from "@/lib/model-racers";
 
-const GEMINI_MODEL = "gemini-3.5-flash-lite";
-const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+// Gemini free models, in the order to try them. Both are reported at
+// 15 RPM / 500 requests a day per Google Cloud project (AI Studio
+// reads, Oct-Nov 2026, exact caps vary by project and are shown in
+// Kenneth's own AI Studio), so the second model adds a second
+// per-model counter on the same key. 2.5 models are deprecated from
+// 1 Dec 2026 and are deliberately not here.
+const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"] as const;
+const geminiUrl = (model: string) =>
+  `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 const SNAPSHOT_MAX_CHARS = 8000;
 const MAX_TOKENS_BROAD = 400;
 const MAX_TOKENS_DETAIL = 1500;
@@ -119,8 +133,7 @@ function toGeminiContents(
 }
 
 async function callGemini(
-  apiKey: string,
-  fallbackApiKey: string | undefined,
+  apiKeys: string[],
   systemPrompt: string,
   messages: { role: "user" | "assistant"; content: string }[],
   timeoutMs: number,
@@ -140,14 +153,20 @@ async function callGemini(
     else raceSignal.addEventListener("abort", () => controller.abort(), { once: true });
   }
   const started = Date.now();
-  // A second Gemini key only helps when it comes from a different
-  // Google Cloud project (quotas are per project, not per key), so
-  // it is tried only when the first key is rate-limited.
-  const keys =
-    fallbackApiKey && fallbackApiKey !== apiKey ? [apiKey, fallbackApiKey] : [apiKey];
+  // Gemini quotas are per Google Cloud project, not per key, so
+  // each key here must come from a DIFFERENT project, or it adds
+  // nothing. Keys are tried in order, only when the previous key
+  // is rate-limited (429).
+  const keys = [...new Set(apiKeys.filter((k) => k.length > 0))];
   try {
+    // Try each Gemini model in order, with each key in order inside
+    // it: a 429 or 404 on the first model (or on all its keys) moves
+    // on to the next model instead of failing the question. Other
+    // failures return at once, the next model would fail the same way.
+    let last: CallResult | undefined;
+    for (const model of GEMINI_MODELS) {
     for (let ki = 0; ki < keys.length; ki++) {
-      const res = await fetch(GEMINI_URL, {
+      const res = await fetch(geminiUrl(model), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -179,15 +198,19 @@ async function callGemini(
         } catch {
           // Keep the raw snippet.
         }
-        return {
+        last = {
           ok: false,
           status: res.status,
           errorSnippet: snippet,
           aborted: false,
           elapsedMs,
-          model: GEMINI_MODEL,
+          model,
           provider: "gemini",
         };
+        // A rate limit or a retired model is worth retrying on the
+        // next model; any other failure would repeat there.
+        if (res.status === 429 || res.status === 404) break;
+        return last;
       }
       const data: unknown = await res.json();
       const finishReason =
@@ -199,7 +222,7 @@ async function callGemini(
       if (finishReason === "MAX_TOKENS") {
         console.warn(
           "[ask-scout] gemini reply cut off by output token cap",
-          JSON.stringify({ model: GEMINI_MODEL, maxTokens }),
+          JSON.stringify({ model, maxTokens }),
         );
       }
       const parts =
@@ -215,28 +238,31 @@ async function callGemini(
             .trim()
         : "";
       if (reply.length === 0) {
-        return {
+        last = {
           ok: false,
           status: res.status,
           errorSnippet: "empty reply",
           aborted: false,
           elapsedMs,
-          model: GEMINI_MODEL,
+          model,
           provider: "gemini",
         };
+        break;
       }
-      return { ok: true, reply, status: res.status, errorSnippet: "", aborted: false, elapsedMs, model: GEMINI_MODEL, provider: "gemini", finishReason: typeof finishReason === "string" ? finishReason : undefined };
+      return { ok: true, reply, status: res.status, errorSnippet: "", aborted: false, elapsedMs, model, provider: "gemini", finishReason: typeof finishReason === "string" ? finishReason : undefined };
     }
-    // Unreachable: keys always has at least one entry.
-    return {
-      ok: false,
-      status: 0,
-      errorSnippet: "no gemini key tried",
-      aborted: false,
-      elapsedMs: Date.now() - started,
-      model: GEMINI_MODEL,
-      provider: "gemini",
-    };
+    }
+    return (
+      last ?? {
+        ok: false,
+        status: 0,
+        errorSnippet: "no gemini model tried",
+        aborted: false,
+        elapsedMs: Date.now() - started,
+        model: GEMINI_MODELS[0],
+        provider: "gemini",
+      }
+    );
   } catch (err) {
     return {
       ok: false,
@@ -248,7 +274,7 @@ async function callGemini(
         : String(err).slice(0, 200),
       aborted: controller.signal.aborted,
       elapsedMs: Date.now() - started,
-      model: GEMINI_MODEL,
+      model: GEMINI_MODELS[0],
       provider: "gemini",
     };
   } finally {
@@ -398,6 +424,51 @@ async function callOpenRouterWithFallback(
       elapsedMs: Date.now() - started,
       model: firstModel,
       provider: "openrouter",
+    }
+  );
+}
+
+/** NVIDIA NIM racer: same shape as OpenRouter (OpenAI-compatible),
+ *  one picked free model per question, one sequential fallback. */
+async function callNvidiaWithFallback(
+  apiKey: string,
+  firstModel: NvidiaNimModel,
+  systemPrompt: string,
+  messages: { role: "user" | "assistant"; content: string }[],
+  timeoutMs: number,
+  maxTokens: number,
+  raceSignal?: AbortSignal,
+): Promise<CallResult> {
+  const started = Date.now();
+  const models = [firstModel, ...nvidiaFallbackOrder(firstModel)].slice(0, 2);
+  let last: CallResult | undefined;
+  for (const model of models) {
+    const remaining = timeoutMs - (Date.now() - started);
+    if (remaining <= 500) break;
+    const r = await callChatCompletions(
+      "nvidia",
+      NVIDIA_NIM_URL,
+      apiKey,
+      model,
+      systemPrompt,
+      messages,
+      remaining,
+      maxTokens,
+      raceSignal,
+    );
+    if (r.ok) return r;
+    last = r;
+    if (raceSignal?.aborted) return r;
+  }
+  return (
+    last ?? {
+      ok: false,
+      status: 0,
+      errorSnippet: "no nvidia model tried",
+      aborted: false,
+      elapsedMs: Date.now() - started,
+      model: firstModel,
+      provider: "nvidia",
     }
   );
 }
@@ -555,7 +626,13 @@ export async function POST(req: Request) {
     CEREBRAS_API_KEY: process.env.CEREBRAS_API_KEY,
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
   });
-  if (providers.length === 0) {
+  // Groq and NVIDIA are fallback-only: tried one at a time after
+  // the race, only when every racer failed.
+  const fallbacks = fallbackProviders({
+    GROQ_API_KEY: process.env.GROQ_API_KEY,
+    NVIDIA_NIM_API_KEY: process.env.NVIDIA_NIM_API_KEY,
+  });
+  if (providers.length === 0 && fallbacks.length === 0) {
     return NextResponse.json(
       { error: "The chatbot is not configured yet. Try again later." },
       { status: 503 },
@@ -739,8 +816,23 @@ export async function POST(req: Request) {
   if (providers.includes("gemini")) {
     racers.push(
       callGemini(
-        process.env.GEMINI_API_KEY as string,
-        process.env.GEMINI_API_KEY_2,
+        [
+          process.env.GEMINI_API_KEY,
+          process.env.GEMINI_API_KEY_2,
+          process.env.GEMINI_API_KEY_3,
+          process.env.GEMINI_API_KEY_4,
+          process.env.GEMINI_API_KEY_5,
+          process.env.GEMINI_API_KEY_6,
+          process.env.GEMINI_API_KEY_7,
+          process.env.GEMINI_API_KEY_8,
+          process.env.GEMINI_API_KEY_9,
+          process.env.GEMINI_API_KEY_10,
+          process.env.GEMINI_API_KEY_11,
+          process.env.GEMINI_API_KEY_12,
+          process.env.GEMINI_API_KEY_13,
+          process.env.GEMINI_API_KEY_14,
+          process.env.GEMINI_API_KEY_15,
+        ].filter((k): k is string => typeof k === "string" && k.length > 0),
         buildPrompt(SNAPSHOT_MAX_CHARS),
         messages,
         raceTimeoutMs,
@@ -792,10 +884,12 @@ export async function POST(req: Request) {
       ),
     );
   }
+  // No NVIDIA racer here on purpose: NVIDIA is fallback-only, see
+  // fallbackProviders above and the post-race fallback below.
 
   const settled: CallResult[] = [];
   let remaining = racers.length;
-  const winner = await new Promise<CallResult | undefined>((resolve) => {
+  let winner = await new Promise<CallResult | undefined>((resolve) => {
     if (racers.length === 0) return resolve(undefined);
     for (const p of racers) {
       p.then((r) => {
@@ -846,6 +940,62 @@ export async function POST(req: Request) {
       });
     }
   });
+  // Post-race fallback, one provider at a time, only when no racer
+  // produced a good answer. Groq first, then NVIDIA. Each gets only
+  // the time left inside the function budget, and a reply must pass
+  // the same quality gate as a race winner.
+  if (!winner?.reply) {
+    for (const fb of fallbacks) {
+      const remainingMs = attemptTimeout();
+      if (remainingMs <= 500) break;
+      const r =
+        fb === "groq"
+          ? await callChatCompletions(
+              "groq",
+              GROQ_URL,
+              process.env.GROQ_API_KEY as string,
+              GROQ_MODEL,
+              buildPrompt(SNAPSHOT_MAX_CHARS),
+              messages,
+              remainingMs,
+              maxTokens,
+            )
+          : await callNvidiaWithFallback(
+              process.env.NVIDIA_NIM_API_KEY as string,
+              pickNvidiaModel(question),
+              buildPrompt(SNAPSHOT_MAX_CHARS),
+              messages,
+              remainingMs,
+              maxTokens,
+            );
+      settled.push(r);
+      if (!r.ok || !r.reply) {
+        logFailure(fb, r);
+        continue;
+      }
+      const gate = isGoodModelReply(
+        r.reply,
+        r.finishReason,
+        general || (requirement && isNoMatchReply(r.reply))
+          ? { requireLink: false, minLength: 60 }
+          : undefined,
+      );
+      if (!gate.ok) {
+        console.error(
+          "[ask-scout] fallback reply rejected",
+          JSON.stringify({
+            model: r.model,
+            reason: gate.reason,
+            question: questionLog,
+            reply: r.reply.slice(0, 200),
+          }),
+        );
+        continue;
+      }
+      winner = r;
+      break;
+    }
+  }
   if (winner?.reply) {
     let finalReply = winner.reply;
     let appended = 0;

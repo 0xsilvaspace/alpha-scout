@@ -2,7 +2,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 // Per-user Ask Scout quotas (added 2026-11-15): the site must serve
 // 500 visitors a day without the model and voice budgets running dry.
-// Model questions: 5 per signed-in user per day, at most 1 a minute.
+// Model questions: 10 per signed-in user per day (raised from 5 on
+// 2026-11-30, when the Gemini pool grew to 15 keys), at most 1 a
+// minute.
 // Deterministic answers (list lookups, fit shortlists, show-more) use
 // no model call and are never counted. Listen: 3 plays a day per user.
 // Mic transcription: 5 a day per user. Days run on Africa/Lagos time.
@@ -11,7 +13,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 // If the table is missing or Supabase errors, the check fails OPEN
 // (allows the request) so Ask Scout never breaks on a quota outage.
 
-export const MODEL_QUESTIONS_PER_DAY = 5;
+export const MODEL_QUESTIONS_PER_DAY = 10;
 export const MODEL_QUESTION_MIN_SECONDS = 60;
 export const LISTENS_PER_DAY = 3;
 export const TRANSCRIPTIONS_PER_DAY = 5;
@@ -97,7 +99,7 @@ export async function checkModelQuota(
     return {
       allowed: false,
       error:
-        "Ask Scout has used up your 5 questions for today. It rests until midnight WAT, then your 5 questions refresh.",
+        "Ask Scout has used up your 10 questions for today. It rests until midnight WAT, then your 10 questions refresh.",
     };
   }
   await writeUsage(supabase, userId, today, {

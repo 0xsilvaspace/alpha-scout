@@ -70,7 +70,7 @@ export type DisplayTrack =
 export const DISPLAY_LABELS: Record<DisplayTrack, string> = {
   scholarships: "Scholarships",
   grants: "Grants",
-  internships: "International Internships",
+  internships: "Internships",
   "ai-tools": "AI Tools",
   hackathons: "Hackathons",
   competitions: "Competitions",
@@ -105,6 +105,38 @@ export type CompetitionKind =
   | "software"
   | "research"
   | "other";
+
+/**
+ * Internship scope: where the placement itself is based, not who may
+ * apply. "Open to Nigerians" does NOT make an internship Nigerian:
+ * most international programmes are open to Nigerians and stay
+ * international. Nigerian means the placement is in Nigeria (title,
+ * eligibility wording, or a .ng source). There are currently no
+ * Nigerian internships in the feed, so this scope is honest about
+ * that gap instead of relabelling international ones.
+ */
+export type InternshipScope = "nigerian" | "international";
+
+/** Industry of a Nigerian internship, for the sub-filters under it. */
+export type InternshipIndustry =
+  | "oil-gas"
+  | "engineering"
+  | "ai-tech"
+  | "banking-finance"
+  | "other";
+
+export const INTERNSHIP_SCOPE_LABELS: Record<InternshipScope, string> = {
+  nigerian: "Nigerian Internships",
+  international: "International Internships",
+};
+
+export const INTERNSHIP_INDUSTRY_LABELS: Record<InternshipIndustry, string> = {
+  "oil-gas": "Oil and Gas",
+  engineering: "Engineering",
+  "ai-tech": "AI and Technology",
+  "banking-finance": "Banking and Finance",
+  other: "Other Industries",
+};
 
 /** Display labels for each kind, shared by the filter pills and the card badges. */
 export const GRANT_KIND_LABELS: Record<GrantKind, string> = {
@@ -142,6 +174,8 @@ export interface ResolvedDeal extends Omit<Deal, "track"> {
   grantKind?: GrantKind;
   hackathonKind?: HackathonKind;
   competitionKind?: CompetitionKind;
+  internshipScope?: InternshipScope;
+  internshipIndustry?: InternshipIndustry;
   /** Funder / provider name, derived from the title or source domain. */
   funder: string;
 }
@@ -333,6 +367,38 @@ function grantKindFor(deal: Deal): GrantKind {
   return "other";
 }
 
+const NIGERIAN_TITLE_RE = /nigeria|nigerian|lagos|abuja|port harcourt/i;
+const NIGERIAN_ELIGIBILITY_RE =
+  /in nigeria|based in nigeria|lagos, nigeria|abuja, nigeria|nigerian (company|firm|organisation|organization|office|employer)/i;
+
+export function internshipScopeFor(deal: Deal): InternshipScope {
+  if (NIGERIAN_TITLE_RE.test(deal.title)) return "nigerian";
+  if (NIGERIAN_ELIGIBILITY_RE.test(deal.eligibility)) return "nigerian";
+  try {
+    if (new URL(deal.sourceUrl).hostname.endsWith(".ng")) return "nigerian";
+  } catch {
+    // Not a URL: fall through to international.
+  }
+  return "international";
+}
+
+const OIL_GAS_RE =
+  /shell|chevron|totalenergies|nnpc|exxonmobil|\bmobil\b|nlng|seplat|oando|oil|gas|petroleum/i;
+const ENGINEERING_RE =
+  /engineering|engineer|civil|mechanical|electrical|chemical/i;
+const AI_TECH_RE =
+  /artificial intelligence|\bAI\b|machine learning|software|technology|\btech\b|data science/i;
+const BANKING_FINANCE_RE = /bank|finance|fintech|accounting|audit/i;
+
+export function internshipIndustryFor(deal: Deal): InternshipIndustry {
+  const hay = `${deal.title} ${deal.eligibility}`;
+  if (OIL_GAS_RE.test(hay)) return "oil-gas";
+  if (ENGINEERING_RE.test(hay)) return "engineering";
+  if (AI_TECH_RE.test(hay)) return "ai-tech";
+  if (BANKING_FINANCE_RE.test(hay)) return "banking-finance";
+  return "other";
+}
+
 export function resolveDeal(deal: Deal): ResolvedDeal {
   const base = { ...deal, rawTrack: deal.track, funder: funderName(deal) };
 
@@ -345,7 +411,12 @@ export function resolveDeal(deal: Deal): ResolvedDeal {
   // filed under the raw jobs track (there is no raw internships
   // track) is re-routed here, as is any future raw internships track.
   if (deal.track === "internships" || INTERNSHIP_RE.test(deal.title)) {
-    return { ...base, track: "internships" };
+    return {
+      ...base,
+      track: "internships",
+      internshipScope: internshipScopeFor(deal),
+      internshipIndustry: internshipIndustryFor(deal),
+    };
   }
 
   // Competitions beat every other tab except Hackathons.

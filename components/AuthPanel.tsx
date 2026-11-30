@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LogOut, X } from "lucide-react";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 
@@ -37,19 +37,53 @@ export default function AuthPanel({
   onClose,
   userEmail,
   onSignedOut,
+  onSignedUp,
 }: {
   open: boolean;
   onClose: () => void;
   userEmail: string | null;
   onSignedOut: () => void;
+  /** Called when a brand-new account finishes email verification. */
+  onSignedUp?: () => void;
 }) {
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  // True while a signup is waiting for its email code, so a
+  // successful verification can be told apart from a sign-in
+  // that needed the same code screen.
+  const [pendingSignup, setPendingSignup] = useState(false);
+
+  // Clear every field whenever the panel opens, and whenever the
+  // user switches between sign-in and sign-up. On a shared device
+  // this is what stops one person's email and password from still
+  // sitting in the form when the next person opens sign-up.
+  const clearForm = () => {
+    setEmail("");
+    setPassword("");
+    setConfirmPassword("");
+    setCode("");
+    setError("");
+    setNotice("");
+  };
+
+  const switchMode = (next: Mode) => {
+    clearForm();
+    setPendingSignup(false);
+    setMode(next);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    // Fresh, empty sign-in form on every open when signed out.
+    if (!userEmail) switchMode("signin");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   if (!open) return null;
 
@@ -70,6 +104,10 @@ export default function AuthPanel({
       setError("Use a password of at least 6 characters.");
       return;
     }
+    if (password !== confirmPassword) {
+      setError("Passwords do not match. Enter the same password in both fields.");
+      return;
+    }
     setBusy(true);
     const { error } = await supabase.auth.signUp({
       email,
@@ -83,10 +121,21 @@ export default function AuthPanel({
       setError(friendlyError(error.message));
       return;
     }
+    setPendingSignup(true);
+    // New-account marker for the dashboard: a brand-new user
+    // starts the interest picker empty, while an existing user
+    // starts with every category selected. Stored here, at
+    // sign-up time, so the timing of the session change cannot
+    // lose it.
+    try {
+      window.localStorage.setItem("alpha-scout-just-signed-up", "1");
+    } catch {
+      // Ignore: the picker falls back to the existing-user default.
+    }
     setMode("check-email");
     setCode("");
     setNotice(
-      `We sent a code to ${email}. Enter it below to verify your account.`,
+      `We sent a 6-digit code to ${email}. Enter it below to verify your account.`,
     );
   };
 
@@ -94,7 +143,7 @@ export default function AuthPanel({
     resetMessages();
     if (!supabase) return;
     if (code.trim().length !== 6) {
-      setError("Enter the code from the email.");
+      setError("Enter the 6-digit code from the email.");
       return;
     }
     setBusy(true);
@@ -108,7 +157,11 @@ export default function AuthPanel({
       setError(friendlyError(error.message));
       return;
     }
+    const wasSignup = pendingSignup;
+    setPendingSignup(false);
+    clearForm();
     onClose();
+    if (wasSignup) onSignedUp?.();
   };
 
   const handleResend = async () => {
@@ -138,6 +191,7 @@ export default function AuthPanel({
     setBusy(false);
     if (error) {
       if (error.message.toLowerCase().includes("not confirmed")) {
+        setPendingSignup(false);
         setMode("check-email");
         setCode("");
         setNotice(
@@ -149,6 +203,7 @@ export default function AuthPanel({
       setError(friendlyError(error.message));
       return;
     }
+    clearForm();
     onClose();
   };
 
@@ -199,8 +254,9 @@ export default function AuthPanel({
               <span className="font-medium text-stone-900">{userEmail}</span>
             </p>
             <p className="mt-1 text-sm text-stone-500">
-              Your saved archive is kept with this account, so it follows
-              you across devices.
+              Your saved archive follows this account across devices.
+              Choose the categories you want to see from “Edit my
+              choices” on the dashboard.
             </p>
             <button
               type="button"
@@ -217,7 +273,7 @@ export default function AuthPanel({
               <p className="text-sm leading-relaxed text-stone-600">{notice}</p>
             ) : null}
             <label className="mt-3 block text-xs font-medium text-stone-600">
-              Signup code
+              Verification code
               <input
                 className={inputClass + " mt-1"}
                 type="text"
@@ -262,8 +318,8 @@ export default function AuthPanel({
           <div className="mt-4">
             <p className="text-sm leading-relaxed text-stone-600">
               {mode === "signup"
-                ? "Save opportunities to your archive and ask Scout, the site assistant. Optional, and free."
-                : "Sign in to see your saved archive and ask Scout, the site assistant."}
+                ? "Create a free account to browse opportunities, choose the categories you want to see, and save opportunities to your archive."
+                : "Sign in to browse opportunities, see your saved archive and ask Scout, the site assistant."}
             </p>
             <label className="mt-3 block text-xs font-medium text-stone-600">
               Email
@@ -289,33 +345,69 @@ export default function AuthPanel({
                 placeholder="At least 6 characters"
               />
             </label>
+            {mode === "signup" ? (
+              <label className="mt-3 block text-xs font-medium text-stone-600">
+                Confirm password
+                <input
+                  className={inputClass + " mt-1"}
+                  type="password"
+                  autoComplete="new-password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Enter the same password again"
+                />
+              </label>
+            ) : null}
             {error ? (
               <p className="mt-2 text-sm text-red-700">{error}</p>
             ) : null}
             <button
               type="button"
               onClick={mode === "signup" ? handleSignUp : handleSignIn}
-              disabled={busy || !email || !password}
+              disabled={
+                busy ||
+                !email ||
+                !password ||
+                (mode === "signup" && !confirmPassword)
+              }
               className="mt-4 w-full rounded-md bg-green-800 px-4 py-2.5 text-sm font-medium text-white hover:bg-green-900 disabled:opacity-50"
             >
               {busy
                 ? "Please wait..."
                 : mode === "signup"
-                  ? "Create account"
+                  ? "Proceed"
                   : "Sign in"}
             </button>
-            <button
-              type="button"
-              className="mt-3 w-full text-center text-sm text-green-800 hover:underline"
-              onClick={() => {
-                resetMessages();
-                setMode(mode === "signup" ? "signin" : "signup");
-              }}
-            >
-              {mode === "signup"
-                ? "Already have an account? Sign in"
-                : "New here? Create an account"}
-            </button>
+            {mode === "signup" ? (
+              <p className="mt-2 text-center text-xs leading-relaxed text-stone-500">
+                Proceeding sends a 6-digit verification code to your email.
+              </p>
+            ) : null}
+            <div className="mt-4 border-t border-stone-200 pt-3 text-center text-sm text-stone-600">
+              {mode === "signup" ? (
+                <>
+                  Already have an account?{" "}
+                  <button
+                    type="button"
+                    className="font-medium text-green-800 hover:underline"
+                    onClick={() => switchMode("signin")}
+                  >
+                    Sign in
+                  </button>
+                </>
+              ) : (
+                <>
+                  Don’t have an account yet?{" "}
+                  <button
+                    type="button"
+                    className="font-medium text-green-800 hover:underline"
+                    onClick={() => switchMode("signup")}
+                  >
+                    Create an account
+                  </button>
+                </>
+              )}
+            </div>
           </div>
         )}
       </div>
