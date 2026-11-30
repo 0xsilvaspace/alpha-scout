@@ -612,7 +612,7 @@ export async function POST(req: Request) {
     );
     return NextResponse.json({ reply });
   }
-  // Per-user quota (5 model questions a day, at most 1 a minute).
+  // Per-user quota (10 model questions a day, at most 1 a minute).
   // The deterministic answers above never reach this check and are
   // free: only a model call consumes quota.
   const quota = await checkModelQuota(supabase, user.id);
@@ -621,7 +621,6 @@ export async function POST(req: Request) {
   }
   const providers = availableProviders({
     GEMINI_API_KEY: process.env.GEMINI_API_KEY,
-    GEMINI_API_KEY_2: process.env.GEMINI_API_KEY_2,
     OPENROUTER_API_KEY: process.env.OPENROUTER_API_KEY,
     CEREBRAS_API_KEY: process.env.CEREBRAS_API_KEY,
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
@@ -816,23 +815,14 @@ export async function POST(req: Request) {
   if (providers.includes("gemini")) {
     racers.push(
       callGemini(
-        [
-          process.env.GEMINI_API_KEY,
-          process.env.GEMINI_API_KEY_2,
-          process.env.GEMINI_API_KEY_3,
-          process.env.GEMINI_API_KEY_4,
-          process.env.GEMINI_API_KEY_5,
-          process.env.GEMINI_API_KEY_6,
-          process.env.GEMINI_API_KEY_7,
-          process.env.GEMINI_API_KEY_8,
-          process.env.GEMINI_API_KEY_9,
-          process.env.GEMINI_API_KEY_10,
-          process.env.GEMINI_API_KEY_11,
-          process.env.GEMINI_API_KEY_12,
-          process.env.GEMINI_API_KEY_13,
-          process.env.GEMINI_API_KEY_14,
-          process.env.GEMINI_API_KEY_15,
-        ].filter((k): k is string => typeof k === "string" && k.length > 0),
+        // One Gemini project only (2026-11-30): Google Cloud Terms of
+        // Service 3.3(d) forbid creating multiple projects to act as
+        // a single application or to circumvent per-project quotas,
+        // so the _2 to _15 keys were removed. A single key is tried
+        // on both models (3.5-flash-lite, then 3.1-flash-lite).
+        [process.env.GEMINI_API_KEY].filter(
+          (k): k is string => typeof k === "string" && k.length > 0,
+        ),
         buildPrompt(SNAPSHOT_MAX_CHARS),
         messages,
         raceTimeoutMs,

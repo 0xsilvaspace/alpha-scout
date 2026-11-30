@@ -59,11 +59,11 @@ export function openRouterFallbackOrder(first: OpenRouterFreeModel): OpenRouterF
 // - OPENAI_API_KEY: OpenAI has no free API tier, so this needs a
 //   paid key (a $5 credit buys gpt-4o-mini for a long time at this
 //   volume). Only set it if you decide to pay for it.
-// - GEMINI_API_KEY_2 to GEMINI_API_KEY_15: extra Gemini keys, each
-//   from a DIFFERENT Google Cloud project. Quotas are per project,
-//   so a second key in the same project adds nothing. The Gemini
-//   caller tries the next key only when the previous one is
-//   rate-limited (429).
+// - GEMINI_API_KEY_2 to GEMINI_API_KEY_15: REMOVED 2026-11-30. Extra
+//   Gemini keys from other projects were cut back to one project:
+//   Google Cloud Terms of Service 3.3(d) forbid creating multiple
+//   projects to act as a single application or to circumvent
+//   per-project quotas. Do not re-add them.
 // - GROQ_API_KEY: Groq, fallback only (never in the parallel race),
 //   added 2026-11-30. No card. gpt-oss-120b, reported Nov 2026 at
 //   30 RPM / 1,000 requests/day / 200K tokens/day per model, so at
@@ -123,7 +123,6 @@ export function nvidiaFallbackOrder(first: NvidiaNimModel): NvidiaNimModel[] {
 
 export interface ProviderEnv {
   GEMINI_API_KEY?: string;
-  GEMINI_API_KEY_2?: string;
   OPENROUTER_API_KEY?: string;
   CEREBRAS_API_KEY?: string;
   OPENAI_API_KEY?: string;
