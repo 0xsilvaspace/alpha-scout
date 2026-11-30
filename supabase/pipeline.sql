@@ -1,6 +1,6 @@
 -- Alpha Scout autonomous pipeline (added 2026-11-30).
--- Run once in the Supabase dashboard SQL editor for project
--- "alpha-scout" (ref acypvrksprubtcekabzq). Safe to re-run.
+-- Applied to project "alpha-scout" (ref acypvrksprubtcekabzq) on
+-- 2026-11-30 as migration alpha_scout_pipeline. Safe to re-run.
 --
 -- These tables are written only by the pipeline in GitHub Actions,
 -- using the service role key (which bypasses row level security).
@@ -80,6 +80,7 @@ create table if not exists public.opportunities (
 
 create index if not exists opportunities_fingerprint_idx on public.opportunities (fingerprint);
 create index if not exists opportunities_status_idx on public.opportunities (status);
+create index if not exists opportunities_source_id_idx on public.opportunities (source_id);
 
 -- 3. Banned ids: never published, never re-added.
 create table if not exists public.banned_ids (
@@ -113,6 +114,8 @@ create table if not exists public.source_items (
   last_seen_at timestamptz not null default now(),
   unique (source_id, item_key)
 );
+
+create index if not exists source_items_opportunity_id_idx on public.source_items (opportunity_id);
 
 -- 5. Pipeline runs: one row per stage per run, for the daily report.
 create table if not exists public.pipeline_runs (
