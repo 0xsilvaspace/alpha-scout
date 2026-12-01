@@ -302,6 +302,7 @@ test("verifier: never removes as closed while the deadline is today or later", (
 import { hasEligibilityEvidence } from "../normalize";
 
 test("open to Nigerians needs words that say so", () => {
+  assert.ok(!hasEligibilityEvidence("available to global users"), "bare 'global' is not evidence");
   for (const yes of ["Nigerian citizens", "open to applicants from all African countries", "worldwide", "nationals of low- and middle-income countries", "sub-Saharan Africa", "West Africa", "Africans aged 18-35"])
     assert.ok(hasEligibilityEvidence(yes), yes);
   for (const no of ["", "Emerging and mid-career creatives", "Young changemakers interested in tech", "residents of South Africa", "East African youth", "held in Accra, Ghana"])
@@ -350,4 +351,12 @@ test("Nigerian-based internships count as open to Nigerians", () => {
   for (const yes of ["Location: Lagos (on-site)", "NYSC members only", "SIWES students", "Port Harcourt, Rivers State"])
     assert.ok(hasEligibilityEvidence(yes), yes);
   assert.ok(!hasEligibilityEvidence("Location: Accra"));
+});
+
+import { pageNamesListing } from "../normalize";
+test("verifier: a page must name the listing (ASCOMP shared-form case)", () => {
+  assert.ok(!pageNamesListing("ASCOMP Secure-PDF Professional, Free Lifetime Licence", "Get your free full version. Enter your email and name."));
+  assert.ok(pageNamesListing("ASCOMP Secure-PDF Professional, Free Lifetime Licence", "Secure-PDF Professional: free full version registration"));
+  assert.ok(pageNamesListing("Aradel Undergraduate and Graduate Internship Program 2027", "The Aradel internship is open"));
+  assert.ok(pageNamesListing("Free Grant 2027", "anything"), "no distinctive words: not checked");
 });
