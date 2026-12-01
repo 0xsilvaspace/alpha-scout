@@ -3,8 +3,13 @@ name: Alpha Scout pipeline
 # Runs the whole loop every day with nobody involved:
 # Harvester -> Guardian -> (live mode) commit deals.json -> site reads it.
 on:
+  # GitHub's scheduler is best-effort: it can delay or drop a run. The
+  # backup time only does work if the main run hasn't succeeded today
+  # (see the "Skip if already ran today" step).
   schedule:
-    - cron: "17 23 * * *" # 00:17 WAT every day
+    - cron: "17 23 * * *" # 00:17 WAT every day (main)
+    - cron: "47 1 * * *"  # 02:47 WAT (backup)
+    - cron: "37 5 * * *"  # 06:37 WAT (second backup)
   workflow_dispatch: {}   # "Run workflow" button for a manual run
 
 permissions:
@@ -36,16 +41,23 @@ jobs:
 
       - run: npm ci
 
+      - name: Skip if already ran today
+        id: gate
+        run: npx tsx pipeline/already-ran.ts
+
       - name: Self-test
+        if: steps.gate.outputs.skip != 'true'
         run: npm run pipeline:test
 
       # Fails fast with a plain explanation if a key is missing or wrong.
       - name: Check keys
+        if: steps.gate.outputs.skip != 'true'
         run: npm run pipeline:check-keys
 
       # If the Harvester fails, the Guardian still runs, so expired
       # listings still drop off and the report still goes out.
       - name: Harvester
+        if: steps.gate.outputs.skip != 'true'
         id: harvest
         continue-on-error: true
         run: npm run pipeline:harvest
@@ -53,15 +65,17 @@ jobs:
       # Verifier + Re-checker: confirms pending listings on the funder's
       # page and archives dead or closed ones. Same failure rule as above.
       - name: Verifier
+        if: steps.gate.outputs.skip != 'true'
         id: verify
         continue-on-error: true
         run: npm run pipeline:verify
 
       - name: Guardian
+        if: steps.gate.outputs.skip != 'true'
         run: npm run pipeline:guardian
 
       - name: Publish feed (live mode only)
-        if: env.PIPELINE_MODE == 'live'
+        if: steps.gate.outputs.skip != 'true' && env.PIPELINE_MODE == 'live'
         run: |
           git config user.name "alpha-scout-pipeline"
           git config user.email "alpha-scout-pipeline@users.noreply.github.com"
@@ -74,7 +88,7 @@ jobs:
           fi
 
       - name: Keep run output
-        if: always()
+        if: always() && steps.gate.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: pipeline-output
