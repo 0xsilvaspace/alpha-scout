@@ -3382,11 +3382,11 @@ export const DEALS_PART2: Deal[] = [
     eligibility: "Open to Nigerians; confirm criteria on the official page.",
     costType: "truly-free",
     expiresOn: null,
-    sourceUrl: "https://www.adomonline.com/2026-10-virtual-dollar-card-providers-in-nigeria-compared-on-fees-and-funding/",
+    sourceUrl: "https://gomoney.global/faqs",
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-    verification: "pending",
-    riskNote: "Re-delivered from the prior scan; confirm deadline and terms on the official page before applying.",
+    verification: "verified",
+    riskNote: "Verified 2026-12-01 on official page: GoMoney, rolling, first virtual card free, subsequent cards N850, no monthly maintenance fee, Tier 2/3 + BVN. Live-browser read of the official site (gomoney.global — gomoney.ng no longer resolves): FAQ 'What's free and what isn't?' says under 'Free': 'Your first virtual card is free'; under 'Not Free': 'All subsequent virtual cards after the first one will incur a fee of N850.' Account opening/maintenance: 'No, opening and maintaining a gomoney account is entirely free. There are no sign-up charges, no minimum balance requirements, and no monthly maintenance fees.' Terms: 'Your gomoney virtual card is free and can be used as soon as it is requested. There are no charges aside a quarterly sum of NGN53.75 for card maintenance.' CORRECTION: the card is a virtual Mastercard, NOT a virtual USD/dollar card — a user testimonial on the homepage asks for a dollar card to be implemented. No $100/mo international spending limit was published on the pages checked (tier limits are daily: Tier 2 NGN200,000/day, Tier 3 NGN2,000,000/day).",
     status: "active",
   },
   {
@@ -5722,7 +5722,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Same BNB Chain or Solana wallet used on StandX",
     actionSteps: "1. Go to standx.com/airdrop only. 2. Connect the wallet used on StandX and check allocation. 3. Claim before 31 Dec 2026 08:00 UTC, then redeem DUSD before 31 Jan 2027.",
     verification: "pending",
-    riskNote: "StandX is winding down (no token launch); claim closes 08:00 UTC 31 Dec, DUSD redemptions close 31 Jan 2027; claim only on the official site.",
+    riskNote: "UNCLEAR after a live-browser read (1 Dec 2026): the page DOES render — heading 'Move to the Next Chapter', subheading 'Check eligibility and claim your airdrop allocation', only action is a CONNECT WALLET button. No closing date, no payout/DUSD amount, and no postponement wording appear on the page; eligibility/claim status is gated behind connecting a wallet, which was not done. Top banner: 'NOTICE StandX is easing operations. Please read the announcement and withdraw your assets in time. Learn more' — the announcement link (an X post) failed to load. The claim-status conflict (postponed 31 Oct with no replacement date vs opened 2 Nov) remains unresolved. The listing's 31 Dec 2026, 08:00 UTC deadline appears only in secondary sources. Do not verify as written.",
     status: "active",
   },
   {
