@@ -81,13 +81,14 @@ export function prefilter(title: string, published: string | null, maxAgeDays: n
 /* ---------------- eligibility evidence ---------------- */
 
 /**
- * "Open to Nigerians" needs words from the listing that say so: Nigeria,
+ * "Open to Nigerians" needs words from the listing that say so: Nigeria
+ * (or a Nigerian city, NYSC, SIWES — for jobs and internships based here),
  * Africa-wide, developing/low- and middle-income countries, or
  * worldwide/all countries. Being posted on an "opportunities for
  * Africans" blog, or being hosted in an African country, is not enough.
  */
 const ELIGIBILITY_EVIDENCE =
-  /nigeria|\ball (african )?countries\b|(?<!(south|southern|east|eastern|north|northern|central) )\bafrica(n countries| ?-?wide|n nationals|n citizens|ns)?\b|sub-saharan|developing (countries|nations|economies)|low[- ]*(and|to)[- ]*middle[- ]income|\blmics?\b|global south|worldwide|\bglobal(ly)?\b|international (applicants|students|candidates)|any (country|nationality)|all nationalities|open to (everyone|all)|anywhere in the world|commonwealth countries/i;
+  /nigeria|\b(lagos|abuja|ibadan|port[- ]harcourt|kano|enugu|kaduna|benin city|abeokuta|uyo|jos|ilorin|owerri|warri)\b|\bnysc\b|\bsiwes\b|\ball (african )?countries\b|(?<!(south|southern|east|eastern|north|northern|central) )\bafrica(n countries| ?-?wide|n nationals|n citizens|ns)?\b|sub-saharan|developing (countries|nations|economies)|low[- ]*(and|to)[- ]*middle[- ]income|\blmics?\b|global south|worldwide|\bglobal(ly)?\b|international (applicants|students|candidates)|any (country|nationality)|all nationalities|open to (everyone|all)|anywhere in the world|commonwealth countries/i;
 
 export function hasEligibilityEvidence(evidence: string | undefined): boolean {
   return Boolean(evidence && evidence.trim().length >= 6 && ELIGIBILITY_EVIDENCE.test(evidence));

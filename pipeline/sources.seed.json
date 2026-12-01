@@ -312,5 +312,140 @@
     "status": "candidate",
     "track_hint": "grants",
     "notes": "Found by the grant-source research agent, 2026-12-01."
+  },
+  {
+    "name": "Jobberman \u2013 Internship & Graduate",
+    "url": "https://www.jobberman.com/jobs/internship-graduate",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "internships",
+    "notes": "Found by the internship-source research agent, 2026-12-02."
+  },
+  {
+    "name": "MyJobMag \u2013 Graduate jobs Lagos",
+    "url": "https://www.myjobmag.com/cp/graduate-jobs-lagos",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "internships",
+    "notes": "Found by the internship-source research agent, 2026-12-02."
+  },
+  {
+    "name": "MyJobMag \u2013 NYSC graduate interns",
+    "url": "https://www.myjobmag.com/job-tags/nysc-graduate-interns",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "internships",
+    "notes": "Found by the internship-source research agent, 2026-12-02."
+  },
+  {
+    "name": "MyJobMag \u2013 feed",
+    "url": "https://www.myjobmag.com/feeds/",
+    "kind": "rss",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "internships",
+    "notes": "Found by the internship-source research agent, 2026-12-02."
+  },
+  {
+    "name": "Jobgurus \u2013 Internship / Industrial Training",
+    "url": "https://jobgurus.com.ng/jobs/specialization/internship-industrial-training",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "internships",
+    "notes": "Found by the internship-source research agent, 2026-12-02."
+  },
+  {
+    "name": "Jobgurus \u2013 Graduates / Freshers",
+    "url": "https://www.jobgurus.com.ng/jobs/specialization/graduate-freshers",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "internships",
+    "notes": "Found by the internship-source research agent, 2026-12-02."
+  },
+  {
+    "name": "Jobgurus \u2013 feed",
+    "url": "https://www.jobgurus.com.ng/jobs/feed",
+    "kind": "rss",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "internships",
+    "notes": "Found by the internship-source research agent, 2026-12-02."
+  },
+  {
+    "name": "Jobnow.ng \u2013 Intern",
+    "url": "https://jobnow.ng/category/intern/",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "internships",
+    "notes": "Found by the internship-source research agent, 2026-12-02."
+  },
+  {
+    "name": "Jobnow.ng \u2013 feed",
+    "url": "https://jobnow.ng/feed",
+    "kind": "rss",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "internships",
+    "notes": "Found by the internship-source research agent, 2026-12-02."
+  },
+  {
+    "name": "Opportunities for Africans \u2013 Nigeria (feed)",
+    "url": "https://www.opportunitiesforafricans.com/category/nigeria/feed/",
+    "kind": "rss",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "internships",
+    "notes": "Found by the internship-source research agent, 2026-12-02."
+  },
+  {
+    "name": "Opportunities for Africans \u2013 Internships",
+    "url": "https://www.opportunitiesforafricans.com/category/internships/",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "internships",
+    "notes": "Found by the internship-source research agent, 2026-12-02."
+  },
+  {
+    "name": "Smartyacad Jobs \u2013 internship",
+    "url": "https://jobs.smartyacad.com/tag/internship/",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "internships",
+    "notes": "Found by the internship-source research agent, 2026-12-02."
+  },
+  {
+    "name": "Myschoolgist \u2013 internship",
+    "url": "https://www.myschoolgist.com/ng/tag/internship",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "internships",
+    "notes": "Found by the internship-source research agent, 2026-12-02."
+  },
+  {
+    "name": "HotNigerianJobs \u2013 SIWES / industrial attachment",
+    "url": "https://www.hotnigerianjobs.com/field/240/industrial-attachment-siwes-jobs-in-nigeria",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "internships",
+    "notes": "Found by the internship-source research agent, 2026-12-02."
+  },
+  {
+    "name": "HotNigerianJobs \u2013 Graduate jobs",
+    "url": "https://www.hotnigerianjobs.com/field/231/graduate-jobs-nigeria",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "internships",
+    "notes": "Found by the internship-source research agent, 2026-12-02."
   }
 ]
