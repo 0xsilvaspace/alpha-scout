@@ -270,8 +270,8 @@
       "sourceUrl": "https://stablecoin.nyc/posts/best-web3-crypto-grants",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm deadline and terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Solana Foundation Grants and Superteam Instagrants, rolling, Superteam microgrants $10,000 to early-stage Solana builders in emerging markets incl Africa. Note: one secondary source reports Superteam Instagrants paused as of Oct 2026, flag for recheck.",
       "status": "active"
     },
     {
@@ -302,8 +302,8 @@
       "sourceUrl": "https://4irelabs.com/articles/top-15-blockchain-grants-to-get-funding/",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Solana Foundation Grants - Milestone Grants for Public Goods, rolling, review ~1 week, decision ~3 weeks, anyone can apply. No fixed figure published by the Foundation; $25,000 in the listing is not a stated figure.",
       "status": "active"
     },
     {
@@ -542,8 +542,8 @@
       "sourceUrl": "https://superteam.fun/earn/grants/solana-foundation-nigeria-grants",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Solana Foundation Nigeria Grants via Superteam, rolling, $1-10,000, Nigeria-specific: 'Who is eligible? Anyone in Nigeria!', grants handed out typically once a month, ~30-day decisions, 25% upfront then milestone payouts. Work must be open-sourced soon after deploying on Solana Mainnet.",
       "status": "active"
     },
     {
@@ -734,8 +734,8 @@
       "sourceUrl": "https://cryptonews.net/news/blockchain/32708489/",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Ethereum Foundation $1M Smart Contract Audit Subsidy, rolling cohorts, $1M pool, up to 30% of audit cost covered, 20+ firms via Areta Market, open to all Ethereum mainnet builders. This is a subsidy, not a cash grant; first-come until the pool is exhausted; applications run through Areta Market.",
       "status": "active"
     },
     {
@@ -750,8 +750,8 @@
       "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Erasmus Mundus Joint Masters 2027, Oct-Jan application window for courses starting the following academic year, full scholarships available for the best students covering participation costs, travel, visa and living allowance, students from all over the world. Generic catalogue entry, applicants apply directly to individual programmes via the course catalogue. DUPLICATE of id 568.",
       "status": "active"
     },
     {
@@ -1278,8 +1278,8 @@
       "sourceUrl": "https://imaginecup.microsoft.com/",
       "requirements": "Student team; build a tech solution",
       "actionSteps": "1. Open the Imagine Cup site. 2. Register a team. 3. Submit by 28 Feb 2027.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Microsoft Imagine Cup 2027, applications close 28 Feb 2027, $250,000 cash for Champion + $1M startup credits, 190+ countries, no Nigeria exclusion. 2027 edition is for startups (incl a student-startup category), not the old student-only format.",
       "status": "active"
     },
     {
@@ -1550,8 +1550,8 @@
       "sourceUrl": "https://www.aecfafrica.org/approach/our-programmes/renewable-energy/react-2-0-regional-digital-innovation-fund-for-energy-climate-programme-difec/",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: AECF REACT 2.0 DIFEC Grant, rolling, Growing window $150,000-300,000, Scaling window $250,000-400,000, Sub-Saharan Africa programme incl Nigeria. 1:1 MATCHING FUNDS REQUIRED, private for-profit companies with an MVP and audited financials only, NOT an individual scholarship.",
       "status": "active"
     },
     {
@@ -1851,11 +1851,11 @@
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://www.coingabbar.com/en/solana-ecosystem-grants-guide",
+      "sourceUrl": "https://solana.org/grants-funding",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm deadline and terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Solana Foundation Grants, rolling, milestone-based grants for public goods, review ~1 week, decision ~3 weeks, anyone can apply (individuals, teams, governments, nonprofits, companies, universities, academics). No fixed amount published; standard grants are for public goods, primarily commercial projects are steered to convertible grants.",
       "status": "active"
     },
     {
@@ -2014,8 +2014,8 @@
       "sourceUrl": "https://www.circle.com/grant",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Circle Developer Grants, rolling, $10,000 to $100,000 in USDC sized to scope and impact ($5,000 for early-stage development up to $100,000), milestone-based, no country exclusion. Requires a working product (not an idea or deck), Arc as settlement layer plus at least one demonstrable Circle integration; most grants land $10,000-20,000.",
       "status": "active"
     },
     {
@@ -2750,8 +2750,8 @@
       "sourceUrl": "https://www.hec.mu/callforapplicationmass",
       "requirements": "African citizen; academic records per HEC Mauritius call",
       "actionSteps": "1. Read the call on hec.mu. 2. Prepare documents. 3. Apply by 17 Mar 2027.",
-      "verification": "pending",
-      "riskNote": "Confirm deadline and requirements on the HEC Mauritius page.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Mauritius Africa Scholarship Scheme, soft copies 17 Mar 2027 / hard copies 31 Mar 2027, tuition fees + living-expense contribution + return airfare, resident citizens of AU member states / African Commonwealth countries, Nigeria via Federal Scholarship Board. Applications go through the nominating agency only; Nigeria's internal deadline may be earlier than 17 Mar.",
       "status": "active"
     },
     {
@@ -2782,8 +2782,8 @@
       "sourceUrl": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-great-nigeria",
       "requirements": "Nigerian nationality; Southampton admission",
       "actionSteps": "1. Open the Southampton page. 2. Check criteria. 3. Apply by 30 Apr 2027.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: GREAT Scholarship Nigeria (Southampton), deadline 30 Apr 2027 5pm UK, GBP 10,000 reduction in tuition fee, permanently resident in Nigeria + Nigerian passport. Needs a conditional/unconditional offer for an eligible 1-year on-campus postgraduate taught programme, English requirements met by the deadline, offer conditions met by 30 Jun 2027.",
       "status": "active"
     },
     {
@@ -3070,8 +3070,8 @@
       "sourceUrl": "https://www.anh-academy.org/workstreams/fellowships/round3",
       "requirements": "Researcher in agriculture/nutrition/health; fellowship application",
       "actionSteps": "1. Read Round 3 call. 2. Prepare application. 3. Submit by 28 Feb 2027.",
-      "verification": "pending",
-      "riskNote": "Confirm deadline on the ANH Academy page.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: ANH Academy Science-Policy Fellowships Round 3, submission period 1 Nov 2026-28 Feb 2027, GBP 52,600 per Fellow + GBP 2,200 per Mentor, 12 months, any country/background, Sub-Saharan Africa/South Asia especially encouraged. Requires an earned doctorate in agriculture/nutrition/health.",
       "status": "active"
     },
     {
@@ -3531,11 +3531,11 @@
       "eligibility": "International students including Nigerians",
       "costType": "truly-free",
       "expiresOn": "2027-03-01",
-      "sourceUrl": "https://scholarsworld.ng/daad-heinrich-boll-scholarship/",
+      "sourceUrl": "https://www.boell.de/en/scholarships",
       "requirements": "Academic excellence; social/political engagement; German university admission",
       "actionSteps": "1. Check eligibility on official DAAD/Heinrich Boll pages. 2. Prepare application. 3. Submit by 1 Mar 2027.",
-      "verification": "pending",
-      "riskNote": "Aggregator source; confirm deadline and requirements on official pages.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: DAAD Heinrich Boll Scholarship, Spring 2027 window 15 Jan-1 Mar 2027, EUR 992/mo (Masters) / EUR 1,500/mo (PhD) + health-insurance and other allowances, tuition reimbursement up to EUR 10,000/yr, international graduate/PhD students from EU and DAC countries incl Nigeria. German B2 required even for English-taught programmes; from 1 Mar 2027 only first-cycle Masters programmes of 4+ semesters accepted.",
       "status": "active"
     },
     {
@@ -3870,8 +3870,8 @@
       "sourceUrl": "https://www.afdb.org/en/about-us/careers/japan-africa-dream-scholarship-jads-program",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Japan Africa Dream Scholarship (JADS), no single deadline, each partner university sets its own (earliest confirmed 8 Jan 2027 Ritsumeikan APU, 29 Jan 2027 Hiroshima), fully funded (tuition, monthly living stipend, airfare, health insurance for 24 months), open to applicants from AfDB regional member countries incl Nigeria. You do not apply to the AfDB; apply for admission to a partner Japanese university, which recommends you. Age 35 or under, bachelors in energy/agriculture/health/environmental sustainability/engineering, at least 1 year paid work after the degree.",
       "status": "active"
     },
     {
@@ -3883,11 +3883,11 @@
       "eligibility": "Erasmus Mundus programme open to applicants of all nationalities including Nigerians.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://www.opportunitynest.org/guides/erasmus-mundus-catalogue/",
+      "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Erasmus Mundus Joint Masters 2027 - 218 Programmes, Oct-Jan application window, full scholarships for the best students, students from all over the world. Generic catalogue entry, apply to individual programmes. DUPLICATE of id 142.",
       "status": "active"
     },
     {
@@ -4030,8 +4030,8 @@
       "sourceUrl": "https://esp.ethereum.foundation/applicants",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm deadline and terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Ethereum Foundation ESP Small Grants, rolling, Small Grants capped at $30,000, non-dilutive funding paid on-chain in ETH, open to individual developers, researchers and companies, all funded work open-source. Identity verification + grant letter required.",
       "status": "active"
     },
     {
@@ -4382,8 +4382,8 @@
       "sourceUrl": "https://resco-master.eu/admission/how-to-apply/",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Erasmus Mundus RESCO, deadline February 2027 (exact day not yet published), EUR 1,400/mo for 24 months + full tuition waiver, open to all countries, no application fee ever requested. Portal opened 16 Nov 2026; apply early, no documents can be added after the deadline.",
       "status": "active"
     },
     {
@@ -5035,11 +5035,11 @@
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "free-tier",
       "expiresOn": null,
-      "sourceUrl": "https://www.femaleswitch.com/boris_ai_app/tpost/accelerators-for-ai-startups",
+      "sourceUrl": "https://www.microsoft.com/en-us/startups/",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Microsoft for Startups, rolling, startups can unlock up to $150,000 in Startup credits over time, global programme. NOT $150,000 on day one: starts at up to $1,000, up to $5,000 via business verification, more unlocks with sustained Azure usage. Must be a privately held, for-profit, early-stage startup building a software product.",
       "status": "active"
     },
     {
@@ -5438,8 +5438,8 @@
       "sourceUrl": "https://documents.manchester.ac.uk/display.aspx?DocID=79908",
       "requirements": "Offer of a place on an eligible Manchester master's programme",
       "actionSteps": "1. Apply for a Manchester master's. 2. Apply for the scholarship. 3. Submit by 20 Apr 2027.",
-      "verification": "pending",
-      "riskNote": "Confirm award value and eligibility on the official Manchester page.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: University of Manchester Global Futures Scholarships, apply by 20 Apr 2027 (Africa Masters), GBP 19,000 fee discount for African Masters students, Nigeria named in the Africa domicile list. Must hold an unconditional offer for a full-time on-campus Masters by 20 Apr; award is a tuition discount only, no stipend/living costs.",
       "status": "active"
     },
     {
@@ -6286,8 +6286,8 @@
       "sourceUrl": "https://www.ucl.ac.uk/bartlett/study/scholarships-and-funding/bartlett-promise-scholarship/bartlett-promise-sub-saharan-africa-masters-scholarship?s=09",
       "requirements": "UCL Bartlett master's admission",
       "actionSteps": "1. Open the UCL page. 2. Check criteria. 3. Apply by 31 Mar 2027.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: UCL Bartlett Promise Sub-Saharan Africa Masters, deadline 31 Mar 2027 23:45 BST (opens 15 Feb), full overseas tuition + GBP 18,348 stipend + return flight, visa fees, English-test and NHS surcharge costs, Nigeria named verbatim in the approved country list. Must hold a UCL Bartlett offer by 31 Mar; the 100 application-fee waivers for 2027 are already taken, so the GBP 90 course fee applies.",
       "status": "active"
     },
     {
@@ -6878,8 +6878,8 @@
       "sourceUrl": "https://clide.umk.pl/pages/participation/",
       "requirements": "Bachelor's degree; Erasmus Mundus application",
       "actionSteps": "1. Open the CLIDE page. 2. Read participation rules. 3. Apply by 7 Mar 2027.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Erasmus Mundus CLIDE, deadline 7 Mar 2027 3:00pm, EUR 1,400/mo for 24 months + full tuition + insurance, 50 scholarships across four editions, open to students from all regions, max 5 scholarships per nationality.",
       "status": "active"
     },
     {
@@ -6926,8 +6926,8 @@
       "sourceUrl": "https://www.emerald.uliege.be/faqs/",
       "requirements": "Bachelor's degree; Erasmus Mundus application",
       "actionSteps": "1. Open the EMerald page. 2. Read the FAQs. 3. Apply by 28 Feb 2027.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Erasmus Mundus EMerald, scholarship deadline 28 Feb 2027 for both EU and non-EU students, EMJM scholarships cover participation, travel and subsistence, EUR 1,400/mo is the standard EMJM rate. Requires engineering/geology bachelor + 22.5 ECTS maths.",
       "status": "active"
     },
     {
@@ -7550,8 +7550,8 @@
       "sourceUrl": "https://deno.com/deploy/pricing",
       "requirements": "Deno account",
       "actionSteps": "1. Open the Deno Deploy pricing page. 2. Sign up. 3. Deploy on the free plan.",
-      "verification": "pending",
-      "riskNote": "Expiry shown is the snapshot date; free plan is ongoing — confirm on the pricing page.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Deno Deploy Free Plan, Free plan $0/month, 1M requests/month, 20 GiB egress, 10 apps, 1M KV reads/mo, open worldwide. The listing's 9 Apr 2027 date is a snapshot date, not a plan deadline; the free plan is ongoing.",
       "status": "active"
     },
     {
@@ -8235,11 +8235,11 @@
       "eligibility": "International students incl. Nigerians",
       "costType": "truly-free",
       "expiresOn": "2027-02-28",
-      "sourceUrl": "https://avide.dk/en/viec-lam/erasmus-mundus-international-master-in-soils-and-global-change-imsoglo-scholarships-for-september-2027/",
+      "sourceUrl": "https://imsoglo.eu/admission-application/",
       "requirements": "Bachelor's degree; Erasmus Mundus application",
       "actionSteps": "1. Open the listing. 2. Verify on the official IMSOGLO page. 3. Apply by 28 Feb 2027.",
-      "verification": "pending",
-      "riskNote": "Source is a roundup; confirm on the official programme page.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Erasmus Mundus IMSOGLO, deadline 28 Feb 2027, EUR 1,400/mo up to 24 months + participation-cost exemption, Nigeria named verbatim on the official page for English-test exemption. Non-EEA applicants must hold the bachelor degree by the deadline.",
       "status": "active"
     },
     {
@@ -8254,8 +8254,8 @@
       "sourceUrl": "https://scholarshipspace.org/scholarship/daad-epos-scholarship/",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: DAAD EPOS 2027/28, deadlines vary per postgraduate course, EUR 992/mo for graduates, EUR 1,400/mo for doctoral candidates, 12-42 months, plus insurance and travel allowance, graduates from DAC-list developing countries incl Nigeria. Requires a Bachelors plus at least 2 years professional experience after graduation; applications go to the course directly, not to DAAD.",
       "status": "active"
     },
     {
@@ -8459,11 +8459,11 @@
       "eligibility": "International students incl. Nigerians",
       "costType": "truly-free",
       "expiresOn": "2027-02-28",
-      "sourceUrl": "https://life.univ-cotedazur.eu/medias/fichier/brochure-emjm-membiomed-web-oct2026_1791892872584-pdf",
+      "sourceUrl": "https://life.univ-cotedazur.eu/international/membiomed/scholarships",
       "requirements": "Bachelor's degree; Erasmus Mundus application",
       "actionSteps": "1. Open the brochure PDF. 2. Read requirements. 3. Apply by 28 Feb 2027.",
-      "verification": "pending",
-      "riskNote": "Source is a programme brochure PDF.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Erasmus Mundus MemBioMed, deadline 28 Feb 2027 23:59 Paris (partner-country applicants), EUR 1,400/mo for 24 months + participation costs and insurance, EMJM scholarships open to students from all over the world, Nigeria in Region 9 Sub-Saharan Africa. Nigerian applicants need IELTS 6.5 / TOEFL, no medium-of-instruction exemption.",
       "status": "active"
     },
     {
@@ -8763,11 +8763,11 @@
       "eligibility": "Open worldwide, all countries including Nigeria; 3+ years work in peace and development",
       "costType": "truly-free",
       "expiresOn": "2027-05-15",
-      "sourceUrl": "https://myedegree.com/scholarships/rotary-peace-fellowship/",
+      "sourceUrl": "https://myrotary.content.rotary.org/en-us/peace-fellowship-application",
       "requirements": "Bachelor's degree; 3-year gap since most recent degree; 3+ years relevant work experience",
       "actionSteps": "1. Prepare essays, resume, recommendations, transcripts. 2. Apply online via the Rotary portal when it opens in Feb 2027. 3. Submit by 15 May 2027 (district endorsement by 1 Jul 2027).",
-      "verification": "pending",
-      "riskNote": "Applications for 2028-29 open Feb 2027, not yet open; source is an aggregator, confirm on rotary.org when the cycle opens.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Rotary Peace Fellowship 2028-29, submit application Feb-15 May 2027, fully funded (tuition, room and board, round-trip travel, field-study expenses), open to applicants from all countries, 3+ years work in peace and development required, 3-year gap since most recent degree required. Applications not yet open; district endorsement deadline 1 Jul 2027.",
       "status": "active"
     },
     {
@@ -8990,8 +8990,8 @@
       "sourceUrl": "https://www.web3grant.com/guides/web3-grants-list",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Starknet Seed Grants, rolling, up to $25,000 in STRK, non-dilutive, no country exclusion, applications from all industries welcome. Requires an MVP/PoC not yet launched, Starknet community ties, KYC/KYB before payout; decision in ~4 weeks.",
       "status": "active"
     },
     {
@@ -9374,8 +9374,8 @@
       "sourceUrl": "https://www.master-egei.eu/how-to-apply/",
       "requirements": "Bachelor's in economics or related field; English proficiency (no IELTS needed if degree taught in English)",
       "actionSteps": "1. Open master-egei.eu/how-to-apply and complete the eligibility survey. 2. Prepare transcripts, CV, motivation letter and English proof. 3. Submit the full application on the official portal by 28 Feb 2027. 4. Await the outcome.",
-      "verification": "pending",
-      "riskNote": "Source is the official portal but deadline/value confirmed via secondary sources 27 Nov 2026; application window opened 15 Nov 2026. No application fee stated.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Erasmus Mundus EGEI, deadline 28 Feb 2027, EUR 1,400/mo max EUR 33,600, 10 full scholarships + fee waiver, all countries. Requires 180 ECTS in economics or related field + TOEFL 90 / IELTS 6.5.",
       "status": "active"
     },
     {
@@ -9387,11 +9387,11 @@
       "eligibility": "Open to all nationalities incl. Nigerians; bachelor's in relevant subject area",
       "costType": "truly-free",
       "expiresOn": "2027-02-28",
-      "sourceUrl": "https://www.universiteitleiden.nl/en/education/study-programmes/master/european-politics-and-society/admission-and-application",
+      "sourceUrl": "https://epsmaster.eu/faq/",
       "requirements": "Relevant bachelor's; diploma/transcripts, passport, CV, motivation letter (1-1.5 pp), 1 recommendation, English proof",
       "actionSteps": "1. Open the Leiden admission page and follow the EPS application link. 2. Prepare documents incl. motivation letter and recommendation. 3. Submit via the official portal by 28 Feb 2027 (midnight CET).",
-      "verification": "pending",
-      "riskNote": "Deadline 28 Feb 2027 confirmed by multiple secondary sources 27 Nov 2026; source URL is a partner-university page, not the consortium portal. No application fee stated.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Erasmus Mundus EPS Vaclav Havel, deadline 28 Feb 2027, EUR 1,400/mo up to 24 months + full tuition, 50+ awards 2026-2031, no country exclusion. End-of-February is the scholarship deadline; 30 Apr is self-payers only. One source notes a CZK 1,000 Charles University faculty application fee, confirm whether it applies.",
       "status": "active"
     },
     {
@@ -9935,7 +9935,7 @@
       "requirements": "Postbaccalaureate; research interest in AI/computational biophysics",
       "actionSteps": "1. Open rosettacommons.org/postbacs. 2. Review eligibility and projects. 3. Apply before 1 Mar 2027.",
       "verification": "pending",
-      "riskNote": "NEW FIND: spotted while checking the Rosetta REU; 1-year fellowship, apply by 1 Mar 2027 — NSF-funded, check US citizenship/residency rules before applying.",
+      "riskNote": "NOT open to Nigerians in Nigeria: eligibility is U.S. citizens, U.S. nationals or permanent residents, or persons with an independently sponsored visa. Real NSF-funded one-year fellowship, deadline 1 Mar 2027, $32-50K/yr.",
       "status": "active"
     },
     {
