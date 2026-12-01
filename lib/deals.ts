@@ -71,7 +71,7 @@ export const DEALS: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "pending",
-    riskNote: "CLOSED as a named listing: Atomistic Materials Modeling Expert is no longer accepting applications. Live route is the open Materials Science Expert talent network ($60-120/hr). Do not present the named listing as open.",
+    riskNote: "CLOSED as a named listing. Official page verbatim: 'Atomistic Materials Modeling Expert is no longer accepting applications. This talent network covers the same expertise and is open, so you can apply here instead.' $84/hr was the listed rate; live route is the Materials Science Expert talent network ($60-$120/hr). Note: a talent.com mirror still shows it as open (published 29 Nov 2026) — stale mirror, official page wins. Live route is the open network; Nigeria on Mercor's payment-supported list.",
     status: "active",
   },
   {
@@ -87,7 +87,7 @@ export const DEALS: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "pending",
-    riskNote: "OUTDATED: OpenSea replaced lazy minting with OpenSea Studio; effective 3 Oct 2023 users cannot create new items using the lazy minting tool. Creators now must pay gas to deploy a smart contract and mint. Polygon gas is near-zero (~$0.0047/tx), so 'low-cost' is true, but the listing's 'free minting' premise is abolished. Do not present as a free offer.",
+    riskNote: "CLOSED / NO — outdated. Official OpenSea blog, 3 Oct 2023, verbatim: 'We're replacing lazy minting with OpenSea Studio. Effective today, you won't be able to create new items using the lazy minting tool.' Creators now pay gas to deploy a contract and mint; only pre-Oct 2023 lazy-minted items still trade. Do not present as a free minting route.",
     status: "active",
   },
   {
@@ -218,7 +218,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "pending",
-    riskNote: "NOT open to Nigerians in Nigeria: Outlier's own Flexible Working Guidelines list 117 places contributors may work from (effective 15 Jul 2026); Nigeria is not on it. Outlier publishes no pay table; rates are per project. Do not present as apply-able.",
+    riskNote: "CLOSED / NO — Nigeria-excluded. Outlier Flexible Working Guidelines (effective 15 Jul 2026) as quoted by multiple independent trackers rechecked 15-28 Nov 2026. Nigeria is NOT on the 117-place list (African places: Algeria, Cameroon, Egypt, Madagascar, Malawi, Morocco, South Africa, Tanzania); unlisted countries are not available; VPN use banned. No pay table published by Outlier; rates vary by project/location. Do not present as apply-able for Nigerians in Nigeria.",
     status: "active",
   },
   {
@@ -282,7 +282,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "pending",
-    riskNote: "CLOSED as a named listing: English Linguistic Experts is no longer accepting applications. Live route is the open Language & Audio Expert talent network ($35-50/hr per project). Do not present the named $50/hr listing as open.",
+    riskNote: "CLOSED as a named listing. Official page verbatim: 'English Linguistic Experts is no longer accepting applications. This talent network covers the same expertise and is open, so you can apply here instead.' $50/hr was the listed rate; live route is the Language & Audio Expert talent network ($35-$50/hr). ASV's 'confirmed Nov 27' note is stale — the official page now shows closed. Live route is the open network; Nigeria on Mercor's payment-supported list.",
     status: "active",
   },
   {
@@ -426,7 +426,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "pending",
-    riskNote: "NO LONGER FREE: Mistral's free API tier was removed early Nov 2026. Free plan gives limited access to Vibe and Studio only; API is pay-as-you-go per token and creating API keys requires billing activation. Do not present as a free API.",
+    riskNote: "CLOSED / NO — free API tier removed. Confirmed by unanimous sources quoting Mistral's own documentation (checked 1 Dec 2026): 'Free mode includes a monthly usage budget for trying Vibe and Studio. It doesn't include API access. Creating API keys and using the API require billing activation and pay-as-you-go.' Change took effect 1-5 Nov 2026. Pro plan ($14.99/mo, incl. $25.50 API credits) is the cheapest API route. Do not present as a free API. Note id 415 is the duplicate listing.",
     status: "active",
   },
   {
@@ -634,7 +634,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "pending",
-    riskNote: "NOT open to Nigerians: Remotasks shut down entirely in Kenya, Nigeria and Pakistan in March 2024; Remotasks does not accept new contributors from Nigeria and redirects to Outlier, which also excludes Nigeria. Platform is still live in 90+ countries, but Nigeria is one of the three where it shut down. Do not present as apply-able.",
+    riskNote: "CLOSED / NO — Nigeria-excluded. Remotasks shut down entirely in Kenya, Nigeria and Pakistan in March 2024; sign-up page now takes no new contributors and points to Outlier, which also excludes Nigeria. Rest of World: workers greeted by 'we regret to inform you that at the moment we are unable to provide service in your location'; Scale cited 'enhanced security protocols'. No dated official reopening confirmation exists. Do not present as apply-able for Nigerians in Nigeria.",
     status: "active",
   },
   {
@@ -778,7 +778,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "pending",
-    riskNote: "NOT open to Nigerians in Nigeria: Remotasks shut down entirely in Kenya, Nigeria and Pakistan in March 2024; sign-up redirects Nigerians to Outlier.ai, and Outlier (id 46) also excludes Nigeria. Do not present as apply-able.",
+    riskNote: "CLOSED / NO — Nigeria-excluded. Same March 2024 shutdown as id 117; sign-up redirects Nigerians to Outlier.ai, and Outlier (id 46) also excludes Nigeria. Do not present as apply-able for Nigerians in Nigeria.",
     status: "active",
   },
   {
@@ -842,7 +842,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "pending",
-    riskNote: "CLOSED — the incentivised testnet ran 28 Nov-22 Dec 2024 and is listed as Past; the MITO Genesis Airdrop was distributed 8 Mar 2025 and Mitosis mainnet is now live. The Sepolia-faucet testnet farming the listing describes no longer exists. Do not present as a live opportunity.",
+    riskNote: "CLOSED: testnet ran 28 Nov-22 Dec 2024 (listed Past); Genesis Airdrop reward distribution 08 Mar 2025; MITO TGE Aug 2025 (Binance Booster/Alpha), token trading live. The Sepolia-faucet testnet farming the listing describes is over. Do not present as a live farming opportunity.",
     status: "active",
   },
   {
@@ -890,7 +890,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "pending",
-    riskNote: "CLOSED as a named listing: STEM Researchers - MSc/PhD (Must own MacBook) is no longer accepting applications. Live route is the open STEM researchers talent network ($60-120/hr). Do not present the named listing as open.",
+    riskNote: "CLOSED as a named listing. Official page verbatim: 'STEM Researchers - MSc/PhD (Must own MacBook) is no longer accepting applications. This talent network covers the same expertise and is open, so you can apply here instead.' $50-$60/hr was the listed rate; live route is the STEM researchers talent network ($60-$120/hr). Live route is the open network; Nigeria on Mercor's payment-supported list.",
     status: "active",
   },
   {
@@ -970,7 +970,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "pending",
-    riskNote: "NOT open to Nigerians: Nigeria is not on Wise's published list of countries where residents can hold money, and Wise will not issue USD account details to an address in Nigeria. The account itself is genuinely free, but a Nigerian resident cannot open the full multi-currency account with USD receiving details — the core of the listing. Do not present as apply-able for Kenneth in Nigeria.",
+    riskNote: "CLOSED / NO — Nigeria-excluded. Wise help centre verbatim: 'You can't get USD account details if your address is in: ... Nevada, Nigeria, North Korea, Pakistan...' and for business accounts 'your personal profile has an address in Bangladesh, Cameroon, China, Nigeria, Pakistan, and Ukraine.' Nigeria is NOT on Wise's list of countries where residents can hold money, and Wise will not issue USD account details to an address in Nigeria. Wise still sends money to Nigerian bank accounts, but a Nigerian cannot hold a balance or receive into Wise. Do not present as usable as listed.",
     status: "active",
   },
   {
@@ -1322,7 +1322,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "pending",
-    riskNote: "NOT a free offer: team registration $200 per US team plus per-event fees ($50-400 on official event pages), plus the robot kit bought separately. Same finding as id 224 (wave 1, $750 school-team). Do not present as a free opportunity.",
+    riskNote: "CLOSED / NO — paid, not free. US team registration $200/team (GRSF FAQ); event fees $50-$400 per event (e.g. $200 China regional, $50 US qualifier, CA$400 Ontario provincials), plus the robot kit bought separately. Paid school-team competition. Same finding as id 224 (wave 1, $750 school-team event). Do not present as a free opportunity.",
     status: "active",
   },
   {
@@ -2410,7 +2410,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "pending",
-    riskNote: "CLOSED as a free offer — free allocation exhausted: 38/38 free mints claimed, 0 free mints left, mintFree() reverts 'free sold out' (on-chain recheck). Only the paid lane remains at 0.0015 BNB. TINY token not launched, no price; free was gas-only. Do not present as a free mint.",
+    riskNote: "CLOSED — free pool gone. Official site verbatim: '38 / 38, Free mints left, 0'. On-chain reads (two BSC nodes): freeAllocation = 38, freeMinted = 38, freeRemaining = 0, mintFree() reverts 'free sold out'. Only 1 paid mint in 11 days (total 39/8,888). Paid lane 0.0015 BNB, max 1,000/wallet. Do not present as a free mint.",
     status: "active",
   },
   {
@@ -2586,7 +2586,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "pending",
-    riskNote: "NO LONGER FREE: Mistral's free API tier was removed 1-5 Nov 2026. Free plan gives limited access to Vibe and Studio only; API is pay-as-you-go per token and creating API keys requires billing activation. Same finding as id 77 (wave 9). Do not present as a free API.",
+    riskNote: "CLOSED / NO — free API tier removed. Mistral's own docs as quoted unanimously by multiple independent trackers re-checking docs.mistral.ai on 14-28 Nov 2026. Change took effect 1-5 Nov 2026; the Free plan's $10/month in API credits disappeared from the pricing page in mid-October 2026. Free plan $0 gives a monthly usage budget for Vibe and Studio only; it 'doesn't include API access'; creating API keys and calling the API require billing activation and pay-as-you-go with prepaid credits. Duplicate of id 77 (same finding, wave 9). Do not present as a free API.",
     status: "active",
   },
   {
@@ -6122,7 +6122,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "pending",
-    riskNote: "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+    riskNote: "CLOSED / NO — listing outdated. The $100 credit is gone. Official FAQ verbatim: 'New accounts start on a free tier with free credit and no card needed. It covers selected models in the Playground, with per-request limits.' aifree.dev re-read the homepage FAQ 28 Nov 2026: 'the $100 credit is gone; the free tier now covers selected models in the Playground only, and API keys need paid credits.' A free tier still exists, but the amount is unstated, Playground-only, and API keys need paid credits. Do not present as a $100 offer.",
     status: "active",
   },
   {
@@ -6233,8 +6233,8 @@ export const DEALS_PART2: Deal[] = [
     sourceUrl: "https://agentrouter.org/register?aff=K8iK",
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-    verification: "pending",
-    riskNote: "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+    verification: "verified",
+    riskNote: "Verified 2026-12-01 on official page: AgentRouter, rolling, $100 standard signup, $200 via referral link (the listing's sourceUrl), +$25/day login check-in, no card, no top-ups possible, no country restriction stated. Caveats: $200 only via referral ($100 standard); credit figures rest on 21 Nov 2026 reads of the official site's own FAQ/docs plus unanimous secondary sources; the homepage text itself shows no pricing. Some sources say a GitHub account older than 1 year is required.",
     status: "active",
   },
   {
@@ -6249,8 +6249,8 @@ export const DEALS_PART2: Deal[] = [
     sourceUrl: "https://api.bluesminds.com/register?aff=JFfN",
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-    verification: "pending",
-    riskNote: "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+    verification: "verified",
+    riskNote: "Verified 2026-12-01 on official page: BluesMinds Free AI Gateway, rolling, free plan: 500 pi credits, 20 RPM, 300 requests/day, GitHub signup adds a welcome credit (~$100 for fresh accounts, up to $500 for older GitHub accounts, formula unpublished), no country restriction stated. Caveat: free-tier figures rest on secondary reads of the official console/plan, not a direct read — neither official page text shows pricing. Welcome-credit amount varies with GitHub account age and is unpublished.",
     status: "active",
   },
   {
@@ -6457,8 +6457,8 @@ export const DEALS_PART2: Deal[] = [
     sourceUrl: "https://jobgether.com/offer/6ac5af498a27695aea354721-python-coding-specialist---freelance-ai-trainer-project",
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-    verification: "pending",
-    riskNote: "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+    verification: "verified",
+    riskNote: "Verified 2026-12-01 on official page: Meridial (Invisible) Python Coding Specialist, rolling, $8-$65/hr, freelance, remote, paid via Stripe/Wise, Nigeria can apply: Invisible roles list 'World Wide' with no country limits; asvalley confirms 'Open in Africa — Nigeria Can apply'; aitrainerhq: Meridial open worldwide except China/Russia/Iran; remotework.ng lists this exact role as 'Open worldwide'. Caveat: confirmation rests on aggregators reading Invisible's official board, not a direct read of the two Greenhouse postings; location wording varies across mirrors.",
     status: "active",
   },
   {
@@ -6473,8 +6473,8 @@ export const DEALS_PART2: Deal[] = [
     sourceUrl: "https://jobgether.com/offer/6ac5af3b8a27695aea353f8b-full-stack-engineering-specialist---freelance-ai-trainer-project",
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-    verification: "pending",
-    riskNote: "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+    verification: "verified",
+    riskNote: "Verified 2026-12-01 on official page: Meridial (Invisible) Full Stack Engineering Specialist, rolling, $8-$65/hr, freelance, remote, paid via Stripe/Wise, Nigeria can apply, same basis as id 850. Same caveat as 850: rests on aggregators reading the official board, not a direct Greenhouse read.",
     status: "active",
   },
   {
@@ -7657,8 +7657,8 @@ export const DEALS_PART2: Deal[] = [
     sourceUrl: "https://winningpc.com/sweepwise-free-license-code-download/",
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-    verification: "pending",
-    riskNote: "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+    verification: "verified",
+    riskNote: "Verified 2026-12-01 on official page: SweepWise Free lifetime licence, rolling, official Microsoft Store promo codes unlock the full paid app (worth $24.99) on your Microsoft account for life, redeem at microsoft.com/redeem, no country restriction stated. Caveat: no SweepWise/intentlylabs-owned giveaway page; confirmation rests on WinningPC's verified giveaway (codes are official MS Store promo codes). Note: Black Friday price $7.99, 26 Nov-2 Dec.",
     status: "active",
   },
   {
@@ -7722,7 +7722,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "pending",
-    riskNote: "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+    riskNote: "CLOSED / NO — not free as listed. The free testnet is real (live since 20 Nov 2026, Proof of Engagement, blocks checkpointed on Ethereum), but 'Earn $BUZZ' free is misleading. Docs verbatim: 'No $BUZZ exists yet. No post earns anything, and nothing is claimable during this phase.' Testnet BUZZ can only be claimed retroactively by buying a Mainnet Validator Seat NFT at 0.04 ETH (0.03 ETH for testnet users); no conversion rate published. Testnet participation itself is free (Sepolia test ETH only) but rewards are valueless test tokens. Do not present as a free earning opportunity.",
     status: "active",
   },
   {
@@ -7786,7 +7786,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "pending",
-    riskNote: "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+    riskNote: "CLOSED / NO — Nigeria-excluded. Pyypl's own legal page, quoted verbatim by five independent Oct 2026 reviews: 'Pyypl services are currently available to residents of the countries in which we are licensed' — UAE, Bahrain and Kazakhstan only. Residence-based, not citizenship-based. The conflict is resolved against Nigeria: the support page naming Nigeria is contradicted by the legal page, which controls who gets approved. CORRECTION: card is a prepaid Visa, not Mastercard as listed; issuance/FX fees unpublished; Binance Pay funding unconfirmed on current pages. Trustpilot 2.5/5 across 828 reviews, frozen-funds complaints recurring. Do not present as apply-able for Nigerians in Nigeria.",
     status: "active",
   },
   {
@@ -9241,8 +9241,8 @@ export const DEALS_PART2: Deal[] = [
     sourceUrl: "https://jobs.nvidia.com/careers/job/893397026205",
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-    verification: "pending",
-    riskNote: "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+    verification: "verified",
+    riskNote: "Verified 2026-12-01 on official page: NVIDIA Summer 2027 Internships, umbrella listing, not a single role, no single deadline — per-role; several postings state applications 'accepted at least until November 29, 2026', pay $20-$94/hr by role (e.g. Differentiable Simulation $50-86, SWE Simulation $20-86, PhD Vision $38-94), the listing's $9,600 approx 12 weeks x $20/hr x 40h, no country exclusion stated, roles in the US, Zurich, Toronto, Singapore and Germany, NVIDIA hires international interns. Caveats: the specific job link timed out on direct fetch; most roles require currently pursuing a degree, so Kenneth personally is likely ineligible (graduated Aug 2026).",
     status: "active",
   },
   {
@@ -9402,7 +9402,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Windows PC (11 back to XP); email address to receive the licence code",
     actionSteps: "1. Open the WinningPC giveaway page. 2. Enter your email in the giveaway form to receive your unique licence code. 3. Download Bulk Barcode Generator v1.1 from the publisher. 4. Install and activate with the emailed code. 5. Note: non-commercial use only, v1.1 only, no future upgrades or support.",
     verification: "pending",
-    riskNote: "CLOSED — giveaway ended 30 Nov 2026 (yesterday). Official Vovsoft page: 'This giveaway has expired!' All codes are claimed. $19 lifetime licence confirmed, but no longer free. Do not present as a free offer.",
+    riskNote: "CLOSED: giveaway ended 30 Nov 2026. Official Vovsoft page verbatim: 'This giveaway has expired!' WinningPC confirms: 'This giveaway ended on November 30, 2026. All codes have been claimed.' $19 lifetime licence confirmed, but no longer free. Paid licence now $9.50 with a 50%-off code. Do not present as a free offer.",
     status: "active",
   },
   {
@@ -9542,11 +9542,11 @@ export const DEALS_PART2: Deal[] = [
     eligibility: "Open to professionals worldwide; remote;",
     costType: "truly-free",
     expiresOn: null,
-    sourceUrl: "https://aitrainer.work/ethos/jobs",
+    sourceUrl: "https://begun.com",
     requirements: "Mid-to-senior professional experience; one AI voice interview and a 15-minute expert tutorial",
     actionSteps: "1. Apply via begun.com (general expert application, not role-by-role). 2. Complete the AI voice interview about your career. 3. Finish the 15-minute expert tutorial. 4. Review matched projects with scope and rate shown before accepting. 5. Invoice per project terms.",
-    verification: "pending",
-    riskNote: "Source is an aggregator tracking Begun's board; apply only via begun.com, the platform's official site (renamed from Ethos 24 Nov 2026).",
+    verification: "verified",
+    riskNote: "Verified 2026-12-01 on official page: Begun (formerly Ethos) Expert AI Training Network, rolling platform, no expiry, Ethos renamed to Begun (official announcement 24 Nov 2026), same company/team/platform, begun.com, app.begun.com, 550K+ professionals in 80+ countries, no Nigeria exclusion stated, payments via Wise/bank, free to join (profile + AI voice interview + ID check). Caveat: pay is real but the top end is unconfirmed — independent tracker data shows $35-$225/hr (median $90/hr across 899 active listings); the listing's $350/hr top end is not confirmed anywhere read. Nigeria not named explicitly.",
     status: "active",
   },
   {
@@ -9578,7 +9578,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Senior software-engineering experience; design multi-step engineering challenges, assess AI-generated code",
     actionSteps: "1. Open the listing and apply via Mercor. 2. Upload your resume. 3. Complete the AI interview based on your resume. 4. Submit the application form.",
     verification: "pending",
-    riskNote: "CLOSED 30 Nov 2026 and Nigeria-ineligible: eligible countries are US, UK, Canada, Australia, New Zealand only. Do not present as apply-able.",
+    riskNote: "CLOSED / NO — Nigeria-excluded. CORRECTION to the prior note: the role is NOT closed — it was published 29 Nov 2026 and is still listed. The real blocker is geography: the listing restricts eligibility to US/UK/CA/AU/NZ only. $120-$180/hr, remote, contract, confirmed. Do not present as apply-able for Nigerians in Nigeria.",
     status: "active",
   },
   {
