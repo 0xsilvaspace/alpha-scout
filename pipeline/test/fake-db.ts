@@ -51,6 +51,7 @@ export function createFakeClient(file: string) {
       const b: any = {
         select() { if (op !== "select") returning = true; return b; },
         order() { return b; },
+        limit(n: number) { range = [0, n - 1]; return b; },
         range(a: number, z: number) { range = [a, z]; return b; },
         eq(c: string, v: any) { filters.push((r) => r[c] === v || String(r[c]) === String(v)); return b; },
         in(c: string, vs: any[]) { const set = new Set(vs.map(String)); filters.push((r) => set.has(String(r[c]))); return b; },

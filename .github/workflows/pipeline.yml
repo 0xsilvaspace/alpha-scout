@@ -62,6 +62,14 @@ jobs:
         continue-on-error: true
         run: npm run pipeline:harvest
 
+      # Scout: broad web search (Google Search via Gemini); every result
+      # page is fetched and checked like a source page.
+      - name: Scout
+        if: steps.gate.outputs.skip != 'true'
+        id: scout
+        continue-on-error: true
+        run: npm run pipeline:scout
+
       # Verifier + Re-checker: confirms pending listings on the funder's
       # page and archives dead or closed ones. Same failure rule as above.
       - name: Verifier
@@ -96,6 +104,6 @@ jobs:
           retention-days: 14
 
       - name: Flag a failed stage
-        if: steps.harvest.outcome == 'failure' || steps.verify.outcome == 'failure'
+        if: steps.harvest.outcome == 'failure' || steps.scout.outcome == 'failure' || steps.verify.outcome == 'failure'
         run: |
-          echo "::warning::Harvester: ${{ steps.harvest.outcome }}, Verifier: ${{ steps.verify.outcome }}. The Guardian published from existing data; see the step logs."
+          echo "::warning::Harvester: ${{ steps.harvest.outcome }}, Scout: ${{ steps.scout.outcome }}, Verifier: ${{ steps.verify.outcome }}. The Guardian published from existing data; see the step logs."

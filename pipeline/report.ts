@@ -6,14 +6,14 @@
 import fs from "node:fs";
 import type { GuardianResult } from "./guardian";
 
-export function formatReport(r: GuardianResult, harvest: any, verify: any = null): string {
+export function formatReport(r: GuardianResult, harvest: any, verify: any = null, scout: any = null): string {
   const lines: string[] = [];
   const status = !r.ok ? "❌ NOT published" : r.mode === "live" ? "✅ Published" : "🧪 Shadow run (site untouched)";
   lines.push(`Alpha Scout daily run — ${status}`);
   if (r.error) lines.push(`Reason: ${r.error}`);
   lines.push(`Listings: ${r.count} (was ${r.previousCount}) · verified ${r.verified} · held back ${r.quarantined}`);
   lines.push(
-    `Removed: ${r.expiredRemoved} expired, ${r.intentionalRemoved} archived on purpose, ${r.unexplainedRemoved.length} unexplained`,
+    `Removed: ${r.expiredRemoved} expired, ${r.intentionalRemoved} removed on purpose, ${r.unexplainedRemoved.length} unexplained`,
   );
   if (r.held) {
     lines.push(`⚠️ ${r.unexplainedRemoved.length} unexplained removals were held: those listings stay on the site.`);
@@ -29,13 +29,21 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
     if (harvest.sourcesPromoted?.length) lines.push(`Promoted to active: ${harvest.sourcesPromoted.join(", ")}`);
     if (harvest.sourcesPaused?.length) lines.push(`Paused: ${harvest.sourcesPaused.join(", ")}`);
   }
+  if (scout) {
+    lines.push(
+      scout.searchUnavailable
+        ? `Scout: web search unavailable today (${scout.searchUnavailable.slice(0, 120)})`
+        : `Scout: ${scout.searches} web searches, ${scout.pagesRead} result pages read, ${scout.added.length} new listings, ${scout.merged} already known${scout.aiBudgetHit ? " (AI budget reached)" : ""}`,
+    );
+    for (const a of (scout.added ?? []).slice(0, 8)) lines.push(`  + [${a.track}] ${a.title}${a.status === "quarantined" ? " (held back)" : ""}`);
+  }
   if (verify) {
     const o = verify.outcomes ?? {};
     lines.push(
-      `Verifier: ${verify.checked} checked (${verify.aiRead} read by AI in ${verify.aiCalls} calls${verify.aiBudgetHit ? ", AI budget reached" : ""}) · ${verify.newlyVerified.length} newly verified · ${verify.archived.length} archived · ${verify.expiredArchived} expired · ${(o["dead-once"] ?? 0)} dead links on first strike · ${(o.transient ?? 0) + (o.blocked ?? 0)} sites unreachable for now${verify.archiveDeferred ? ` · ${verify.archiveDeferred} archives deferred by the safety cap` : ""}${verify.altTried ? ` · blocked pages: ${verify.viaFeed} read via the site's RSS feed, ${verify.viaSitemap} found in its sitemap (of ${verify.altTried} tried)` : ""}`,
+      `Verifier: ${verify.checked} checked (${verify.aiRead} read by AI in ${verify.aiCalls} calls${verify.aiBudgetHit ? ", AI budget reached" : ""}) · ${verify.newlyVerified.length} newly verified · ${verify.removed.length} removed · ${verify.expiredRemoved} expired · ${(o["dead-once"] ?? 0)} dead links on first strike · ${(o.transient ?? 0) + (o.blocked ?? 0)} sites unreachable for now${verify.removalsDeferred ? ` · ${verify.removalsDeferred} removes deferred by the safety cap` : ""}${verify.altTried ? ` · blocked pages: ${verify.viaFeed} read via the site's RSS feed, ${verify.viaSitemap} found in its sitemap (of ${verify.altTried} tried)` : ""}`,
     );
-    for (const a of verify.archived.slice(0, 10)) lines.push(`  − ${a.title} (${a.reason})`);
-    if (verify.archived.length > 10) lines.push(`  …and ${verify.archived.length - 10} more archived`);
+    for (const a of verify.removed.slice(0, 10)) lines.push(`  − ${a.title} (${a.reason})`);
+    if (verify.removed.length > 10) lines.push(`  …and ${verify.removed.length - 10} more removed`);
   }
   const tracks = Object.entries(r.byTrack)
     .sort((a, b) => b[1] - a[1])
@@ -51,8 +59,8 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
   return lines.join("\n");
 }
 
-export async function sendReport(r: GuardianResult, harvest: any, verify: any = null): Promise<void> {
-  const text = formatReport(r, harvest, verify);
+export async function sendReport(r: GuardianResult, harvest: any, verify: any = null, scout: any = null): Promise<void> {
+  const text = formatReport(r, harvest, verify, scout);
   console.log(text);
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## ${text.split("\n")[0]}\n\n${text.split("\n").slice(1).join("\n\n")}` + "\n");

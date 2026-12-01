@@ -30,7 +30,7 @@ function base(title: string, ref: string, extra: Record<string, unknown> = {}) {
   return {
     ref, relevant: true, rejectReason: "", title, track: "grants", estimatedValue: "Funding",
     valueUsd: 0, eligibility: "Open to Nigerians.", openToNigerians: "yes", costType: "truly-free",
-    feeRequired: false, deadline: "", officialUrl: "", requirements: "A short proposal.",
+    feeRequired: false, eligibilityEvidence: "Open to applicants from Nigeria", deadline: "", officialUrl: "", requirements: "A short proposal.",
     actionSteps: ["Read the call", "Prepare a proposal", "Submit online"], riskNote: "", ...extra,
   };
 }
@@ -45,14 +45,27 @@ function fakeVerify(text: string) {
       openToNigerians: "unclear", feeRequired: false, officialUrl: "", note: "",
     };
     if (/Applications are open/.test(page))
-      return { ...r, pageMatches: true, isOfficialPage: true, state: "open", deadline: DEADLINE, openToNigerians: "yes" };
+      return { ...r, pageMatches: true, isOfficialPage: true, state: "open", deadline: DEADLINE, openToNigerians: "yes", eligibilityEvidence: "founders in Nigeria and across Africa" };
     if (/Applications have closed/.test(page)) return { ...r, pageMatches: true, isOfficialPage: true, state: "closed" };
     return r;
   });
   return { candidates: [{ content: { parts: [{ text: JSON.stringify({ checks }) }] }, finishReason: "STOP" }] };
 }
 
+function fakeSearch() {
+  return {
+    candidates: [{
+      content: { parts: [{ text: "1. Scout Test Grant 2027 - https://scoutfunder.example.org/call\n2. A LinkedIn post - https://www.linkedin.com/posts/abc" }] },
+      groundingMetadata: { groundingChunks: [
+        { web: { uri: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/xyz", title: "scoutfunder.example.org" } },
+      ] },
+      finishReason: "STOP",
+    }],
+  };
+}
+
 function fakeGemini(body: any) {
+  if (body.tools) return fakeSearch();
   const text: string = body.contents[0].parts[0].text;
   if (/^### ref: l\d/m.test(text)) return fakeVerify(text);
   const blocks = text.split(/^### ref: /m).slice(1);
@@ -67,7 +80,9 @@ function fakeGemini(body: any) {
     if (/Climate Hackathon/.test(title))
       return [base("Global Climate Hackathon 2027", ref, { track: "hackathons", officialUrl: "https://made-up.example.com/apply" })];
     if (/Erasmus Mundus Joint/.test(title)) return [base("Erasmus Mundus Joint Masters 2027", ref, { track: "scholarships" })];
-    if (/Unclear Eligibility/.test(title)) return [base(title, ref, { openToNigerians: "unclear" })];
+    if (/Unclear Eligibility/.test(title)) return [base(title, ref, { openToNigerians: "unclear", eligibilityEvidence: "" })];
+    if (ref === "page" && /Scout Test Grant/.test(b))
+      return [base("Scout Test Grant 2027", ref, { deadline: DEADLINE, officialUrl: "https://scoutfunder.example.org/call" })];
     if (ref === "page" && /Bene/.test(b))
       return [base("John G. Bene Fellowship 2026", ref, { track: "scholarships", deadline: DEADLINE, officialUrl: links.find((l) => /bene/.test(l)) ?? "" })];
     return [base(title, ref, { relevant: false, rejectReason: "not an opportunity" })];
@@ -122,6 +137,10 @@ globalThis.fetch = (async (input: any, init?: any) => {
       return new Response(`<?xml version="1.0"?><urlset><url><loc>https://smblocked.example.org/call-2027/</loc><lastmod>2026-11-20T10:00:00+00:00</lastmod></url></urlset>`);
     return new Response("Forbidden", { status: 403 });
   }
+  if (u.hostname === "vertexaisearch.cloud.google.com")
+    return new Response(null, { status: 302, headers: { location: "https://scoutfunder.example.org/call" } });
+  if (u.hostname === "scoutfunder.example.org")
+    return page("Scout Test Grant 2027: applications are open to founders in Nigeria. Apply on this page.");
   if (u.hostname === "funder.example.org") return page("Applications are open to young founders in Nigeria and across Africa.");
   if (u.hostname === "closed.example.org") return page("Applications have closed for this year.");
   if (u.hostname === "www.idrc-crdi.ca") return new Response(fixture("idrc.html"), { headers: { "content-type": "text/html" } });

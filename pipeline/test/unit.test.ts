@@ -81,7 +81,7 @@ test("prefilter drops other-country posts, articles and old posts without AI", (
 const ex = (o: Partial<Extracted>): Extracted => ({
   ref: "p0", relevant: true, rejectReason: "", title: "Test Grant 2027", track: "grants",
   estimatedValue: "US$5,000", valueUsd: 5000, eligibility: "Nigerians", openToNigerians: "yes",
-  costType: "truly-free", feeRequired: false, deadline: "", officialUrl: "", requirements: "",
+  costType: "truly-free", feeRequired: false, eligibilityEvidence: "Open to Nigerian citizens", deadline: "", officialUrl: "", requirements: "",
   actionSteps: ["Read", "Apply"], riskNote: "", ...o,
 });
 const ctx = {
@@ -158,10 +158,10 @@ test("guardian: a few unexplained removals pass, a mass deletion is held", () =>
   assert.equal(many.count, few.count + 3); // everything carried over
 });
 
-test("guardian: intentional archive, bans and pins", () => {
+test("guardian: intentional remove, bans and pins", () => {
   const today = "2026-11-30";
   const rows = asRows().filter((r) => !r.expires_on || r.expires_on >= today);
-  for (const r of rows.slice(0, 40)) Object.assign(r, { status: "archived", status_reason: "dead link" });
+  for (const r of rows.slice(0, 40)) Object.assign(r, { status: "removed", status_reason: "dead link" });
   const r = buildFeed(rows, new Set([rows[50].id]), live, today);
   assert.equal(r.held, false);
   assert.equal(r.intentionalRemoved, 41);
@@ -169,7 +169,7 @@ test("guardian: intentional archive, bans and pins", () => {
   // A pinned listing missing from the database is kept.
   const pinnedRows = asRows().filter((x) => !x.expires_on || x.expires_on >= today);
   const victim = pinnedRows[5];
-  Object.assign(victim, { status: "archived", status_reason: null, pinned: true });
+  Object.assign(victim, { status: "removed", status_reason: null, pinned: true });
   const p = buildFeed(pinnedRows, new Set(), live, today);
   assert.ok(p.deals.some((d) => d.id === victim.id));
 });
@@ -186,7 +186,7 @@ const vrow = (o: Partial<Row> = {}): Row => ({
 });
 const reading = (o: Partial<Reading> = {}): Reading => ({
   ref: "l0", pageMatches: true, isOfficialPage: true, state: "open", deadline: "", openToNigerians: "yes",
-  feeRequired: false, officialUrl: "", note: "", ...o,
+  feeRequired: false, officialUrl: "", note: "", eligibilityEvidence: "applicants from all African countries", ...o,
 });
 const ok = { kind: "ok" as const, html: "", finalUrl: "" };
 const T = "2026-11-30";
@@ -201,12 +201,12 @@ test("verifier: official open page verifies and cleans the lead note", () => {
   assert.equal(j.patch.risk_note, "Partial funding.");
 });
 
-test("verifier: closed, fee and not-eligible archive; blogs are not trusted for eligibility", () => {
-  assert.equal(judge(vrow(), ok, reading({ state: "closed" }), "h", [], T, NOW).archive, true);
-  assert.equal(judge(vrow(), ok, reading({ state: "unclear", deadline: "2026-10-01" }), "h", [], T, NOW).archive, true);
+test("verifier: closed, fee and not-eligible remove; blogs are not trusted for eligibility", () => {
+  assert.equal(judge(vrow(), ok, reading({ state: "closed" }), "h", [], T, NOW).remove, true);
+  assert.equal(judge(vrow(), ok, reading({ state: "unclear", deadline: "2026-10-01" }), "h", [], T, NOW).remove, true);
   assert.equal(judge(vrow(), ok, reading({ feeRequired: true }), "h", [], T, NOW).reason, "asks applicants for a fee");
   assert.equal(judge(vrow(), ok, reading({ openToNigerians: "no" }), "h", [], T, NOW).outcome, "not-eligible");
-  assert.equal(judge(vrow(), ok, reading({ openToNigerians: "no", isOfficialPage: false }), "h", [], T, NOW).archive, false);
+  assert.equal(judge(vrow(), ok, reading({ openToNigerians: "no", isOfficialPage: false }), "h", [], T, NOW).remove, false);
 });
 
 test("verifier: moves to the funder link only if the link is on the page", () => {
@@ -218,13 +218,13 @@ test("verifier: moves to the funder link only if the link is on the page", () =>
   assert.equal(invented.outcome, "unclear");
 });
 
-test("verifier: dead links need two strikes; flaky sites never archive", () => {
+test("verifier: dead links need two strikes; flaky sites never remove", () => {
   const first = judge(vrow(), { kind: "dead", detail: "HTTP 404" }, null, null, [], T, NOW);
-  assert.equal(first.archive, false);
+  assert.equal(first.remove, false);
   assert.equal(first.patch.dead_checks, 1);
-  assert.equal(judge(vrow({ dead_checks: 1 }), { kind: "dead", detail: "HTTP 404" }, null, null, [], T, NOW).archive, true);
+  assert.equal(judge(vrow({ dead_checks: 1 }), { kind: "dead", detail: "HTTP 404" }, null, null, [], T, NOW).remove, true);
   for (const kind of ["transient", "blocked"] as const) {
-    assert.equal(judge(vrow({ dead_checks: 5 }), { kind, detail: "HTTP 403" }, null, null, [], T, NOW).archive, false);
+    assert.equal(judge(vrow({ dead_checks: 5 }), { kind, detail: "HTTP 403" }, null, null, [], T, NOW).remove, false);
   }
   const back = judge(vrow({ dead_checks: 1 }), ok, null, "h", [], T, NOW);
   assert.equal(back.patch.dead_checks, 0);
@@ -252,7 +252,7 @@ test("sitemaps: robots.txt declarations, indexes and url sets", () => {
   const set = sitemapEntries(`<urlset><url><loc><![CDATA[https://a.org/x/]]></loc><lastmod>2026-11-01</lastmod></url><url><loc>https://a.org/y</loc></url></urlset>`);
   assert.deepEqual(set.locs, [{ loc: "https://a.org/x/", lastmod: "2026-11-01" }, { loc: "https://a.org/y", lastmod: null }]);
   const j = existsInSitemap(vrow({ dead_checks: 1 }), "2026-11-01", "HTTP 403", NOW);
-  assert.equal(j.archive, false);
+  assert.equal(j.remove, false);
   assert.equal(j.patch.dead_checks, 0);
 });
 
@@ -286,14 +286,53 @@ test("discovery-only sources are never cited", () => {
   assert.equal(vendor.row?.source_url, "https://vendor.com/students");
 });
 
-test("verifier: never archives as closed while the deadline is today or later", () => {
+test("verifier: never removes as closed while the deadline is today or later", () => {
   // "Applications closed on December 8" misread on 30 Nov; deadline today; listing's own future deadline.
-  assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: "2026-12-08" }), "h", [], T, NOW).archive, false);
-  assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: T }), "h", [], T, NOW).archive, false);
+  assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: "2026-12-08" }), "h", [], T, NOW).remove, false);
+  assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: T }), "h", [], T, NOW).remove, false);
   const own = judge(vrow({ expires_on: "2027-02-15" }), ok, reading({ state: "closed", deadline: "" }), "h", [], T, NOW);
-  assert.equal(own.archive, false);
+  assert.equal(own.remove, false);
   assert.equal(own.patch.page_hash, null, "re-read tomorrow");
-  // A deadline that has really passed still archives.
-  assert.equal(judge(vrow({ expires_on: "2027-02-15" }), ok, reading({ state: "closed", deadline: "2026-11-27" }), "h", [], T, NOW).archive, true);
-  assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: "" }), "h", [], T, NOW).archive, true);
+  // A deadline that has really passed still removes.
+  assert.equal(judge(vrow({ expires_on: "2027-02-15" }), ok, reading({ state: "closed", deadline: "2026-11-27" }), "h", [], T, NOW).remove, true);
+  assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: "" }), "h", [], T, NOW).remove, true);
+});
+
+/* ---------------- 2026-12-01: eligibility evidence, value guard ---------------- */
+import { hasEligibilityEvidence } from "../normalize";
+
+test("open to Nigerians needs words that say so", () => {
+  for (const yes of ["Nigerian citizens", "open to applicants from all African countries", "worldwide", "nationals of low- and middle-income countries", "sub-Saharan Africa", "West Africa", "Africans aged 18-35"])
+    assert.ok(hasEligibilityEvidence(yes), yes);
+  for (const no of ["", "Emerging and mid-career creatives", "Young changemakers interested in tech", "residents of South Africa", "East African youth", "held in Accra, Ghana"])
+    assert.ok(!hasEligibilityEvidence(no), no);
+  // Sankofa / Changemakers: AI says yes but gives no evidence -> held back.
+  const sankofa = decide(ex({ title: "Sankofa Fusion Residency II 2027", openToNigerians: "yes", eligibilityEvidence: "" }), ctx);
+  assert.equal(sankofa.status, "quarantined");
+  // The Verifier won't verify without evidence either.
+  assert.notEqual(judge(vrow(), ok, reading({ eligibilityEvidence: "" }), "h", [], T, NOW).outcome, "verified");
+});
+
+test("value guard: a pinned value is always what the site shows", () => {
+  const r = { ...asRows()[0], value_usd: 12345, pinned: true, pinned_value_usd: 39000 } as any;
+  assert.equal(rowToDeal(r).valueUsd, 39000);
+  assert.equal(rowToDeal({ ...r, pinned_value_usd: null }).valueUsd, 12345);
+});
+
+/* ---------------- Scout ---------------- */
+import { candidateLinks, skipHost, todaysQueries } from "../scout";
+
+test("scout: rotating queries, links from text and sources, social sites skipped", () => {
+  const all = ["a", "b", "c", "d", "e", "f"];
+  const d1 = todaysQueries(all, "2026-12-01", 4);
+  const d2 = todaysQueries(all, "2026-12-02", 4);
+  assert.equal(d1.length, 4);
+  assert.notDeepEqual(d1, d2);
+  assert.deepEqual(
+    candidateLinks("See https://x.org/call. and https://y.org/a)", [{ uri: "https://r.example/redirect" }]),
+    ["https://x.org/call", "https://y.org/a", "https://r.example/redirect"],
+  );
+  assert.ok(skipHost("https://www.linkedin.com/posts/x"));
+  assert.ok(skipHost("https://x.com/someone"));
+  assert.ok(!skipHost("https://www.gatesfoundation.org/grants"));
 });

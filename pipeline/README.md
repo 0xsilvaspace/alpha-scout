@@ -7,8 +7,10 @@ GitHub Actions, daily 00:17 WAT
   └─ Harvester  reads sources → skips anything unchanged → rules drop obvious misses
   │              → AI (Gemini Flash-Lite) reads only new posts → code accepts / holds back / rejects
   │              → duplicates merged → source health updated
-  └─ Verifier   opens each due listing's page → dead twice = archived; unchanged = no AI
-  │              → AI reads new/changed pages → verified / archived (closed, fee, not for Nigerians)
+  └─ Scout      4 rotating Google searches (via Gemini) → result links only → each page
+  │              fetched and checked exactly like a source page
+  └─ Verifier   opens each due listing's page → dead twice = removed; unchanged = no AI
+  │              → AI reads new/changed pages → verified / removed (closed, fee, not for Nigerians)
   │              / moved to the funder's link / left as it is
   └─ Guardian   builds the feed from Supabase → compares with the live deals.json
                  → holds mass deletions, keeps pins, drops expired → writes deals.json
@@ -57,12 +59,16 @@ Here is what handles itself:
 - **A bad run can't empty the site.** More than 5 (or 3%) unexplained removals are held. A feed that would shrink below 70% isn't published at all, and the run fails, which makes GitHub email you.
 - **Listings with unclear eligibility** are saved as `quarantined` and stay off the site.
 
+## Words: "removed" is not the site's Archive
+
+The pipeline's `removed` status only means a listing is taken out of the feed. It has nothing to do with the site's **Archive** tab, which shows a user's own saved deals (with their Google Calendar links). The pipeline never writes saved deals and never adds anything to the Archive tab.
+
 ## Optional controls (all in Supabase, table editor)
 
-- **Pin a listing:** `opportunities.pinned = true`.
+- **Pin a listing:** `opportunities.pinned = true`. Pinned listings are never removed except on expiry. To lock the value shown on the site, set `pinned_value_usd`; the Guardian always publishes that value (Muse's value guard, 31 listings).
 - **Ban a listing forever:** add its id to `banned_ids`.
 - **Add a source:** insert into `sources` with `kind` (`rss` / `html` / `devpost`), `role` (`official` for the funder's own site, `lead` for blogs) and `status = candidate`.
-- **Remove a listing on purpose:** set `status = archived` and give a `status_reason`.
+- **Remove a listing on purpose:** set `status = removed` and give a `status_reason`.
 
 ## Tests
 
@@ -81,9 +87,9 @@ Every live or held-back listing has a `next_check_at`. Each run checks up to `VE
 How each check ends:
 
 - **Verified:** the funder's own page says it's open, Nigerians are eligible and there's no fee. The listing becomes `verified`, the deadline is filled in, and the "Found via…" note is removed. Held-back listings go live.
-- **Archived:** the page says it's closed, asks for a fee, or (on the official page) excludes Nigerians. A 404/410 or a missing domain also archives it, but only on two checks in a row.
+- **Removed:** the page says it's closed, asks for a fee, or (on the official page) excludes Nigerians. A 404/410 or a missing domain also removes it, but only on two checks in a row.
 - **Moved:** a blog page that links to the funder. The listing switches to the funder's link and is checked again the next night.
-- **Left alone:** anything unclear, including 403s, timeouts, robots.txt blocks and JavaScript-only pages. These are retried later, never archived.
+- **Left alone:** anything unclear, including 403s, timeouts, robots.txt blocks and JavaScript-only pages. These are retried later, never removed.
 
 **Blocked pages get a second try.** When a page returns 403/429/503 or shows no text without JavaScript, the Verifier tries doors the site publishes for automated readers, respecting robots.txt:
 
@@ -96,10 +102,22 @@ There are no proxies and no disguised requests. Pages blocked by robots.txt are 
 
 The schedule is daily when closing within 7 days, every 3 days while pending, and weekly once verified. A page whose text hasn't changed costs no AI call.
 
-Pinned listings are checked but never archived. A run archives at most 8% of live listings (minimum 10); the rest wait for the next run.
+Pinned listings are checked but never removed. A run removes at most 8% of live listings (minimum 10); the rest wait for the next run.
 
 `check_note` on each listing says what the last check found.
 
-## Next stage (not built yet)
+## Scout (broad web search)
 
-- **Scout:** weekly discovery of new grant sources through search and funder links, plus the EU Funding & Tenders API.
+Fixed sources only find what they publish. Each night the Scout asks Google Search, through Gemini's search grounding on the same key, 4 of the 12 questions in `scout-queries.json`, rotating daily. One example: "grants for African startups and entrepreneurs with applications open now". Edit that file to change what it looks for.
+
+The search answer itself is never turned into listings. Only its result links are used:
+
+1. Social sites (LinkedIn, X, Facebook…) are skipped, along with pages already listed or already read with the same content.
+2. Each remaining page is fetched politely, respecting robots.txt.
+3. The page goes through the same Extractor and rules as any source: open now, free, quoted evidence that Nigerians can apply, international-only scholarships, and an official link taken only from the page.
+
+Limits: at most 6 pages per search and 5 listings per page. Up to `SCOUT_MAX_AI_CALLS` (default 30) a night, about 4 searches plus page reads. New finds start `pending` and go through the Verifier like everything else.
+
+If the key's plan doesn't allow search grounding, the Scout skips and the daily report says so. Nothing else is affected.
+
+Social-only posts (X, Instagram) can't be read without logging in, so the Scout covers the open web, not social feeds.

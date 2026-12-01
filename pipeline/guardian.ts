@@ -4,7 +4,7 @@
  * It builds the feed from Supabase, compares it with the feed that is
  * live now (deals.json), and refuses to let a bad run hurt the site:
  *   - expired listings drop off (expected);
- *   - listings archived on purpose by a pipeline stage drop off (expected);
+ *   - listings removed on purpose by a pipeline stage drop off (expected);
  *   - any other disappearance is "unexplained". A few are allowed; above
  *     MAX_SILENT_REMOVALS they are all carried over from the live feed
  *     and flagged in the report instead;
@@ -96,8 +96,8 @@ export function buildFeed(
       pinnedCarry.push(p);
       continue;
     }
-    // Archived or held back on purpose by a pipeline stage: expected.
-    if (row && (row.status === "archived" || row.status === "quarantined") && row.status_reason) {
+    // Removed or held back on purpose by a pipeline stage: expected.
+    if (row && (row.status === "removed" || row.status === "quarantined") && row.status_reason) {
       intentionalRemoved++;
       continue;
     }
@@ -178,6 +178,7 @@ async function main() {
   };
   const harvest = readStats("harvest-stats.json");
   const verify = readStats("verify-stats.json");
+  const scout = readStats("scout-stats.json");
 
   const { deals: _omit, ...summary } = result;
   await finishRun(runId, result.ok, {
@@ -186,7 +187,7 @@ async function main() {
     unexplainedRemoved: result.unexplainedRemoved.map((d) => d.id),
     carriedOver: result.carriedOver.map((d) => d.id),
   });
-  await sendReport(result, harvest, verify);
+  await sendReport(result, harvest, verify, scout);
 
   if (!result.ok) {
     console.error(result.error);

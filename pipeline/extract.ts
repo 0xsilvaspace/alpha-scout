@@ -42,6 +42,7 @@ export interface Extracted {
   costType: "truly-free" | "free-tier" | "free-trial-card";
   feeRequired: boolean;
   nigeriaStudyOnly?: boolean;
+  eligibilityEvidence?: string;
   deadline: string;
   officialUrl: string;
   requirements: string;
@@ -69,6 +70,7 @@ const SCHEMA = {
           costType: { type: "STRING", enum: ["truly-free", "free-tier", "free-trial-card"] },
           feeRequired: { type: "BOOLEAN" },
           nigeriaStudyOnly: { type: "BOOLEAN" },
+          eligibilityEvidence: { type: "STRING" },
           deadline: { type: "STRING" },
           officialUrl: { type: "STRING" },
           requirements: { type: "STRING" },
@@ -77,7 +79,7 @@ const SCHEMA = {
         },
         required: [
           "ref", "relevant", "rejectReason", "title", "track", "estimatedValue", "valueUsd",
-          "eligibility", "openToNigerians", "costType", "feeRequired", "nigeriaStudyOnly", "deadline",
+          "eligibility", "openToNigerians", "costType", "feeRequired", "nigeriaStudyOnly", "eligibilityEvidence", "deadline",
           "officialUrl", "requirements", "actionSteps", "riskNote",
         ],
       },
@@ -100,7 +102,7 @@ An object is relevant only if ALL of these hold:
 - It has not closed: if the deadline is before today, relevant=false.
 - It gives something of value: money, a fully funded place, a paid role, a prize, or a free product. Courses, trainings, webinars, committees, networks, conferences and events are relevant ONLY if they come with funding, a stipend, a fully funded place or a prize.
 
-openToNigerians: "yes" if the text says Nigeria/Nigerians, Africa/African countries, sub-Saharan Africa, developing/low- and middle-income countries, "all countries", "worldwide", "international applicants" or "global". "no" if it is limited to other named countries or citizens. "unclear" otherwise.
+openToNigerians: "yes" ONLY if the text itself says who can apply and that includes Nigerians: Nigeria/Nigerians, all African countries or Africans generally, sub-Saharan Africa, developing/low- and middle-income countries, "all countries", "worldwide", "any nationality" or "international applicants". Then copy those exact words into eligibilityEvidence. "no" if it is limited to other named countries, citizens, residents or regions (for example one African country, Europe, the EU). "unclear" in every other case, including when the text does not say who is eligible, when the programme is simply held in some country, or when the only hint is the website's name (such as "Opportunities for Africans"). Leave eligibilityEvidence "" unless the answer is "yes".
 
 track: pick the best fit. Use "grants" for non-repayable funding to people, organisations or startups (including funds, prizes framed as funding, and accelerators with grant money). Use "scholarships" for study funding and funded fellowships, residencies or exchanges for study, research or creative work. Use "jobs" or "internships" for paid work programmes, including work-based fellowships and graduate trainee schemes. Use "hackathons" for hackathons, "competitions" for contests, challenges and awards decided by judging.
 
@@ -210,6 +212,69 @@ export async function callGemini<T>(system: string, user: string, schema: object
     }
   }
   throw new Error(`AI call failed: ${lastErr}`);
+}
+
+export interface SearchResult {
+  text: string;
+  /** Source links Google Search returned (often redirect links to resolve). */
+  sources: { uri: string; title: string }[];
+}
+
+/**
+ * One Gemini call with Google Search grounding (used by the Scout). Plain
+ * text answer plus the grounding sources; shares the same budget and
+ * pacing as every other call. Throws SearchUnavailable if no model
+ * accepts the search tool, so the Scout can skip cleanly.
+ */
+export class SearchUnavailable extends Error {}
+
+export async function callGeminiSearch(prompt: string): Promise<SearchResult> {
+  if (callsUsed >= budget) throw new AiBudgetExhausted(`AI call budget of ${budget} used`);
+  const body = JSON.stringify({
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    tools: [{ google_search: {} }],
+    generationConfig: { temperature: 0.2, maxOutputTokens: 4096 },
+  });
+  let lastErr = "";
+  for (const model of GEMINI_MODELS) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const wait = lastCallAt + AI_CALL_GAP_MS - Date.now();
+      if (wait > 0) await sleep(wait);
+      if (callsUsed >= budget) throw new AiBudgetExhausted(`AI call budget of ${budget} used`);
+      callsUsed++;
+      lastCallAt = Date.now();
+      let res: Response;
+      try {
+        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY },
+          body,
+          signal: AbortSignal.timeout(120_000),
+        });
+      } catch (e) {
+        lastErr = `${model}: ${(e as Error).message}`;
+        continue;
+      }
+      if (res.status === 429 || res.status >= 500) {
+        lastErr = `${model}: HTTP ${res.status} ${(await res.text()).replace(/\s+/g, " ").slice(0, 300)}`;
+        await sleep(attempt === 0 ? 20_000 : 0);
+        continue;
+      }
+      if (!res.ok) {
+        lastErr = `${model}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`;
+        break;
+      }
+      const json = (await res.json()) as any;
+      const cand = json?.candidates?.[0];
+      const text: string = cand?.content?.parts?.map((p: any) => p.text ?? "").join("") ?? "";
+      const chunks: any[] = cand?.groundingMetadata?.groundingChunks ?? [];
+      const sources = chunks
+        .map((c) => ({ uri: String(c?.web?.uri ?? ""), title: String(c?.web?.title ?? "") }))
+        .filter((c) => /^https?:\/\//.test(c.uri));
+      return { text, sources };
+    }
+  }
+  throw new SearchUnavailable(`web search unavailable: ${lastErr}`);
 }
 
 export async function extract(inputs: ExtractInput[], mode: "posts" | "page"): Promise<Extracted[]> {

@@ -405,7 +405,9 @@ async function main() {
   await loadIndex();
   const isMonday = new Date().getUTCDay() === 1;
   const sources = (await selectAll<SourceRow>("sources")).filter(
-    (s) => s.status === "active" || s.status === "candidate" || (s.status === "paused" && isMonday),
+    (s) =>
+      s.kind !== "search" && // the Scout runs web search separately
+      (s.status === "active" || s.status === "candidate" || (s.status === "paused" && isMonday)),
   );
   // Official sources first: they matter most if the AI budget runs out.
   sources.sort((a, b) => (a.role === b.role ? a.id - b.id : a.role === "official" ? -1 : 1));

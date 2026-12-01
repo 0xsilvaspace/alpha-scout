@@ -178,5 +178,13 @@
     "track_hint": "software",
     "cite_allowed": false,
     "notes": "Discovery only: never cited."
+  },
+  {
+    "name": "Web search (Scout)",
+    "url": "scout://google-search",
+    "kind": "search",
+    "role": "lead",
+    "status": "active",
+    "notes": "Daily Google Search via Gemini grounding; every result page is fetched and checked like any other source."
   }
 ]

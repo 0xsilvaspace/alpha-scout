@@ -21,7 +21,7 @@ export interface SourceRow {
   id: number;
   name: string;
   url: string;
-  kind: "rss" | "html" | "devpost" | "watch";
+  kind: "rss" | "html" | "devpost" | "watch" | "search";
   cite_allowed: boolean;
   role: "official" | "lead";
   status: "candidate" | "active" | "paused" | "retired";
@@ -51,13 +51,14 @@ export interface OpportunityRow {
   action_steps: string;
   verification: "verified" | "pending";
   risk_note: string;
-  status: "active" | "quarantined" | "archived";
+  status: "active" | "quarantined" | "removed";
   status_reason: string | null;
   pinned: boolean;
   fingerprint: string;
   origin: "muse" | "pipeline";
   source_id: number | null;
   lead_url: string | null;
+  pinned_value_usd?: number | null;
   first_seen_at?: string;
   last_checked_at?: string | null;
   last_verified_at?: string | null;

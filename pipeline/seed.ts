@@ -63,7 +63,7 @@ async function main() {
   await db().from("opportunities").update({ pinned: true }).in("id", PINNED_IDS);
 
   // Muse listings that are no longer in Muse's feed were removed by
-  // Muse on purpose: archive them so they don't come back.
+  // Muse on purpose: remove them so they don't come back.
   const feedIds = new Set(feed.deals.map((d) => d.id));
   const museRows = await selectAll<{ id: number; status: string }>(
     "opportunities",
@@ -74,7 +74,7 @@ async function main() {
   if (gone.length) {
     await db()
       .from("opportunities")
-      .update({ status: "archived", status_reason: "removed from Muse's feed", status_changed_at: new Date().toISOString() })
+      .update({ status: "removed", status_reason: "removed from Muse's feed", status_changed_at: new Date().toISOString() })
       .in("id", gone);
   }
 
@@ -87,7 +87,7 @@ async function main() {
   if (srcErr) throw new Error(`sources: ${srcErr.message}`);
 
   console.log(
-    `Listings: ${toInsert.length} added, ${toUpdate.length} refreshed, ${gone.length} archived. Sources: ${sources.length} in the seed list.`,
+    `Listings: ${toInsert.length} added, ${toUpdate.length} refreshed, ${gone.length} removed. Sources: ${sources.length} in the seed list.`,
   );
 }
 
