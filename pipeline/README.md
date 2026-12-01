@@ -7,8 +7,8 @@ GitHub Actions, daily 00:17 WAT
   └─ Harvester  reads sources → skips anything unchanged → rules drop obvious misses
   │              → AI (Gemini Flash-Lite) reads only new posts → code accepts / holds back / rejects
   │              → duplicates merged → source health updated
-  └─ Verifier   opens each due listing's page → dead twice = archived; unchanged = no AI
-  │              → AI reads new/changed pages → verified / archived (closed, fee, not for Nigerians)
+  └─ Verifier   opens each due listing's page → dead twice = removed; unchanged = no AI
+  │              → AI reads new/changed pages → verified / removed (closed, fee, not for Nigerians)
   │              / moved to the funder's link / left as it is
   └─ Guardian   builds the feed from Supabase → compares with the live deals.json
                  → holds mass deletions, keeps pins, drops expired → writes deals.json
@@ -57,12 +57,16 @@ Here is what handles itself:
 - **A bad run can't empty the site.** More than 5 (or 3%) unexplained removals are held. A feed that would shrink below 70% isn't published at all, and the run fails, which makes GitHub email you.
 - **Listings with unclear eligibility** are saved as `quarantined` and stay off the site.
 
+## Words: "removed" is not the site's Archive
+
+The pipeline's `removed` status only means a listing is taken out of the feed. It has nothing to do with the site's **Archive** tab, which shows a user's own saved deals (with their Google Calendar links). The pipeline never writes saved deals and never adds anything to the Archive tab.
+
 ## Optional controls (all in Supabase, table editor)
 
-- **Pin a listing:** `opportunities.pinned = true`.
+- **Pin a listing:** `opportunities.pinned = true`. Pinned listings are never removed except on expiry. To lock the value shown on the site, set `pinned_value_usd`; the Guardian always publishes that value (Muse's value guard, 31 listings).
 - **Ban a listing forever:** add its id to `banned_ids`.
 - **Add a source:** insert into `sources` with `kind` (`rss` / `html` / `devpost`), `role` (`official` for the funder's own site, `lead` for blogs) and `status = candidate`.
-- **Remove a listing on purpose:** set `status = archived` and give a `status_reason`.
+- **Remove a listing on purpose:** set `status = removed` and give a `status_reason`.
 
 ## Tests
 
@@ -81,9 +85,9 @@ Every live or held-back listing has a `next_check_at`. Each run checks up to `VE
 How each check ends:
 
 - **Verified:** the funder's own page says it's open, Nigerians are eligible and there's no fee. The listing becomes `verified`, the deadline is filled in, and the "Found via…" note is removed. Held-back listings go live.
-- **Archived:** the page says it's closed, asks for a fee, or (on the official page) excludes Nigerians. A 404/410 or a missing domain also archives it, but only on two checks in a row.
+- **Removed:** the page says it's closed, asks for a fee, or (on the official page) excludes Nigerians. A 404/410 or a missing domain also removes it, but only on two checks in a row.
 - **Moved:** a blog page that links to the funder. The listing switches to the funder's link and is checked again the next night.
-- **Left alone:** anything unclear, including 403s, timeouts, robots.txt blocks and JavaScript-only pages. These are retried later, never archived.
+- **Left alone:** anything unclear, including 403s, timeouts, robots.txt blocks and JavaScript-only pages. These are retried later, never removed.
 
 **Blocked pages get a second try.** When a page returns 403/429/503 or shows no text without JavaScript, the Verifier tries doors the site publishes for automated readers, respecting robots.txt:
 
@@ -96,7 +100,7 @@ There are no proxies and no disguised requests. Pages blocked by robots.txt are 
 
 The schedule is daily when closing within 7 days, every 3 days while pending, and weekly once verified. A page whose text hasn't changed costs no AI call.
 
-Pinned listings are checked but never archived. A run archives at most 8% of live listings (minimum 10); the rest wait for the next run.
+Pinned listings are checked but never removed. A run removes at most 8% of live listings (minimum 10); the rest wait for the next run.
 
 `check_note` on each listing says what the last check found.
 

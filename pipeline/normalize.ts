@@ -78,6 +78,21 @@ export function prefilter(title: string, published: string | null, maxAgeDays: n
   return null;
 }
 
+/* ---------------- eligibility evidence ---------------- */
+
+/**
+ * "Open to Nigerians" needs words from the listing that say so: Nigeria,
+ * Africa-wide, developing/low- and middle-income countries, or
+ * worldwide/all countries. Being posted on an "opportunities for
+ * Africans" blog, or being hosted in an African country, is not enough.
+ */
+const ELIGIBILITY_EVIDENCE =
+  /nigeria|\ball (african )?countries\b|(?<!(south|southern|east|eastern|north|northern|central) )\bafrica(n countries| ?-?wide|n nationals|n citizens|ns)?\b|sub-saharan|developing (countries|nations|economies)|low[- ]*(and|to)[- ]*middle[- ]income|\blmics?\b|global south|worldwide|\bglobal(ly)?\b|international (applicants|students|candidates)|any (country|nationality)|all nationalities|open to (everyone|all)|anywhere in the world|commonwealth countries/i;
+
+export function hasEligibilityEvidence(evidence: string | undefined): boolean {
+  return Boolean(evidence && evidence.trim().length >= 6 && ELIGIBILITY_EVIDENCE.test(evidence));
+}
+
 /* ---------------- deciding what to keep ---------------- */
 
 export interface Decision {
@@ -123,6 +138,7 @@ export function decide(
   if (!ex.relevant) return { keep: false, status: "quarantined", reason: ex.rejectReason || "not relevant" };
   if (ex.feeRequired) return { keep: false, status: "quarantined", reason: "requires a fee" };
   if (ex.openToNigerians === "no") return { keep: false, status: "quarantined", reason: "not open to Nigerians" };
+  const eligibleOpen = ex.openToNigerians === "yes" && hasEligibilityEvidence(ex.eligibilityEvidence);
   // Alpha Scout lists international scholarships only; local programmes
   // of other kinds (FATE, SMEDAN…) are fine.
   if (ex.track === "scholarships" && ex.nigeriaStudyOnly)
@@ -163,11 +179,11 @@ export function decide(
   const notes: string[] = [];
   if (ex.riskNote) notes.push(cleanText(ex.riskNote, 220));
   if (!confirmedOfficial) notes.push(`Found via ${ctx.sourceName}; check the funder's own page before applying.`);
-  if (ex.openToNigerians === "unclear") notes.push("Eligibility for Nigerians is not stated clearly.");
+  if (!eligibleOpen) notes.push("Eligibility for Nigerians is not stated clearly.");
 
   // Unclear eligibility: keep it, but hold it back from the site until
   // the Verifier (next stage) confirms it on the funder's page.
-  const status: Decision["status"] = ex.openToNigerians === "yes" ? "active" : "quarantined";
+  const status: Decision["status"] = eligibleOpen ? "active" : "quarantined";
 
   return {
     keep: true,
@@ -222,6 +238,8 @@ export function rowToDeal(r: OpportunityRow, now = Date.now()): Deal {
     riskNote: r.risk_note,
     status: "active",
   };
+  // Value guard: a pinned listing's value is locked.
+  if (r.pinned_value_usd !== null && r.pinned_value_usd !== undefined) deal.valueUsd = Number(r.pinned_value_usd);
   if (isUnconfirmed(r, now)) deal.unconfirmed = true;
   return deal;
 }

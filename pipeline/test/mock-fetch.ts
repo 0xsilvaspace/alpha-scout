@@ -30,7 +30,7 @@ function base(title: string, ref: string, extra: Record<string, unknown> = {}) {
   return {
     ref, relevant: true, rejectReason: "", title, track: "grants", estimatedValue: "Funding",
     valueUsd: 0, eligibility: "Open to Nigerians.", openToNigerians: "yes", costType: "truly-free",
-    feeRequired: false, deadline: "", officialUrl: "", requirements: "A short proposal.",
+    feeRequired: false, eligibilityEvidence: "Open to applicants from Nigeria", deadline: "", officialUrl: "", requirements: "A short proposal.",
     actionSteps: ["Read the call", "Prepare a proposal", "Submit online"], riskNote: "", ...extra,
   };
 }
@@ -45,7 +45,7 @@ function fakeVerify(text: string) {
       openToNigerians: "unclear", feeRequired: false, officialUrl: "", note: "",
     };
     if (/Applications are open/.test(page))
-      return { ...r, pageMatches: true, isOfficialPage: true, state: "open", deadline: DEADLINE, openToNigerians: "yes" };
+      return { ...r, pageMatches: true, isOfficialPage: true, state: "open", deadline: DEADLINE, openToNigerians: "yes", eligibilityEvidence: "founders in Nigeria and across Africa" };
     if (/Applications have closed/.test(page)) return { ...r, pageMatches: true, isOfficialPage: true, state: "closed" };
     return r;
   });
@@ -67,7 +67,7 @@ function fakeGemini(body: any) {
     if (/Climate Hackathon/.test(title))
       return [base("Global Climate Hackathon 2027", ref, { track: "hackathons", officialUrl: "https://made-up.example.com/apply" })];
     if (/Erasmus Mundus Joint/.test(title)) return [base("Erasmus Mundus Joint Masters 2027", ref, { track: "scholarships" })];
-    if (/Unclear Eligibility/.test(title)) return [base(title, ref, { openToNigerians: "unclear" })];
+    if (/Unclear Eligibility/.test(title)) return [base(title, ref, { openToNigerians: "unclear", eligibilityEvidence: "" })];
     if (ref === "page" && /Bene/.test(b))
       return [base("John G. Bene Fellowship 2026", ref, { track: "scholarships", deadline: DEADLINE, officialUrl: links.find((l) => /bene/.test(l)) ?? "" })];
     return [base(title, ref, { relevant: false, rejectReason: "not an opportunity" })];

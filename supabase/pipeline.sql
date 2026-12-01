@@ -61,9 +61,10 @@ create table if not exists public.opportunities (
     check (verification in ('verified', 'pending')),
   risk_note text not null default '',
   -- active = published; quarantined = held back (low confidence);
-  -- archived = removed on purpose (expired, dead link, closed).
+  -- removed = taken out of the feed on purpose (expired, dead link,
+  -- closed). Not related to the site's Archive tab (users' saved deals).
   status text not null default 'active'
-    check (status in ('active', 'quarantined', 'archived')),
+    check (status in ('active', 'quarantined', 'removed')),
   status_reason text,
   status_changed_at timestamptz not null default now(),
   -- Pinned listings are never dropped by the Guardian except on expiry.
@@ -150,3 +151,16 @@ create index if not exists opportunities_next_check_idx on public.opportunities 
 alter table public.sources add column if not exists cite_allowed boolean not null default true;
 alter table public.sources drop constraint if exists sources_kind_check;
 alter table public.sources add constraint sources_kind_check check (kind in ('rss', 'html', 'devpost', 'watch'));
+
+-- 8. Pins with locked values, "archived" renamed "removed", Scout source
+-- (added 2026-12-01, migration pins_removed_status_scout).
+alter table public.opportunities drop constraint if exists opportunities_status_check;
+update public.opportunities set status = 'removed' where status = 'archived';
+alter table public.opportunities add constraint opportunities_status_check check (status in ('active', 'quarantined', 'removed'));
+alter table public.opportunities add column if not exists pinned_value_usd numeric;
+alter table public.sources drop constraint if exists sources_kind_check;
+alter table public.sources add constraint sources_kind_check check (kind in ('rss', 'html', 'devpost', 'watch', 'search'));
+insert into public.sources (name, url, kind, role, status, added_by, notes)
+values ('Web search (Scout)', 'scout://google-search', 'search', 'lead', 'active', 'seed',
+        'Daily Google Search via Gemini grounding; every result page is fetched and checked like any other source.')
+on conflict (url) do nothing;

@@ -42,6 +42,7 @@ export interface Extracted {
   costType: "truly-free" | "free-tier" | "free-trial-card";
   feeRequired: boolean;
   nigeriaStudyOnly?: boolean;
+  eligibilityEvidence?: string;
   deadline: string;
   officialUrl: string;
   requirements: string;
@@ -69,6 +70,7 @@ const SCHEMA = {
           costType: { type: "STRING", enum: ["truly-free", "free-tier", "free-trial-card"] },
           feeRequired: { type: "BOOLEAN" },
           nigeriaStudyOnly: { type: "BOOLEAN" },
+          eligibilityEvidence: { type: "STRING" },
           deadline: { type: "STRING" },
           officialUrl: { type: "STRING" },
           requirements: { type: "STRING" },
@@ -77,7 +79,7 @@ const SCHEMA = {
         },
         required: [
           "ref", "relevant", "rejectReason", "title", "track", "estimatedValue", "valueUsd",
-          "eligibility", "openToNigerians", "costType", "feeRequired", "nigeriaStudyOnly", "deadline",
+          "eligibility", "openToNigerians", "costType", "feeRequired", "nigeriaStudyOnly", "eligibilityEvidence", "deadline",
           "officialUrl", "requirements", "actionSteps", "riskNote",
         ],
       },
@@ -100,7 +102,7 @@ An object is relevant only if ALL of these hold:
 - It has not closed: if the deadline is before today, relevant=false.
 - It gives something of value: money, a fully funded place, a paid role, a prize, or a free product. Courses, trainings, webinars, committees, networks, conferences and events are relevant ONLY if they come with funding, a stipend, a fully funded place or a prize.
 
-openToNigerians: "yes" if the text says Nigeria/Nigerians, Africa/African countries, sub-Saharan Africa, developing/low- and middle-income countries, "all countries", "worldwide", "international applicants" or "global". "no" if it is limited to other named countries or citizens. "unclear" otherwise.
+openToNigerians: "yes" ONLY if the text itself says who can apply and that includes Nigerians: Nigeria/Nigerians, all African countries or Africans generally, sub-Saharan Africa, developing/low- and middle-income countries, "all countries", "worldwide", "any nationality" or "international applicants". Then copy those exact words into eligibilityEvidence. "no" if it is limited to other named countries, citizens, residents or regions (for example one African country, Europe, the EU). "unclear" in every other case, including when the text does not say who is eligible, when the programme is simply held in some country, or when the only hint is the website's name (such as "Opportunities for Africans"). Leave eligibilityEvidence "" unless the answer is "yes".
 
 track: pick the best fit. Use "grants" for non-repayable funding to people, organisations or startups (including funds, prizes framed as funding, and accelerators with grant money). Use "scholarships" for study funding and funded fellowships, residencies or exchanges for study, research or creative work. Use "jobs" or "internships" for paid work programmes, including work-based fellowships and graduate trainee schemes. Use "hackathons" for hackathons, "competitions" for contests, challenges and awards decided by judging.
 

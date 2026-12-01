@@ -81,13 +81,13 @@ test("full pipeline run, twice", () => {
   run("verify.ts", dir, { ...env, VERIFY_MAX_CHECKS: "700" });
   const v1 = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "verify-stats.json"), "utf8"));
   assert.ok(v1.newlyVerified.some((n: any) => n.title === "Africa Youth Innovation Grant 2027"), "grant verified on funder page");
-  assert.ok(v1.outcomes["dead-once"] > 100, "unknown pages are a first strike, not an archive");
-  assert.equal(v1.archived.length, 1, "only the closed listing archived");
+  assert.ok(v1.outcomes["dead-once"] > 100, "unknown pages are a first strike, not a removal");
+  assert.equal(v1.removed.length, 1, "only the closed listing removed");
   const dbv2 = JSON.parse(fs.readFileSync(dbFile, "utf8"));
   const g2 = dbv2.opportunities.find((o: any) => o.title === "Africa Youth Innovation Grant 2027");
   assert.equal(g2.verification, "verified");
   assert.doesNotMatch(g2.risk_note, /Found via/);
-  assert.equal(dbv2.opportunities.find((o: any) => o.id === closedRow.id).status, "archived");
+  assert.equal(dbv2.opportunities.find((o: any) => o.id === closedRow.id).status, "removed");
   // Blocked page with a full-text RSS feed: read and verified through the feed.
   const fr = dbv2.opportunities.find((o: any) => o.id === feedRow.id);
   assert.equal(fr.verification, "verified");
