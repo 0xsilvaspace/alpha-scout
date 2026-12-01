@@ -675,16 +675,6 @@ export default function Home() {
     };
   }, [filteredActive]);
 
-  /** Funders of the grants currently in the feed, in first-seen order,
-   * computed from the feed data at render time, never hardcoded. */
-  const grantFunders = useMemo(() => {
-    const seen = new Set<string>();
-    filteredActive
-      .filter((d) => d.track === "grants")
-      .forEach((d) => seen.add(d.funder));
-    return [...seen];
-  }, [filteredActive]);
-
   const visible = useMemo(() => {
     let base =
       tab === "all"
@@ -930,11 +920,6 @@ export default function Home() {
 
           {tab === "grants" ? (
             <div className="mt-4">
-              {grantFunders.length > 0 ? (
-                <p className="text-xs leading-relaxed text-stone-500">
-                  Sources in this list: {grantFunders.join(", ")}.
-                </p>
-              ) : null}
               <SubFilters
                 filters={GRANT_FILTERS}
                 counts={grantCounts}
