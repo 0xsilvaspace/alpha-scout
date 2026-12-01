@@ -125,7 +125,7 @@ function system(): string {
 For each listing you get what Alpha Scout says about it and the text of the web page it links to. Return one object per listing, with its ref.
 - pageMatches: true only if the page is clearly about this same opportunity.
 - isOfficialPage: true only if the page is published by the organisation that runs or funds the opportunity (not a blog, aggregator or news site).
-- state: "open" if applications are open now; "upcoming" if it says it will open; "closed" if it says applications closed, the deadline passed, or the programme ended; otherwise "unclear".
+- state: "open" only if the page says applications for THIS opportunity are open now or gives a closing date that is today or later; "upcoming" if it says they will open; "closed" only if it says applications have closed, gives a closing date BEFORE today, or says the programme ended; otherwise "unclear". A deadline of today means still open. A general page (an education fair, a newsletter sign-up, "applications usually open in…") is "unclear".
 - deadline: the closing date as YYYY-MM-DD if the page states one, otherwise "".
 - openToNigerians: "yes" if Nigeria, Africa, developing countries, worldwide or all countries are eligible; "no" if the page limits it to other countries; otherwise "unclear".
 - feeRequired: true if the page asks applicants to pay any application, processing or activation fee.
@@ -232,8 +232,20 @@ export function judge(
   const deadline = DATE_RE.test(reading.deadline) && !Number.isNaN(new Date(reading.deadline).getTime()) ? reading.deadline : null;
 
   if (reading.pageMatches) {
-    if (reading.state === "closed" || (deadline && deadline < today && reading.state !== "open" && reading.state !== "upcoming")) {
+    // "Closed" must agree with the dates: the AI sometimes calls a future
+    // deadline closed ("closes 8 Dec" read as "closed on 8 Dec"). A stated
+    // deadline of today or later (on the page or on the listing) means the
+    // page is re-read tomorrow, never archived today.
+    const futureDeadline = (deadline !== null && deadline >= today) || (row.expires_on !== null && row.expires_on >= today && !deadline);
+    const saysClosed = reading.state === "closed" || (deadline !== null && deadline < today && reading.state !== "open" && reading.state !== "upcoming");
+    if (saysClosed && !futureDeadline) {
       return { outcome: "closed", archive: true, reason: "closed per its page", patch: { ...schedule, check_note: reading.note || "closed" } };
+    }
+    if (saysClosed && futureDeadline) {
+      return {
+        outcome: "unclear", archive: false, reason: "page read as closed but the deadline has not passed",
+        patch: { ...schedule, page_hash: null, check_note: `read as closed, but deadline ${deadline ?? row.expires_on} has not passed; rechecking`, next_check_at: new Date(now + DAY - 3_600_000).toISOString() },
+      };
     }
     if (reading.feeRequired) {
       return { outcome: "fee", archive: true, reason: "asks applicants for a fee", patch: { ...schedule, check_note: reading.note || "fee" } };

@@ -285,3 +285,15 @@ test("discovery-only sources are never cited", () => {
   const vendor = decide(ex({ officialUrl: "https://vendor.com/students" }), { ...lead, allowedLinks: ["https://vendor.com/students"] });
   assert.equal(vendor.row?.source_url, "https://vendor.com/students");
 });
+
+test("verifier: never archives as closed while the deadline is today or later", () => {
+  // "Applications closed on December 8" misread on 30 Nov; deadline today; listing's own future deadline.
+  assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: "2026-12-08" }), "h", [], T, NOW).archive, false);
+  assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: T }), "h", [], T, NOW).archive, false);
+  const own = judge(vrow({ expires_on: "2027-02-15" }), ok, reading({ state: "closed", deadline: "" }), "h", [], T, NOW);
+  assert.equal(own.archive, false);
+  assert.equal(own.patch.page_hash, null, "re-read tomorrow");
+  // A deadline that has really passed still archives.
+  assert.equal(judge(vrow({ expires_on: "2027-02-15" }), ok, reading({ state: "closed", deadline: "2026-11-27" }), "h", [], T, NOW).archive, true);
+  assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: "" }), "h", [], T, NOW).archive, true);
+});
