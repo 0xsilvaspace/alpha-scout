@@ -336,3 +336,12 @@ test("scout: rotating queries, links from text and sources, social sites skipped
   assert.ok(skipHost("https://x.com/someone"));
   assert.ok(!skipHost("https://www.gatesfoundation.org/grants"));
 });
+
+/* ---------------- Grants.gov ---------------- */
+import { detailUrl, keywordFromUrl } from "../adapters/grantsgov";
+
+test("grants.gov: keyword from source URL and detail links", () => {
+  assert.equal(keywordFromUrl("grantsgov://Nigeria"), "Nigeria");
+  assert.equal(keywordFromUrl("grantsgov://West%20Africa"), "West Africa");
+  assert.equal(detailUrl("358123"), "https://www.grants.gov/search-results-detail/358123");
+});

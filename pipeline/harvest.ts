@@ -26,6 +26,7 @@ import { politeFetch, sha256 } from "./http";
 import { decide, fingerprint, normalizeUrl, prefilter, sameProgramme } from "./normalize";
 import { extractAllLinks, htmlToText, mainHtml, parseFeed, type RawItem } from "./parse";
 import { fetchDevpost, mapDevpost } from "./adapters/devpost";
+import { detailUrl, fetchGrantsGovText, keywordFromUrl, searchGrantsGov } from "./adapters/grantsgov";
 
 requireEnv("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "GEMINI_PIPELINE_KEY");
 
@@ -322,6 +323,49 @@ async function harvestDevpost(source: SourceRow): Promise<number> {
   return produced;
 }
 
+/** Grants.gov: new notices only, details read by the Extractor (max 10 per run). */
+async function harvestGrantsGov(source: SourceRow): Promise<number> {
+  const hits = await searchGrantsGov(keywordFromUrl(source.url));
+  const seen = new Set(
+    (await selectAll<{ item_key: string }>("source_items", "id,item_key", (q) => q.eq("source_id", source.id))).map(
+      (r) => r.item_key,
+    ),
+  );
+  let produced = 0;
+  let read = 0;
+  for (const h of hits) {
+    stats.itemsSeen++;
+    const url = detailUrl(h.id);
+    if (seen.has(url)) {
+      stats.itemsUnchanged++;
+      continue;
+    }
+    if (read >= 10) break;
+    read++;
+    const text = await fetchGrantsGovText(h.id);
+    const hash = sha256(text);
+    stats.sentToAi++;
+    const [ex] = await extract(
+      [{ ref: "p0", title: h.title, url, published: null, text: `${h.agencyName ?? ""}\nCloses: ${h.closeDate ?? "not stated"}\n${text}`, links: [url] }],
+      "posts",
+    );
+    if (!ex) {
+      await recordItem(source, url, hash, h.title, "error", "no AI result", null);
+      continue;
+    }
+    const d = decide(ex, { itemUrl: url, allowedLinks: [url], sourceRole: "official", sourceName: source.name, sourceId: source.id, today });
+    if (!d.keep || !d.row) {
+      stats.rejected++;
+      await recordItem(source, url, hash, h.title, ex.relevant ? "rejected" : "irrelevant", d.reason, null);
+      continue;
+    }
+    const saved = await save(d.row);
+    produced++;
+    await recordItem(source, url, hash, h.title, saved.isNew ? "opportunity" : "duplicate", d.reason, saved.id);
+  }
+  return produced;
+}
+
 /* ---------------- main ---------------- */
 
 async function harvestSource(source: SourceRow) {
@@ -333,6 +377,8 @@ async function harvestSource(source: SourceRow) {
     let lastModified: string | null = source.last_modified;
     if (source.kind === "devpost") {
       produced = await harvestDevpost(source);
+    } else if (source.kind === "grantsgov") {
+      produced = await harvestGrantsGov(source);
     } else {
       const res = await politeFetch(source.url, {
         etag: source.etag,
