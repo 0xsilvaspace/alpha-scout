@@ -86,6 +86,8 @@ globalThis.fetch = (async (input: any, init?: any) => {
   const u = new URL(url);
   if (u.pathname === "/robots.txt") {
     if (u.hostname === "opportunitydesk.org") return new Response("User-agent: *\nDisallow: /feed/\n");
+    if (u.hostname === "smblocked.example.org")
+      return new Response("User-agent: *\nDisallow: /wp-admin/\nSitemap: https://smblocked.example.org/sitemap_index.xml\n");
     return new Response("User-agent: *\nDisallow: /wp-admin/\n");
   }
   if (u.hostname.includes("generativelanguage.googleapis.com")) return json(fakeGemini(JSON.parse(init.body)));
@@ -100,6 +102,26 @@ globalThis.fetch = (async (input: any, init?: any) => {
     new Response(`<html><body><main><h1>Programme</h1><p>${t}</p><p>${"Details about the programme, who can apply and how. ".repeat(8)}</p></main></body></html>`, {
       headers: { "content-type": "text/html" },
     });
+  // A site that blocks its pages but publishes a full-text RSS feed.
+  if (u.hostname === "blocked.example.org") {
+    if (u.pathname === "/feed/")
+      return new Response(
+        `<?xml version="1.0"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>B</title>` +
+          `<item><title>Blocked Grant</title><link>https://blocked.example.org/grant/</link><pubDate>${RECENT}</pubDate>` +
+          `<content:encoded><![CDATA[<p>Applications are open to founders in Nigeria and across Africa.</p><p>${"Full programme details and how to apply. ".repeat(10)}</p>]]></content:encoded></item>` +
+          `</channel></rss>`,
+        { headers: { "content-type": "application/rss+xml" } },
+      );
+    return new Response("Forbidden", { status: 403 });
+  }
+  // A site that blocks its pages, has no feed, but lists the page in its sitemap.
+  if (u.hostname === "smblocked.example.org") {
+    if (u.pathname === "/sitemap_index.xml")
+      return new Response(`<?xml version="1.0"?><sitemapindex><sitemap><loc>https://smblocked.example.org/post-sitemap.xml</loc></sitemap></sitemapindex>`);
+    if (u.pathname === "/post-sitemap.xml")
+      return new Response(`<?xml version="1.0"?><urlset><url><loc>https://smblocked.example.org/call-2027/</loc><lastmod>2026-11-20T10:00:00+00:00</lastmod></url></urlset>`);
+    return new Response("Forbidden", { status: 403 });
+  }
   if (u.hostname === "funder.example.org") return page("Applications are open to young founders in Nigeria and across Africa.");
   if (u.hostname === "closed.example.org") return page("Applications have closed for this year.");
   if (u.hostname === "www.idrc-crdi.ca") return new Response(fixture("idrc.html"), { headers: { "content-type": "text/html" } });

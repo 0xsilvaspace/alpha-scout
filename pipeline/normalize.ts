@@ -186,8 +186,14 @@ export function decide(
 
 /* ---------------- DB row <-> site Deal ---------------- */
 
-export function rowToDeal(r: OpportunityRow): Deal {
-  return {
+/** Live 30+ days, checked at least once, never confirmed. */
+export function isUnconfirmed(r: OpportunityRow, now = Date.now()): boolean {
+  if (r.verification === "verified" || r.last_verified_at || !r.last_checked_at || !r.first_seen_at) return false;
+  return now - new Date(r.first_seen_at).getTime() >= 30 * 86_400_000;
+}
+
+export function rowToDeal(r: OpportunityRow, now = Date.now()): Deal {
+  const deal: Deal = {
     id: Number(r.id),
     title: r.title,
     track: r.track as Deal["track"],
@@ -203,6 +209,8 @@ export function rowToDeal(r: OpportunityRow): Deal {
     riskNote: r.risk_note,
     status: "active",
   };
+  if (isUnconfirmed(r, now)) deal.unconfirmed = true;
+  return deal;
 }
 
 export function dealToRow(d: Deal): Omit<OpportunityRow, "source_id" | "lead_url"> {

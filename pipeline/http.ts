@@ -111,7 +111,32 @@ export function robotsAllows(rules: RobotsRule[], path: string): boolean {
   return best ? best.allow : true;
 }
 
-const robotsCache = new Map<string, RobotsRule[]>();
+/** Sitemap URLs a robots.txt declares. */
+export function parseSitemaps(text: string): string[] {
+  return [...text.matchAll(/^\s*sitemap\s*:\s*(\S+)/gim)].map((m) => m[1]);
+}
+
+const robotsCache = new Map<string, { rules: RobotsRule[]; sitemaps: string[] }>();
+
+async function loadRobots(origin: string) {
+  if (!robotsCache.has(origin)) {
+    let entry = { rules: [] as RobotsRule[], sitemaps: [] as string[] };
+    try {
+      const res = await fetch(`${origin}/robots.txt`, {
+        headers: { "User-Agent": USER_AGENT },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (res.ok) {
+        const text = await res.text();
+        entry = { rules: parseRobots(text), sitemaps: parseSitemaps(text) };
+      }
+    } catch {
+      // No robots.txt reachable: everything allowed, no sitemaps known.
+    }
+    robotsCache.set(origin, entry);
+  }
+  return robotsCache.get(origin)!;
+}
 
 export async function robotsAllow(url: string): Promise<boolean> {
   let u: URL;
@@ -120,19 +145,10 @@ export async function robotsAllow(url: string): Promise<boolean> {
   } catch {
     return false;
   }
-  const origin = u.origin;
-  if (!robotsCache.has(origin)) {
-    let rules: RobotsRule[] = [];
-    try {
-      const res = await fetch(`${origin}/robots.txt`, {
-        headers: { "User-Agent": USER_AGENT },
-        signal: AbortSignal.timeout(8000),
-      });
-      if (res.ok) rules = parseRobots(await res.text());
-    } catch {
-      rules = [];
-    }
-    robotsCache.set(origin, rules);
-  }
-  return robotsAllows(robotsCache.get(origin)!, u.pathname + u.search);
+  const { rules } = await loadRobots(u.origin);
+  return robotsAllows(rules, u.pathname + u.search);
+}
+
+export async function declaredSitemaps(origin: string): Promise<string[]> {
+  return (await loadRobots(origin)).sitemaps;
 }

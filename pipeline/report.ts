@@ -31,7 +31,7 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
   if (verify) {
     const o = verify.outcomes ?? {};
     lines.push(
-      `Verifier: ${verify.checked} checked (${verify.aiRead} read by AI in ${verify.aiCalls} calls${verify.aiBudgetHit ? ", AI budget reached" : ""}) · ${verify.newlyVerified.length} newly verified · ${verify.archived.length} archived · ${verify.expiredArchived} expired · ${(o["dead-once"] ?? 0)} dead links on first strike · ${(o.transient ?? 0) + (o.blocked ?? 0)} sites unreachable for now${verify.archiveDeferred ? ` · ${verify.archiveDeferred} archives deferred by the safety cap` : ""}`,
+      `Verifier: ${verify.checked} checked (${verify.aiRead} read by AI in ${verify.aiCalls} calls${verify.aiBudgetHit ? ", AI budget reached" : ""}) · ${verify.newlyVerified.length} newly verified · ${verify.archived.length} archived · ${verify.expiredArchived} expired · ${(o["dead-once"] ?? 0)} dead links on first strike · ${(o.transient ?? 0) + (o.blocked ?? 0)} sites unreachable for now${verify.archiveDeferred ? ` · ${verify.archiveDeferred} archives deferred by the safety cap` : ""}${verify.altTried ? ` · blocked pages: ${verify.viaFeed} read via the site's RSS feed, ${verify.viaSitemap} found in its sitemap (of ${verify.altTried} tried)` : ""}`,
     );
     for (const a of verify.archived.slice(0, 10)) lines.push(`  − ${a.title} (${a.reason})`);
     if (verify.archived.length > 10) lines.push(`  …and ${verify.archived.length - 10} more archived`);

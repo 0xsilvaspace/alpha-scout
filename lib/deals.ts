@@ -49,6 +49,12 @@ export interface Deal {
   verification: Verification;
   riskNote: string;
   status: "active" | "archived";
+  /**
+   * Set by the pipeline when a listing has been live 30+ days and its
+   * page could never be checked (blocked, empty without JavaScript…).
+   * Absent otherwise.
+   */
+  unconfirmed?: boolean;
 }
 
 export const DEALS: Deal[] = [
