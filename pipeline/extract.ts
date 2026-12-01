@@ -41,6 +41,7 @@ export interface Extracted {
   openToNigerians: "yes" | "no" | "unclear";
   costType: "truly-free" | "free-tier" | "free-trial-card";
   feeRequired: boolean;
+  nigeriaStudyOnly?: boolean;
   deadline: string;
   officialUrl: string;
   requirements: string;
@@ -67,6 +68,7 @@ const SCHEMA = {
           openToNigerians: { type: "STRING", enum: ["yes", "no", "unclear"] },
           costType: { type: "STRING", enum: ["truly-free", "free-tier", "free-trial-card"] },
           feeRequired: { type: "BOOLEAN" },
+          nigeriaStudyOnly: { type: "BOOLEAN" },
           deadline: { type: "STRING" },
           officialUrl: { type: "STRING" },
           requirements: { type: "STRING" },
@@ -75,7 +77,7 @@ const SCHEMA = {
         },
         required: [
           "ref", "relevant", "rejectReason", "title", "track", "estimatedValue", "valueUsd",
-          "eligibility", "openToNigerians", "costType", "feeRequired", "deadline",
+          "eligibility", "openToNigerians", "costType", "feeRequired", "nigeriaStudyOnly", "deadline",
           "officialUrl", "requirements", "actionSteps", "riskNote",
         ],
       },
@@ -96,17 +98,20 @@ An object is relevant only if ALL of these hold:
 - It is a concrete opportunity a person or startup can apply for or claim: scholarship, grant, fellowship with funding, internship, job, hackathon, competition or prize, accelerator that gives non-repayable money, or a free tool, cloud credit, software or banking offer. News, listicles, tips, "how to" articles and closed calls are NOT relevant.
 - It is free to apply. If any application, processing, deposit or activation fee is required, set feeRequired=true and relevant=false.
 - It has not closed: if the deadline is before today, relevant=false.
+- It gives something of value: money, a fully funded place, a paid role, a prize, or a free product. Courses, trainings, webinars, committees, networks, conferences and events are relevant ONLY if they come with funding, a stipend, a fully funded place or a prize.
 
 openToNigerians: "yes" if the text says Nigeria/Nigerians, Africa/African countries, sub-Saharan Africa, developing/low- and middle-income countries, "all countries", "worldwide", "international applicants" or "global". "no" if it is limited to other named countries or citizens. "unclear" otherwise.
 
-track: pick the best fit. Use "grants" for non-repayable funding to people, organisations or startups (including funds, prizes framed as funding, and accelerators with grant money). Use "scholarships" for study funding and funded fellowships for study or research. Use "hackathons" for hackathons, "competitions" for contests and challenges.
+track: pick the best fit. Use "grants" for non-repayable funding to people, organisations or startups (including funds, prizes framed as funding, and accelerators with grant money). Use "scholarships" for study funding and funded fellowships, residencies or exchanges for study, research or creative work. Use "jobs" or "internships" for paid work programmes, including work-based fellowships and graduate trainee schemes. Use "hackathons" for hackathons, "competitions" for contests, challenges and awards decided by judging.
+
+nigeriaStudyOnly: true only if the opportunity is a scholarship or bursary for studying at institutions in Nigeria, or is limited to students enrolled at Nigerian universities. Otherwise false.
 
 Fields:
 - title: the programme's real name and year, no site branding, no emoji, at most 110 characters.
 - estimatedValue: one short line on what the person gets (e.g. "Up to US$50,000 grant plus mentorship"). valueUsd: the largest cash amount converted to US dollars, or 0 if none or unknown.
 - eligibility: one or two plain sentences on who can apply.
 - deadline: YYYY-MM-DD if a closing date is stated, otherwise "".
-- officialUrl: the funder's own application or programme page, chosen ONLY from the links provided for that item. If none of the links is the funder's own page, use "".
+- officialUrl: the funder's own application or programme page, chosen ONLY from the links provided for that item. On a listing page where an item only links to a details page on the same site, use that details link. If no link fits, use "".
 - requirements: one sentence on what applicants must prepare.
 - actionSteps: 3 to 5 short, specific steps to apply, taken from the text. No generic filler.
 - riskNote: one short sentence on anything to watch (partial funding, region limits, unclear terms), or "".

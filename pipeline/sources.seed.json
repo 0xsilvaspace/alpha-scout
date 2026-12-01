@@ -150,5 +150,33 @@
     "status": "candidate",
     "track_hint": "grants",
     "notes": "Main feed is mostly articles; kept on trial, the pre-filter drops listicles."
+  },
+  {
+    "name": "Erasmus Mundus catalogue",
+    "url": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+    "kind": "watch",
+    "role": "official",
+    "status": "active",
+    "track_hint": "scholarships",
+    "notes": "189 programmes, no per-programme deadlines; watched for changes, not extracted."
+  },
+  {
+    "name": "10Alytics Global Hackathon",
+    "url": "https://www.10alytics.io/hackathon",
+    "kind": "html",
+    "role": "official",
+    "status": "active",
+    "track_hint": "hackathons",
+    "notes": "Annual; kept active to catch the next edition."
+  },
+  {
+    "name": "StudentOffers tools",
+    "url": "https://www.studentoffers.co/tools",
+    "kind": "html",
+    "role": "lead",
+    "status": "active",
+    "track_hint": "software",
+    "cite_allowed": false,
+    "notes": "Discovery only: never cited."
   }
 ]

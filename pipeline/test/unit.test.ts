@@ -266,3 +266,22 @@ test("badge: 'couldn't confirm' only after 30 days of failed checks", () => {
   assert.equal(rowToDeal({ ...base, first_seen_at: "2026-12-01T00:00:00Z" }, now).unconfirmed, true);
   assert.equal("unconfirmed" in rowToDeal({ ...base, first_seen_at: "2027-01-01T00:00:00Z" }, now), false);
 });
+
+/* ---------------- Muse's rules (2026-12-01) ---------------- */
+
+test("international-only rule for scholarships; local non-scholarships stay", () => {
+  const kpmg = decide(ex({ track: "scholarships", nigeriaStudyOnly: true }), ctx);
+  assert.equal(kpmg.keep, false);
+  assert.match(kpmg.reason, /international-only/);
+  assert.equal(decide(ex({ track: "grants", nigeriaStudyOnly: true }), ctx).keep, true, "e.g. FATE, SMEDAN");
+  assert.equal(decide(ex({ track: "scholarships", nigeriaStudyOnly: false }), ctx).keep, true);
+});
+
+test("discovery-only sources are never cited", () => {
+  const lead = { ...ctx, itemUrl: "https://www.studentoffers.co/tools", citeAllowed: false };
+  assert.equal(decide(ex({ officialUrl: "" }), lead).keep, false);
+  const internal = decide(ex({ officialUrl: "https://www.studentoffers.co/offer/x" }), { ...lead, allowedLinks: ["https://www.studentoffers.co/offer/x"] });
+  assert.equal(internal.keep, false);
+  const vendor = decide(ex({ officialUrl: "https://vendor.com/students" }), { ...lead, allowedLinks: ["https://vendor.com/students"] });
+  assert.equal(vendor.row?.source_url, "https://vendor.com/students");
+});
