@@ -99,7 +99,15 @@ async function main() {
 
   const sources = JSON.parse(
     fs.readFileSync(path.join(__dirname, "sources.seed.json"), "utf8"),
-  ) as Record<string, unknown>[];
+  ).map((src: Record<string, unknown>) => ({
+    // Every row needs the same columns, or the database fills gaps with null.
+    role: "lead",
+    status: "candidate",
+    track_hint: null,
+    notes: null,
+    cite_allowed: true,
+    ...src,
+  })) as Record<string, unknown>[];
   const { error: srcErr } = await db()
     .from("sources")
     .upsert(sources, { onConflict: "url", ignoreDuplicates: true });
