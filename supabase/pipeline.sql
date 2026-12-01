@@ -144,3 +144,9 @@ alter table public.opportunities
   add column if not exists dead_checks integer not null default 0,
   add column if not exists check_note text;
 create index if not exists opportunities_next_check_idx on public.opportunities (next_check_at);
+
+-- 7. Watched pages and discovery-only sources (added 2026-12-01,
+-- migration sources_watch_and_cite_rules).
+alter table public.sources add column if not exists cite_allowed boolean not null default true;
+alter table public.sources drop constraint if exists sources_kind_check;
+alter table public.sources add constraint sources_kind_check check (kind in ('rss', 'html', 'devpost', 'watch'));

@@ -13,7 +13,7 @@ const DEFAULTS: Record<string, () => Row> = {
   sources: () => ({
     status: "candidate", role: "lead", etag: null, last_modified: null, content_hash: null,
     last_checked_at: null, last_success_at: null, successful_runs: 0, consecutive_failures: 0,
-    empty_runs: 0, last_error: null, items_seen: 0, opportunities_found: 0, track_hint: null,
+    empty_runs: 0, last_error: null, items_seen: 0, opportunities_found: 0, track_hint: null, cite_allowed: true,
   }),
   opportunities: () => ({
     status: "active", status_reason: null, pinned: false, verification: "pending", risk_note: "",

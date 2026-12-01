@@ -42,6 +42,7 @@ interface Stats {
   added: { id: number; title: string; track: string; status: string }[];
   merged: number;
   rejected: number;
+  watchChanged: string[];
   aiCalls: number;
   aiBudgetHit: boolean;
 }
@@ -49,7 +50,7 @@ interface Stats {
 const stats: Stats = {
   sourcesChecked: 0, sourcesUnchanged: 0, sourcesFailed: [], sourcesPromoted: [], sourcesPaused: [],
   itemsSeen: 0, itemsUnchanged: 0, itemsPrefiltered: 0, sentToAi: 0, added: [], merged: 0,
-  rejected: 0, aiCalls: 0, aiBudgetHit: false,
+  rejected: 0, watchChanged: [], aiCalls: 0, aiBudgetHit: false,
 };
 
 const today = todayLagos();
@@ -205,6 +206,7 @@ async function harvestRss(source: SourceRow, body: string): Promise<number> {
         sourceName: source.name,
         sourceId: source.id,
         today,
+        citeAllowed: source.cite_allowed !== false,
       });
       if (!d.keep || !d.row) {
         stats.rejected++;
@@ -217,6 +219,46 @@ async function harvestRss(source: SourceRow, body: string): Promise<number> {
     }
   }
   return produced;
+}
+
+/** Watched pages: report when they change, never extract (no AI). */
+async function harvestWatch(source: SourceRow, body: string): Promise<number | "unchanged"> {
+  const hash = sha256(htmlToText(mainHtml(body)));
+  if (hash === source.content_hash) return "unchanged";
+  if (source.content_hash) stats.watchChanged.push(source.name);
+  await db().from("sources").update({ content_hash: hash }).eq("id", source.id);
+  return "unchanged"; // counts as a good run; nothing is extracted
+}
+
+const SKIP_VENDOR_HOSTS = /(facebook|twitter|x|linkedin|instagram|youtube|whatsapp|telegram|t|pinterest|reddit|tiktok|google|googletagmanager|gstatic|cloudflare|jsdelivr|unpkg)\.(com|me|org|net)$/i;
+let follows = 0;
+
+/**
+ * Discovery-only sources link each item to their own details page. Open
+ * that page once and take the vendor's link: the external host linked
+ * most often, ignoring social and CDN hosts. Up to 20 pages per run.
+ */
+async function followToVendor(detailUrl: string, sourceHost: string): Promise<string | null> {
+  if (follows >= 20) return null;
+  follows++;
+  try {
+    const res = await politeFetch(detailUrl);
+    if (res.notModified) return null;
+    const links = extractAllLinks(mainHtml(res.body), res.finalUrl).filter((l) => {
+      const h = new URL(l).hostname.replace(/^www\./, "");
+      return h !== sourceHost && !SKIP_VENDOR_HOSTS.test(h);
+    });
+    const counts = new Map<string, { n: number; url: string }>();
+    for (const l of links) {
+      const h = new URL(l).hostname;
+      const c = counts.get(h);
+      counts.set(h, { n: (c?.n ?? 0) + 1, url: c?.url ?? l });
+    }
+    const best = [...counts.values()].sort((a, b) => b.n - a.n)[0];
+    return best?.url ?? null;
+  } catch {
+    return null;
+  }
 }
 
 async function harvestHtml(source: SourceRow, body: string, finalUrl: string): Promise<number | "unchanged"> {
@@ -232,14 +274,28 @@ async function harvestHtml(source: SourceRow, body: string, finalUrl: string): P
     "page",
   );
   let produced = 0;
+  const sourceHost = new URL(finalUrl).hostname.replace(/^www\./, "");
   for (const ex of results) {
+    const allowedLinks = [...links, finalUrl];
+    if (source.cite_allowed === false && ex.relevant && ex.officialUrl) {
+      let internal = false;
+      try {
+        internal = new URL(ex.officialUrl).hostname.replace(/^www\./, "") === sourceHost;
+      } catch {}
+      if (internal) {
+        const vendor = await followToVendor(ex.officialUrl, sourceHost);
+        ex.officialUrl = vendor ?? "";
+        if (vendor) allowedLinks.push(vendor);
+      }
+    }
     const d = decide(ex, {
       itemUrl: finalUrl,
-      allowedLinks: [...links, finalUrl],
+      allowedLinks,
       sourceRole: source.role,
       sourceName: source.name,
       sourceId: source.id,
       today,
+      citeAllowed: source.cite_allowed !== false,
     });
     if (!d.keep || !d.row) {
       stats.rejected++;
@@ -288,6 +344,7 @@ async function harvestSource(source: SourceRow) {
       feedCapped = false;
       if (res.notModified) produced = "unchanged";
       else if (source.kind === "rss") produced = await harvestRss(source, res.body);
+      else if (source.kind === "watch") produced = await harvestWatch(source, res.body);
       else produced = await harvestHtml(source, res.body, res.finalUrl);
       if (feedCapped) {
         etag = null;

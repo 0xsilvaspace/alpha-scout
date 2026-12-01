@@ -116,11 +116,17 @@ export function decide(
     sourceName: string;
     sourceId: number;
     today: string;
+    /** false for discovery-only sources: never cite them; need an off-site official link. */
+    citeAllowed?: boolean;
   },
 ): Decision {
   if (!ex.relevant) return { keep: false, status: "quarantined", reason: ex.rejectReason || "not relevant" };
   if (ex.feeRequired) return { keep: false, status: "quarantined", reason: "requires a fee" };
   if (ex.openToNigerians === "no") return { keep: false, status: "quarantined", reason: "not open to Nigerians" };
+  // Alpha Scout lists international scholarships only; local programmes
+  // of other kinds (FATE, SMEDAN…) are fine.
+  if (ex.track === "scholarships" && ex.nigeriaStudyOnly)
+    return { keep: false, status: "quarantined", reason: "Nigeria-based scholarship (international-only rule)" };
 
   const title = cleanText(ex.title, 140);
   if (title.length < 8) return { keep: false, status: "quarantined", reason: "no usable title" };
@@ -141,6 +147,13 @@ export function decide(
     !isSiteRoot(ex.officialUrl)
       ? ex.officialUrl
       : "";
+  if (ctx.citeAllowed === false) {
+    let offSite = false;
+    try {
+      offSite = Boolean(official) && new URL(official).hostname !== new URL(ctx.itemUrl).hostname;
+    } catch {}
+    if (!offSite) return { keep: false, status: "quarantined", reason: "no official link (discovery-only source)" };
+  }
   const sourceUrl = official || ctx.itemUrl;
   const confirmedOfficial = ctx.sourceRole === "official" || Boolean(official);
 

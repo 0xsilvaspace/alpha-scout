@@ -266,3 +266,34 @@ test("badge: 'couldn't confirm' only after 30 days of failed checks", () => {
   assert.equal(rowToDeal({ ...base, first_seen_at: "2026-12-01T00:00:00Z" }, now).unconfirmed, true);
   assert.equal("unconfirmed" in rowToDeal({ ...base, first_seen_at: "2027-01-01T00:00:00Z" }, now), false);
 });
+
+/* ---------------- Muse's rules (2026-12-01) ---------------- */
+
+test("international-only rule for scholarships; local non-scholarships stay", () => {
+  const kpmg = decide(ex({ track: "scholarships", nigeriaStudyOnly: true }), ctx);
+  assert.equal(kpmg.keep, false);
+  assert.match(kpmg.reason, /international-only/);
+  assert.equal(decide(ex({ track: "grants", nigeriaStudyOnly: true }), ctx).keep, true, "e.g. FATE, SMEDAN");
+  assert.equal(decide(ex({ track: "scholarships", nigeriaStudyOnly: false }), ctx).keep, true);
+});
+
+test("discovery-only sources are never cited", () => {
+  const lead = { ...ctx, itemUrl: "https://www.studentoffers.co/tools", citeAllowed: false };
+  assert.equal(decide(ex({ officialUrl: "" }), lead).keep, false);
+  const internal = decide(ex({ officialUrl: "https://www.studentoffers.co/offer/x" }), { ...lead, allowedLinks: ["https://www.studentoffers.co/offer/x"] });
+  assert.equal(internal.keep, false);
+  const vendor = decide(ex({ officialUrl: "https://vendor.com/students" }), { ...lead, allowedLinks: ["https://vendor.com/students"] });
+  assert.equal(vendor.row?.source_url, "https://vendor.com/students");
+});
+
+test("verifier: never archives as closed while the deadline is today or later", () => {
+  // "Applications closed on December 8" misread on 30 Nov; deadline today; listing's own future deadline.
+  assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: "2026-12-08" }), "h", [], T, NOW).archive, false);
+  assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: T }), "h", [], T, NOW).archive, false);
+  const own = judge(vrow({ expires_on: "2027-02-15" }), ok, reading({ state: "closed", deadline: "" }), "h", [], T, NOW);
+  assert.equal(own.archive, false);
+  assert.equal(own.patch.page_hash, null, "re-read tomorrow");
+  // A deadline that has really passed still archives.
+  assert.equal(judge(vrow({ expires_on: "2027-02-15" }), ok, reading({ state: "closed", deadline: "2026-11-27" }), "h", [], T, NOW).archive, true);
+  assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: "" }), "h", [], T, NOW).archive, true);
+});

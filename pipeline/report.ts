@@ -25,6 +25,7 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
     if (harvest.sourcesFailed?.length) {
       lines.push(`Sources failing: ${harvest.sourcesFailed.map((f: any) => `${f.name} (${f.error})`).join("; ")}`);
     }
+    if (harvest.watchChanged?.length) lines.push(`Watched pages changed (worth a look): ${harvest.watchChanged.join(", ")}`);
     if (harvest.sourcesPromoted?.length) lines.push(`Promoted to active: ${harvest.sourcesPromoted.join(", ")}`);
     if (harvest.sourcesPaused?.length) lines.push(`Paused: ${harvest.sourcesPaused.join(", ")}`);
   }
