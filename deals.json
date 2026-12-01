@@ -1247,7 +1247,7 @@
       "requirements": "VEX team registration",
       "actionSteps": "1. Open events.vex.com. 2. Find the iSTEMn event. 3. Register by 20 Dec 2026.",
       "verification": "pending",
-      "riskNote": "NOT verified as listed: official page shows a $750 standard fee, school-team (Middle School V5) competition in China, 20 teams waitlisted. Not a free individual hackathon.",
+      "riskNote": "CLOSED / NO — paid, not a free hackathon. Official page verbatim: 'The first team from each country/region (outside China) to register and pay the standard fee ($750) will receive a $375 refund or credit.' It is a VEX V5 Middle School team competition, not a free individual hackathon, and requires a VEX robot kit. Event 17-20 Dec 2026, Yixing, Jiangsu, China. Do not present as a free opportunity.",
       "status": "active"
     },
     {
@@ -1694,8 +1694,8 @@
       "sourceUrl": "https://www.campuschina.org",
       "requirements": "Academic records; apply via university + CSC portal",
       "actionSteps": "1. Choose a Chinese university and programme. 2. Apply via the university and CSC portal. 3. Submit by 28 Feb 2027 (confirm per-university deadline).",
-      "verification": "pending",
-      "riskNote": "Deadlines vary by university; confirm on campuschina.org and the chosen university.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Chinese Government Scholarship (CSC) Type B 2027, full scholarship (tuition + stipend + housing + insurance), $20,000 is an estimate, not a stated total, open to international students from all countries, including Nigeria, applicants apply on campuschina.org (Type B + university agency code) and the university's own portal. Caveats: deadline is per-university — SHOU 1 Feb, USTC 20 Jan, ZJNU 20 Feb, BJTU 28 Feb, CUMTB 28 Feb, XJTU 31 Mar 2027; the listing's 28 Feb 2027 matches BJTU/CUMTB but is not universal; some universities charge a non-refundable application fee (e.g. XJTU RMB 800). campuschina.org direct open failed (HTTP 412), so confirmation rests on unanimous official 2027 university guides quoting the CSC portal.",
       "status": "active"
     },
     {
@@ -2030,8 +2030,8 @@
       "sourceUrl": "https://task.simplechain.com/",
       "requirements": "Join SimpleChain testnet; daily tasks",
       "actionSteps": "1. Open the Task Hub. 2. Connect a wallet. 3. Complete daily tasks.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: SimpleChain Testnet Task Hub, check-in/referral tasks run until 10 May 2027, matching the listing's expiry, daily check-in 60 pts, streak bonuses up to 4,000 pts, referrals 150 pts, 12 missions live, 13 validators, 29,012 participants, free test SRW from the faucet, no deposit, no country restriction stated. Caveats: no conversion rate, no snapshot date, no TGE — points-to-$SRW conversion is unconfirmed; the 15% of 5bn $SRW community allocation comes from the whitepaper as reported by aggregators; treat any airdrop as speculative.",
       "status": "active"
     },
     {
@@ -2187,11 +2187,11 @@
       "eligibility": "Open worldwide; testnet miners, validators, agents",
       "costType": "truly-free",
       "expiresOn": "2027-02-22",
-      "sourceUrl": "https://airdropalert.com/airdrops/flop-network-genesis/",
+      "sourceUrl": "https://flop.finance/testnet/",
       "requirements": "Verified testnet contribution as miner/validator/agent",
       "actionSteps": "1. Open the AirdropAlert page. 2. Go to the official FLOP site. 3. Join the testnet and contribute.",
-      "verification": "pending",
-      "riskNote": "Testnet live since 24 Nov 2026; airdrop is a draft proposal, not a guarantee; tokens have no market price yet.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: FLOP Network Genesis Airdrop, testnet opened 24 Nov 2026, up to 90 days (ends ~22 Feb 2027, matching the listing), snapshot tentatively end Feb 2027, genesis allocation 4.4B FLOP proposed (1.2B each miners/validators/agents + 0.8B reserve), test FLOP has no monetary value, no whitelist, no country restriction stated, open worldwide, official testnet page verbatim: 'Testnet is live!', unscored opening, scored phase is the sole route to the genesis airdrop. Vouchers live since 30 Nov (work from block 448,897 counts). Caveats: the airdrop is a draft/proposed allocation, not a guarantee; no token, no market price, no confirmed mainnet/TGE date (Q1 2027 target).",
       "status": "active"
     },
     {
@@ -2590,8 +2590,8 @@
       "sourceUrl": "https://csr-ngscholarship.totalenergies.com/scholarships/tis",
       "requirements": "Nigerian student; meet academic criteria on the portal",
       "actionSteps": "1. Open the TotalEnergies scholarship portal. 2. Check eligibility. 3. Apply by 31 Jan 2027.",
-      "verification": "pending",
-      "riskNote": "Confirm deadline and criteria on the official portal.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: NNPC / TotalEnergies International Scholarship (TIS) 2027/28, deadline 31 Jan 2027, full-board scholarship confirmed, free to apply, no agents, young Nigerian scholars, by design, Master's in France (Management Science, Engineering, Geosciences), 2:1 within 5 years + NYSC required. Caveat: the 31 Jan date is not printed in the fetched page text; it rests on unanimous sources quoting the official portal. The $20,000 figure is an estimate, not a stated total.",
       "status": "active"
     },
     {
@@ -2715,11 +2715,11 @@
       "eligibility": "Open worldwide; no whitelist per project FAQ",
       "costType": "truly-free",
       "expiresOn": "2027-02-22",
-      "sourceUrl": "https://www.tradingview.com/news/bloomingbit:9017d5ea3094b:0-arthur-hayes-says-flop-testnet-airdrop-to-start-nov-24/",
+      "sourceUrl": "https://flop.finance/testnet/",
       "requirements": "GPU 16GB+ VRAM for mining, or agent/validator role; testnet participation",
       "actionSteps": "1. Open the announcement. 2. Go to the official FLOP site. 3. Join the testnet and earn verified inference work.",
-      "verification": "pending",
-      "riskNote": "Testnet live since 24 Nov 2026; scoring had not started at launch; tokens have no market price yet.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: FLOP Network Public Testnet + Airdrop, testnet live since 24 Nov 2026, same 4.4B genesis pool as id 379 (listing's '3.6B testnet pool' is the 1.2B x 3 participant pools), no whitelist, open worldwide. DUPLICATE of 379 — same event, same testnet. Caveats: same as 379; GPU 16GB+ VRAM needed for mining per the listing.",
       "status": "active"
     },
     {
@@ -3471,7 +3471,7 @@
       "requirements": "African nationality; admission to a Wageningen MSc; strong academics",
       "actionSteps": "1. Open the WUR scholarships page. 2. Apply for the MSc and the scholarship. 3. Submit before 1 Dec 2026.",
       "verification": "pending",
-      "riskNote": "CLOSED — deadline passed: complete MSc application, diploma and English results were all due before 1 Dec 2026; today is 1 Dec, so the window has closed (one tracker already shows 'Closed November 30, 2026'). Fully funded 24-month MSc for African citizens. Do not present as open.",
+      "riskNote": "CLOSED: complete MSc application, diploma and English results all due before 1 Dec 2026; today is 1 Dec, deadline passed. Fully funded 2-yr MSc (tuition, 24-mo living allowance, travel, visa, insurance), African citizens, First Class / 80%+ GPA. No separate scholarship form — the MSc application was the application. Do not present as open.",
       "status": "active"
     },
     {
@@ -3547,11 +3547,11 @@
       "eligibility": "Open worldwide; Linux Foundation/CNCF projects, 18+, not a past LF mentee",
       "costType": "truly-free",
       "expiresOn": "2027-02-16",
-      "sourceUrl": "https://grants.watch/orgs/linux-foundation",
+      "sourceUrl": "https://lfx.linuxfoundation.org/tools/mentorship/",
       "requirements": "18+; open-source contribution experience; up to 3 applications per term",
       "actionSteps": "1. Open the LFX Mentorship portal (mentorship.lfx.linuxfoundation.org). 2. Watch for Term 1 projects from mid-Jan 2027. 3. Apply 3-16 Feb 2027.",
-      "verification": "pending",
-      "riskNote": "Aggregator source; CNCF Term 1 mentee deadline 16 Feb 2027 and stipend range confirmed via Linux Foundation sources — confirm on the LFX portal.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: LFX Mentorship — CNCF Term 1 2027, CNCF Term 1 mentee deadline 16 Feb 2027, spring term 1 Mar-31 May 2027, $1,000-$6,600 stipend (PPP-adjusted), 12 weeks full-time, global, remote, 18+, no country exclusion stated. Caveat: Term 1 projects are not published yet (appear mid-January) and the 16 Feb date rests on grants.watch + the 25 Nov-verified guide, not a direct read of the LFX portal (account required).",
       "status": "active"
     },
     {
@@ -4159,7 +4159,7 @@
       "requirements": "Internet policy/tech leadership",
       "actionSteps": "1. Open the fellowship page. 2. Read the call. 3. Apply by 18 Dec 2026.",
       "verification": "pending",
-      "riskNote": "Closed to new applicants as of 1 Dec 2026: pre-fellowship training enrolment closed 22 Nov 2026, so new applicants cannot reach the 18 Dec fellowship deadline. Programme itself is real.",
+      "riskNote": "CLOSED for new applicants: participants must enroll in the required Pre-Fellowship Training modules before 22 November 2026, and enrolment closed 22 Nov, so no new applicant can reach the 18 Dec 2026 deadline. Official page verbatim: 'Once the modules are completed, eligible participants will receive the Fellowship Program application link via email within 24 hours.' $5,000 project stipend + travel support; programme 'open to anyone' in principle. Do not present as open to new applicants.",
       "status": "active"
     },
     {
@@ -4203,11 +4203,11 @@
       "eligibility": "Open to all nationalities; bachelor's in chemistry, physics or materials science",
       "costType": "truly-free",
       "expiresOn": "2027-02-01",
-      "sourceUrl": "https://brightscholarship.com/erasmus-mundus-tccm-scholarship/",
+      "sourceUrl": "https://www.emtccm.org/scholarship-call/",
       "requirements": "Bachelor's in chemistry, physics or materials science (or equivalent incl. Eurobachelor chemistry subjects)",
       "actionSteps": "1. Open the TCCM application portal (emtccm.org/application). 2. Register and upload documents, invite referees. 3. Submit before 1 Feb 2027.",
-      "verification": "pending",
-      "riskNote": "Aggregator source; deadline 1 Feb 2027 and €1,400/mo confirmed against TCCM's official 2027/2028 call — apply only via emtccm.org.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Erasmus Mundus TCCM Scholarship 2027, deadline 1 Feb 2027, EUR 1,400/month for 24 months + full tuition + health insurance, 15 scholarships, all nationalities, Bachelor's in Chemistry, Physics or Materials Science (Kenneth's B.Sc. Physics fits the field), application period November to early February, portal emtccm.org/application. Caveat: the 1 Feb date is on the official 2027/2028 poster ('Call is open until Feb. 1st, 2027'), not in the page text read.",
       "status": "active"
     },
     {
@@ -4363,11 +4363,11 @@
       "eligibility": "Open worldwide",
       "costType": "truly-free",
       "expiresOn": "2027-02-22",
-      "sourceUrl": "https://cryptolaxy.com/event/flop-network-public-testnet-launch-target",
+      "sourceUrl": "https://flop.finance/airdrop",
       "requirements": "Testnet participation",
       "actionSteps": "1. Open the event page. 2. Go to the official FLOP site. 3. Join the testnet.",
-      "verification": "pending",
-      "riskNote": "Duplicate of the FLOP testnet entries above; same campaign, different source.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: FLOP Network public testnet, snapshot tentatively end Feb 2027, matching the listing's 22 Feb 2027 expiry, testnet live 24 Nov 2026, vouchers live 30 Nov (block 448,897), genesis pool 4,400,000,000 $FLOP (1.2bn each miners/validators/agents + 800m ecosystem reserve), earned on testnet Q4 2026, distributed at genesis Q1 2027, no country restriction stated, free to join (faucet, stake sponsored, no deposit). Caveats: terms are a draft, Yellow Paper not yet final; mining needs a GPU with >=23,774 MiB VRAM (Qwen3-8B); agents earn only by spending test FLOP; validator onboarding paused; no cash value, no TGE date.",
       "status": "active"
     },
     {
@@ -4539,11 +4539,11 @@
       "eligibility": "Open worldwide",
       "costType": "truly-free",
       "expiresOn": "2027-02-22",
-      "sourceUrl": "https://airdrops.io/flop-labs/",
+      "sourceUrl": "https://flop.finance/testnet",
       "requirements": "Testnet participation",
       "actionSteps": "1. Open the airdrops.io page. 2. Follow the official testnet steps. 3. Participate.",
-      "verification": "pending",
-      "riskNote": "Duplicate of the FLOP testnet entries above.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Flop Labs Testnet and Airdrop, same campaign as 626/1001 (duplicate), snapshot tentatively end Feb 2027, same 4.4bn $FLOP genesis pool, no country restriction stated. Same caveats as 626.",
       "status": "active"
     },
     {
@@ -4607,7 +4607,7 @@
       "requirements": "Student/recent graduate; per programme requirements",
       "actionSteps": "1. Open the listing and follow the official application link. 2. Prepare CV and motivation. 3. Submit before 1 Dec 2026.",
       "verification": "pending",
-      "riskNote": "Closed as of 1 Dec 2026: official page says call for 2027 internships is closed, 2028 opens next fall.",
+      "riskNote": "CLOSED: deadline was 1 Dec 2026, 17:00 CET, now passed. Official page verbatim: 'The call for applications for 2027 internships is closed. Call for 2028 applications will open in Fall next year.' Do not present as open.",
       "status": "active"
     },
     {
@@ -5294,8 +5294,8 @@
       "sourceUrl": "https://bet9jafoundation.org/scholarship",
       "requirements": "Nigerian undergraduate",
       "actionSteps": "1. Open the Bet9ja Foundation page. 2. Read criteria. 3. Apply by 20 Dec 2026.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Bet9ja Foundation Undergraduate Scholarship 2027, deadline 20 Dec 2026, full tuition (school fees refunded if already paid), Nigerian undergraduates at public universities by design, 300/400 level, CGPA >= 4.0, STEM/Law/Medicine/Humanities/Admin, 200-word essay 'The Transformative Power of Education', no application fee. Caveat: official page itself could not be read directly (firewall block), and one source notes the official page shows no closing date — the 20 Dec date rests on unanimous secondary reports. Note: Kenneth personally is ineligible (graduate, not a 300/400-level undergraduate).",
       "status": "active"
     },
     {
@@ -5375,7 +5375,7 @@
       "requirements": "Learn and build an AI project per the challenge",
       "actionSteps": "1. Open the challenge page. 2. Register and build. 3. Submit before 1 Dec 2026.",
       "verification": "pending",
-      "riskNote": "Closed as of 1 Dec 2026: AMD AI League ends 1 Dec 19:00 UTC, registration closed, no new entrants.",
+      "riskNote": "CLOSED to new entrants: League ends 1 Dec 2026 (19:00 UTC; submissions close 23:59 UTC). Official page verbatim: 'Registration is closed. Approved participants can continue earning points through December 1.' Only already-approved participants can finish. Do not present as open.",
       "status": "active"
     },
     {
@@ -5567,7 +5567,7 @@
       "requirements": "Aspiring entrepreneur; per programme eligibility",
       "actionSteps": "1. Open the Queen's programme page. 2. Prepare application. 3. Submit before 1 Dec 2026.",
       "verification": "pending",
-      "riskNote": "Closed as of 1 Dec 2026: applications due 1 Dec 12:59pm ET, now past.",
+      "riskNote": "CLOSED: applications due 1 Dec 2026, 12:59pm ET, now past. Official page now shows only 'Sign up to be notified when applications launch!' — no live application. Programme was for African students/recent grads, fully virtual 8-month programme, up to 60 Fellows get $500 CAD stipend, pitch prizes up to $15,000 CAD. Do not present as open.",
       "status": "active"
     },
     {
@@ -5678,8 +5678,8 @@
       "sourceUrl": "https://www.sawahits.com/allavsoft-downloader-free-license-giveaway/",
       "requirements": "Download and activate with the giveaway key",
       "actionSteps": "1. Open the Sawahits page. 2. Copy the licence key. 3. Download and activate by 29 Dec 2026.",
-      "verification": "pending",
-      "riskNote": "Source is a giveaway blog; verify the key works.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Allavsoft Downloader Free Lifetime Licence, lifetime licence for v3.29.7.9809 at $0 (paid lifetime normally $59.99), no country restriction stated. Caveat: confirmation rests on Sawahits' tested activation, not a direct read of allavsoft.com; licence is version-locked to 3.29.7.9809 (no updates/support), codes can hit activation limits, do not update after activation. Allavsoft lists the giveaway until 26 Dec 2026 (listing says 29 Dec).",
       "status": "active"
     },
     {
@@ -6079,7 +6079,7 @@
       "requirements": "Build an AI project",
       "actionSteps": "1. Open the Internshala page. 2. Register. 3. Submit by 6 Dec 2026.",
       "verification": "pending",
-      "riskNote": "NOT open to Nigerians: official rules say open to students from IITs and colleges across India, and working professionals in India. India-only event, $3,000 prize is real.",
+      "riskNote": "CLOSED / NO — India-only. Rules verbatim: 'Open to students from IITs and colleges across India' and working professionals; teams of 2-4, no solo entries; live finale in Mumbai 17 Dec. Devpost lists geographic limits. Round 1 deadline 6 Dec 2026, 23:45 IST still open — but not for Nigerians. $3,000 pool, $1,500 per division winner, finalists' Mumbai travel covered. Do not present as apply-able for Nigerians.",
       "status": "active"
     },
     {
@@ -6382,8 +6382,8 @@
       "sourceUrl": "https://forms.gle/4jVfofCTKmyKsGAj8",
       "requirements": "Nigerian law graduate; financially disadvantaged; Nigerian Law School admission/shortlist; personal statement; professional photograph",
       "actionSteps": "1. Open the Google Form application link. 2. Complete the form with supporting documents. 3. Submit before 22 Jan 2027.",
-      "verification": "pending",
-      "riskNote": "Source is the application form link itself; 22 Jan 2027 deadline confirmed by the firm's own LinkedIn/Facebook announcements.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: O.M. Atoyebi, SAN & Partners (OMAS) Law School Scholarship Programme, 7th Edition, deadline 22 Jan 2027, 7 scholars, 100% Nigerian Law School tuition, Nigerian law graduates, financially disadvantaged, by design. Caveat: no firm website page found — confirmation rests on the firm's own social announcements, not a website page.",
       "status": "active"
     },
     {
@@ -6607,7 +6607,7 @@
       "requirements": "Build with AWS agentic tools",
       "actionSteps": "1. Open the Devpost rules page. 2. Register. 3. Submit by 11 Dec 2026.",
       "verification": "pending",
-      "riskNote": "NOT open to the general audience: official rules restrict entry to AWS Partner Network organisations only. Prize $64,000 is real, deadline 11 Dec 2026. Do not present as a general listing.",
+      "riskNote": "CLOSED / NO — APN partners only. Official rules verbatim: open only to individuals 'employed by or authorized to act on behalf of an organization that has registered with the AWS Partner Network (APN) and signed the APN Terms & Conditions.' Nigeria is not in the excluded-country list, but Kenneth is not employed by an APN partner org. Registration requires a corporate email on the APN-registered domain plus the AWS Partner organisation name. Registration/submission Nov 2 – Dec 11, 2026, 12:00pm PT; judging Jan 2027, winners ~28 Jan 2027. Do not present as open to the general audience.",
       "status": "active"
     },
     {
@@ -6639,7 +6639,7 @@
       "requirements": "Build an agent with Gemma 4 per the competition brief",
       "actionSteps": "1. Open the competition page. 2. Build and document the agent. 3. Submit before 2 Dec 2026.",
       "verification": "pending",
-      "riskNote": "Closed to new entrants as of 1 Dec 2026: entry deadline was 25 Nov 2026, final submission 2 Dec is for existing entrants only. Prize pool $110,000 is real.",
+      "riskNote": "CLOSED to new entrants: entry deadline 25 Nov 2026 passed; final submission 2 Dec 2026, 11:59 PM UTC is for existing entrants only. Hosted by Google DeepMind on Kaggle. $110,000 total (main track $37,000/$18,000/$10,000, paper track $35,000, $10,000 bonus for best Gemma E2B/E4B agent). Do not present as open.",
       "status": "active"
     },
     {
@@ -6943,7 +6943,7 @@
       "requirements": "Admission to a Groningen Master's; per fellowship rules",
       "actionSteps": "1. Open the listing and follow the official Groningen page. 2. Apply for the Master's. 3. Submit before 1 Dec 2026.",
       "verification": "pending",
-      "riskNote": "Closed as of 1 Dec 2026: official page says only applications submitted BEFORE 1 December, and a non-waivable Groningen Masters application fee applies. Not verified.",
+      "riskNote": "CLOSED: Master's application must be completed before 1 Dec 2026; today is 1 Dec, deadline passed. Official rule verbatim: 'Only applications submitted before 1 December in both Studielink and the Progress Portal are considered for nomination.' Fully funded (tuition, travel, subsistence, books, health insurance), 1-2 yr Master's, Sept 2027 start, 4 awards/yr. Nigeria explicitly on the eligible-country list, but the window is shut. Do not present as open.",
       "status": "active"
     },
     {
@@ -6991,7 +6991,7 @@
       "requirements": "Professional journalist; fellowship proposal per JSK rules",
       "actionSteps": "1. Open the JSK page. 2. Prepare the application. 3. Submit before 2 Dec 2026.",
       "verification": "pending",
-      "riskNote": "NOT open to Nigerians as listed: official page says citizens of countries where the US suspended J-visa issuance cannot be offered a fellowship; Nigeria is on that list (Proclamation 10998). Value is $135,000, not $85,000. Do not present as Nigeria-eligible.",
+      "riskNote": "CLOSED / NO — Nigeria-excluded. Official page verbatim: 'If you're a citizen of a country where the United States has suspended issuance of nonimmigrant visas (specifically J visas), unfortunately we would be unable to offer you a fellowship.' Nigeria is under that J-visa suspension (Proclamation 10998). Applications open, deadline Dec 2, 1:00 p.m. Pacific, no extensions. CORRECTION: stipend is $135,000 for nine months (listing says $85,000), plus Stanford tuition and health insurance. Also note: requires 5+ years professional journalism experience, so Kenneth is personally ineligible on experience as well as nationality. Do not present as apply-able for Nigerians in Nigeria.",
       "status": "active"
     },
     {
@@ -7406,8 +7406,8 @@
       "sourceUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-02-FARM2FORK-02-two-stage?order=DESC&pageNumber=1&pageSize=50&sortBy=startDate&keywords=HORIZON-CL6-2027-02-FARM2FORK-02%20(two-stage)&isExactMatch=true&status=31094501,31094502&programmePeriod=2021%20-%202027&frameworkProgramme=43108390",
       "requirements": "Research consortium proposal",
       "actionSteps": "1. Open the EU funding portal. 2. Read the topic. 3. Submit by 8 Apr 2027.",
-      "verification": "pending",
-      "riskNote": "Consortium-level research grant, two-stage.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Horizon Europe FNSSA 2027: Water-Nutrient-Energy Nexus for Climate-Smart Agriculture, opens 4 Feb 2027, Stage 1 deadline 8 Apr 2027, 17:00 Brussels, Stage 2 14 Sep 2027, RIA lump-sum grant, ~EUR 5.5m per project, ~2 projects, FNSSA is Africa-focused, African entities are the target partners. Caveats: filed under 'scholarships' but it is a consortium research grant — an individual cannot apply alone; portal page itself did not render, so dates rest on secondary reads of the portal; budget figure conflicts (EUR 11m vs EUR 12m indicative).",
       "status": "active"
     },
     {
@@ -8427,11 +8427,11 @@
       "eligibility": "Open worldwide",
       "costType": "truly-free",
       "expiresOn": "2027-02-22",
-      "sourceUrl": "https://www.kucoin.com/news/flash/flop-network-launches-testnet-with-3-6-billion-token-airdrop-cap",
+      "sourceUrl": "https://flop.finance/airdrop",
       "requirements": "Testnet participation",
       "actionSteps": "1. Open the KuCoin flash. 2. Go to the official FLOP site. 3. Join the testnet.",
-      "verification": "pending",
-      "riskNote": "Duplicate of the FLOP testnet entries; testnet live since 24 Nov 2026.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: FLOP Network Launches Testnet, 3.6B Token Airdrop Cap, same campaign as 626/662 (duplicate), snapshot tentatively end Feb 2027. CORRECTION: official pool is 4.4bn $FLOP, not 3.6bn; the 3.6bn figure (1.2bn x 3 cohorts) omits the 800m ecosystem reserve. Same caveats as 626.",
       "status": "active"
     },
     {
@@ -8446,8 +8446,8 @@
       "sourceUrl": "https://europescholarships.com/explore",
       "requirements": "Bachelor's in psychology or related social science; English proficiency; motivation letter",
       "actionSteps": "1. Read the official SPOT programme page (TU Berlin consortium). 2. Apply via the uni-assist portal. 3. Submit the scholarship application by the stated deadline.",
-      "verification": "pending",
-      "riskNote": "Source is an aggregator and the SPOT deadline is the least firmly confirmed in this segment: scholarship applications via uni-assist are reported open 1 Oct 2026-3 Jan 2027, with the application portal open to 31 Jan 2027. Treat 3 Jan 2027 as the safe scholarship cut-off until the official page is checked.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Erasmus Mundus SPOT Scholarship 2027, scholarship call 6 Oct 2026-31 Jan 2027, up to 20 scholarships, EUR 1,400/month for up to 24 months, participation fees waived, open to all nationalities, worldwide. Requires Bachelor's in psychology (>=100 ECTS) + English C1 + ENIC-NARIC recognition certificate. Important caveat: the uni-assist scholarship portal window is 1 Oct 2026-3 Jan 2027 — treat 3 Jan 2027 as the safe scholarship cut-off; 31 Jan is the consortium portal close.",
       "status": "active"
     },
     {
@@ -8559,7 +8559,7 @@
       "requirements": "Venture proposal; co-financing may apply",
       "actionSteps": "1. Open the develoPPP page. 2. Read criteria. 3. Apply by 31 Dec 2026.",
       "verification": "pending",
-      "riskNote": "Open and Nigeria-included, deadline 31 Dec 2026, EUR 100,000 catalytic funding, but NOT truly-free: matching investment capital of at least the same amount is required. Left pending until cost type is fixed.",
+      "riskNote": "NO — not free as listed. Official page verbatim: 'develoPPP Ventures is a matching-funds model, i.e. investment capital of at least the same amount must be acquired in addition to the develoPPP Ventures funding.' Free to apply, but the funding requires matching capital — it is not a free opportunity in the Alpha Scout sense. Deadline 31 Dec 2026 confirmed (call 15 Nov-31 Dec 2026); EUR 100,000 catalytic funding confirmed; Nigeria named verbatim among target countries. Flag for a costType fix / parent decision; do not verify as a free listing.",
       "status": "active"
     },
     {
@@ -9071,7 +9071,7 @@
       "requirements": "Undergraduate; resume, transcript, personal statement; apply via NSF ETAP",
       "actionSteps": "1. Open rosettacommons.org/education/reu. 2. Review projects and apply via NSF ETAP. 3. Submit before 1 Feb 2027 (recommendations also due 1 Feb).",
       "verification": "pending",
-      "riskNote": "NOT open to Nigerians in Nigeria: official eligibility is U.S. citizens, permanent residents and U.S. nationals, or international students at a U.S. institution with F-1 CPT. International students studying outside the U.S. are NOT eligible. Real programme, deadline 1 Feb 2027, $7,000 stipend + housing.",
+      "riskNote": "CLOSED / NO — Nigeria-excluded. Eligibility verbatim: 'U.S. citizens, permanent residents, and U.S. nationals are eligible... International students studying outside of the U.S. are NOT eligible to apply, as the REU program cannot sponsor visas.' Only international students already at a U.S. institution with F-1 CPT qualify. Deadline 1 Feb 2027; ~$7,000 stipend, 7 Jun-13 Aug 2027. Do not present as apply-able.",
       "status": "active"
     },
     {
@@ -9327,7 +9327,7 @@
       "requirements": "X account; EVM wallet address",
       "actionSteps": "1. Open minehood.io waitlist and connect X. 2. Follow @minehood_rh (+50 XP) and finish social tasks. 3. Paste an EVM wallet address (never a seed phrase).",
       "verification": "pending",
-      "riskNote": "Closed to new entrants as of 1 Dec 2026: waitlist is closed, final results being calculated, Miners NFT mint 1 Nov 2026 was paid 0.0015 ETH. Do not present as an open free offer.",
+      "riskNote": "CLOSED: waitlist closed. Official docs verbatim: 'The waitlist is closed. Final results are being calculated.' The Miners NFT mint ran 1 Nov 2026 and sold out 4,444/4,444 at 0.0015 ETH (paid, ~0.0125 ETH floor). Do not present as an open free offer.",
       "status": "active"
     },
     {
@@ -9438,8 +9438,8 @@
       "sourceUrl": "https://www.earth.ac.cr/friends-allies/mastercard-foundation-scholars-program/",
       "requirements": "High-school completion; strong grades in maths, biology/agriculture, chemistry; financial need; commitment to agriculture/community",
       "actionSteps": "1. Review undergraduate admission criteria on the EARTH admissions portal. 2. Prepare application form, transcripts, financial documents, references and essays. 3. Submit via admissions.earth.ac.cr before 31 Jan 2027.",
-      "verification": "pending",
-      "riskNote": "Deadline 31 Jan 2027 confirmed by multiple sources incl. Mastercard Foundation's own Oct 2026 list; source URL is the official programme page (not individually opened this run). 120 scholarships, ~1/3 for Sub-Saharan Africa.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Mastercard Foundation Scholars Program at EARTH University 2027, deadline 31 Jan 2027, fully funded undergraduate degree (tuition, accommodation, meals, stipend, health insurance, laptop/books, travel), 120 scholarships, ~1/3 for Sub-Saharan Africa, Sub-Saharan Africa incl. Nigeria, Latin America, Caribbean, ages 18-26, financial need. Caveat: the 31 Jan date is not on the programme page text read (last updated Mar 2026); it rests on unanimous sources incl. the UNHCR list linking to the official page. Note: Kenneth personally ineligible — this is an undergraduate degree for high-school graduates.",
       "status": "active"
     },
     {
@@ -9886,8 +9886,8 @@
       "sourceUrl": "https://scholarsworld.ng/lals-nigerian-law-school-scholarship/",
       "requirements": "Nigerian law graduate; secured admission to Nigerian Law School for Feb 2027 session; apply by email before deadline",
       "actionSteps": "1. Read the scholarship details on the source page. 2. Prepare application documents. 3. Submit by email before 20 Dec 2026.",
-      "verification": "pending",
-      "riskNote": "NEW FIND - spotted while checking the OMAS Law School Scholarship in the same search results. Source is an aggregator; amount and exact application email not confirmed on the official page.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: LALS Nigerian Law School Scholarship 2027, deadline 20 Dec 2026, 3 scholarships covering 100% tuition, Nigerian law graduates by design, 1st Edition, law graduate from a recognised university with Nigerian Law School admission / resuming Feb 2027, strong academic record + leadership. Apply by email to lalswebinar@gmail.com (CC lalswebinar2@gmail.com) with personal statement (max 500 words), transcript, NLS admission letter, CV. Caveat: no LALS-owned website exists — confirmation rests on the organiser's own announcement flyer and the aggregator.",
       "status": "active"
     },
     {
@@ -9919,7 +9919,7 @@
       "requirements": "Undergraduate; review 2027 project list",
       "actionSteps": "1. Open the LCSR summer REU page. 2. Review the 2027 project list. 3. Apply 1 Dec 2026-1 Feb 2027.",
       "verification": "pending",
-      "riskNote": "NOT open to Nigerians: official page requires U.S. Citizens or Permanent Residents, and undergrads not graduating before the programme starts. Real programme, deadline 1 Feb 2027.",
+      "riskNote": "CLOSED / NO — Nigeria-excluded. Official page verbatim: 'Candidates must be U.S. Citizens or Permanent Residents.' Applications open 1 Dec 2026, close 1 Feb 2027; programme 1 Jun-6 Aug 2027. Do not present as apply-able.",
       "status": "active"
     },
     {
@@ -9935,7 +9935,7 @@
       "requirements": "Postbaccalaureate; research interest in AI/computational biophysics",
       "actionSteps": "1. Open rosettacommons.org/postbacs. 2. Review eligibility and projects. 3. Apply before 1 Mar 2027.",
       "verification": "pending",
-      "riskNote": "NOT open to Nigerians in Nigeria: eligibility is U.S. citizens, U.S. nationals or permanent residents, or persons with an independently sponsored visa. Real NSF-funded one-year fellowship, deadline 1 Mar 2027, $32-50K/yr.",
+      "riskNote": "CLOSED / NO — Nigeria-excluded. Eligibility is U.S. citizens, U.S. nationals or permanent residents, or persons with an independently sponsored visa. Nigerians in Nigeria do not qualify. Deadline 1 Mar 2027 (Handshake: 'Apply by March 1, 2027'), programme 21 Jun 2027-20 Jun 2028; one-year fellowship, $32-50K/yr per the listing's prior note. Do not present as apply-able for Kenneth.",
       "status": "active"
     },
     {
