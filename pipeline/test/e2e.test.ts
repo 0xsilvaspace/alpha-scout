@@ -85,7 +85,7 @@ test("full pipeline run, twice", () => {
   const closedRow = dbv.opportunities.find((o: any) => o.origin === "muse" && !o.expires_on && !o.pinned);
   closedRow.source_url = "https://closed.example.org/call";
   closedRow.last_checked_at = null;
-  const others = dbv.opportunities.filter((o: any) => o.origin === "muse" && !o.expires_on && !o.pinned && o.id !== closedRow.id);
+  const others = dbv.opportunities.filter((o: any) => o.origin === "muse" && o.verification === "pending" && !o.expires_on && !o.pinned && o.id !== closedRow.id);
   const feedRow = others[0];
   feedRow.source_url = "https://blocked.example.org/grant/";
   const smRow = others[1];
