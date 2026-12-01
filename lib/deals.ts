@@ -3370,7 +3370,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "pending",
-    riskNote: "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+    riskNote: "UNCLEAR: live-browser read 1 Dec 2026 — ribgypass.pages.dev does not resolve (DNS error, 'site can't be reached') in two cloud browser environments, and a search found no official RIGBYPASS site or mint page. Only evidence is a Colony community post (not marked as the project team's official announcement) plus an on-chain recheck (~21 days ago): 1,111 free + 7,777 paid, free lane 861/1,111 with 250 left, paid 0.001 BNB, every mint pays 10,000 RIGBYPASS; contracts unverified on Sourcify/BscScan, token has no pool or price. Free-lane state cannot be confirmed live today. Same treatment as id 88 (NEBULA).",
     status: "active",
   },
   {
