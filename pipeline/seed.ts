@@ -36,28 +36,47 @@ async function main() {
     const { error } = await db().from("opportunities").insert(toInsert.slice(i, i + 200));
     if (error) throw new Error(`insert: ${error.message}`);
   }
+  // Refresh Muse's listings from its feed, without undoing the pipeline's
+  // own work: a listing the Verifier confirmed keeps its verified status
+  // and link even if Muse still has it as pending. When the link changes,
+  // the stored page fingerprint is cleared so the Verifier re-reads it.
+  const current = new Map(
+    (await selectAll<{ id: number; verification: string; last_verified_at: string | null; source_url: string }>(
+      "opportunities",
+      "id,verification,last_verified_at,source_url",
+      (q) => q.eq("origin", "muse"),
+    )).map((r) => [Number(r.id), r]),
+  );
+  let upgraded = 0;
+  let relinked = 0;
   for (const d of toUpdate) {
     const r = dealToRow(d);
-    const { error } = await db()
-      .from("opportunities")
-      .update({
-        title: r.title,
-        track: r.track,
-        estimated_value: r.estimated_value,
-        value_usd: r.value_usd,
-        eligibility: r.eligibility,
-        cost_type: r.cost_type,
-        expires_on: r.expires_on,
-        source_url: r.source_url,
-        requirements: r.requirements,
-        action_steps: r.action_steps,
-        verification: r.verification,
-        risk_note: r.risk_note,
-        fingerprint: r.fingerprint,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", d.id)
-      .eq("origin", "muse");
+    const mine = current.get(d.id);
+    const keepOurs = mine && mine.last_verified_at && mine.verification === "verified" && r.verification !== "verified";
+    const patch: Record<string, unknown> = {
+      title: r.title,
+      track: r.track,
+      estimated_value: r.estimated_value,
+      value_usd: r.value_usd,
+      eligibility: r.eligibility,
+      cost_type: r.cost_type,
+      expires_on: r.expires_on,
+      requirements: r.requirements,
+      action_steps: r.action_steps,
+      risk_note: r.risk_note,
+      fingerprint: r.fingerprint,
+      updated_at: new Date().toISOString(),
+    };
+    if (!keepOurs) {
+      patch.verification = r.verification;
+      if (mine && mine.verification !== "verified" && r.verification === "verified") upgraded++;
+      if (mine && mine.source_url !== r.source_url) {
+        patch.source_url = r.source_url;
+        patch.page_hash = null;
+        relinked++;
+      }
+    }
+    const { error } = await db().from("opportunities").update(patch).eq("id", d.id).eq("origin", "muse");
     if (error) throw new Error(`update ${d.id}: ${error.message}`);
   }
   await db().from("opportunities").update({ pinned: true }).in("id", PINNED_IDS);
@@ -87,7 +106,7 @@ async function main() {
   if (srcErr) throw new Error(`sources: ${srcErr.message}`);
 
   console.log(
-    `Listings: ${toInsert.length} added, ${toUpdate.length} refreshed, ${gone.length} removed. Sources: ${sources.length} in the seed list.`,
+    `Listings: ${toInsert.length} added, ${toUpdate.length} refreshed (${upgraded} newly verified by Muse, ${relinked} with a new link), ${gone.length} removed. Sources: ${sources.length} in the seed list.`,
   );
 }
 
