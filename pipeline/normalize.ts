@@ -88,10 +88,38 @@ export function prefilter(title: string, published: string | null, maxAgeDays: n
  * Africans" blog, or being hosted in an African country, is not enough.
  */
 const ELIGIBILITY_EVIDENCE =
-  /nigeria|\b(lagos|abuja|ibadan|port[- ]harcourt|kano|enugu|kaduna|benin city|abeokuta|uyo|jos|ilorin|owerri|warri)\b|\bnysc\b|\bsiwes\b|\ball (african )?countries\b|(?<!(south|southern|east|eastern|north|northern|central) )\bafrica(n countries| ?-?wide|n nationals|n citizens|ns)?\b|sub-saharan|developing (countries|nations|economies)|low[- ]*(and|to)[- ]*middle[- ]income|\blmics?\b|global south|worldwide|\bglobal(ly)?\b|international (applicants|students|candidates)|any (country|nationality)|all nationalities|open to (everyone|all)|anywhere in the world|commonwealth countries/i;
+  /nigeria|\b(lagos|abuja|ibadan|port[- ]harcourt|kano|enugu|kaduna|benin city|abeokuta|uyo|jos|ilorin|owerri|warri)\b|\bnysc\b|\bsiwes\b|\ball (african )?countries\b|(?<!(south|southern|east|eastern|north|northern|central) )\bafrica(n countries| ?-?wide|n nationals|n citizens|ns)?\b|sub-saharan|developing (countries|nations|economies)|low[- ]*(and|to)[- ]*middle[- ]income|\blmics?\b|global south|worldwide|international (applicants|students|candidates)|any (country|nationality)|all nationalities|open to (everyone|all)|anywhere in the world|commonwealth countries/i;
 
 export function hasEligibilityEvidence(evidence: string | undefined): boolean {
   return Boolean(evidence && evidence.trim().length >= 6 && ELIGIBILITY_EVIDENCE.test(evidence));
+}
+
+/* ---------------- does the page name the listing? ---------------- */
+
+const GENERIC = new Set([
+  "free", "grant", "grants", "program", "programme", "scholarship", "scholarships", "internship", "internships",
+  "fellowship", "fellowships", "award", "awards", "license", "licence", "lifetime", "remote", "apply", "online",
+  "fund", "funding", "challenge", "competition", "hackathon", "prize", "graduate", "trainee", "full", "fully",
+  "funded", "expert", "experts", "giveaway", "version", "edition", "call", "calls", "proposals", "credit", "credits",
+  "plan", "tier", "account", "nigeria", "nigerian", "africa", "african", "global", "international", "world",
+]);
+
+/**
+ * The words that make a listing's title specific ("ASCOMP", "Secure-PDF",
+ * "Aradel"…). A page that contains none of them is not about the listing,
+ * whatever the AI says (e.g. a shared form that names no product).
+ */
+export function distinctiveWords(title: string): string[] {
+  return fingerprint(title)
+    .split(" ")
+    .filter((w) => w.length >= 4 && !GENERIC.has(w) && !/^\d+$/.test(w));
+}
+
+export function pageNamesListing(title: string, pageText: string): boolean {
+  const words = distinctiveWords(title);
+  if (!words.length) return true; // nothing specific to check
+  const text = pageText.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+  return words.some((w) => text.includes(w));
 }
 
 /* ---------------- deciding what to keep ---------------- */

@@ -129,7 +129,7 @@ globalThis.fetch = (async (input: any, init?: any) => {
       return new Response(
         `<?xml version="1.0"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>B</title>` +
           `<item><title>Blocked Grant</title><link>https://blocked.example.org/grant/</link><pubDate>${RECENT}</pubDate>` +
-          `<content:encoded><![CDATA[<p>Applications are open to founders in Nigeria and across Africa.</p><p>${"Full programme details and how to apply. ".repeat(10)}</p>]]></content:encoded></item>` +
+          `<content:encoded><![CDATA[<p>Blocked Grant Scheme. Applications are open to founders in Nigeria and across Africa.</p><p>${"Full programme details and how to apply. ".repeat(10)}</p>]]></content:encoded></item>` +
           `</channel></rss>`,
         { headers: { "content-type": "application/rss+xml" } },
       );
@@ -147,8 +147,8 @@ globalThis.fetch = (async (input: any, init?: any) => {
     return new Response(null, { status: 302, headers: { location: "https://scoutfunder.example.org/call" } });
   if (u.hostname === "scoutfunder.example.org")
     return page("Scout Test Grant 2027: applications are open to founders in Nigeria. Apply on this page.");
-  if (u.hostname === "funder.example.org") return page("Applications are open to young founders in Nigeria and across Africa.");
-  if (u.hostname === "closed.example.org") return page("Applications have closed for this year.");
+  if (u.hostname === "funder.example.org") return page("Africa Youth Innovation Grant. Applications are open to young founders in Nigeria and across Africa.");
+  if (u.hostname === "closed.example.org") return page("Closed Call Programme. Applications have closed for this year.");
   if (u.hostname === "www.idrc-crdi.ca") return new Response(fixture("idrc.html"), { headers: { "content-type": "text/html" } });
   if (u.hostname === "devpost.com") {
     return u.searchParams.get("page") === "1" ? json(JSON.parse(fixture("devpost.json"))) : json({ hackathons: [] });

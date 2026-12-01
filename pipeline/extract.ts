@@ -98,7 +98,7 @@ ${mode === "posts"
 
 An object is relevant only if ALL of these hold:
 - It is a concrete opportunity a person or startup can apply for or claim: scholarship, grant, fellowship with funding, internship, job, hackathon, competition or prize, accelerator that gives non-repayable money, or a free tool, cloud credit, software or banking offer. News, listicles, tips, "how to" articles and closed calls are NOT relevant.
-- It is free to apply. If any application, processing, deposit or activation fee is required, set feeRequired=true and relevant=false.
+- It is free to apply. If any application, processing, deposit, activation, registration, entry or team fee is required, set feeRequired=true and relevant=false. Adding a card or payment method that is not charged is not a fee (use costType "free-trial-card"), and neither is an optional paid upgrade.
 - It has not closed: if the deadline is before today, relevant=false.
 - It gives something of value: money, a fully funded place, a paid role, a prize, or a free product. Courses, trainings, webinars, committees, networks, conferences and events are relevant ONLY if they come with funding, a stipend, a fully funded place or a prize.
 

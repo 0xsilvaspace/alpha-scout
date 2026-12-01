@@ -26,7 +26,7 @@ import { db, finishRun, selectAll, startRun, type OpportunityRow } from "./db";
 import { AiBudgetExhausted, aiCallsUsed, callGemini, setAiBudget } from "./extract";
 import { robotsAllow, sha256 } from "./http";
 import { findInFeed, findInSitemap } from "./alt-source";
-import { hasEligibilityEvidence, isSiteRoot, normalizeUrl } from "./normalize";
+import { hasEligibilityEvidence, isSiteRoot, normalizeUrl, pageNamesListing } from "./normalize";
 import { extractAllLinks, htmlToText, mainHtml } from "./parse";
 
 function int(name: string, fallback: number): number {
@@ -130,8 +130,9 @@ For each listing you get what Alpha Scout says about it and the text of the web 
 - state: "open" only if the page says applications for THIS opportunity are open now or gives a closing date that is today or later; "upcoming" if it says they will open; "closed" only if it says applications have closed, gives a closing date BEFORE today, or says the programme ended; otherwise "unclear". A deadline of today means still open. A general page (an education fair, a newsletter sign-up, "applications usually open in…") is "unclear".
 - deadline: the closing date as YYYY-MM-DD if the page states one, otherwise "".
 - openToNigerians: "yes" ONLY if the page itself says who can apply and that includes Nigerians (Nigeria, all of Africa, sub-Saharan Africa, developing/low- and middle-income countries, worldwide, all countries, any nationality, international applicants); copy those exact words into eligibilityEvidence. "no" if it limits applicants to other named countries, citizens, residents or regions. "unclear" otherwise, including when it is simply held in some country. Leave eligibilityEvidence "" unless "yes".
-- feeRequired: true if the page asks applicants to pay any application, processing or activation fee.
-- officialUrl: if this is not the official page, the official page's URL chosen ONLY from the links listed; otherwise "".
+- feeRequired: true if applicants must pay to take part: application, processing, activation, registration, entry or team fees. Adding a card or payment method that is not charged is NOT a fee, and neither is an optional paid upgrade.
+- For free tools, credits, plans and accounts: state "open" only if the page itself shows the free offer available now (a free plan, $0 price, or the credit amount). If the free offer is gone or only a paid plan is shown, state "closed".
+- officialUrl: if this is not the official page, or it is a generic or shared page that does not name this listing, the URL of the page that does (chosen ONLY from the links listed, e.g. the product-specific page); otherwise "".
 - note: a few words on anything important, or "".
 Judge only from the page text. If the page is empty, a login wall, or about something else, set pageMatches=false and state="unclear".`;
 }
@@ -281,7 +282,7 @@ export function judge(
     }
   }
 
-  if (!reading.isOfficialPage && reading.officialUrl) {
+  if ((!reading.isOfficialPage || !reading.pageMatches) && reading.officialUrl) {
     const allowed = new Set(links.map(normalizeUrl));
     if (
       allowed.has(normalizeUrl(reading.officialUrl)) &&
@@ -436,7 +437,14 @@ async function main() {
       const out = await readPages(batch.map((f, j) => ({ ref: `l${j}`, row: f.row, text: f.text, links: f.links })));
       batch.forEach((f, j) => {
         const r = out.find((o) => o.ref === `l${j}`);
-        if (r) readings.set(f.row.id, r);
+        if (!r) return;
+        // The AI's "same opportunity" must agree with the text: a page that
+        // names none of the listing's distinctive words is not about it.
+        if (r.pageMatches && !pageNamesListing(f.row.title, f.text)) {
+          r.pageMatches = false;
+          r.note = `page does not name this listing${r.note ? `; ${r.note}` : ""}`;
+        }
+        readings.set(f.row.id, r);
       });
       stats.aiRead += batch.length;
     }
