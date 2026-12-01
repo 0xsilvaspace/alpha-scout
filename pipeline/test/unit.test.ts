@@ -345,3 +345,9 @@ test("grants.gov: keyword from source URL and detail links", () => {
   assert.equal(keywordFromUrl("grantsgov://West%20Africa"), "West Africa");
   assert.equal(detailUrl("358123"), "https://www.grants.gov/search-results-detail/358123");
 });
+
+test("Nigerian-based internships count as open to Nigerians", () => {
+  for (const yes of ["Location: Lagos (on-site)", "NYSC members only", "SIWES students", "Port Harcourt, Rivers State"])
+    assert.ok(hasEligibilityEvidence(yes), yes);
+  assert.ok(!hasEligibilityEvidence("Location: Accra"));
+});
