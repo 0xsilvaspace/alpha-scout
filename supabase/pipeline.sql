@@ -164,3 +164,7 @@ insert into public.sources (name, url, kind, role, status, added_by, notes)
 values ('Web search (Scout)', 'scout://google-search', 'search', 'lead', 'active', 'seed',
         'Daily Google Search via Gemini grounding; every result page is fetched and checked like any other source.')
 on conflict (url) do nothing;
+
+-- 9. Grants.gov adapter (added 2026-12-02, migration sources_grantsgov).
+alter table public.sources drop constraint if exists sources_kind_check;
+alter table public.sources add constraint sources_kind_check check (kind in ('rss', 'html', 'devpost', 'watch', 'search', 'grantsgov'));

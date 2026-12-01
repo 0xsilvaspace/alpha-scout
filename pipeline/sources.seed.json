@@ -186,5 +186,131 @@
     "role": "lead",
     "status": "active",
     "notes": "Daily Google Search via Gemini grounding; every result page is fetched and checked like any other source."
+  },
+  {
+    "name": "Terra Viva Grants \u2013 Funding News",
+    "url": "https://www.terravivagrants.org/funding-news/",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Found by the grant-source research agent, 2026-12-01."
+  },
+  {
+    "name": "Global South Opportunities \u2013 Funding",
+    "url": "https://www.globalsouthopportunities.com/category/funding/",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Found by the grant-source research agent, 2026-12-01."
+  },
+  {
+    "name": "VC4A \u2013 Programs",
+    "url": "https://vc4a.com/programs/",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Found by the grant-source research agent, 2026-12-01."
+  },
+  {
+    "name": "UNIMA Funding Aggregator \u2013 Calls",
+    "url": "https://funding.unima.ac.mw/calls",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Found by the grant-source research agent, 2026-12-01."
+  },
+  {
+    "name": "DevelopmentAid \u2013 Nigeria portal",
+    "url": "https://www.developmentaid.org/country-portal/nigeria",
+    "kind": "html",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Found by the grant-source research agent, 2026-12-01."
+  },
+  {
+    "name": "Internet Society Foundation",
+    "url": "https://www.isocfoundation.org/feed/",
+    "kind": "rss",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Found by the grant-source research agent, 2026-12-01."
+  },
+  {
+    "name": "IFRA-Nigeria \u2013 Calls & Grants",
+    "url": "https://ifra-nigeria.org/opportunities/calls-grants",
+    "kind": "html",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Found by the grant-source research agent, 2026-12-01."
+  },
+  {
+    "name": "ACT Foundation \u2013 Grant Cycle",
+    "url": "https://actrustfoundation.org/grants",
+    "kind": "html",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Found by the grant-source research agent, 2026-12-01."
+  },
+  {
+    "name": "EEAS EU delegations \u2013 Grants",
+    "url": "https://www.eeas.europa.eu/eeas/grants_en?s=43",
+    "kind": "html",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Found by the grant-source research agent, 2026-12-01."
+  },
+  {
+    "name": "Grand Challenges Canada \u2013 Funding",
+    "url": "https://www.grandchallenges.ca/funding-opportunities/",
+    "kind": "html",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Found by the grant-source research agent, 2026-12-01."
+  },
+  {
+    "name": "National Geographic Society \u2013 Grants",
+    "url": "https://www.nationalgeographic.org/society/grants-and-investments/",
+    "kind": "html",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Found by the grant-source research agent, 2026-12-01."
+  },
+  {
+    "name": "Tony Elumelu Foundation \u2013 Press releases",
+    "url": "https://www.tonyelumelufoundation.org/category/press-releases",
+    "kind": "html",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Found by the grant-source research agent, 2026-12-01."
+  },
+  {
+    "name": "Grants.gov \u2013 Nigeria",
+    "url": "grantsgov://Nigeria",
+    "kind": "grantsgov",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Found by the grant-source research agent, 2026-12-01."
+  },
+  {
+    "name": "Grants.gov \u2013 Africa",
+    "url": "grantsgov://Africa",
+    "kind": "grantsgov",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Found by the grant-source research agent, 2026-12-01."
   }
 ]

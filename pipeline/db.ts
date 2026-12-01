@@ -21,7 +21,7 @@ export interface SourceRow {
   id: number;
   name: string;
   url: string;
-  kind: "rss" | "html" | "devpost" | "watch" | "search";
+  kind: "rss" | "html" | "devpost" | "watch" | "search" | "grantsgov";
   cite_allowed: boolean;
   role: "official" | "lead";
   status: "candidate" | "active" | "paused" | "retired";

@@ -80,6 +80,8 @@ function fakeGemini(body: any) {
     if (/Climate Hackathon/.test(title))
       return [base("Global Climate Hackathon 2027", ref, { track: "hackathons", officialUrl: "https://made-up.example.com/apply" })];
     if (/Erasmus Mundus Joint/.test(title)) return [base("Erasmus Mundus Joint Masters 2027", ref, { track: "scholarships" })];
+    if (/US Mission Nigeria/.test(title))
+      return [base("US Mission Nigeria Public Diplomacy Grants 2027", ref, { deadline: DEADLINE, officialUrl: links[0] ?? "", eligibilityEvidence: "organisations in Nigeria" })];
     if (/Unclear Eligibility/.test(title)) return [base(title, ref, { openToNigerians: "unclear", eligibilityEvidence: "" })];
     if (ref === "page" && /Scout Test Grant/.test(b))
       return [base("Scout Test Grant 2027", ref, { deadline: DEADLINE, officialUrl: "https://scoutfunder.example.org/call" })];
@@ -107,6 +109,10 @@ globalThis.fetch = (async (input: any, init?: any) => {
   }
   if (u.hostname.includes("generativelanguage.googleapis.com")) return json(fakeGemini(JSON.parse(init.body)));
   if (u.hostname === "api.telegram.org") return json({ ok: true });
+  if (u.hostname === "api.grants.gov" && u.pathname.endsWith("/search2"))
+    return json({ errorcode: 0, data: { oppHits: [{ id: "900001", number: "PDS-NG-27", title: "US Mission Nigeria Public Diplomacy Grants 2027", agencyName: "US Mission to Nigeria", closeDate: "01/31/2027", oppStatus: "posted" }] } });
+  if (u.hostname === "api.grants.gov" && u.pathname.endsWith("/fetchOpportunity"))
+    return json({ errorcode: 0, data: { synopsis: { synopsisDesc: "<p>Grants for Nigerian civil society organisations.</p>", applicantEligibilityDesc: "Open to registered not-for-profit organisations in Nigeria." } } });
   if (u.hostname === "www.opportunitiesforafricans.com" && u.pathname === "/feed/") {
     const etag = '"ofa-v1"';
     const headers = init?.headers ?? {};
