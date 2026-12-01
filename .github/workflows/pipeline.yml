@@ -54,6 +54,14 @@ jobs:
         if: steps.gate.outputs.skip != 'true'
         run: npm run pipeline:check-keys
 
+      # Shadow mode only: pull in Muse's latest feed first, so the
+      # pipeline's copy keeps up with Muse until the switch-over. It never
+      # undoes the pipeline's own verifications (see pipeline/seed.ts).
+      - name: Import Muse's feed (shadow mode only)
+        if: steps.gate.outputs.skip != 'true' && env.PIPELINE_MODE != 'live'
+        continue-on-error: true
+        run: npm run pipeline:seed
+
       # If the Harvester fails, the Guardian still runs, so expired
       # listings still drop off and the report still goes out.
       - name: Harvester
