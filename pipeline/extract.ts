@@ -256,7 +256,7 @@ export async function callGeminiSearch(prompt: string): Promise<SearchResult> {
         continue;
       }
       if (res.status === 429 || res.status >= 500) {
-        lastErr = `${model}: HTTP ${res.status}`;
+        lastErr = `${model}: HTTP ${res.status} ${(await res.text()).replace(/\s+/g, " ").slice(0, 300)}`;
         await sleep(attempt === 0 ? 20_000 : 0);
         continue;
       }
