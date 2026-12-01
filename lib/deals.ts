@@ -1258,7 +1258,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "pending",
-    riskNote: "Re-delivered from the prior scan; confirm deadline and terms on the official page before applying.",
+    riskNote: "CLOSED for 2027: registration Oct 20-27, 2026 already closed; the registration list was published 3 Nov 2026 (160 RMUC teams, 416 RMUL teams) and no Nigerian university is on it. Live-browser read of the official 2027 English Participant Manuals (V1.0.0, 20 Oct 2026): no entry fee is stated anywhere; RMUC prizes up to RMB 150,000 (finals champion/2nd/3rd/4th, pre-tax), regional RMB 30,000; RMUL prizes are certificates only. Overseas teams are allowed via a Wenjuanxing portal, but RMUC sets a high bar for new teams (must have passed the RMUC 2025 Mid-Term Progress Assessment or ranked top 104 in the RMUC 2026 Final Robot Assessment), and RMUL 2027 has no overseas locations, so an overseas team would compete at a site in China. A team must be affiliated with a higher education institution. Do not present as open for 2027.",
     status: "active",
   },
   {
