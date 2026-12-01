@@ -142,12 +142,23 @@ export default function DealCard({ deal, saved = false, onToggleSave }: DealCard
             "ml-auto inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium " +
             (deal.verification === "verified"
               ? "bg-green-50 text-green-800"
-              : "bg-stone-100 text-stone-500")
+              : deal.unconfirmed
+                ? "bg-amber-50 text-amber-800"
+                : "bg-stone-100 text-stone-500")
+          }
+          title={
+            deal.verification !== "verified" && deal.unconfirmed
+              ? "Alpha Scout has not been able to check this listing's page for 30+ days. Confirm it on the official site before applying."
+              : undefined
           }
         >
           {deal.verification === "verified" ? (
             <>
               <CheckCircle2 className="h-3 w-3" /> Source vetted
+            </>
+          ) : deal.unconfirmed ? (
+            <>
+              <ShieldAlert className="h-3 w-3" /> Couldn&apos;t confirm
             </>
           ) : (
             <>

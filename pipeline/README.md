@@ -85,6 +85,15 @@ How each check ends:
 - **Moved:** a blog page that links to the funder. The listing switches to the funder's link and is checked again the next night.
 - **Left alone:** anything unclear, including 403s, timeouts, robots.txt blocks and JavaScript-only pages. These are retried later, never archived.
 
+**Blocked pages get a second try.** When a page returns 403/429/503 or shows no text without JavaScript, the Verifier tries doors the site publishes for automated readers, respecting robots.txt:
+
+- **The site's RSS/Atom feed.** If the listing is a post in the feed with its full text, the Verifier reads that instead of the page.
+- **The site's sitemap.** If the URL is listed there, the page still exists: no dead-link strike, rechecked in a week.
+
+There are no proxies and no disguised requests. Pages blocked by robots.txt are never read another way.
+
+**"Couldn't confirm" badge.** A listing that has been live 30+ days, has been checked, and has never been confirmed is published with `unconfirmed: true`. The site then shows an amber "Couldn't confirm" badge instead of "Not yet vetted".
+
 The schedule is daily when closing within 7 days, every 3 days while pending, and weekly once verified. A page whose text hasn't changed costs no AI call.
 
 Pinned listings are checked but never archived. A run archives at most 8% of live listings (minimum 10); the rest wait for the next run.

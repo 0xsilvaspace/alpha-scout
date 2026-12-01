@@ -238,3 +238,31 @@ test("verifier: schedule and priority", () => {
   assert.ok(priority(vrow(), T) < priority(vrow({ origin: "muse" }), T));
   assert.ok(priority(vrow({ origin: "muse", expires_on: "2026-12-02" }), T) < priority(vrow({ origin: "muse", verification: "verified", last_checked_at: "x" }), T));
 });
+
+/* ---------------- second ways to check, and the badge ---------------- */
+import { parseSitemaps } from "../http";
+import { sitemapEntries } from "../alt-source";
+import { isUnconfirmed } from "../normalize";
+import { existsInSitemap } from "../verify";
+
+test("sitemaps: robots.txt declarations, indexes and url sets", () => {
+  assert.deepEqual(parseSitemaps("User-agent: *\nSitemap: https://a.org/s1.xml\nsitemap:https://a.org/s2.xml\n"), ["https://a.org/s1.xml", "https://a.org/s2.xml"]);
+  const idx = sitemapEntries(`<sitemapindex><sitemap><loc>https://a.org/post-sitemap.xml</loc></sitemap></sitemapindex>`);
+  assert.deepEqual(idx.children, ["https://a.org/post-sitemap.xml"]);
+  const set = sitemapEntries(`<urlset><url><loc><![CDATA[https://a.org/x/]]></loc><lastmod>2026-11-01</lastmod></url><url><loc>https://a.org/y</loc></url></urlset>`);
+  assert.deepEqual(set.locs, [{ loc: "https://a.org/x/", lastmod: "2026-11-01" }, { loc: "https://a.org/y", lastmod: null }]);
+  const j = existsInSitemap(vrow({ dead_checks: 1 }), "2026-11-01", "HTTP 403", NOW);
+  assert.equal(j.archive, false);
+  assert.equal(j.patch.dead_checks, 0);
+});
+
+test("badge: 'couldn't confirm' only after 30 days of failed checks", () => {
+  const now = new Date("2027-01-15T00:00:00Z").getTime();
+  const base = { ...asRows()[0], verification: "pending", last_verified_at: null, last_checked_at: "2027-01-10T00:00:00Z" } as any;
+  assert.equal(isUnconfirmed({ ...base, first_seen_at: "2026-12-01T00:00:00Z" }, now), true);
+  assert.equal(isUnconfirmed({ ...base, first_seen_at: "2027-01-01T00:00:00Z" }, now), false);
+  assert.equal(isUnconfirmed({ ...base, first_seen_at: "2026-12-01T00:00:00Z", last_checked_at: null }, now), false);
+  assert.equal(isUnconfirmed({ ...base, first_seen_at: "2026-12-01T00:00:00Z", verification: "verified" }, now), false);
+  assert.equal(rowToDeal({ ...base, first_seen_at: "2026-12-01T00:00:00Z" }, now).unconfirmed, true);
+  assert.equal("unconfirmed" in rowToDeal({ ...base, first_seen_at: "2027-01-01T00:00:00Z" }, now), false);
+});

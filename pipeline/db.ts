@@ -57,6 +57,9 @@ export interface OpportunityRow {
   origin: "muse" | "pipeline";
   source_id: number | null;
   lead_url: string | null;
+  first_seen_at?: string;
+  last_checked_at?: string | null;
+  last_verified_at?: string | null;
 }
 
 /** Supabase returns at most 1000 rows per call; read everything in pages. */

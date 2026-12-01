@@ -72,6 +72,11 @@ test("full pipeline run, twice", () => {
   const closedRow = dbv.opportunities.find((o: any) => o.origin === "muse" && !o.expires_on && !o.pinned);
   closedRow.source_url = "https://closed.example.org/call";
   closedRow.last_checked_at = null;
+  const others = dbv.opportunities.filter((o: any) => o.origin === "muse" && !o.expires_on && !o.pinned && o.id !== closedRow.id);
+  const feedRow = others[0];
+  feedRow.source_url = "https://blocked.example.org/grant/";
+  const smRow = others[1];
+  smRow.source_url = "https://smblocked.example.org/call-2027/";
   fs.writeFileSync(dbFile, JSON.stringify(dbv));
   run("verify.ts", dir, { ...env, VERIFY_MAX_CHECKS: "700" });
   const v1 = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "verify-stats.json"), "utf8"));
@@ -83,6 +88,17 @@ test("full pipeline run, twice", () => {
   assert.equal(g2.verification, "verified");
   assert.doesNotMatch(g2.risk_note, /Found via/);
   assert.equal(dbv2.opportunities.find((o: any) => o.id === closedRow.id).status, "archived");
+  // Blocked page with a full-text RSS feed: read and verified through the feed.
+  const fr = dbv2.opportunities.find((o: any) => o.id === feedRow.id);
+  assert.equal(fr.verification, "verified");
+  assert.match(fr.check_note ?? "", /RSS feed/);
+  // Blocked page in the sitemap only: alive, not verified, no dead strike.
+  const sr = dbv2.opportunities.find((o: any) => o.id === smRow.id);
+  assert.notEqual(sr.verification, "verified");
+  assert.equal(sr.dead_checks, 0);
+  assert.match(sr.check_note, /sitemap \(updated 2026-11-20\)/);
+  assert.equal(v1.viaFeed, 1);
+  assert.equal(v1.viaSitemap, 1);
   // Nothing is due again straight away, so a second verify run reads nothing.
   run("verify.ts", dir, env);
   const v2 = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "verify-stats.json"), "utf8"));

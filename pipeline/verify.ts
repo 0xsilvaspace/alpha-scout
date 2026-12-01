@@ -25,6 +25,7 @@ import { requireEnv, todayLagos, USER_AGENT } from "./config";
 import { db, finishRun, selectAll, startRun, type OpportunityRow } from "./db";
 import { AiBudgetExhausted, aiCallsUsed, callGemini, setAiBudget } from "./extract";
 import { robotsAllow, sha256 } from "./http";
+import { findInFeed, findInSitemap } from "./alt-source";
 import { isSiteRoot, normalizeUrl } from "./normalize";
 import { extractAllLinks, htmlToText, mainHtml } from "./parse";
 
@@ -35,6 +36,8 @@ function int(name: string, fallback: number): number {
 export const MAX_CHECKS = int("VERIFY_MAX_CHECKS", 150);
 export const MAX_VERIFY_AI_CALLS = int("VERIFY_MAX_AI_CALLS", 60);
 export const VERIFY_BATCH = int("VERIFY_AI_BATCH", 3);
+/** Listings per run that may try the site's RSS feed / sitemap when the page itself is blocked. */
+export const MAX_ALT = int("VERIFY_MAX_ALT", 60);
 
 export type Row = OpportunityRow & {
   last_checked_at: string | null;
@@ -164,7 +167,8 @@ export type Outcome =
   | "dead-once"
   | "transient"
   | "blocked"
-  | "unchanged";
+  | "unchanged"
+  | "exists";
 
 export interface Judgement {
   outcome: Outcome;
@@ -282,6 +286,21 @@ export function judge(
   };
 }
 
+/** The page turned us away, but the site's sitemap still lists it: alive, not confirmed. */
+export function existsInSitemap(row: Row, lastmod: string, why: string, now = Date.now()): Judgement {
+  return {
+    outcome: "exists",
+    archive: false,
+    reason: "listed in the site's sitemap",
+    patch: {
+      last_checked_at: new Date(now).toISOString(),
+      dead_checks: 0,
+      check_note: `${why}; listed in the site's sitemap (updated ${lastmod})`,
+      next_check_at: new Date(now + 7 * DAY - 3_600_000).toISOString(),
+    },
+  };
+}
+
 /** Most urgent first: never checked, closing soon, held back, pending, verified. */
 export function priority(r: Row, today: string): number {
   const soon = r.expires_on !== null && (new Date(r.expires_on).getTime() - new Date(today).getTime()) / DAY <= 7;
@@ -305,6 +324,9 @@ interface Stats {
   newlyVerified: { id: number; title: string }[];
   archiveDeferred: number;
   expiredArchived: number;
+  altTried: number;
+  viaFeed: number;
+  viaSitemap: number;
 }
 
 async function main() {
@@ -316,6 +338,7 @@ async function main() {
   const stats: Stats = {
     due: 0, checked: 0, aiRead: 0, aiCalls: 0, aiBudgetHit: false, outcomes: {},
     archived: [], newlyVerified: [], archiveDeferred: 0, expiredArchived: 0,
+    altTried: 0, viaFeed: 0, viaSitemap: 0,
   };
 
   const rows = await selectAll<Row>("opportunities", "*", (q) => q.in("status", ["active", "quarantined"]));
@@ -339,7 +362,15 @@ async function main() {
   const archiveCap = Math.max(10, Math.floor(live.length * 0.08));
 
   // 1. Fetch pages, four at a time.
-  const fetched: { row: Row; check: PageCheck; hash: string | null; text: string; links: string[] }[] = [];
+  const fetched: {
+    row: Row;
+    check: PageCheck;
+    hash: string | null;
+    text: string;
+    links: string[];
+    via?: "rss";
+    inSitemap?: string;
+  }[] = [];
   for (let i = 0; i < due.length; i += 4) {
     const group = due.slice(i, i + 4);
     const results = await Promise.all(group.map((r) => checkPage(r.source_url)));
@@ -350,6 +381,31 @@ async function main() {
       const text = htmlToText(main).slice(0, 5000);
       fetched.push({ row, check, hash: sha256(text), text, links: extractAllLinks(main, check.finalUrl).slice(0, 40) });
     });
+  }
+
+  // 1b. Page blocked (403/429/503) or empty without JavaScript: try the
+  // site's own RSS feed, then its sitemap. Not for robots.txt blocks.
+  for (const f of fetched) {
+    if (stats.altTried >= MAX_ALT) break;
+    const blockedPage = f.check.kind === "transient" && /^HTTP (403|429|503)$/.test(f.check.detail);
+    const thin = f.check.kind === "ok" && f.text.length < 200;
+    if (!blockedPage && !thin) continue;
+    stats.altTried++;
+    const item = await findInFeed(f.row.source_url);
+    if (item) {
+      f.text = item.text.slice(0, 5000);
+      f.links = item.links.slice(0, 40);
+      f.hash = sha256(f.text);
+      f.check = { kind: "ok", html: "", finalUrl: f.row.source_url };
+      f.via = "rss";
+      stats.viaFeed++;
+      continue;
+    }
+    const sm = await findInSitemap(f.row.source_url);
+    if (sm) {
+      f.inSitemap = sm.lastmod ? sm.lastmod.slice(0, 10) : "date not given";
+      stats.viaSitemap++;
+    }
   }
 
   // 2. AI-read only pages that are new or changed since the last check.
@@ -376,11 +432,18 @@ async function main() {
     const reading = readings.get(f.row.id) ?? null;
     if (needsReading && !reading) continue; // AI budget ran out; stays due for the next run
     const tooThin = f.check.kind === "ok" && f.text.length < 200;
-    const j = tooThin
+    const j: Judgement = f.inSitemap
+      ? existsInSitemap(f.row, f.inSitemap, f.check.kind === "ok" ? "page shows no text without JavaScript" : (f.check as { detail: string }).detail)
+      : tooThin
       ? { outcome: "unclear" as Outcome, archive: false, reason: "page has almost no text (JavaScript site?)", patch: { last_checked_at: new Date().toISOString(), dead_checks: 0, check_note: "page has almost no readable text", next_check_at: new Date(Date.now() + 7 * DAY).toISOString() } }
       : judge(f.row, f.check, reading, f.hash, f.links, today);
     stats.checked++;
     let patch = j.patch;
+    if (f.via === "rss" && typeof patch.check_note !== "undefined") {
+      patch = { ...patch, check_note: `${patch.check_note ?? "checked"} (read via the site's RSS feed)` };
+    } else if (f.via === "rss") {
+      patch = { ...patch, check_note: "read via the site's RSS feed" };
+    }
     let outcome = j.outcome;
     if (j.archive) {
       if (f.row.pinned) {
