@@ -178,6 +178,7 @@ async function main() {
   };
   const harvest = readStats("harvest-stats.json");
   const verify = readStats("verify-stats.json");
+  const scout = readStats("scout-stats.json");
 
   const { deals: _omit, ...summary } = result;
   await finishRun(runId, result.ok, {
@@ -186,7 +187,7 @@ async function main() {
     unexplainedRemoved: result.unexplainedRemoved.map((d) => d.id),
     carriedOver: result.carriedOver.map((d) => d.id),
   });
-  await sendReport(result, harvest, verify);
+  await sendReport(result, harvest, verify, scout);
 
   if (!result.ok) {
     console.error(result.error);

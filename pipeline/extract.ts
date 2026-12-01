@@ -214,6 +214,69 @@ export async function callGemini<T>(system: string, user: string, schema: object
   throw new Error(`AI call failed: ${lastErr}`);
 }
 
+export interface SearchResult {
+  text: string;
+  /** Source links Google Search returned (often redirect links to resolve). */
+  sources: { uri: string; title: string }[];
+}
+
+/**
+ * One Gemini call with Google Search grounding (used by the Scout). Plain
+ * text answer plus the grounding sources; shares the same budget and
+ * pacing as every other call. Throws SearchUnavailable if no model
+ * accepts the search tool, so the Scout can skip cleanly.
+ */
+export class SearchUnavailable extends Error {}
+
+export async function callGeminiSearch(prompt: string): Promise<SearchResult> {
+  if (callsUsed >= budget) throw new AiBudgetExhausted(`AI call budget of ${budget} used`);
+  const body = JSON.stringify({
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    tools: [{ google_search: {} }],
+    generationConfig: { temperature: 0.2, maxOutputTokens: 4096 },
+  });
+  let lastErr = "";
+  for (const model of GEMINI_MODELS) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const wait = lastCallAt + AI_CALL_GAP_MS - Date.now();
+      if (wait > 0) await sleep(wait);
+      if (callsUsed >= budget) throw new AiBudgetExhausted(`AI call budget of ${budget} used`);
+      callsUsed++;
+      lastCallAt = Date.now();
+      let res: Response;
+      try {
+        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY },
+          body,
+          signal: AbortSignal.timeout(120_000),
+        });
+      } catch (e) {
+        lastErr = `${model}: ${(e as Error).message}`;
+        continue;
+      }
+      if (res.status === 429 || res.status >= 500) {
+        lastErr = `${model}: HTTP ${res.status}`;
+        await sleep(attempt === 0 ? 20_000 : 0);
+        continue;
+      }
+      if (!res.ok) {
+        lastErr = `${model}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`;
+        break;
+      }
+      const json = (await res.json()) as any;
+      const cand = json?.candidates?.[0];
+      const text: string = cand?.content?.parts?.map((p: any) => p.text ?? "").join("") ?? "";
+      const chunks: any[] = cand?.groundingMetadata?.groundingChunks ?? [];
+      const sources = chunks
+        .map((c) => ({ uri: String(c?.web?.uri ?? ""), title: String(c?.web?.title ?? "") }))
+        .filter((c) => /^https?:\/\//.test(c.uri));
+      return { text, sources };
+    }
+  }
+  throw new SearchUnavailable(`web search unavailable: ${lastErr}`);
+}
+
 export async function extract(inputs: ExtractInput[], mode: "posts" | "page"): Promise<Extracted[]> {
   if (!inputs.length) return [];
   const parsed = await callGemini<{ opportunities?: Extracted[] }>(

@@ -7,6 +7,8 @@ GitHub Actions, daily 00:17 WAT
   └─ Harvester  reads sources → skips anything unchanged → rules drop obvious misses
   │              → AI (Gemini Flash-Lite) reads only new posts → code accepts / holds back / rejects
   │              → duplicates merged → source health updated
+  └─ Scout      4 rotating Google searches (via Gemini) → result links only → each page
+  │              fetched and checked exactly like a source page
   └─ Verifier   opens each due listing's page → dead twice = removed; unchanged = no AI
   │              → AI reads new/changed pages → verified / removed (closed, fee, not for Nigerians)
   │              / moved to the funder's link / left as it is
@@ -104,6 +106,18 @@ Pinned listings are checked but never removed. A run removes at most 8% of live 
 
 `check_note` on each listing says what the last check found.
 
-## Next stage (not built yet)
+## Scout (broad web search)
 
-- **Scout:** weekly discovery of new grant sources through search and funder links, plus the EU Funding & Tenders API.
+Fixed sources only find what they publish. Each night the Scout asks Google Search, through Gemini's search grounding on the same key, 4 of the 12 questions in `scout-queries.json`, rotating daily. One example: "grants for African startups and entrepreneurs with applications open now". Edit that file to change what it looks for.
+
+The search answer itself is never turned into listings. Only its result links are used:
+
+1. Social sites (LinkedIn, X, Facebook…) are skipped, along with pages already listed or already read with the same content.
+2. Each remaining page is fetched politely, respecting robots.txt.
+3. The page goes through the same Extractor and rules as any source: open now, free, quoted evidence that Nigerians can apply, international-only scholarships, and an official link taken only from the page.
+
+Limits: at most 6 pages per search and 5 listings per page. Up to `SCOUT_MAX_AI_CALLS` (default 30) a night, about 4 searches plus page reads. New finds start `pending` and go through the Verifier like everything else.
+
+If the key's plan doesn't allow search grounding, the Scout skips and the daily report says so. Nothing else is affected.
+
+Social-only posts (X, Instagram) can't be read without logging in, so the Scout covers the open web, not social feeds.

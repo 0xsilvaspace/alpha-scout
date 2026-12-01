@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import type { GuardianResult } from "./guardian";
 
-export function formatReport(r: GuardianResult, harvest: any, verify: any = null): string {
+export function formatReport(r: GuardianResult, harvest: any, verify: any = null, scout: any = null): string {
   const lines: string[] = [];
   const status = !r.ok ? "❌ NOT published" : r.mode === "live" ? "✅ Published" : "🧪 Shadow run (site untouched)";
   lines.push(`Alpha Scout daily run — ${status}`);
@@ -28,6 +28,14 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
     if (harvest.watchChanged?.length) lines.push(`Watched pages changed (worth a look): ${harvest.watchChanged.join(", ")}`);
     if (harvest.sourcesPromoted?.length) lines.push(`Promoted to active: ${harvest.sourcesPromoted.join(", ")}`);
     if (harvest.sourcesPaused?.length) lines.push(`Paused: ${harvest.sourcesPaused.join(", ")}`);
+  }
+  if (scout) {
+    lines.push(
+      scout.searchUnavailable
+        ? `Scout: web search unavailable today (${scout.searchUnavailable.slice(0, 120)})`
+        : `Scout: ${scout.searches} web searches, ${scout.pagesRead} result pages read, ${scout.added.length} new listings, ${scout.merged} already known${scout.aiBudgetHit ? " (AI budget reached)" : ""}`,
+    );
+    for (const a of (scout.added ?? []).slice(0, 8)) lines.push(`  + [${a.track}] ${a.title}${a.status === "quarantined" ? " (held back)" : ""}`);
   }
   if (verify) {
     const o = verify.outcomes ?? {};
@@ -51,8 +59,8 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
   return lines.join("\n");
 }
 
-export async function sendReport(r: GuardianResult, harvest: any, verify: any = null): Promise<void> {
-  const text = formatReport(r, harvest, verify);
+export async function sendReport(r: GuardianResult, harvest: any, verify: any = null, scout: any = null): Promise<void> {
+  const text = formatReport(r, harvest, verify, scout);
   console.log(text);
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## ${text.split("\n")[0]}\n\n${text.split("\n").slice(1).join("\n\n")}` + "\n");

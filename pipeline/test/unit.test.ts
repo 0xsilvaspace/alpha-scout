@@ -318,3 +318,21 @@ test("value guard: a pinned value is always what the site shows", () => {
   assert.equal(rowToDeal(r).valueUsd, 39000);
   assert.equal(rowToDeal({ ...r, pinned_value_usd: null }).valueUsd, 12345);
 });
+
+/* ---------------- Scout ---------------- */
+import { candidateLinks, skipHost, todaysQueries } from "../scout";
+
+test("scout: rotating queries, links from text and sources, social sites skipped", () => {
+  const all = ["a", "b", "c", "d", "e", "f"];
+  const d1 = todaysQueries(all, "2026-12-01", 4);
+  const d2 = todaysQueries(all, "2026-12-02", 4);
+  assert.equal(d1.length, 4);
+  assert.notDeepEqual(d1, d2);
+  assert.deepEqual(
+    candidateLinks("See https://x.org/call. and https://y.org/a)", [{ uri: "https://r.example/redirect" }]),
+    ["https://x.org/call", "https://y.org/a", "https://r.example/redirect"],
+  );
+  assert.ok(skipHost("https://www.linkedin.com/posts/x"));
+  assert.ok(skipHost("https://x.com/someone"));
+  assert.ok(!skipHost("https://www.gatesfoundation.org/grants"));
+});

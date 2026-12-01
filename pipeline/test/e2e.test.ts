@@ -67,6 +67,19 @@ test("full pipeline run, twice", () => {
   const unclear = db1.opportunities.find((o: any) => /Unclear Eligibility/.test(o.title));
   assert.equal(unclear.status, "quarantined");
 
+  // Scout: one web search, the LinkedIn result skipped, the funder page read.
+  run("scout.ts", dir, env);
+  const sc = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "scout-stats.json"), "utf8"));
+  assert.ok(sc.searches >= 1);
+  assert.ok(sc.added.some((a: any) => a.title === "Scout Test Grant 2027"), "scout found the grant");
+  const scoutRow = JSON.parse(fs.readFileSync(dbFile, "utf8")).opportunities.find((o: any) => o.title === "Scout Test Grant 2027");
+  assert.equal(scoutRow.source_url, "https://scoutfunder.example.org/call");
+  assert.equal(scoutRow.verification, "pending");
+  // A second Scout run finds nothing new (same pages, same content).
+  run("scout.ts", dir, env);
+  const sc2 = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "scout-stats.json"), "utf8"));
+  assert.equal(sc2.added.length, 0);
+
   // Verifier: point one Muse listing at a closed page, then verify.
   const dbv = JSON.parse(fs.readFileSync(dbFile, "utf8"));
   const closedRow = dbv.opportunities.find((o: any) => o.origin === "muse" && !o.expires_on && !o.pinned);
