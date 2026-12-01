@@ -528,7 +528,7 @@ function tokensOf(fragment: string): string[] {
     .replace(/programme/g, "program")
     .split(/[^a-z0-9]+/)
     .filter(Boolean)
-    .filter((t) => !/\d/.test(t)) // years, amounts, versions, "12-month"
+    .filter((t) => !/^\d+$/.test(t)) // all-digit tokens only: years, amounts, "218"; alphanumeric programme codes (EU4M, 3MTT) are distinguishing tokens and are kept (2026-12-02: 568/724)
     .map(singularise)
     .filter((t) => !STOPWORDS.has(t) && !FILLER.has(t));
 }
