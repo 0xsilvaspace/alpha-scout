@@ -31,7 +31,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "riskNote": "OUTDATED: OpenSea replaced lazy minting with OpenSea Studio; effective 3 Oct 2023 users cannot create new items using the lazy minting tool. Creators now must pay gas to deploy a smart contract and mint. Polygon gas is near-zero (~$0.0047/tx), so 'low-cost' is true, but the listing's 'free minting' premise is abolished. Do not present as a free offer.",
       "status": "active"
     },
     {
@@ -46,8 +46,8 @@
       "sourceUrl": "https://aiar.news/2026/11/09/4-remote-ai-jobs-at-turing-for-doctors-engineers-and-project-leads/",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Turing Project Lead - AI Training, rolling, 16-week project-based role, lead large-scale multimodal AI annotation projects, 7+ yrs experience incl 4+ yrs team leadership, 7am-4pm PST, 5 days/week, remote. Pay not stated on the listing.",
       "status": "active"
     },
     {
@@ -59,11 +59,11 @@
       "eligibility": "Remote Machine Learning Expert (worldwide); open to international applicants including Nigerians.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://www.remotech.ai/jobs/machine-learning-expert",
+      "sourceUrl": "https://work.mercor.com/jobs/list_AAABoKMjIsiYWQM6KQFCtp1w/machine-learning-expert",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Mercor Machine Learning Expert, standing talent network, posted 15 Sep 2026, remote, open worldwide, comparable ML projects posted at $70-120/hr set per project, apply with resume + 20-min AI interview, invited when a project matches. Note: verifies the listing only; Mercor generalist hold applies to Kenneth personally.",
       "status": "active"
     },
     {
@@ -91,11 +91,11 @@
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "free-tier",
       "expiresOn": null,
-      "sourceUrl": "https://aicredits.tech/blog/free-ai-api-credits-compared",
+      "sourceUrl": "https://manus.im/edu/rules",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Manus Campus, Free plan $0 with 1,000 starter credits + 300 credits refreshed daily (monthly cap 1,500), Campus Program for students, alumni and staff of participating institutions, no invite code needed. Institution must be on Manus' participating-institution list or the .edu email will not verify. $12 is an estimate; Manus credits have no monetary value.",
       "status": "active"
     },
     {
@@ -171,11 +171,11 @@
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://www.bitrue.com/blog/elyon-chain-airdrop-guide",
+      "sourceUrl": "https://airdrop.elyon.network",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: ELYON Chain Incentivized Testnet Season 1, official quest page live: wallet connect, faucet ELN, on-chain tasks, leaderboard, points ledger, free testnet only, no country exclusion stated. Points are NOT tokens: 80,000,000 $ELN (8% of supply) set aside per whitepaper, but no PTS-to-ELN conversion rate, no snapshot date, no claim open. No audit found; presale offers ELN at $0.80 vs $0.10 whitepaper launch price. Use an empty wallet only.",
       "status": "active"
     },
     {
@@ -235,11 +235,11 @@
       "eligibility": "Remote LLM Agentic Trainer (Programmer); open to international applicants including Nigerians.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://www.kitjob.in/job/231784157/remote-llm-agentic-trainer-programmer-salem",
+      "sourceUrl": "https://work.turing.com/r/HKfG_RyHuT",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Turing Remote LLM Agentic Trainer (Programmer), rolling, 1-month contract, validate agentic training data, function-calling JSON tasks, Python/JS/Java + SQL + JSON, min 20 hrs/week with 4 hrs PST overlap, 60-min evaluation. Nigeria named verbatim in the location list.",
       "status": "active"
     },
     {
@@ -286,8 +286,8 @@
       "sourceUrl": "https://www.asentum.com/docs/investors/airdrop",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Asentum incentivized testnet, live since 17 Sep 2026, no end date published, public testnet producing blocks, live XP leaderboard, free faucet, validator/app/social XP, no country exclusion stated. XP is your share of the $ASE airdrop at mainnet; pool size and XP-to-ASE rate not published, no claim yet, mainnet undated. Staking multiplier is paid (optional, from ~$11); ASE down 89.5% from its June high; 3.7M XP revoked from 3,316 accounts in an anti-bot cleanup.",
       "status": "active"
     },
     {
@@ -350,8 +350,8 @@
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Google Gemini API Free Tier, ongoing free tier, Free input & output tokens, Gemini 3.8 Flash and 3.6 Flash input and output both free of charge on the official pricing table, no country restriction stated. Free-tier content is used to improve Google's products; top models (Gemini 4 Carbon/Argon) are not on the free tier.",
       "status": "active"
     },
     {
@@ -367,7 +367,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "riskNote": "NO LONGER FREE: Mistral's free API tier was removed early Nov 2026. Free plan gives limited access to Vibe and Studio only; API is pay-as-you-go per token and creating API keys requires billing activation. Do not present as a free API.",
       "status": "active"
     },
     {
@@ -398,8 +398,8 @@
       "sourceUrl": "https://getplu.com/ng",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: GetPlu Free USD Virtual Visa Card for Nigeria, ongoing, $0 creation, $0 maintenance, $0 funding fee, built for Nigeria, fund with USDC or USDT on supported chains, spend anywhere Visa is accepted in 125+ countries, zero FX markup, KYC with passport, card ready in under 5 minutes. Funding is via crypto for now; naira funding is coming soon.",
       "status": "active"
     },
     {
@@ -478,8 +478,8 @@
       "sourceUrl": "https://work.turing.com/r/mWC6JZJxcH",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Turing Senior Software Engineer, Python (LLM Evaluation & Repository Validation), rolling, 3-month contract, build verifiable SWE tasks from public repo histories, tech-lead level, Python, repos with 500+ stars, 20 hrs/week with PST overlap, Dockerization and test-coverage evaluation. Nigeria named verbatim in the eligible-country list. Pay not stated on the official page text read.",
       "status": "active"
     },
     {
@@ -719,7 +719,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
       "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "riskNote": "NOT open to Nigerians in Nigeria: Remotasks shut down entirely in Kenya, Nigeria and Pakistan in March 2024; sign-up redirects Nigerians to Outlier.ai, and Outlier (id 46) also excludes Nigeria. Do not present as apply-able.",
       "status": "active"
     },
     {
@@ -878,8 +878,8 @@
       "sourceUrl": "https://developers.cloudflare.com/workers-ai/platform/pricing/?ref=aispoils.com",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Cloudflare Workers AI, rolling, free allocation 10,000 Neurons per day at no charge, $0.011/1,000 Neurons above that, no country restriction stated.",
       "status": "active"
     },
     {
@@ -974,8 +974,8 @@
       "sourceUrl": "https://www.binance.com/en/square/post/11-11-2026-binance-replenishes-bitcoin-learn-earn-rewards-for-new-users-386925035538507",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm deadline and terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Binance Learn & Earn Bitcoin quiz, activity from 1 Nov 2026 until further notice, monthly allocation, 0.00001 BTC token voucher per eligible user, first 5,000 eligible new users each month, first-come first-served. NEW USERS ONLY (registered after 1 Nov 2026), quiz must be answered fully correctly, rewards are token vouchers; the replenishment announced was for November 2026, so December availability depends on the next monthly replenishment.",
       "status": "active"
     },
     {
@@ -2139,11 +2139,11 @@
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "free-tier",
       "expiresOn": null,
-      "sourceUrl": "https://aifree.dev/offer/firecrawl-free-plan",
+      "sourceUrl": "https://www.firecrawl.dev/pricing",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Firecrawl, rolling free tier, 1,000 credits every month, refreshed monthly, no credit card required, no country restriction stated.",
       "status": "active"
     },
     {
@@ -2158,8 +2158,8 @@
       "sourceUrl": "https://aifree.dev/offer/jina-ai-free-api-tokens",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Jina AI, rolling, new API keys come with 10M free tokens, no credit card, shared across Reader, Search, Embeddings, Reranker. One-time welcome grant, not monthly; tokens marked non-commercial (CC-BY-NC).",
       "status": "active"
     },
     {
@@ -2411,11 +2411,11 @@
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "free-tier",
       "expiresOn": null,
-      "sourceUrl": "https://freetierfinder.com/use/apis-hosting-data",
+      "sourceUrl": "https://developers.cloudflare.com/r2/pricing/",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Cloudflare R2 Free Tier, rolling, free tier 10 GB-month storage, 1M Class A ops, 10M Class B ops per month, egress free, no country restriction stated. 'No Card' was not stated on the pricing page itself, so that part rests on the listing.",
       "status": "active"
     },
     {
@@ -2702,8 +2702,8 @@
       "sourceUrl": "https://freetier.co/articles/free-web-search-scraping-apis-2026",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Bright Data Web Unlocker, rolling free tier, 5,000 requests/month, no card, pay-as-you-go $1.50 per 1,000 successful requests. The 5,000 is one shared pool across Bright Data's APIs (Unlocker, SERP, Scraper, Browser), renewed on the 1st, no rollover, not a separate Web Unlocker grant.",
       "status": "active"
     },
     {
@@ -2843,11 +2843,11 @@
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "free-tier",
       "expiresOn": null,
-      "sourceUrl": "https://grabaicredits.com/en/deals/elevenlabs-free-tier",
+      "sourceUrl": "https://elevenlabs.io/pricing",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: ElevenLabs, rolling, Free plan $0, 10,000 credits/month, ~10 minutes of speech, no rollover. Free plan is non-commercial use only, no commercial license, attribution required.",
       "status": "active"
     },
     {
@@ -2987,11 +2987,11 @@
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://winningpc.com/ascomp-pdf-imager-coupon-code-free-license-key/",
+      "sourceUrl": "https://www.ascompsoftware.com/fullversion/",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: ASCOMP PDF Imager Pro, free lifetime licence normally $13.90 via registration, full version with unlimited validity, 30 days of free updates, 30 days of technical support, non-commercial use only.",
       "status": "active"
     },
     {
@@ -3134,8 +3134,8 @@
       "sourceUrl": "https://docs.sambanova.ai/docs/en/models/rate-limits",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: SambaNova SambaCloud Free Tier, rolling, free tier applied when there is no payment method linked with your account (no card required), usage-based rate limits on Preview models. $10 is not a stated figure; free tier is rate limits, not a dollar credit.",
       "status": "active"
     },
     {
@@ -3147,11 +3147,11 @@
       "eligibility": "Anyone with a Braintrust account; verified on the vendor's own page 27 Nov 2026 per Perq",
       "costType": "free-tier",
       "expiresOn": null,
-      "sourceUrl": "https://perq.sh/blog/free-llm-api-tiers-november-update",
+      "sourceUrl": "https://www.braintrust.dev/pricing",
       "requirements": "Braintrust account; no payment method for the Starter plan",
       "actionSteps": "1. Create a free Braintrust account. 2. Select the $0 Starter plan. 3. Use the $10 monthly model credits for evals/experiments.",
-      "verification": "pending",
-      "riskNote": "Source is a Perq roundup citing Braintrust's own page; confirm the Starter plan terms on braintrust.dev before relying on it.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Braintrust AI, rolling, Starter $0/month, 10 credits per month, 1 GB processed data, 10K scores, 14-day retention, unlimited users/projects, no credit card required to get started.",
       "status": "active"
     },
     {
@@ -3262,8 +3262,8 @@
       "sourceUrl": "https://creditforstartups.com/resources/free-ai-api",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Cerebras Inference, rolling trial, one-time $5 promotional credit, expires 30 days after grant, no permanent free tier. A verified payment method is required to activate; no automatic billing, access pauses when credit expires.",
       "status": "active"
     },
     {
@@ -3339,11 +3339,11 @@
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "free-trial-card",
       "expiresOn": null,
-      "sourceUrl": "https://www.lilachbullock.com/free-vps-providers/",
+      "sourceUrl": "https://railway.com/pricing",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Railway, rolling, every new account starts with a 30-day trial that includes a one-time grant of $5 in credits, no credit card required. After the trial you downgrade to the Free plan ($1/month usage credits, $0/month) or upgrade to Hobby; 'then $1/month' is the Free plan's $1 monthly credit.",
       "status": "active"
     },
     {
@@ -3355,11 +3355,11 @@
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://alexwebhosting.com/free-vps/",
+      "sourceUrl": "https://www.accuwebhosting.com/vps-hosting/windows/free-vps",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: AccuWebHosting 30-Day Free Windows VPS Trial, free for the 1st month / 30 days, then $14.97/month, no credit cards required during signup, 1 GB RAM Windows Server 2019, Denver. Narrow gate: new customers only, signup email must use a non-free domain with an active website 6+ months, email/phone verification, manual review 24-48h, two government IDs.",
       "status": "active"
     },
     {
@@ -3502,8 +3502,8 @@
       "sourceUrl": "https://perq.sh/compare/llm-api-free-tiers",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: AI21 Labs free trial, rolling, $10 credits, no credit card needed. AI21's own pages disagree on duration: pricing page says 7 days, docs say the $10 credit is good for 3 months.",
       "status": "active"
     },
     {
@@ -3566,8 +3566,8 @@
       "sourceUrl": "https://www.tavily.com/pricing",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Tavily Researcher Plan, rolling free tier, 1,000 API credits/month, no credit card required, no country restriction stated.",
       "status": "active"
     },
     {
@@ -3662,8 +3662,8 @@
       "sourceUrl": "https://www.asvalley.com/gigs/appen",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Appen / CrowdGen, rolling platform, global network 500,000+ contributors, Nigeria-named projects exist (e.g. Project Coffee Data Labeling Specialist - Nigeria), paid in USD via bank transfer, PayPal, Payoneer, Airtm, never asked to pay anything to join. No single rate; top pay $100+/hr by domain, typical projects $10-25/hr; $9 is not a stated figure.",
       "status": "active"
     },
     {
@@ -3678,8 +3678,8 @@
       "sourceUrl": "https://www.remogrid.com/blog/remote-work/clickworker-uhrs-guide-2026",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Clickworker, rolling platform, microtasking, AI training, surveys, voice recordings, payments via PayPal & Payoneer, weekly payments, earn money anytime anywhere in the world. No pay rate stated on the official page; $3-14/hr is aggregator-only.",
       "status": "active"
     },
     {
@@ -4334,8 +4334,8 @@
       "sourceUrl": "https://smallest.ai/pricing/agents",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Smallest.ai, rolling, $10 in free credits to start, full access, covers Lightning TTS and Pulse STT voice APIs on a pay-as-you-go model.",
       "status": "active"
     },
     {
@@ -4750,8 +4750,8 @@
       "sourceUrl": "https://jobvacanciesnow.com/job/remote-image-annotator-turing/",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Turing Remote Image Annotator, rolling role, live, remote, 4 hrs/day, 20 hrs/week, 4 hrs overlap with PST, Nigeria NOT in the exclusion list. $8-10/hr appears in the aggregator mirror of the same posting, not in the official-page text read.",
       "status": "active"
     },
     {
@@ -4987,11 +4987,11 @@
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "free-tier",
       "expiresOn": null,
-      "sourceUrl": "https://lanmao.ai/zh/o/rev-ai-free-5-hours-credit/",
+      "sourceUrl": "https://www.rev.ai/pricing",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Rev AI, rolling, free credits equivalent to 5 hours of Reverb ASR, usable across all Rev AI products, one-time for new accounts, no country restriction stated. Reverb Transcription is $0.20/hr after the free credits.",
       "status": "active"
     },
     {
@@ -5067,11 +5067,11 @@
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "free-tier",
       "expiresOn": null,
-      "sourceUrl": "https://apidog.com/blog/free-web-search-api/",
+      "sourceUrl": "https://serper.dev/",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Serper, rolling, 2,500 queries for free, no credit card required, one-time allowance, worth $2.50 at Starter rate. Prices are published on the official homepage, not a pricing page (serper.dev/pricing 404s).",
       "status": "active"
     },
     {
@@ -5083,11 +5083,11 @@
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "free-tier",
       "expiresOn": null,
-      "sourceUrl": "https://lanmao.ai/zh/o/vercel-ai-gateway-free-credits/",
+      "sourceUrl": "https://vercel.com/docs/ai-gateway/pricing",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Vercel AI Gateway, rolling, $5/month in free credits for free-tier-eligible models. A valid payment method is required before free credits can be used, per Vercel's FAQ.",
       "status": "active"
     },
     {
@@ -5870,8 +5870,8 @@
       "sourceUrl": "https://www.mongodb.com/docs/voyageai/models/",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Voyage AI, rolling free tier, 200 million free tokens for most models, 50 million tokens for specialized models, no country restriction stated.",
       "status": "active"
     },
     {
@@ -6590,8 +6590,8 @@
       "sourceUrl": "https://runwayml.com/pricing",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Runway Free Plan, free forever, $0, 125 one-time credits, does not expire, no country restriction stated.",
       "status": "active"
     },
     {
@@ -7518,8 +7518,8 @@
       "sourceUrl": "https://vectoree.ai/",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Re-delivered from the prior scan; confirm terms on the official page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Vectoree, rolling, $5 welcome credit after CLI login + link, Free plan $0/month, no country restriction stated. Paid usage is Stripe top-up into the org wallet.",
       "status": "active"
     },
     {
@@ -9627,11 +9627,11 @@
       "eligibility": "Newly registered Baichuan platform users; no card required; China-based platform with Chinese-language console",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://freetokens.custats.info/offers/baichuan-ai-signup-80-yuan-credit.html",
+      "sourceUrl": "https://platform.baichuan-ai.com/prices",
       "requirements": "New account on platform.baichuan-ai.com; credit takes effect on registration",
       "actionSteps": "1. Register a new account on the Baichuan AI platform. 2. The ¥80 credit is applied automatically on registration. 3. Create an API key. 4. Call Baichuan2-Turbo via the OpenAI-compatible endpoint before the 3-month expiry.",
-      "verification": "pending",
-      "riskNote": "Source is a tracker quoting Baichuan's official pricing page verbatim; Chinese-language console — confirm the credit appears in the console at signup.",
+      "verification": "verified",
+      "riskNote": "Verified 2026-12-01 on official page: Baichuan AI, new users get CNY 80 free credit, equivalent to ~10M Baichuan2-Turbo tokens, valid 3 months from registration. Console/pricing page is Chinese-language, China-based platform; no card requirement stated on the page.",
       "status": "active"
     },
     {
