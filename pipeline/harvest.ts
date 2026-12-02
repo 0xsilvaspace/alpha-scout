@@ -21,7 +21,7 @@ import {
   todayLagos,
 } from "./config";
 import { db, finishRun, selectAll, startRun, type OpportunityRow, type SourceRow } from "./db";
-import { AiBudgetExhausted, aiCallsUsed, extract, type ExtractInput } from "./extract";
+import { AiBudgetExhausted, AiUnavailable, aiCallsUsed, extract, type ExtractInput } from "./extract";
 import { politeFetch, sha256 } from "./http";
 import { decide, fingerprint, normalizeUrl, prefilter, sameProgramme } from "./normalize";
 import { extractAllLinks, htmlToText, mainHtml, parseFeed, type RawItem } from "./parse";
@@ -46,13 +46,14 @@ interface Stats {
   rejected: number;
   watchChanged: string[];
   aiCalls: number;
+  aiErrors: number;
   aiBudgetHit: boolean;
 }
 
 const stats: Stats = {
   sourcesChecked: 0, sourcesUnchanged: 0, sourcesFailed: [], sourcesPromoted: [], sourcesPaused: [],
   itemsSeen: 0, itemsUnchanged: 0, itemsPrefiltered: 0, sentToAi: 0, added: [], merged: 0,
-  rejected: 0, watchChanged: [], aiCalls: 0, aiBudgetHit: false,
+  rejected: 0, watchChanged: [], aiCalls: 0, aiErrors: 0, aiBudgetHit: false,
 };
 
 const today = todayLagos();
@@ -479,6 +480,13 @@ async function harvestSource(source: SourceRow) {
     await db().from("sources").update(patch).eq("id", source.id);
   } catch (e) {
     if (e instanceof AiBudgetExhausted) throw e;
+    if (e instanceof AiUnavailable) {
+      // Gemini was down, not the source: no failure strike, no ETag saved,
+      // so the same content is read again next run.
+      stats.aiErrors++;
+      await db().from("sources").update({ last_checked_at: now, last_error: `AI unavailable: ${(e as Error).message.slice(0, 120)}` }).eq("id", source.id);
+      return;
+    }
     const msg = (e as Error).message.slice(0, 300);
     stats.sourcesFailed.push({ name: source.name, error: msg });
     const failures = source.consecutive_failures + 1;

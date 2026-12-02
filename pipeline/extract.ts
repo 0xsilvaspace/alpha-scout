@@ -123,6 +123,8 @@ Write in plain, neutral English. Never invent amounts, dates or links that are n
 }
 
 export class AiBudgetExhausted extends Error {}
+/** Gemini itself failed (overloaded, down): not the source's fault. */
+export class AiUnavailable extends Error {}
 
 let callsUsed = 0;
 let lastCallAt = 0;
@@ -172,7 +174,7 @@ export async function callGemini<T>(system: string, user: string, schema: object
 
   let lastErr = "";
   for (const model of GEMINI_MODELS) {
-    for (let attempt = 0; attempt < 2; attempt++) {
+    for (let attempt = 0; attempt < 3; attempt++) {
       const wait = lastCallAt + AI_CALL_GAP_MS - Date.now();
       if (wait > 0) await sleep(wait);
       if (callsUsed >= budget) throw new AiBudgetExhausted(`AI call budget of ${budget} used`);
@@ -195,7 +197,7 @@ export async function callGemini<T>(system: string, user: string, schema: object
       }
       if (res.status === 429 || res.status >= 500) {
         lastErr = `${model}: HTTP ${res.status}`;
-        await sleep(attempt === 0 ? 20_000 : 0);
+        await sleep(attempt < 2 ? 20_000 * (attempt + 1) : 0);
         continue;
       }
       if (!res.ok) {
@@ -212,7 +214,7 @@ export async function callGemini<T>(system: string, user: string, schema: object
       }
     }
   }
-  throw new Error(`AI call failed: ${lastErr}`);
+  throw new AiUnavailable(`AI call failed: ${lastErr}`);
 }
 
 export async function extract(inputs: ExtractInput[], mode: "posts" | "page"): Promise<Extracted[]> {

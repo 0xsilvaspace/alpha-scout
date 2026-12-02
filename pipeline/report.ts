@@ -22,6 +22,7 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
     lines.push(
       `Harvest: ${harvest.sourcesChecked} sources (${harvest.sourcesUnchanged} unchanged), ${harvest.itemsSeen} posts seen, ${harvest.itemsUnchanged} already known, ${harvest.itemsPrefiltered} skipped by rules, ${harvest.sentToAi} read by AI in ${harvest.aiCalls} calls${harvest.aiBudgetHit ? " (daily AI budget reached)" : ""}`,
     );
+    if (harvest.aiErrors) lines.push(`⚠️ Gemini unavailable for ${harvest.aiErrors} source(s); they are re-read next run (no failure strike)`);
     if (harvest.sourcesFailed?.length) {
       lines.push(`Sources failing: ${harvest.sourcesFailed.map((f: any) => `${f.name} (${f.error})`).join("; ")}`);
     }
@@ -35,12 +36,13 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
         ? `⚠️ Scout skipped, fixed sources only: ${scout.searchUnavailable.slice(0, 120)}`
         : `Scout (Tavily): ${scout.searches} web searches, ${scout.pagesRead} result pages read, ${scout.added.length} new listings, ${scout.merged} already known${scout.aiBudgetHit ? " (AI budget reached)" : ""}`,
     );
+    if (scout.aiUnavailable || scout.aiErrors) lines.push(`⚠️ Scout: Gemini unavailable for ${scout.aiErrors} page(s)${scout.aiUnavailable ? ", stopped early" : ""}`);
     for (const a of (scout.added ?? []).slice(0, 8)) lines.push(`  + [${a.track}] ${a.title}${a.status === "quarantined" ? " (held back)" : ""}`);
   }
   if (verify) {
     const o = verify.outcomes ?? {};
     lines.push(
-      `Verifier: ${verify.checked} checked (${verify.aiRead} read by AI in ${verify.aiCalls} calls${verify.aiBudgetHit ? ", AI budget reached" : ""}) · ${verify.newlyVerified.length} newly verified · ${verify.removed.length} removed · ${verify.expiredRemoved} expired · ${(o["dead-once"] ?? 0)} dead links on first strike · ${(o.transient ?? 0) + (o.blocked ?? 0)} sites unreachable for now${verify.removalsDeferred ? ` · ${verify.removalsDeferred} removes deferred by the safety cap` : ""}${verify.altTried ? ` · blocked pages: ${verify.viaFeed} read via the site's RSS feed, ${verify.viaSitemap} found in its sitemap (of ${verify.altTried} tried)` : ""}`,
+      `Verifier: ${verify.checked} checked (${verify.aiRead} read by AI in ${verify.aiCalls} calls${verify.aiBudgetHit ? ", AI budget reached" : ""}) · ${verify.newlyVerified.length} newly verified · ${verify.removed.length} removed · ${verify.expiredRemoved} expired · ${(o["dead-once"] ?? 0)} dead links on first strike · ${(o.transient ?? 0) + (o.blocked ?? 0)} sites unreachable for now${verify.removalsDeferred ? ` · ${verify.removalsDeferred} removes deferred by the safety cap` : ""}${verify.aiErrors ? ` · ⚠️ Gemini unavailable for ${verify.aiErrors} batch(es), those listings stay due` : ""}${verify.altTried ? ` · blocked pages: ${verify.viaFeed} read via the site's RSS feed, ${verify.viaSitemap} found in its sitemap (of ${verify.altTried} tried)` : ""}`,
     );
     for (const a of verify.removed.slice(0, 10)) lines.push(`  − ${a.title} (${a.reason})`);
     if (verify.removed.length > 10) lines.push(`  …and ${verify.removed.length - 10} more removed`);

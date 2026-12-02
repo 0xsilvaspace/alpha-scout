@@ -22,7 +22,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { requireEnv, todayLagos } from "./config";
 import { db, finishRun, selectAll, startRun, type OpportunityRow, type SourceRow } from "./db";
-import { AiBudgetExhausted, aiCallsUsed, extract, setAiBudget } from "./extract";
+import { AiBudgetExhausted, AiUnavailable, aiCallsUsed, extract, setAiBudget } from "./extract";
 import { SearchUnavailable, tavilySearch } from "./adapters/tavily";
 import { politeFetch, sha256 } from "./http";
 import { decide, fingerprint, normalizeUrl, sameProgramme } from "./normalize";
@@ -69,8 +69,10 @@ interface Stats {
   merged: number;
   rejected: number;
   aiCalls: number;
+  aiErrors: number;
   aiBudgetHit: boolean;
   searchUnavailable?: string;
+  aiUnavailable?: string;
 }
 
 async function main() {
@@ -80,7 +82,7 @@ async function main() {
   const today = todayLagos();
   const stats: Stats = {
     queries: [], searches: 0, candidates: 0, skippedKnown: 0, pagesRead: 0,
-    added: [], merged: 0, rejected: 0, aiCalls: 0, aiBudgetHit: false,
+    added: [], merged: 0, rejected: 0, aiCalls: 0, aiErrors: 0, aiBudgetHit: false,
   };
 
   const { data: src } = await db().from("sources").select("*").eq("kind", "search").eq("status", "active").limit(1);
@@ -147,10 +149,18 @@ async function main() {
         }
         const pageLinks = extractAllLinks(main, page.finalUrl);
         stats.pagesRead++;
-        const found = await extract(
-          [{ ref: "page", title: "", url: page.finalUrl, published: null, text, links: pageLinks }],
-          "page",
-        );
+        let found;
+        try {
+          found = await extract(
+            [{ ref: "page", title: "", url: page.finalUrl, published: null, text, links: pageLinks }],
+            "page",
+          );
+        } catch (e) {
+          if (!(e instanceof AiUnavailable)) throw e;
+          stats.aiErrors++;
+          if (stats.aiErrors >= 3) throw e; // Gemini is down: stop for tonight
+          continue; // skip this page; it is read again next time
+        }
         let kept = 0;
         for (const ex of found) {
           if (kept >= MAX_PER_PAGE) break;
@@ -198,6 +208,7 @@ async function main() {
   } catch (e) {
     if (e instanceof AiBudgetExhausted) stats.aiBudgetHit = true;
     else if (e instanceof SearchUnavailable) stats.searchUnavailable = e.message;
+    else if (e instanceof AiUnavailable) stats.aiUnavailable = e.message.slice(0, 200);
     else throw e;
   }
 
