@@ -23,7 +23,7 @@
 import fs from "node:fs";
 import { requireEnv, todayLagos, USER_AGENT } from "./config";
 import { db, finishRun, selectAll, startRun, type OpportunityRow } from "./db";
-import { AiBudgetExhausted, aiCallsUsed, callGemini, setAiBudget } from "./extract";
+import { AiBudgetExhausted, AiUnavailable, aiCallsUsed, callGemini, setAiBudget } from "./extract";
 import { robotsAllow, sha256 } from "./http";
 import { findInFeed, findInSitemap } from "./alt-source";
 import { hasEligibilityEvidence, isSiteRoot, normalizeUrl, pageNamesListing } from "./normalize";
@@ -367,6 +367,7 @@ interface Stats {
   altTried: number;
   viaFeed: number;
   viaSitemap: number;
+  aiErrors: number;
 }
 
 async function main() {
@@ -378,7 +379,7 @@ async function main() {
   const stats: Stats = {
     due: 0, checked: 0, aiRead: 0, aiCalls: 0, aiBudgetHit: false, outcomes: {},
     removed: [], newlyVerified: [], removalsDeferred: 0, expiredRemoved: 0,
-    altTried: 0, viaFeed: 0, viaSitemap: 0,
+    altTried: 0, viaFeed: 0, viaSitemap: 0, aiErrors: 0,
   };
 
   const rows = await selectAll<Row>("opportunities", "*", (q) => q.in("status", ["active", "quarantined"]));
@@ -454,7 +455,15 @@ async function main() {
   try {
     for (let i = 0; i < toRead.length; i += VERIFY_BATCH) {
       const batch = toRead.slice(i, i + VERIFY_BATCH);
-      const out = await readPages(batch.map((f, j) => ({ ref: `l${j}`, row: f.row, text: f.text, links: f.links })));
+      let out: Reading[];
+      try {
+        out = await readPages(batch.map((f, j) => ({ ref: `l${j}`, row: f.row, text: f.text, links: f.links })));
+      } catch (e) {
+        if (!(e instanceof AiUnavailable)) throw e;
+        stats.aiErrors++;
+        if (stats.aiErrors >= 3) break; // Gemini is down: the rest stay due for next run
+        continue;
+      }
       batch.forEach((f, j) => {
         const r = out.find((o) => o.ref === `l${j}`);
         if (!r) return;
