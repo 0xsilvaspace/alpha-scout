@@ -127,7 +127,8 @@ function system(): string {
 For each listing you get what Alpha Scout says about it and the text of the web page it links to. Return one object per listing, with its ref.
 - pageMatches: true only if the page is clearly about this same opportunity.
 - isOfficialPage: true only if the page is published by the organisation that runs or funds the opportunity (not a blog, aggregator or news site).
-- state: "open" only if the page says applications for THIS opportunity are open now or gives a closing date that is today or later; "upcoming" if it says they will open; "closed" only if it says applications have closed, gives a closing date BEFORE today, or says the programme ended; otherwise "unclear". A deadline of today means still open. A general page (an education fair, a newsletter sign-up, "applications usually open in…") is "unclear".
+- deadline: the FINAL closing date. Priority, early-bird or first-round deadlines are not final. If the page mentions an extension, use the extended date.
+- state: "open" only if the page says applications for THIS opportunity are open now or gives a closing date that is today or later; "upcoming" if it says they will open; "closed" only if it says applications have closed, gives a closing date BEFORE today, or says the programme ended; otherwise "unclear". A deadline of today means still open. A general page (an education fair, a newsletter sign-up, "applications usually open in…") is "unclear". A page that shows no dates and no closed wording is "unclear", not "closed".
 - deadline: the closing date as YYYY-MM-DD if the page states one, otherwise "".
 - openToNigerians: "yes" ONLY if the page itself says who can apply and that includes Nigerians (Nigeria, all of Africa, sub-Saharan Africa, developing/low- and middle-income countries, worldwide, all countries, any nationality, international applicants); copy those exact words into eligibilityEvidence. "no" if it limits applicants to other named countries, citizens, residents or regions. "unclear" otherwise, including when it is simply held in some country. Leave eligibilityEvidence "" unless "yes".
 - feeRequired: true if applicants must pay to take part: application, processing, activation, registration, entry or team fees. Adding a card or payment method that is not charged is NOT a fee, and neither is an optional paid upgrade.
@@ -239,8 +240,27 @@ export function judge(
     // deadline closed ("closes 8 Dec" read as "closed on 8 Dec"). A stated
     // deadline of today or later (on the page or on the listing) means the
     // page is re-read tomorrow, never removed today.
-    const futureDeadline = (deadline !== null && deadline >= today) || (row.expires_on !== null && row.expires_on >= today && !deadline);
+    // The listing's own later deadline also wins over an earlier date on the
+    // page: that date is often a priority deadline or a stale date the
+    // organiser has since extended elsewhere (Obama Leaders, People Powered).
+    const futureDeadline =
+      (deadline !== null && deadline >= today) || (row.expires_on !== null && row.expires_on >= today);
     const saysClosed = reading.state === "closed" || (deadline !== null && deadline < today && reading.state !== "open" && reading.state !== "upcoming");
+    // Only the organiser's own page can close a listing: a giveaway site or
+    // blog saying "ended" may only mean that channel ended.
+    if (saysClosed && !reading.isOfficialPage && !futureDeadline) {
+      const allowed = new Set(links.map(normalizeUrl));
+      if (reading.officialUrl && allowed.has(normalizeUrl(reading.officialUrl)) && !isSiteRoot(reading.officialUrl) && normalizeUrl(reading.officialUrl) !== normalizeUrl(row.source_url)) {
+        return {
+          outcome: "moved-to-official", remove: false, reason: "a third-party page says closed; checking the organiser's page",
+          patch: { ...schedule, page_hash: null, source_url: reading.officialUrl, lead_url: row.lead_url ?? row.source_url, check_note: "third-party page says closed; moved to the organiser's link", next_check_at: checkedAt },
+        };
+      }
+      return {
+        outcome: "unclear", remove: false, reason: "only a third-party page says closed",
+        patch: { ...schedule, check_note: `a third-party page says closed (${reading.note || "no detail"}); not removed`, next_check_at: new Date(now + 3 * DAY - 3_600_000).toISOString() },
+      };
+    }
     if (saysClosed && !futureDeadline) {
       return { outcome: "closed", remove: true, reason: "closed per its page", patch: { ...schedule, check_note: reading.note || "closed" } };
     }

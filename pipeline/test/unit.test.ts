@@ -293,8 +293,10 @@ test("verifier: never removes as closed while the deadline is today or later", (
   const own = judge(vrow({ expires_on: "2027-02-15" }), ok, reading({ state: "closed", deadline: "" }), "h", [], T, NOW);
   assert.equal(own.remove, false);
   assert.equal(own.patch.page_hash, null, "re-read tomorrow");
-  // A deadline that has really passed still removes.
-  assert.equal(judge(vrow({ expires_on: "2027-02-15" }), ok, reading({ state: "closed", deadline: "2026-11-27" }), "h", [], T, NOW).remove, true);
+  // The listing's own later deadline beats an earlier date on the page (priority deadline / stale date).
+  assert.equal(judge(vrow({ expires_on: "2026-12-04" }), ok, reading({ state: "closed", deadline: "2026-11-23" }), "h", [], T, NOW).remove, false);
+  // A deadline that has really passed, with no later listing date, still removes.
+  assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: "2026-11-27" }), "h", [], T, NOW).remove, true);
   assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: "" }), "h", [], T, NOW).remove, true);
 });
 
@@ -380,4 +382,12 @@ test("EU portal results map to calls", () => {
   assert.match(c!.url, /topic-details\/horizon-cl6-2027-01-africa-03$/);
   assert.match(c!.text, /African Union member states/);
   assert.equal(mapEuResult({ metadata: {} }), null);
+});
+
+test("verifier: only the organiser's own page can close a listing", () => {
+  const blog = reading({ state: "closed", isOfficialPage: false, note: "giveaway has ended" });
+  assert.equal(judge(vrow(), ok, blog, "h", [], T, NOW).remove, false);
+  const moved = judge(vrow(), ok, { ...blog, officialUrl: "https://vendor.com/giveaway" }, "h", ["https://vendor.com/giveaway"], T, NOW);
+  assert.equal(moved.outcome, "moved-to-official");
+  assert.equal(judge(vrow(), ok, reading({ state: "closed" }), "h", [], T, NOW).remove, true, "official page saying closed still removes");
 });
