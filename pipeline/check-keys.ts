@@ -55,6 +55,12 @@ async function main() {
     else problems.push(`Google rejected GEMINI_PIPELINE_KEY (HTTP ${res.status})`);
   }
 
+  // Optional: the Scout skips (and the report says so) without it.
+  const tavily = process.env.TAVILY_API_KEY;
+  console.log(
+    `TAVILY_API_KEY: ${tavily ? `${tavily.trim().length} characters${tavily.trim().startsWith("tvly-") ? "" : " (expected to start with tvly-)"}` : "not set (Scout will skip web search)"}`,
+  );
+
   if (problems.length) {
     for (const p of problems) console.log(`::error::${p}`);
     process.exit(1);

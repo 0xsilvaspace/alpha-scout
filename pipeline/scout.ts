@@ -1,13 +1,12 @@
 /**
  * The Scout: a broad web search, run daily after the Harvester.
  *
- * Fixed sources only find what they publish. The Scout asks Google
- * Search (through Gemini's search grounding, on the same Gemini key) a
- * few rotating questions each day, e.g. "grants for African startups
- * with applications open now". Search answers are never trusted as
- * listings. Only the result LINKS are used:
+ * Fixed sources only find what they publish. The Scout asks Tavily (a
+ * search API with a free tier; key in TAVILY_API_KEY) a few rotating
+ * questions each day, e.g. "grants for African startups with
+ * applications open now". Only the result LINKS are used:
  *
- *   1. resolve each result link to the real page;
+ *   1. take the result links (published in the last month);
  *   2. skip social sites, pages already listed, and pages already read
  *      with the same content;
  *   3. fetch the page politely (robots.txt respected) and run the normal
@@ -16,19 +15,15 @@
  *      international-only scholarships, official link only from the page.
  *
  * Everything it adds starts "pending" and goes through the Verifier.
+ * If search is unavailable (no key, limit reached, Tavily down) the Scout
+ * skips, the run carries on with the fixed sources, and the report says so.
  */
 import fs from "node:fs";
 import path from "node:path";
-import { requireEnv, todayLagos, USER_AGENT } from "./config";
+import { requireEnv, todayLagos } from "./config";
 import { db, finishRun, selectAll, startRun, type OpportunityRow, type SourceRow } from "./db";
-import {
-  AiBudgetExhausted,
-  aiCallsUsed,
-  callGeminiSearch,
-  extract,
-  SearchUnavailable,
-  setAiBudget,
-} from "./extract";
+import { AiBudgetExhausted, aiCallsUsed, extract, setAiBudget } from "./extract";
+import { SearchUnavailable, tavilySearch } from "./adapters/tavily";
 import { politeFetch, sha256 } from "./http";
 import { decide, fingerprint, normalizeUrl, sameProgramme } from "./normalize";
 import { extractAllLinks, htmlToText, mainHtml } from "./parse";
@@ -43,7 +38,7 @@ export const QUERIES_PER_RUN = int("SCOUT_QUERIES_PER_RUN", 4);
 export const PAGES_PER_QUERY = int("SCOUT_PAGES_PER_QUERY", 6);
 /** Listings kept from any one page (list articles can name dozens). */
 export const MAX_PER_PAGE = int("SCOUT_MAX_PER_PAGE", 5);
-export const MAX_SCOUT_AI_CALLS = int("SCOUT_MAX_AI_CALLS", 30);
+export const MAX_SCOUT_AI_CALLS = int("SCOUT_MAX_AI_CALLS", 30); // page reads only; searches are Tavily credits
 
 const SKIP_HOSTS =
   /(^|\.)(linkedin|facebook|instagram|x|twitter|tiktok|youtube|reddit|pinterest|t|telegram|whatsapp|medium|quora|wikipedia)\.(com|org|me)$|(^|\.)(google|bing|duckduckgo)\.[a-z.]+$/i;
@@ -54,32 +49,6 @@ export function todaysQueries(all: string[], today: string, n = QUERIES_PER_RUN)
   const day = Math.floor(new Date(today).getTime() / 86_400_000);
   const start = (day * n) % all.length;
   return Array.from({ length: Math.min(n, all.length) }, (_, i) => all[(start + i) % all.length]);
-}
-
-export function searchPrompt(query: string, today: string): string {
-  return `Today is ${today}. Search the web for: ${query}.
-List up to 8 specific, currently open opportunities (closing date today or later, or rolling) that people or organisations in Nigeria can apply for. Prefer the organiser's or funder's own page over news or blog posts. For each, give one line: the name, then the URL of its official page.`;
-}
-
-/** URLs written in the answer text, plus the grounding sources. */
-export function candidateLinks(text: string, sources: { uri: string }[]): string[] {
-  const fromText = [...text.matchAll(/https?:\/\/[^\s)\]>"']+/g)].map((m) => m[0].replace(/[.,;]+$/, ""));
-  return [...new Set([...fromText, ...sources.map((s) => s.uri)])];
-}
-
-/** Grounding links are redirects; read where they point without visiting the target. */
-async function resolve(url: string): Promise<string | null> {
-  if (!/grounding-api-redirect|vertexaisearch/.test(url)) return url;
-  try {
-    const res = await fetch(url, {
-      redirect: "manual",
-      headers: { "User-Agent": USER_AGENT },
-      signal: AbortSignal.timeout(10_000),
-    });
-    return res.headers.get("location");
-  } catch {
-    return null;
-  }
 }
 
 export function skipHost(url: string): boolean {
@@ -146,12 +115,12 @@ async function main() {
 
   try {
     for (const query of stats.queries) {
-      const result = await callGeminiSearch(searchPrompt(query, today));
+      const hits = await tavilySearch(query, process.env.TAVILY_API_KEY, { maxResults: 10, timeRange: "month" });
       stats.searches++;
       const links: string[] = [];
-      for (const raw of candidateLinks(result.text, result.sources)) {
-        const url = await resolve(raw);
-        if (!url || skipHost(url)) continue;
+      for (const hit of hits) {
+        const url = hit.url;
+        if (skipHost(url)) continue;
         if (byUrl.has(normalizeUrl(url))) {
           stats.skippedKnown++;
           continue;

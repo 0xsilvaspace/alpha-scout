@@ -168,3 +168,7 @@ on conflict (url) do nothing;
 -- 9. Grants.gov adapter (added 2026-12-02, migration sources_grantsgov).
 alter table public.sources drop constraint if exists sources_kind_check;
 alter table public.sources add constraint sources_kind_check check (kind in ('rss', 'html', 'devpost', 'watch', 'search', 'grantsgov'));
+
+-- 10. EU Funding & Tenders adapter (added 2026-12-02, migration sources_eufunding).
+alter table public.sources drop constraint if exists sources_kind_check;
+alter table public.sources add constraint sources_kind_check check (kind in ('rss', 'html', 'devpost', 'watch', 'search', 'grantsgov', 'eufunding'));

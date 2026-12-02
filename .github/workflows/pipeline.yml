@@ -29,6 +29,7 @@ jobs:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://acypvrksprubtcekabzq.supabase.co' }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       GEMINI_PIPELINE_KEY: ${{ secrets.GEMINI_PIPELINE_KEY }}
+      TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
@@ -70,8 +71,9 @@ jobs:
         continue-on-error: true
         run: npm run pipeline:harvest
 
-      # Scout: broad web search (Google Search via Gemini); every result
-      # page is fetched and checked like a source page.
+      # Scout: broad web search (Tavily); every result page is fetched and
+      # checked like a source page. Without a working key it skips and the
+      # report says so; the run carries on.
       - name: Scout
         if: steps.gate.outputs.skip != 'true'
         id: scout

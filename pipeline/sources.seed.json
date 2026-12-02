@@ -447,5 +447,14 @@
     "status": "candidate",
     "track_hint": "internships",
     "notes": "Found by the internship-source research agent, 2026-12-02."
+  },
+  {
+    "name": "EU Funding & Tenders \u2013 Africa",
+    "url": "eufunding://Africa",
+    "kind": "eufunding",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Open/forthcoming EU calls matching 'Africa'; read by the Extractor."
   }
 ]
