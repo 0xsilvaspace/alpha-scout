@@ -130,6 +130,23 @@ test("full pipeline run, twice", () => {
   assert.ok(out.deals.some((d: any) => d.title === "Africa Youth Innovation Grant 2027" && d.track === "grants"));
   assert.ok(!out.deals.some((d: any) => /Unclear Eligibility/.test(d.title)), "held-back listing not published");
 
+  // Side by side: Muse adds a listing the pipeline already had -> counted, pipeline copy removed as duplicate.
+  const liveFeed = JSON.parse(fs.readFileSync(path.join(dir, "deals.json"), "utf8"));
+  const museCopy = { ...liveFeed.deals[0], id: 99001, title: "Africa Youth Innovation Grant 2027", sourceUrl: "https://funder.example.org/apply" };
+  const museOther = { ...liveFeed.deals[0], id: 99002, title: "Completely Different Muse Find 2027", sourceUrl: "https://muse-only.example.org/x" };
+  liveFeed.deals.push(museCopy, museOther);
+  liveFeed.count = liveFeed.deals.length;
+  fs.writeFileSync(path.join(dir, "deals.json"), JSON.stringify(liveFeed));
+  run("seed.ts", dir, env);
+  const seedStats = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "seed-stats.json"), "utf8"));
+  assert.equal(seedStats.museNew, 2);
+  assert.deepEqual(seedStats.alreadyFound.map((a: any) => a.museId), [99001]);
+  assert.deepEqual(seedStats.museOnly.map((a: any) => a.museId), [99002]);
+  const dbs = JSON.parse(fs.readFileSync(dbFile, "utf8"));
+  const pcopy = dbs.opportunities.find((o: any) => o.origin === "pipeline" && o.title === "Africa Youth Innovation Grant 2027");
+  assert.equal(pcopy.status, "removed");
+  assert.equal(pcopy.status_reason, "duplicate of Muse #99001");
+
   // Second run: nothing changed, so no AI calls at all.
   fs.writeFileSync(fetchLog, "");
   run("harvest.ts", dir, env);

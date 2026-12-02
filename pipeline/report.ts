@@ -47,6 +47,16 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
     for (const a of verify.removed.slice(0, 10)) lines.push(`  − ${a.title} (${a.reason})`);
     if (verify.removed.length > 10) lines.push(`  …and ${verify.removed.length - 10} more removed`);
   }
+  const sc = (r as any).scorecard;
+  if (sc) {
+    const tracks = Object.entries(sc.pipelineOnlyByTrack ?? {}).map(([t, n]) => `${t} ${n}`).join(", ");
+    lines.push(
+      `Side by side: the pipeline has ${sc.pipelineOnlyLive} live listings that are not in the live feed${tracks ? ` (${tracks})` : ""}.` +
+        (sc.museNew !== null
+          ? ` Muse added ${sc.museNew} since the last import; the pipeline had already found ${sc.alreadyFoundByPipeline} of them, ${sc.museOnly} were Muse-only.`
+          : ""),
+    );
+  }
   const dis = (r as any).disagreements;
   if (dis && (dis.removedByPipeline || dis.verifiedByPipelineOnly || dis.pendingInPipelineOnly)) {
     lines.push(
