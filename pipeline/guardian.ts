@@ -150,6 +150,8 @@ async function main() {
   const previous = readPrevious();
 
   const result = buildFeed(rows, banned, previous, today);
+  const rowById = new Map(rows.map((r) => [Number(r.id), r]));
+  const prevIds = new Set(previous.map((d) => d.id));
   const { deals } = result;
 
   if (previous.length > 0 && deals.length < previous.length * MIN_FEED_RATIO) {
@@ -179,11 +181,25 @@ async function main() {
   const harvest = readStats("harvest-stats.json");
   const verify = readStats("verify-stats.json");
   const scout = readStats("scout-stats.json");
+  const seed = readStats("seed-stats.json");
+  // Pipeline-only: live in the pipeline's feed, not in the live (Muse) feed.
+  const pipelineOnly = deals.filter((d) => !prevIds.has(d.id) && rowById.get(d.id)?.origin === "pipeline");
+  (result as any).scorecard = {
+    museNew: seed?.museNew ?? null,
+    alreadyFoundByPipeline: seed?.alreadyFound?.length ?? null,
+    museOnly: seed?.museOnly?.length ?? null,
+    pipelineOnlyLive: pipelineOnly.length,
+    pipelineOnlyByTrack: pipelineOnly.reduce((m: Record<string, number>, d) => ((m[d.track] = (m[d.track] ?? 0) + 1), m), {}),
+  };
+  fs.mkdirSync("pipeline-output", { recursive: true });
+  fs.writeFileSync(
+    "pipeline-output/scorecard.json",
+    JSON.stringify({ date: today, ...(result as any).scorecard, seed, pipelineOnly: pipelineOnly.map((d) => ({ id: d.id, track: d.track, title: d.title, sourceUrl: d.sourceUrl, verification: d.verification })) }, null, 2),
+  );
 
   // Disagreements with the live feed (Muse's, while in shadow mode) are
   // listed for review, never applied to it.
   const prevById = new Map(previous.map((d) => [d.id, d]));
-  const rowById = new Map(rows.map((r) => [Number(r.id), r]));
   const disagreements = {
     removedByPipeline: previous
       .filter((d) => rowById.get(d.id)?.status === "removed" && !(d.expiresOn && d.expiresOn < today))

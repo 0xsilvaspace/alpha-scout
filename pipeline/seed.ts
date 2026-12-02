@@ -16,7 +16,7 @@ import path from "node:path";
 import type { Deal } from "../lib/deals";
 import { requireEnv } from "./config";
 import { db, selectAll } from "./db";
-import { dealToRow } from "./normalize";
+import { dealToRow, fingerprint, normalizeUrl, sameProgramme } from "./normalize";
 
 requireEnv("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY");
 
@@ -31,6 +31,44 @@ async function main() {
 
   const toInsert = feed.deals.filter((d) => !existing.has(d.id)).map(dealToRow);
   const toUpdate = feed.deals.filter((d) => existing.has(d.id));
+
+  // Side-by-side scorecard: for each listing Muse added since the last
+  // import, did the pipeline already have it? If so, Muse's id stays the
+  // canonical one and the pipeline's copy is removed as a duplicate.
+  const pipelineRows = await selectAll<{ id: number; title: string; source_url: string; lead_url: string | null; status: string }>(
+    "opportunities",
+    "id,title,source_url,lead_url,status",
+    (q) => q.eq("origin", "pipeline"),
+  );
+  const firstImport = existing.size === 0;
+  const alreadyFound: { museId: number; pipelineId: number; title: string }[] = [];
+  const museOnly: { museId: number; title: string }[] = [];
+  if (!firstImport) {
+    for (const r of toInsert) {
+      const fp = fingerprint(r.title);
+      const urls = new Set([normalizeUrl(r.source_url)]);
+      const hit = pipelineRows.find(
+        (p) =>
+          p.status !== "removed" &&
+          (urls.has(normalizeUrl(p.source_url)) ||
+            (p.lead_url && urls.has(normalizeUrl(p.lead_url))) ||
+            sameProgramme(fingerprint(p.title), fp)),
+      );
+      if (hit) alreadyFound.push({ museId: r.id, pipelineId: hit.id, title: r.title });
+      else museOnly.push({ museId: r.id, title: r.title });
+    }
+  }
+  for (const a of alreadyFound) {
+    await db()
+      .from("opportunities")
+      .update({ status: "removed", status_reason: `duplicate of Muse #${a.museId}`, status_changed_at: new Date().toISOString() })
+      .eq("id", a.pipelineId);
+  }
+  fs.mkdirSync("pipeline-output", { recursive: true });
+  fs.writeFileSync(
+    "pipeline-output/seed-stats.json",
+    JSON.stringify({ museNew: firstImport ? 0 : toInsert.length, alreadyFound, museOnly }, null, 2),
+  );
 
   for (let i = 0; i < toInsert.length; i += 200) {
     const { error } = await db().from("opportunities").insert(toInsert.slice(i, i + 200));
