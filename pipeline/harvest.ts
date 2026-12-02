@@ -27,6 +27,7 @@ import { decide, fingerprint, normalizeUrl, prefilter, sameProgramme } from "./n
 import { extractAllLinks, htmlToText, mainHtml, parseFeed, type RawItem } from "./parse";
 import { fetchDevpost, mapDevpost } from "./adapters/devpost";
 import { detailUrl, fetchGrantsGovText, keywordFromUrl, searchGrantsGov } from "./adapters/grantsgov";
+import { searchEuCalls, textFromUrl } from "./adapters/eufunding";
 
 requireEnv("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "GEMINI_PIPELINE_KEY");
 
@@ -208,6 +209,7 @@ async function harvestRss(source: SourceRow, body: string): Promise<number> {
         sourceId: source.id,
         today,
         citeAllowed: source.cite_allowed !== false,
+        internshipsOnly: source.track_hint === "internships",
       });
       if (!d.keep || !d.row) {
         stats.rejected++;
@@ -297,6 +299,7 @@ async function harvestHtml(source: SourceRow, body: string, finalUrl: string): P
       sourceId: source.id,
       today,
       citeAllowed: source.cite_allowed !== false,
+      internshipsOnly: source.track_hint === "internships",
     });
     if (!d.keep || !d.row) {
       stats.rejected++;
@@ -366,6 +369,55 @@ async function harvestGrantsGov(source: SourceRow): Promise<number> {
   return produced;
 }
 
+/** EU Funding & Tenders: new open/forthcoming calls, read by the Extractor in batches (max 15 per run). */
+async function harvestEuFunding(source: SourceRow): Promise<number> {
+  const calls = await searchEuCalls(textFromUrl(source.url));
+  const seen = new Map(
+    (await selectAll<{ item_key: string; content_hash: string }>("source_items", "id,item_key,content_hash", (q) =>
+      q.eq("source_id", source.id),
+    )).map((r) => [r.item_key, r.content_hash]),
+  );
+  const fresh = [];
+  for (const c of calls) {
+    stats.itemsSeen++;
+    const hash = sha256(c.text);
+    if (seen.get(c.url) === hash) {
+      stats.itemsUnchanged++;
+      continue;
+    }
+    if (c.deadline && c.deadline < today) continue;
+    fresh.push({ ...c, hash });
+    if (fresh.length >= 15) break;
+  }
+  let produced = 0;
+  for (let i = 0; i < fresh.length; i += AI_BATCH_SIZE) {
+    const batch = fresh.slice(i, i + AI_BATCH_SIZE);
+    stats.sentToAi += batch.length;
+    const results = await extract(
+      batch.map((c, j) => ({ ref: `p${j}`, title: c.title, url: c.url, published: null, text: c.text, links: [c.url] })),
+      "posts",
+    );
+    for (let j = 0; j < batch.length; j++) {
+      const c = batch[j];
+      const ex = results.find((r) => r.ref === `p${j}`);
+      if (!ex) {
+        await recordItem(source, c.url, c.hash, c.title, "error", "no AI result", null);
+        continue;
+      }
+      const d = decide(ex, { itemUrl: c.url, allowedLinks: [c.url], sourceRole: "official", sourceName: source.name, sourceId: source.id, today });
+      if (!d.keep || !d.row) {
+        stats.rejected++;
+        await recordItem(source, c.url, c.hash, c.title, ex.relevant ? "rejected" : "irrelevant", d.reason, null);
+        continue;
+      }
+      const saved = await save(d.row);
+      produced++;
+      await recordItem(source, c.url, c.hash, c.title, saved.isNew ? "opportunity" : "duplicate", d.reason, saved.id);
+    }
+  }
+  return produced;
+}
+
 /* ---------------- main ---------------- */
 
 async function harvestSource(source: SourceRow) {
@@ -379,6 +431,8 @@ async function harvestSource(source: SourceRow) {
       produced = await harvestDevpost(source);
     } else if (source.kind === "grantsgov") {
       produced = await harvestGrantsGov(source);
+    } else if (source.kind === "eufunding") {
+      produced = await harvestEuFunding(source);
     } else {
       const res = await politeFetch(source.url, {
         etag: source.etag,

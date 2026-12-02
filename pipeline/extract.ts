@@ -100,6 +100,7 @@ An object is relevant only if ALL of these hold:
 - It is a concrete opportunity a person or startup can apply for or claim: scholarship, grant, fellowship with funding, internship, job, hackathon, competition or prize, accelerator that gives non-repayable money, or a free tool, cloud credit, software or banking offer. News, listicles, tips, "how to" articles and closed calls are NOT relevant.
 - It is free to apply. If any application, processing, deposit, activation, registration, entry or team fee is required, set feeRequired=true and relevant=false. Adding a card or payment method that is not charged is not a fee (use costType "free-trial-card"), and neither is an optional paid upgrade.
 - It has not closed: if the deadline is before today, relevant=false.
+- Procurement tenders and service contracts (an organisation selling services to a funder) are NOT relevant.
 - It gives something of value: money, a fully funded place, a paid role, a prize, or a free product. Courses, trainings, webinars, committees, networks, conferences and events are relevant ONLY if they come with funding, a stipend, a fully funded place or a prize.
 
 openToNigerians: "yes" ONLY if the text itself says who can apply and that includes Nigerians: Nigeria/Nigerians, a job or internship located in a Nigerian city (Lagos, Abuja, Ibadan, Port Harcourt…) or for NYSC/SIWES, all African countries or Africans generally, sub-Saharan Africa, developing/low- and middle-income countries, "all countries", "worldwide", "any nationality" or "international applicants". Then copy those exact words into eligibilityEvidence. "no" if it is limited to other named countries, citizens, residents or regions (for example one African country, Europe, the EU). "unclear" in every other case, including when the text does not say who is eligible, when the programme is simply held in some country, or when the only hint is the website's name (such as "Opportunities for Africans"). Leave eligibilityEvidence "" unless the answer is "yes".
@@ -212,69 +213,6 @@ export async function callGemini<T>(system: string, user: string, schema: object
     }
   }
   throw new Error(`AI call failed: ${lastErr}`);
-}
-
-export interface SearchResult {
-  text: string;
-  /** Source links Google Search returned (often redirect links to resolve). */
-  sources: { uri: string; title: string }[];
-}
-
-/**
- * One Gemini call with Google Search grounding (used by the Scout). Plain
- * text answer plus the grounding sources; shares the same budget and
- * pacing as every other call. Throws SearchUnavailable if no model
- * accepts the search tool, so the Scout can skip cleanly.
- */
-export class SearchUnavailable extends Error {}
-
-export async function callGeminiSearch(prompt: string): Promise<SearchResult> {
-  if (callsUsed >= budget) throw new AiBudgetExhausted(`AI call budget of ${budget} used`);
-  const body = JSON.stringify({
-    contents: [{ role: "user", parts: [{ text: prompt }] }],
-    tools: [{ google_search: {} }],
-    generationConfig: { temperature: 0.2, maxOutputTokens: 4096 },
-  });
-  let lastErr = "";
-  for (const model of GEMINI_MODELS) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      const wait = lastCallAt + AI_CALL_GAP_MS - Date.now();
-      if (wait > 0) await sleep(wait);
-      if (callsUsed >= budget) throw new AiBudgetExhausted(`AI call budget of ${budget} used`);
-      callsUsed++;
-      lastCallAt = Date.now();
-      let res: Response;
-      try {
-        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY },
-          body,
-          signal: AbortSignal.timeout(120_000),
-        });
-      } catch (e) {
-        lastErr = `${model}: ${(e as Error).message}`;
-        continue;
-      }
-      if (res.status === 429 || res.status >= 500) {
-        lastErr = `${model}: HTTP ${res.status} ${(await res.text()).replace(/\s+/g, " ").slice(0, 300)}`;
-        await sleep(attempt === 0 ? 20_000 : 0);
-        continue;
-      }
-      if (!res.ok) {
-        lastErr = `${model}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`;
-        break;
-      }
-      const json = (await res.json()) as any;
-      const cand = json?.candidates?.[0];
-      const text: string = cand?.content?.parts?.map((p: any) => p.text ?? "").join("") ?? "";
-      const chunks: any[] = cand?.groundingMetadata?.groundingChunks ?? [];
-      const sources = chunks
-        .map((c) => ({ uri: String(c?.web?.uri ?? ""), title: String(c?.web?.title ?? "") }))
-        .filter((c) => /^https?:\/\//.test(c.uri));
-      return { text, sources };
-    }
-  }
-  throw new SearchUnavailable(`web search unavailable: ${lastErr}`);
 }
 
 export async function extract(inputs: ExtractInput[], mode: "posts" | "page"): Promise<Extracted[]> {

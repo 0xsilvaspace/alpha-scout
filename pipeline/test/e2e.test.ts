@@ -34,6 +34,7 @@ test("full pipeline run, twice", () => {
     SUPABASE_URL: "http://fake",
     SUPABASE_SERVICE_ROLE_KEY: "fake",
     GEMINI_PIPELINE_KEY: "fake",
+    TAVILY_API_KEY: "tvly-fake",
     PIPELINE_AI_GAP_MS: "1",
     PIPELINE_MODE: "shadow",
   };
@@ -52,12 +53,13 @@ test("full pipeline run, twice", () => {
   assert.ok(addedTitles.includes("John G. Bene Fellowship 2026"), "official page call added");
   assert.ok(addedTitles.includes("Open Online AI Hackathon"), "devpost added without AI");
   assert.ok(addedTitles.includes("US Mission Nigeria Public Diplomacy Grants 2027"), "grants.gov notice added");
+  assert.ok(addedTitles.includes("EU Africa Test Call 2027"), "EU portal call added");
   assert.ok(!addedTitles.some((t: string) => /Invite Only|Boston|South Africans|Old Leaders|Paid Application|Erasmus/.test(t)));
   assert.equal(h1.merged >= 1, true, "Erasmus merged into the existing listing");
   assert.equal(h1.itemsPrefiltered, 3, "3 posts skipped without AI");
   assert.ok(h1.sourcesFailed.some((f: any) => f.name === "Opportunity Desk" && /robots/.test(f.error)));
   // RSS: 5 posts in one batch -> 1 call; one official page -> 1 call.
-  assert.equal(h1.aiCalls, 3 + 2, "AI calls: 2 batches (5 + 1 posts), 1 page, 1 grants.gov notice per keyword source");
+  assert.equal(h1.aiCalls, 3 + 2 + 1, "AI calls: 2 batches (5 + 1 posts), 1 page, 1 grants.gov notice per keyword source, 1 EU batch");
 
   const db1 = JSON.parse(fs.readFileSync(dbFile, "utf8"));
   const grant = db1.opportunities.find((o: any) => o.title === "Africa Youth Innovation Grant 2027");

@@ -180,6 +180,31 @@ async function main() {
   const verify = readStats("verify-stats.json");
   const scout = readStats("scout-stats.json");
 
+  // Disagreements with the live feed (Muse's, while in shadow mode) are
+  // listed for review, never applied to it.
+  const prevById = new Map(previous.map((d) => [d.id, d]));
+  const rowById = new Map(rows.map((r) => [Number(r.id), r]));
+  const disagreements = {
+    removedByPipeline: previous
+      .filter((d) => rowById.get(d.id)?.status === "removed" && !(d.expiresOn && d.expiresOn < today))
+      .map((d) => ({ id: d.id, title: d.title, reason: rowById.get(d.id)?.status_reason ?? "" })),
+    verifiedByPipelineOnly: deals
+      .filter((d) => d.verification === "verified" && prevById.get(d.id)?.verification === "pending")
+      .map((d) => ({ id: d.id, title: d.title })),
+    pendingInPipelineOnly: deals
+      .filter((d) => d.verification === "pending" && prevById.get(d.id)?.verification === "verified")
+      .map((d) => ({ id: d.id, title: d.title })),
+  };
+  fs.mkdirSync("pipeline-output", { recursive: true });
+  fs.writeFileSync("pipeline-output/disagreements.json", JSON.stringify(disagreements, null, 2));
+  (result as any).disagreements = {
+    removedByPipeline: disagreements.removedByPipeline.length,
+    verifiedByPipelineOnly: disagreements.verifiedByPipelineOnly.length,
+    pendingInPipelineOnly: disagreements.pendingInPipelineOnly.length,
+    removedIds: disagreements.removedByPipeline.map((d) => d.id),
+    verifiedIds: disagreements.verifiedByPipelineOnly.map((d) => d.id),
+  };
+
   const { deals: _omit, ...summary } = result;
   await finishRun(runId, result.ok, {
     ...summary,

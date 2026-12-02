@@ -321,18 +321,14 @@ test("value guard: a pinned value is always what the site shows", () => {
 });
 
 /* ---------------- Scout ---------------- */
-import { candidateLinks, skipHost, todaysQueries } from "../scout";
+import { skipHost, todaysQueries } from "../scout";
 
-test("scout: rotating queries, links from text and sources, social sites skipped", () => {
+test("scout: rotating queries, social sites skipped", () => {
   const all = ["a", "b", "c", "d", "e", "f"];
   const d1 = todaysQueries(all, "2026-12-01", 4);
   const d2 = todaysQueries(all, "2026-12-02", 4);
   assert.equal(d1.length, 4);
   assert.notDeepEqual(d1, d2);
-  assert.deepEqual(
-    candidateLinks("See https://x.org/call. and https://y.org/a)", [{ uri: "https://r.example/redirect" }]),
-    ["https://x.org/call", "https://y.org/a", "https://r.example/redirect"],
-  );
   assert.ok(skipHost("https://www.linkedin.com/posts/x"));
   assert.ok(skipHost("https://x.com/someone"));
   assert.ok(!skipHost("https://www.gatesfoundation.org/grants"));
@@ -359,4 +355,29 @@ test("verifier: a page must name the listing (ASCOMP shared-form case)", () => {
   assert.ok(pageNamesListing("ASCOMP Secure-PDF Professional, Free Lifetime Licence", "Secure-PDF Professional: free full version registration"));
   assert.ok(pageNamesListing("Aradel Undergraduate and Graduate Internship Program 2027", "The Aradel internship is open"));
   assert.ok(pageNamesListing("Free Grant 2027", "anything"), "no distinctive words: not checked");
+});
+
+/* ---------------- 2026-12-02: internships, Tavily ---------------- */
+import { tavilySearch } from "../adapters/tavily";
+
+test("internships are internships: telemarketer is not", () => {
+  const board = { ...ctx, internshipsOnly: true };
+  assert.equal(decide(ex({ title: "Technology Telemarketer", track: "internships" }), board).keep, false);
+  assert.equal(decide(ex({ title: "Technology Telemarketer", track: "internships" }), ctx).row?.track, "jobs");
+  for (const t of ["Graduate Intern (NYSC) - HR Intern at Starsight Energy", "Diageo Business Support Coordinator Graduate Trainee Programme 2027", "SIWES Industrial Training Placement 2027", "Sundry Foods Restaurant Management Trainee Program 2026"])
+    assert.equal(decide(ex({ title: t, track: "internships" }), board).row?.track, "internships", t);
+});
+
+test("tavily: no key means the Scout skips, not fails", async () => {
+  await assert.rejects(tavilySearch("x", undefined), /TAVILY_API_KEY is not set/);
+});
+
+import { mapEuResult, textFromUrl } from "../adapters/eufunding";
+test("EU portal results map to calls", () => {
+  assert.equal(textFromUrl("eufunding://Africa"), "Africa");
+  const c = mapEuResult({ metadata: { identifier: ["HORIZON-CL6-2027-01-AFRICA-03"], title: ["Food systems in Africa"], deadlineDate: ["2027-02-18T17:00:00.000+0100"], descriptionByte: ["<p>Consortia must include partners from African Union member states.</p>"] } });
+  assert.equal(c?.deadline, "2027-02-18");
+  assert.match(c!.url, /topic-details\/horizon-cl6-2027-01-africa-03$/);
+  assert.match(c!.text, /African Union member states/);
+  assert.equal(mapEuResult({ metadata: {} }), null);
 });

@@ -52,20 +52,7 @@ function fakeVerify(text: string) {
   return { candidates: [{ content: { parts: [{ text: JSON.stringify({ checks }) }] }, finishReason: "STOP" }] };
 }
 
-function fakeSearch() {
-  return {
-    candidates: [{
-      content: { parts: [{ text: "1. Scout Test Grant 2027 - https://scoutfunder.example.org/call\n2. A LinkedIn post - https://www.linkedin.com/posts/abc" }] },
-      groundingMetadata: { groundingChunks: [
-        { web: { uri: "https://vertexaisearch.cloud.google.com/grounding-api-redirect/xyz", title: "scoutfunder.example.org" } },
-      ] },
-      finishReason: "STOP",
-    }],
-  };
-}
-
 function fakeGemini(body: any) {
-  if (body.tools) return fakeSearch();
   const text: string = body.contents[0].parts[0].text;
   if (/^### ref: l\d/m.test(text)) return fakeVerify(text);
   const blocks = text.split(/^### ref: /m).slice(1);
@@ -80,6 +67,8 @@ function fakeGemini(body: any) {
     if (/Climate Hackathon/.test(title))
       return [base("Global Climate Hackathon 2027", ref, { track: "hackathons", officialUrl: "https://made-up.example.com/apply" })];
     if (/Erasmus Mundus Joint/.test(title)) return [base("Erasmus Mundus Joint Masters 2027", ref, { track: "scholarships" })];
+    if (/EU Africa Test Call/.test(title))
+      return [base("EU Africa Test Call 2027", ref, { deadline: DEADLINE, officialUrl: links[0] ?? "", eligibilityEvidence: "partners from all African countries" })];
     if (/US Mission Nigeria/.test(title))
       return [base("US Mission Nigeria Public Diplomacy Grants 2027", ref, { deadline: DEADLINE, officialUrl: links[0] ?? "", eligibilityEvidence: "organisations in Nigeria" })];
     if (/Unclear Eligibility/.test(title)) return [base(title, ref, { openToNigerians: "unclear", eligibilityEvidence: "" })];
@@ -143,8 +132,15 @@ globalThis.fetch = (async (input: any, init?: any) => {
       return new Response(`<?xml version="1.0"?><urlset><url><loc>https://smblocked.example.org/call-2027/</loc><lastmod>2026-11-20T10:00:00+00:00</lastmod></url></urlset>`);
     return new Response("Forbidden", { status: 403 });
   }
-  if (u.hostname === "vertexaisearch.cloud.google.com")
-    return new Response(null, { status: 302, headers: { location: "https://scoutfunder.example.org/call" } });
+  if (u.hostname === "api.tech.ec.europa.eu")
+    return json({ totalResults: 1, results: [{ metadata: {
+      identifier: ["HORIZON-TEST-2027-AFRICA"], title: ["EU Africa Test Call 2027"],
+      deadlineDate: [`${DEADLINE}T17:00:00.000+0100`], descriptionByte: ["<p>Open to partners from all African countries.</p>"] } }] });
+  if (u.hostname === "api.tavily.com")
+    return json({ results: [
+      { url: "https://scoutfunder.example.org/call", title: "Scout Test Grant 2027" },
+      { url: "https://www.linkedin.com/posts/abc", title: "A LinkedIn post" },
+    ] });
   if (u.hostname === "scoutfunder.example.org")
     return page("Scout Test Grant 2027: applications are open to founders in Nigeria. Apply on this page.");
   if (u.hostname === "funder.example.org") return page("Africa Youth Innovation Grant. Applications are open to young founders in Nigeria and across Africa.");

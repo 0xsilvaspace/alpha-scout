@@ -7,7 +7,7 @@ GitHub Actions, daily 00:17 WAT
   └─ Harvester  reads sources → skips anything unchanged → rules drop obvious misses
   │              → AI (Gemini Flash-Lite) reads only new posts → code accepts / holds back / rejects
   │              → duplicates merged → source health updated
-  └─ Scout      4 rotating Google searches (via Gemini) → result links only → each page
+  └─ Scout      4 rotating Tavily searches → result links only → each page
   │              fetched and checked exactly like a source page
   └─ Verifier   opens each due listing's page → dead twice = removed; unchanged = no AI
   │              → AI reads new/changed pages → verified / removed (closed, fee, not for Nigerians)
@@ -108,7 +108,7 @@ Pinned listings are checked but never removed. A run removes at most 8% of live 
 
 ## Scout (broad web search)
 
-Fixed sources only find what they publish. Each night the Scout asks Google Search, through Gemini's search grounding on the same key, 4 of the 12 questions in `scout-queries.json`, rotating daily. One example: "grants for African startups and entrepreneurs with applications open now". Edit that file to change what it looks for.
+Fixed sources only find what they publish. Each night the Scout asks Tavily, a search API with a free tier (about 1,000 credits a month, no card; key in the `TAVILY_API_KEY` secret), 4 of the 12 questions in `scout-queries.json`, rotating daily. One example: "grants for African startups and entrepreneurs with applications open now". Edit that file to change what it looks for.
 
 The search answer itself is never turned into listings. Only its result links are used:
 
@@ -118,6 +118,6 @@ The search answer itself is never turned into listings. Only its result links ar
 
 Limits: at most 6 pages per search and 5 listings per page. Up to `SCOUT_MAX_AI_CALLS` (default 30) a night, about 4 searches plus page reads. New finds start `pending` and go through the Verifier like everything else.
 
-If the key's plan doesn't allow search grounding, the Scout skips and the daily report says so. Nothing else is affected.
+If Tavily is unavailable (no key, monthly limit reached, service down), the Scout skips, the run carries on with the fixed sources, and the daily report flags it. Gemini's Google Search grounding isn't used: its terms don't allow storing grounded results, and a feed pipeline stores links.
 
 Social-only posts (X, Instagram) can't be read without logging in, so the Scout covers the open web, not social feeds.

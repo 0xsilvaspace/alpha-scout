@@ -122,6 +122,12 @@ export function pageNamesListing(title: string, pageText: string): boolean {
   return words.some((w) => text.includes(w));
 }
 
+/* ---------------- internships ---------------- */
+
+/** Titles that really are internships / trainee schemes. */
+export const INTERNSHIP_TITLE =
+  /\bintern(s|ship|ships)?\b|\bsiwes\b|\bnysc\b|\bcorps members?\b|\bindustrial (training|attachment)\b|\bgraduate (trainee|programme|program|scheme|academy)\b|\b(management|graduate|technical) trainees?\b|\btrainee\b|\bapprentice(ship)?\b|\bfellows? programme\b|\bplacement\b|\bearly[- ]career programme\b/i;
+
 /* ---------------- deciding what to keep ---------------- */
 
 export interface Decision {
@@ -152,7 +158,7 @@ function cleanText(s: unknown, max: number): string {
 }
 
 export function decide(
-  ex: Extracted,
+  exIn: Extracted,
   ctx: {
     itemUrl: string;
     allowedLinks: string[];
@@ -162,8 +168,11 @@ export function decide(
     today: string;
     /** false for discovery-only sources: never cite them; need an off-site official link. */
     citeAllowed?: boolean;
+    /** Source is an internship board: keep internships only, not other jobs. */
+    internshipsOnly?: boolean;
   },
 ): Decision {
+  let ex = exIn;
   if (!ex.relevant) return { keep: false, status: "quarantined", reason: ex.rejectReason || "not relevant" };
   if (ex.feeRequired) return { keep: false, status: "quarantined", reason: "requires a fee" };
   if (ex.openToNigerians === "no") return { keep: false, status: "quarantined", reason: "not open to Nigerians" };
@@ -175,6 +184,12 @@ export function decide(
 
   const title = cleanText(ex.title, 140);
   if (title.length < 8) return { keep: false, status: "quarantined", reason: "no usable title" };
+  // "Internships" means internships, SIWES, NYSC and trainee schemes, by
+  // title; other roles are jobs. Internship boards keep internships only.
+  const isInternship = INTERNSHIP_TITLE.test(title);
+  if (ctx.internshipsOnly && !isInternship)
+    return { keep: false, status: "quarantined", reason: "not an internship (internship-only source)" };
+  if (ex.track === "internships" && !isInternship) ex = { ...ex, track: "jobs" };
 
   let expires: string | null = null;
   if (ex.deadline && DATE_RE.test(ex.deadline) && !Number.isNaN(new Date(ex.deadline).getTime())) {

@@ -32,8 +32,8 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
   if (scout) {
     lines.push(
       scout.searchUnavailable
-        ? `Scout: web search unavailable today (${scout.searchUnavailable.slice(0, 120)})`
-        : `Scout: ${scout.searches} web searches, ${scout.pagesRead} result pages read, ${scout.added.length} new listings, ${scout.merged} already known${scout.aiBudgetHit ? " (AI budget reached)" : ""}`,
+        ? `⚠️ Scout skipped, fixed sources only: ${scout.searchUnavailable.slice(0, 120)}`
+        : `Scout (Tavily): ${scout.searches} web searches, ${scout.pagesRead} result pages read, ${scout.added.length} new listings, ${scout.merged} already known${scout.aiBudgetHit ? " (AI budget reached)" : ""}`,
     );
     for (const a of (scout.added ?? []).slice(0, 8)) lines.push(`  + [${a.track}] ${a.title}${a.status === "quarantined" ? " (held back)" : ""}`);
   }
@@ -44,6 +44,12 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
     );
     for (const a of verify.removed.slice(0, 10)) lines.push(`  − ${a.title} (${a.reason})`);
     if (verify.removed.length > 10) lines.push(`  …and ${verify.removed.length - 10} more removed`);
+  }
+  const dis = (r as any).disagreements;
+  if (dis && (dis.removedByPipeline || dis.verifiedByPipelineOnly || dis.pendingInPipelineOnly)) {
+    lines.push(
+      `Disagreements with the live feed (queued for review, not applied): ${dis.removedByPipeline} removed by the pipeline but still live${dis.removedIds.length ? ` (${dis.removedIds.slice(0, 12).join(", ")})` : ""}; ${dis.verifiedByPipelineOnly} verified by the pipeline but pending live${dis.verifiedIds.length ? ` (${dis.verifiedIds.slice(0, 12).join(", ")})` : ""}; ${dis.pendingInPipelineOnly} pending in the pipeline but verified live. Full list: pipeline-output/disagreements.json`,
+    );
   }
   const tracks = Object.entries(r.byTrack)
     .sort((a, b) => b[1] - a[1])
