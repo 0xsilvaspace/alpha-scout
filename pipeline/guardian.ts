@@ -27,7 +27,7 @@ import {
   todayLagos,
 } from "./config";
 import { finishRun, selectAll, startRun, type OpportunityRow } from "./db";
-import { isValidDeal, rowToDeal } from "./normalize";
+import { isValidDeal, lintDeal, rowToDeal } from "./normalize";
 import { sendReport } from "./report";
 
 const LIVE_FEED_PATH = "deals.json";
@@ -46,6 +46,8 @@ export interface GuardianResult {
   carriedOver: Deal[];
   held: boolean;
   invalid: { id: number; title: string }[];
+  lintHeld?: { id: number; title: string; reason: string }[];
+  scrubbed?: number;
   quarantined: number;
   byTrack: Record<string, number>;
   verified: number;
@@ -64,16 +66,27 @@ export function buildFeed(
 
   const fresh: Deal[] = [];
   const invalid: { id: number; title: string }[] = [];
+  // Publication checks: held-back listings never reach the feed, and
+  // private or internal sentences are removed from every field.
+  const lintHeld: { id: number; title: string; reason: string }[] = [];
+  let scrubbedCount = 0;
   for (const r of rows) {
     if (r.status !== "active" || banned.has(Number(r.id))) continue;
-    const d = rowToDeal(r);
+    const lint = lintDeal(rowToDeal(r));
+    const d = lint.deal;
     if (expired(d)) continue;
+    if (lint.hold) {
+      lintHeld.push({ id: d.id, title: d.title, reason: lint.hold });
+      continue;
+    }
+    if (lint.scrubbed) scrubbedCount++;
     if (!isValidDeal(d)) {
       invalid.push({ id: d.id, title: d.title });
       continue;
     }
     fresh.push(d);
   }
+  const lintHeldIds = new Set(lintHeld.map((h) => h.id));
   const freshIds = new Set(fresh.map((d) => d.id));
   const prevIds = new Set(previous.map((d) => d.id));
 
@@ -83,7 +96,7 @@ export function buildFeed(
   const pinnedCarry: Deal[] = [];
   for (const p of previous) {
     if (freshIds.has(p.id)) continue;
-    if (banned.has(p.id)) {
+    if (banned.has(p.id) || lintHeldIds.has(p.id)) {
       intentionalRemoved++;
       continue;
     }
@@ -106,7 +119,11 @@ export function buildFeed(
 
   const threshold = Math.max(MAX_SILENT_REMOVALS, Math.ceil(previous.length * 0.03));
   const held = unexplained.length > threshold;
-  const carriedOver = [...pinnedCarry, ...(held ? unexplained : [])].filter(isValidDeal);
+  const carriedOver = [...pinnedCarry, ...(held ? unexplained : [])]
+    .map((d) => lintDeal(d))
+    .filter((l) => !l.hold)
+    .map((l) => l.deal)
+    .filter(isValidDeal);
   const deals = [...fresh, ...carriedOver].sort((a, b) => a.id - b.id);
 
   const byTrack: Record<string, number> = {};
@@ -128,6 +145,8 @@ export function buildFeed(
     quarantined: rows.filter((r) => r.status === "quarantined").length,
     byTrack,
     verified: deals.filter((d) => d.verification === "verified").length,
+    lintHeld,
+    scrubbed: scrubbedCount,
     deals,
   };
 }
