@@ -98,11 +98,16 @@ export default function DealCard({ deal, saved = false, onToggleSave }: DealCard
   // stay as their own lines above it. The per-card "Source checked"
   // line and the separate "Source" hostname line are gone; the only
   // last-updated time is the feed-level one at the top of the page.
-  const summaryBullets = [
-    estimatedValue,
-    eligibility,
-    requirements,
-  ].filter(Boolean);
+  // Structured fit check (Kenneth, 2026-12-03): the same three fields,
+  // now labelled, so a visitor can tell at a glance what it is, who
+  // fits, and what is needed, before opening the official source.
+  // New listings write requirements as "Not for: ..." then "You need: ...".
+  // No new data fields: the pipeline carries these three fields unchanged.
+  const summaryRows = [
+    { label: "What you get", text: estimatedValue },
+    { label: "Who fits", text: eligibility },
+    { label: "What you need", text: requirements },
+  ].filter((row) => Boolean(row.text));
 
   return (
     <article
@@ -226,11 +231,21 @@ export default function DealCard({ deal, saved = false, onToggleSave }: DealCard
 
       <div className="mt-3 rounded-r-lg border-l-[3px] border-green-800 bg-stone-50 p-3">
         <p className="text-xs font-semibold text-stone-900">Summary</p>
-        <ul className="mt-1.5 list-disc space-y-1.5 pl-4 text-[13px] leading-relaxed text-stone-600">
-          {summaryBullets.map((bullet, i) => (
-            <li key={i}>{bullet}</li>
+        <ul className="mt-1.5 space-y-1.5 text-[13px] leading-relaxed text-stone-600">
+          {summaryRows.map((row) => (
+            <li key={row.label}>
+              <span className="font-semibold text-stone-900">
+                {row.label}:{" "}
+              </span>
+              {row.text}
+            </li>
           ))}
-          {deal.track === "grants" ? <li>Funded by {funder}.</li> : null}
+          {deal.track === "grants" ? (
+            <li>
+              <span className="font-semibold text-stone-900">Funded by: </span>
+              {funder}.
+            </li>
+          ) : null}
         </ul>
       </div>
 
