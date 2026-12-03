@@ -39,6 +39,20 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
     if (scout.aiUnavailable || scout.aiErrors) lines.push(`⚠️ Scout: Gemini unavailable for ${scout.aiErrors} page(s)${scout.aiUnavailable ? ", stopped early" : ""}`);
     for (const a of (scout.added ?? []).slice(0, 8)) lines.push(`  + [${a.track}] ${a.title}${a.status === "quarantined" ? " (held back)" : ""}`);
   }
+  const cal = (r as any).calendar;
+  if (cal) {
+    const t = cal.totals ?? {};
+    lines.push(
+      `Calendar: ${(t.waiting ?? 0) + (t.watching ?? 0)} programmes on file (${t.waiting ?? 0} with a cycle open now, ${t.watching ?? 0} watched for the next one${cal.synced?.added ? `, ${cal.synced.added} new today` : ""}) · ${cal.checked} official pages checked, ${cal.read} read · ${cal.found.length} new cycles found${cal.aiBudgetHit ? " (AI budget reached)" : ""}${cal.failed ? ` · ${cal.failed} pages unreachable` : ""}${cal.retired?.length ? ` · retired after two missed cycles: ${cal.retired.join(", ")}` : ""}`,
+    );
+    for (const f of (cal.found ?? []).slice(0, 8)) lines.push(`  + ${f.title}${f.deadline ? ` (closes ${f.deadline})` : ""}${f.isNew ? "" : " (already known)"}`);
+  }
+  const tips = (r as any).tips;
+  if (tips?.tips) {
+    const added = tips.outcomes.reduce((n: number, o: any) => n + o.added.length, 0);
+    const known = tips.outcomes.reduce((n: number, o: any) => n + o.known.length, 0);
+    lines.push(`Tips inbox: ${tips.tips} tip(s) checked · ${added} added · ${known} already known (answered on each issue)`);
+  }
   if (verify) {
     const o = verify.outcomes ?? {};
     lines.push(

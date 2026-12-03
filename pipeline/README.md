@@ -127,3 +127,25 @@ Social-only posts (X, Instagram) can't be read without logging in, so the Scout 
 - Every internship carries `placement` ("nigeria" or "international": where the work happens; NYSC, SIWES and remote work for a Nigerian employer count as Nigeria) and `industry` ("oil-gas", "engineering", "ai-tech", "banking-finance", "other"). The site's Internships sub-sections use them.
 - `postedOn` is the date the posting was published, when shown.
 - **30-day rule (agreed 2026-12-03):** a job-board internship with no stated deadline drops off 30 days after it was posted, unless it was re-confirmed in the last 30 days (confirmed on its page, or posted again with a newer date). With no posting date, the date it was first seen counts. Old postings are not added in the first place, and the Verifier drops the rest each night ("job-board internship… (30-day rule)").
+
+## Deadline calendar (official programme pages)
+
+Most scholarships, fellowships and programmes come round every year on the organiser's own page. `pipeline/calendar.ts` (step "Calendar", after the Harvester) remembers each one:
+
+- Every listing with a deadline on an organiser's page (live feed or pipeline; not aggregators, job boards, social links or forms) is on the calendar (`calendar` table). While its cycle is open it is **waiting**; when the deadline passes it becomes **watching**: an expiring listing turns into a watch for its next cycle.
+- A watching page is first checked 150 days before its expected next deadline (last deadline + 1 year), then weekly, then every 2 days in the last 45 days, until 30 days after. Closest expected deadline first; at most 60 pages and 15 AI calls a night (4 pages per call). Unchanged pages cost no AI.
+- A listing on the page with a later deadline than the last cycle is the next cycle: saved like any other find (deduped; a closed listing's new cycle is a new listing, not a duplicate) and checked by the Verifier.
+- A cycle that never appears counts as a miss and the entry rolls on a year; two misses in a row retire it.
+- Seeded on 2026-12-03 from the live feed and from listings in the feed's history since 16 Nov 2026.
+
+## Shared new-finds file
+
+Each night (shadow mode) the pipeline commits `finds/new-finds.json`: its live listings that are not in the live feed, in feed format plus `pipelineId`, `isNew`, `firstSeen`, `foundBy` and `leadUrl`. Muse checks it before adding anything. It is never `deals.json`; the site never reads it, and changes to `finds/` don't trigger a Vercel build.
+
+## Tips inbox
+
+Open an issue in the repo (the GitHub app works) whose title starts with **Tip**, and paste the link and/or the post's text. Each night the pipeline reads tips from the repo's owner, members and collaborators only:
+
+- links to any page except social sites are fetched and checked with every rule;
+- a social link (LinkedIn, X, Facebook, WhatsApp...) is never opened: the tip's text is used to search the web for the organiser's page instead;
+- the pipeline comments on the issue with what it added, already had, or turned down (and why), then closes it. A tip it couldn't read stays open and is tried again (3 nights).

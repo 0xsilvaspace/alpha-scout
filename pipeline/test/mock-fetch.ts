@@ -72,6 +72,10 @@ function fakeGemini(body: any) {
     if (/US Mission Nigeria/.test(title))
       return [base("US Mission Nigeria Public Diplomacy Grants 2027", ref, { deadline: DEADLINE, officialUrl: links[0] ?? "", eligibilityEvidence: "organisations in Nigeria" })];
     if (/Unclear Eligibility/.test(title)) return [base(title, ref, { openToNigerians: "unclear", eligibilityEvidence: "" })];
+    if (/Tip Test Grant/.test(b))
+      return [base("Tip Test Grant 2027", ref, { deadline: DEADLINE, officialUrl: "https://tipfunder.example.org/grant", estimatedValue: "US$5,000 grant", valueUsd: 5000 })];
+    if (/Calendar Test Fellowship/.test(title))
+      return [base("Calendar Test Fellowship 2028", ref, { track: "scholarships", deadline: day(200), officialUrl: "https://calfunder.example.org/fellowship", estimatedValue: "Fully funded fellowship" })];
     if (ref === "page" && /Scout Test Grant/.test(b))
       return [base("Scout Test Grant 2027", ref, { deadline: DEADLINE, officialUrl: "https://scoutfunder.example.org/call" })];
     if (ref === "page" && /Bene/.test(b))
@@ -116,6 +120,20 @@ globalThis.fetch = (async (input: any, init?: any) => {
     new Response(`<html><body><main><h1>Programme</h1><p>${t}</p><p>${"Details about the programme, who can apply and how. ".repeat(8)}</p></main></body></html>`, {
       headers: { "content-type": "text/html" },
     });
+  if (u.hostname === "tipfunder.example.org" && u.pathname === "/grant")
+    return page("Tip Test Grant 2027: US$5,000 grants, applications open to founders in Nigeria and across Africa.");
+  if (u.hostname === "api.github.com") {
+    if (/\/issues$/.test(u.pathname) && !init?.method)
+      return json([
+        { number: 7, title: "Tip: saw this on LinkedIn", body: "Tip Test Grant https://www.linkedin.com/posts/x https://tipfunder.example.org/grant", labels: [], author_association: "OWNER", comments: 0 },
+        { number: 8, title: "Tip from a stranger", body: "https://spam.example.org", labels: [], author_association: "NONE", comments: 0 },
+      ]);
+    if (/\/comments$/.test(u.pathname) && !init?.method) return json([]);
+    if (log) fs.appendFileSync(log, `GITHUB ${init?.method} ${u.pathname} ${init?.body ?? ""}\n`);
+    return json({});
+  }
+  if (u.hostname === "calfunder.example.org" && u.pathname === "/fellowship")
+    return page("Calendar Test Fellowship 2028: applications are open to researchers from Nigeria and across Africa.");
   // A site that blocks its pages but publishes a full-text RSS feed.
   if (u.hostname === "blocked.example.org") {
     if (u.pathname === "/feed/")
