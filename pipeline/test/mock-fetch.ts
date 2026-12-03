@@ -75,7 +75,11 @@ function fakeGemini(body: any) {
     if (ref === "page" && /Scout Test Grant/.test(b))
       return [base("Scout Test Grant 2027", ref, { deadline: DEADLINE, officialUrl: "https://scoutfunder.example.org/call" })];
     if (ref === "page" && /Bene/.test(b))
-      return [base("John G. Bene Fellowship 2026", ref, { track: "scholarships", deadline: DEADLINE, officialUrl: links.find((l) => /bene/.test(l)) ?? "" })];
+      return [
+        base("John G. Bene Fellowship 2026", ref, { track: "scholarships", deadline: DEADLINE, officialUrl: links.find((l) => /bene/.test(l)) ?? "" }),
+        // A second call on the same page: shares the page (lead) but is a different listing.
+        base("IDRC Doctoral Research Awards 2027", ref, { track: "scholarships", deadline: DEADLINE, officialUrl: links.find((l) => /doctoral/.test(l)) ?? "" }),
+      ];
     return [base(title, ref, { relevant: false, rejectReason: "not an opportunity" })];
   });
   return {

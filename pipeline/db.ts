@@ -59,6 +59,9 @@ export interface OpportunityRow {
   source_id: number | null;
   lead_url: string | null;
   pinned_value_usd?: number | null;
+  /** Internships only (see Deal.placement / Deal.industry). */
+  placement?: "nigeria" | "international" | null;
+  industry?: "oil-gas" | "engineering" | "ai-tech" | "banking-finance" | "other" | null;
   first_seen_at?: string;
   last_checked_at?: string | null;
   last_verified_at?: string | null;
