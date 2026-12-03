@@ -430,3 +430,28 @@ test("internship placement: where the work happens, not who may apply", () => {
   assert.equal(placementFor(ex({ title: "CERN Summer Student Programme 2027" , eligibility: "Open to Nigerians" })), "international");
   assert.equal(placementFor(ex({ title: "Google Internship for Nigerians" })), "international");
 });
+
+test("decide: organiser link, loans, no funding, homepages", () => {
+  // Grant found on a blog without the organiser's link: kept but held back until the Verifier finds it.
+  const lead = decide(ex({}), ctx);
+  assert.equal(lead.keep, true);
+  assert.equal(lead.status, "quarantined");
+  assert.equal(lead.row?.status_reason, "waiting for the organiser's link");
+  assert.equal(decide(ex({ officialUrl: "https://funder.org/apply" }), ctx).status, "active");
+  // Internships from a job board may link the board.
+  assert.equal(decide(ex({ track: "internships", title: "Graduate Trainee Programme 2027" }), ctx).status, "active");
+  // Loans and programmes without money are not listed.
+  assert.equal(decide(ex({ title: "Lagos SME Access to Finance", estimatedValue: "Loans up to NGN 10m at 9% per annum", valueUsd: 0 }), ctx).reason, "a loan, not free money");
+  assert.equal(decide(ex({ title: "Insurance Professionals Programme 2027", estimatedValue: "Free online training programme", valueUsd: 0 }), ctx).keep, false);
+  assert.equal(decide(ex({ title: "Policy Fellowship 2027", estimatedValue: "Fully funded", valueUsd: 0 }), ctx).keep, true);
+  // A homepage is never where you apply, even on an official source.
+  assert.equal(decide(ex({}), { ...ctx, sourceRole: "official", itemUrl: "https://www.aecfafrica.org/index.php/" }).keep, false);
+});
+
+test("publication checks: aggregator and short links", () => {
+  const d = { ...live[0], track: "grants", riskNote: "", sourceUrl: "https://www2.fundsforngos.org/fellowships/x" };
+  assert.match(lintDeal(d).hold ?? "", /aggregator/);
+  assert.match(lintDeal({ ...d, sourceUrl: "https://lnkd.in/eC3FKGiH" }).hold ?? "", /aggregator/);
+  assert.equal(lintDeal({ ...d, sourceUrl: "https://www.hfg.org/african-fellows/" }).hold, null);
+  assert.equal(lintDeal({ ...d, track: "internships", sourceUrl: "https://www.afterschoolafrica.com/x" }).hold, null);
+});

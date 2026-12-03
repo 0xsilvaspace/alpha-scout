@@ -157,6 +157,10 @@ function cleanText(s: unknown, max: number): string {
     .slice(0, max);
 }
 
+const MONEY_TRACKS = new Set(["grants", "scholarships", "competitions", "hackathons"]);
+const MONEY_SIGNAL =
+  /[$€£₦]|\b(usd|eur|gbp|ngn|chf|cad|kes|zar|aud)\b|\d[\d,.]*\s*(k|m|million|bn)\b|fully[- ]funded|\bfunded\b|stipend|scholarships?|tuition|\bgrants?\b|prizes?|\bawards?\b|funding|allowance|fellowships?|salary|\bpaid\b|travel|accommodation|cash|bursar/i;
+
 export function decide(
   exIn: Extracted,
   ctx: {
@@ -191,6 +195,14 @@ export function decide(
     return { keep: false, status: "quarantined", reason: "not an internship (internship-only source)" };
   if (ex.track === "internships" && !isInternship) ex = { ...ex, track: "jobs" };
 
+  // Loans are not grants: they have to be paid back.
+  if (/\bloans?\b|per annum|interest rate/i.test(`${title} ${ex.estimatedValue}`))
+    return { keep: false, status: "quarantined", reason: "a loan, not free money" };
+  // Grants, scholarships, competitions and hackathons must offer money,
+  // a funded place or a prize; training, showcases and "support" alone don't count.
+  if (MONEY_TRACKS.has(ex.track) && !(ex.valueUsd > 0) && !MONEY_SIGNAL.test(`${title} ${ex.estimatedValue}`))
+    return { keep: false, status: "quarantined", reason: "no funding, funded place or prize stated" };
+
   let expires: string | null = null;
   if (ex.deadline && DATE_RE.test(ex.deadline) && !Number.isNaN(new Date(ex.deadline).getTime())) {
     expires = ex.deadline;
@@ -216,6 +228,12 @@ export function decide(
   }
   const sourceUrl = official || ctx.itemUrl;
   const confirmedOfficial = ctx.sourceRole === "official" || Boolean(official);
+  // A homepage is never the place to apply.
+  if (isSiteRoot(sourceUrl)) return { keep: false, status: "quarantined", reason: "no programme page (only a homepage)" };
+  // Outside jobs and internships (where a job board's page is often the
+  // only place to apply), a listing waits until it links to the organiser:
+  // the Verifier moves it to the organiser's page and then lets it through.
+  const needsOrganiser = !confirmedOfficial && ex.track !== "internships" && ex.track !== "jobs";
 
   const steps = (ex.actionSteps ?? []).map((s) => cleanText(s, 200)).filter(Boolean).slice(0, 5);
   if (steps.length === 0) steps.push("Open the official page and read the full terms.", "Apply before the deadline.");
@@ -227,12 +245,13 @@ export function decide(
 
   // Unclear eligibility: keep it, but hold it back from the site until
   // the Verifier (next stage) confirms it on the funder's page.
-  const status: Decision["status"] = eligibleOpen ? "active" : "quarantined";
+  const status: Decision["status"] = eligibleOpen && !needsOrganiser ? "active" : "quarantined";
+  const heldFor = !eligibleOpen ? "eligibility unclear" : "waiting for the organiser's link";
 
   return {
     keep: true,
     status,
-    reason: status === "active" ? "ok" : "eligibility unclear",
+    reason: status === "active" ? "ok" : heldFor,
     row: {
       title,
       track: ex.track,
@@ -247,7 +266,7 @@ export function decide(
       verification: "pending",
       risk_note: notes.join(" "),
       status,
-      status_reason: status === "active" ? null : "eligibility unclear",
+      status_reason: status === "active" ? null : heldFor,
       pinned: false,
       fingerprint: fingerprint(title),
       origin: "pipeline",
@@ -381,6 +400,17 @@ const UNUSABLE =
 const NIGERIA_STUDY =
   /law school|nigerian (law school|universit\w*|institutions?|students? (in|at) nigeria)|nigeria university|universit\w* in nigeria|study(ing)? in nigeria|undergraduates? (in|at|of) nigeri\w*|nigerian( (first|second|final)-year)? undergraduates?|\b(unilag|uniben|unilorin|oau|abu zaria|university of (lagos|ibadan|nigeria|benin))\b/i;
 
+/** Opportunity aggregators and link shorteners: fine for finding listings, never the link we publish. */
+const AGGREGATOR_HOST =
+  /(^|\.)(opportunitiesforyouth|opportunitiesforafricans|opportunitydesk|opportunitiescircle|opportunitiescorners|fundsforngos|globalsouthopportunities|terravivagrants|scholarwing|msmeafricaonline|afterschoolafrica|scholarshipregion|scholars4dev|worldscholarshipforum|youthopportunitieshub)\.(com|org|net|info)$|^funding\.unima\.ac\.mw$|^(lnkd\.in|bit\.ly|tinyurl\.com|t\.co|rebrand\.ly|buff\.ly|ow\.ly)$/i;
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\d?\./, "");
+  } catch {
+    return "";
+  }
+}
+
 export interface LintResult {
   deal: Deal;
   hold: string | null;
@@ -397,6 +427,10 @@ export function lintDeal(d: Deal): LintResult {
   if (priv.test(d.title)) return { deal: d, hold: "private details in the title", scrubbed: false };
   const all = [d.title, d.estimatedValue, d.eligibility, d.requirements, d.actionSteps, d.riskNote].join(" \n ");
   if (UNUSABLE.test(all)) return { deal: d, hold: "its own text says closed, paid or not open to Nigerians", scrubbed: false };
+  if (AGGREGATOR_HOST.test(hostOf(d.sourceUrl)) && d.track !== "internships" && d.track !== "jobs")
+    return { deal: d, hold: "links to an aggregator or short link, not the organiser", scrubbed: false };
+  if ((d.track === "grants" || d.track === "scholarships") && /\bloans?\b|per annum|interest rate/i.test(`${d.title} ${d.estimatedValue}`))
+    return { deal: d, hold: "a loan, not free money", scrubbed: false };
   if (/\bCORRECTION:|\bthe listing (says|conflates)\b/.test(d.riskNote ?? ""))
     return { deal: d, hold: "its own note says the listed details are wrong", scrubbed: false };
   if (d.track === "scholarships" && NIGERIA_STUDY.test(`${d.title} ${d.eligibility}`))
