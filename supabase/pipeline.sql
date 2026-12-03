@@ -172,3 +172,10 @@ alter table public.sources add constraint sources_kind_check check (kind in ('rs
 -- 10. EU Funding & Tenders adapter (added 2026-12-02, migration sources_eufunding).
 alter table public.sources drop constraint if exists sources_kind_check;
 alter table public.sources add constraint sources_kind_check check (kind in ('rss', 'html', 'devpost', 'watch', 'search', 'grantsgov', 'eufunding'));
+
+-- 11. Internship placement and industry (2026-12-03) ---------------------
+-- Where the work happens ("nigeria" incl. NYSC/SIWES and remote for a
+-- Nigerian employer) and the industry, for the Internships sub-sections.
+alter table opportunities
+  add column if not exists placement text check (placement in ('nigeria','international')),
+  add column if not exists industry text check (industry in ('oil-gas','engineering','ai-tech','banking-finance','other'));

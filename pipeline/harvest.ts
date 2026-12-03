@@ -59,8 +59,14 @@ const stats: Stats = {
 const today = todayLagos();
 
 // In-memory dedupe index, loaded once.
+// Lead URLs are kept apart from listing URLs: one board page or roundup
+// post (the lead) can carry many different listings, so two listings that
+// share a lead are NOT the same listing. A lead only ever matches a
+// listing's own link.
 const byFingerprint = new Map<string, number>();
-const byUrl = new Map<string, number>();
+const byUrl = new Map<string, number>(); // listing links (source_url)
+const byLead = new Map<string, number>(); // lead pages (lead_url)
+const sourcePages = new Set<string>(); // board/feed pages we harvest: never a listing link
 
 async function loadIndex() {
   const rows = await selectAll<Pick<OpportunityRow, "id" | "title" | "source_url" | "lead_url">>(
@@ -73,15 +79,17 @@ async function loadIndex() {
     const fp = fingerprint(r.title);
     if (fp) byFingerprint.set(fp, r.id);
     byUrl.set(normalizeUrl(r.source_url), r.id);
-    if (r.lead_url) byUrl.set(normalizeUrl(r.lead_url), r.id);
+    if (r.lead_url) byLead.set(normalizeUrl(r.lead_url), r.id);
   }
 }
 
 function findDuplicate(row: Omit<OpportunityRow, "id">): number | undefined {
+  const link = normalizeUrl(row.source_url);
+  const lead = row.lead_url ? normalizeUrl(row.lead_url) : null;
   const exact =
     byFingerprint.get(row.fingerprint) ??
-    byUrl.get(normalizeUrl(row.source_url)) ??
-    (row.lead_url ? byUrl.get(normalizeUrl(row.lead_url)) : undefined);
+    (sourcePages.has(link) ? undefined : (byUrl.get(link) ?? byLead.get(link))) ??
+    (lead && !sourcePages.has(lead) ? byUrl.get(lead) : undefined);
   if (exact !== undefined) return exact;
   for (const [fp, id] of byFingerprint) if (sameProgramme(fp, row.fingerprint)) return id;
   return undefined;
@@ -111,7 +119,7 @@ async function save(row: Omit<OpportunityRow, "id">): Promise<{ id: number; isNe
   const id = data.id as number;
   byFingerprint.set(row.fingerprint, id);
   byUrl.set(normalizeUrl(row.source_url), id);
-  if (row.lead_url) byUrl.set(normalizeUrl(row.lead_url), id);
+  if (row.lead_url) byLead.set(normalizeUrl(row.lead_url), id);
   stats.added.push({ id, title: row.title, track: row.track, status: row.status });
   return { id, isNew: true };
 }
@@ -278,6 +286,7 @@ async function harvestHtml(source: SourceRow, body: string, finalUrl: string): P
     "page",
   );
   let produced = 0;
+  sourcePages.add(normalizeUrl(finalUrl)); // after redirects
   const sourceHost = new URL(finalUrl).hostname.replace(/^www\./, "");
   for (const ex of results) {
     const allowedLinks = [...links, finalUrl];
@@ -512,7 +521,9 @@ async function main() {
   const runId = await startRun("harvest");
   await loadIndex();
   const isMonday = new Date().getUTCDay() === 1;
-  const sources = (await selectAll<SourceRow>("sources")).filter(
+  const allSources = await selectAll<SourceRow>("sources");
+  for (const s of allSources) sourcePages.add(normalizeUrl(s.url));
+  const sources = allSources.filter(
     (s) =>
       s.kind !== "search" && // the Scout runs web search separately
       (s.status === "active" || s.status === "candidate" || (s.status === "paused" && isMonday)),

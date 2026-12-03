@@ -253,8 +253,23 @@ export function decide(
       origin: "pipeline",
       source_id: ctx.sourceId,
       lead_url: ctx.itemUrl,
+      placement: ex.track === "internships" ? placementFor(ex) : null,
+      industry: ex.track === "internships" ? (ex.industry ?? "other") : null,
     },
   };
+}
+
+/** Where an internship's work happens. The AI's answer, backed by plain signals it may have missed. */
+const NIGERIA_PLACE = /\b(NYSC|SIWES|corps members?|industrial (training|attachment)|Lagos|Abuja|Port Harcourt|Ibadan|Kano|Enugu|Benin City|Warri|Kaduna|Onitsha|Nigeria)\b/;
+export function placementFor(ex: Pick<Extracted, "placement" | "title" | "eligibility" | "officialUrl">): "nigeria" | "international" {
+  if (ex.placement === "nigeria") return "nigeria";
+  // Only the role itself counts, not "open to Nigerians".
+  if (NIGERIA_PLACE.test(ex.title) && !/\b(for|open to) Nigerians\b/i.test(ex.title)) return "nigeria";
+  if (/\b(NYSC|SIWES|corps members?|industrial training)\b/i.test(ex.eligibility)) return "nigeria";
+  try {
+    if (new URL(ex.officialUrl).hostname.endsWith(".ng")) return "nigeria";
+  } catch {}
+  return ex.placement ?? "international";
 }
 
 /* ---------------- DB row <-> site Deal ---------------- */
@@ -285,6 +300,10 @@ export function rowToDeal(r: OpportunityRow, now = Date.now()): Deal {
   // Value guard: a pinned listing's value is locked.
   if (r.pinned_value_usd !== null && r.pinned_value_usd !== undefined) deal.valueUsd = Number(r.pinned_value_usd);
   if (isUnconfirmed(r, now)) deal.unconfirmed = true;
+  if (r.track === "internships") {
+    if (r.placement) deal.placement = r.placement;
+    if (r.industry) deal.industry = r.industry;
+  }
   return deal;
 }
 
@@ -308,6 +327,8 @@ export function dealToRow(d: Deal): Omit<OpportunityRow, "source_id" | "lead_url
     pinned: false,
     fingerprint: fingerprint(d.title),
     origin: "muse",
+    placement: d.placement ?? null,
+    industry: d.industry ?? null,
   };
 }
 

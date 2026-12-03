@@ -52,6 +52,7 @@ test("full pipeline run, twice", () => {
   assert.ok(addedTitles.includes("Africa Youth Innovation Grant 2027"), "grant added");
   assert.ok(addedTitles.includes("Global Climate Hackathon 2027"), "hackathon added");
   assert.ok(addedTitles.includes("John G. Bene Fellowship 2026"), "official page call added");
+  assert.ok(addedTitles.includes("IDRC Doctoral Research Awards 2027"), "a second call on the same page is its own listing, not merged");
   assert.ok(addedTitles.includes("Open Online AI Hackathon"), "devpost added without AI");
   assert.ok(addedTitles.includes("US Mission Nigeria Public Diplomacy Grants 2027"), "grants.gov notice added");
   assert.ok(addedTitles.includes("EU Africa Test Call 2027"), "EU portal call added");

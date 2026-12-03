@@ -418,3 +418,15 @@ test("publication checks: private details, closed/unusable, Nigeria-based schola
   assert.equal(lintDeal({ ...sch, title: "NNPC / TotalEnergies International Scholarship 2027", eligibility: "Nigerians to study abroad" }).hold, null);
   assert.equal(lintDeal({ ...base, track: "internships", title: "SIWES internship in Lagos" }).hold, null, "Nigeria-based internships are fine");
 });
+
+/* ---------------- internship placement ---------------- */
+import { placementFor } from "../normalize";
+test("internship placement: where the work happens, not who may apply", () => {
+  const ex = (o: any) => ({ placement: "international", title: "Graduate Trainee", eligibility: "", officialUrl: "https://x.example.com/job", ...o });
+  assert.equal(placementFor(ex({ placement: "nigeria" })), "nigeria");
+  assert.equal(placementFor(ex({ title: "Graduate Intern (NYSC) - HR Intern at Starsight Energy" })), "nigeria");
+  assert.equal(placementFor(ex({ eligibility: "Students seeking SIWES placements" })), "nigeria");
+  assert.equal(placementFor(ex({ officialUrl: "https://careers.firm.com.ng/apply" })), "nigeria");
+  assert.equal(placementFor(ex({ title: "CERN Summer Student Programme 2027" , eligibility: "Open to Nigerians" })), "international");
+  assert.equal(placementFor(ex({ title: "Google Internship for Nigerians" })), "international");
+});

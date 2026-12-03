@@ -372,6 +372,8 @@ const NIGERIAN_ELIGIBILITY_RE =
   /in nigeria|based in nigeria|lagos, nigeria|abuja, nigeria|nigerian (company|firm|organisation|organization|office|employer)/i;
 
 export function internshipScopeFor(deal: Deal): InternshipScope {
+  // Set explicitly by the pipeline / Muse: wins over the title rules.
+  if (deal.placement) return deal.placement === "nigeria" ? "nigerian" : "international";
   if (NIGERIAN_TITLE_RE.test(deal.title)) return "nigerian";
   if (NIGERIAN_ELIGIBILITY_RE.test(deal.eligibility)) return "nigerian";
   try {
@@ -391,6 +393,7 @@ const AI_TECH_RE =
 const BANKING_FINANCE_RE = /bank|finance|fintech|accounting|audit/i;
 
 export function internshipIndustryFor(deal: Deal): InternshipIndustry {
+  if (deal.industry) return deal.industry;
   const hay = `${deal.title} ${deal.eligibility}`;
   if (OIL_GAS_RE.test(hay)) return "oil-gas";
   if (ENGINEERING_RE.test(hay)) return "engineering";
