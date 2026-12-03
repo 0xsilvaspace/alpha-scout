@@ -609,21 +609,30 @@ export default function Home() {
     const list = filteredActive.filter((d) => d.track === "internships");
     const countScope = (scope: InternshipScope) =>
       list.filter((d) => d.internshipScope === scope).length;
-    const countIndustry = (industry: InternshipIndustry) =>
+    const countIndustry = (
+      scope: InternshipScope,
+      industry: InternshipIndustry,
+    ) =>
       list.filter(
         (d) =>
-          d.internshipScope === "nigerian" &&
+          d.internshipScope === scope &&
           d.internshipIndustry === industry,
       ).length;
+    // Industry counts for one scope, for the sub-filters under it.
+    const industries = (
+      scope: InternshipScope,
+    ): Record<InternshipIndustry, number> => ({
+      "oil-gas": countIndustry(scope, "oil-gas"),
+      engineering: countIndustry(scope, "engineering"),
+      "ai-tech": countIndustry(scope, "ai-tech"),
+      "banking-finance": countIndustry(scope, "banking-finance"),
+      other: countIndustry(scope, "other"),
+    });
     return {
       all: list.length,
       nigerian: countScope("nigerian"),
       international: countScope("international"),
-      "oil-gas": countIndustry("oil-gas"),
-      engineering: countIndustry("engineering"),
-      "ai-tech": countIndustry("ai-tech"),
-      "banking-finance": countIndustry("banking-finance"),
-      other: countIndustry("other"),
+      industries,
     };
   }, [filteredActive]);
 
@@ -698,7 +707,8 @@ export default function Home() {
       if (internshipScope !== "all") {
         base = base.filter((d) => d.internshipScope === internshipScope);
       }
-      if (internshipScope === "nigerian" && internshipIndustry !== "all") {
+      // Industry filter applies to whichever scope is selected.
+      if (internshipScope !== "all" && internshipIndustry !== "all") {
         base = base.filter(
           (d) => d.internshipIndustry === internshipIndustry,
         );
@@ -954,7 +964,7 @@ export default function Home() {
             </div>
           ) : null}
 
-          {tab === "internships" && internshipCounts.nigerian > 0 ? (
+          {tab === "internships" && internshipCounts.all > 0 ? (
             <div className="mt-4">
               <div
                 className="flex flex-wrap gap-2"
@@ -970,40 +980,45 @@ export default function Home() {
                       label: INTERNSHIP_SCOPE_LABELS.international,
                     },
                   ] as const
-                ).map(({ id, label }) => {
-                  const count =
-                    id === "all"
-                      ? internshipCounts.all
-                      : internshipCounts[id];
-                  const active = internshipScope === id;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => {
-                        setInternshipScope(id);
-                        setInternshipIndustry("all");
-                      }}
-                      className={
-                        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium " +
-                        (active
-                          ? "border-green-800 bg-green-800 text-white"
-                          : "border-stone-300 bg-white text-stone-600 hover:border-stone-400")
-                      }
-                    >
-                      {label}
-                      <span className="text-[11px] opacity-70">{count}</span>
-                    </button>
-                  );
-                })}
+                )
+                  // The Nigeria subsection stays hidden until it has items.
+                  .filter(
+                    ({ id }) =>
+                      id !== "nigerian" || internshipCounts.nigerian > 0,
+                  )
+                  .map(({ id, label }) => {
+                    const count =
+                      id === "all"
+                        ? internshipCounts.all
+                        : internshipCounts[id];
+                    const active = internshipScope === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => {
+                          setInternshipScope(id);
+                          setInternshipIndustry("all");
+                        }}
+                        className={
+                          "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium " +
+                          (active
+                            ? "border-green-800 bg-green-800 text-white"
+                            : "border-stone-300 bg-white text-stone-600 hover:border-stone-400")
+                        }
+                      >
+                        {label}
+                        <span className="text-[11px] opacity-70">{count}</span>
+                      </button>
+                    );
+                  })}
               </div>
-              {internshipScope === "nigerian" &&
-              internshipCounts.nigerian > 0 ? (
+              {internshipScope !== "all" ? (
                 <div
                   className="mt-2 flex flex-wrap gap-2"
                   role="group"
-                  aria-label="Nigerian internship industries"
+                  aria-label="Internship industries"
                 >
                   {(
                     [
@@ -1019,13 +1034,14 @@ export default function Home() {
                     .filter(
                       (f) =>
                         f.id === "all" ||
-                        (internshipCounts[f.id] ?? 0) > 0,
+                        internshipCounts.industries(internshipScope)[f.id] >
+                          0,
                     )
                     .map(({ id, label }) => {
                       const count =
                         id === "all"
-                          ? internshipCounts.nigerian
-                          : internshipCounts[id];
+                          ? internshipCounts[internshipScope]
+                          : internshipCounts.industries(internshipScope)[id];
                       const active = internshipIndustry === id;
                       return (
                         <button

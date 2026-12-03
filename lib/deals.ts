@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 662 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-03T00:05:25.820Z): same ids, titles, tracks, estimated values,
+ * The 658 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-03T08:57:19.153Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -2855,22 +2855,6 @@ export const DEALS_PART2: Deal[] = [
     status: "active",
   },
   {
-    id: 503,
-    title: "RIGBYPASS Free Mint - 1,111 free access-pass NFTs on BNB Chain (Agent ID holders)",
-    track: "nfts",
-    estimatedValue: "RIGBYPASS free mint - 1,111 free access-pass NFTs on BNB Chain (Agent ID holders)",
-    valueUsd: null,
-    eligibility: "Open to international applicants including Nigerians; confirm criteria on the official page.",
-    costType: "truly-free",
-    expiresOn: null,
-    sourceUrl: "https://thecolony.ai/post/180b7e55-d2b4-4ecb-9557-aa96125f53f0",
-    requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-    actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-    verification: "pending",
-    riskNote: "live-browser read 1 Dec 2026 — ribgypass.pages.dev does not resolve (DNS error, 'site can't be reached') in two cloud browser environments, and a search found no official RIGBYPASS site or mint page. Only evidence is a Colony community post (not marked as the project team's official announcement) plus an on-chain recheck (~21 days ago): 1,111 free + 7,777 paid, free lane 861/1,111 with 250 left, paid 0.001 BNB, every mint pays 10,000 RIGBYPASS; contracts unverified on Sourcify/BscScan, token has no pool or price. Free-lane state cannot be confirmed live today. (NEBULA).",
-    status: "active",
-  },
-  {
     id: 505,
     title: "GoMoney — First Virtual Mastercard Free for Nigerians",
     track: "banking",
@@ -3989,6 +3973,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "CERN Summer Student Programme, Nigeria eligible (Non-Member State), 94 CHF/day, deadline 21 Jan 2027, enrolment certificate required.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 662,
@@ -4037,6 +4023,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "RC Trust Internship, deadline 31 Dec 2026, fully funded travel/accommodation/living, up to 90 days, open worldwide, mainly Masters/PhD. Form was still being prepared on 1 Dec, re-check before applying. $4,000 value is an estimate, no cash amount published.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 692,
@@ -4053,6 +4041,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Aalto AScI International Summer Research Programme, application period 7-31 Jan 2027 23:59 UTC+2, paid 12-week placement, applications from over 120 countries, Bachelors/Masters students worldwide. Requires current enrolment, so",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 695,
@@ -4101,6 +4091,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Vienna BioCenter Summer School, deadline 11 Jan 2027 23:00 CET, ~EUR 820 net/mo + free housing + travel/visa/medical, no fee, Nigeria in Sub-Saharan Africa list. Must still be enrolled with 2+ years study in a life-science field.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 711,
@@ -4165,6 +4157,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "HZDR Summer Student Program, application period 2 Nov 2026-24 Jan 2027, 8 weeks Jul-Sep 2027, must remain enrolled Jul-Sep 2027 and have 3+ years study by 30 Sep 2027, PhD students not eligible, no fee. ~EUR 1,440 + free accommodation + up to EUR 600 travel via secondary sources.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 718,
@@ -4581,6 +4575,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Deadline 15 Dec 2026 confirmed on the official ICTS page; stipend amount not published by ICTS.",
     status: "active",
+    placement: "international",
+    industry: "engineering",
   },
   {
     id: 764,
@@ -4596,22 +4592,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the IKI page. 2. Read the call. 3. Apply by 8 Jan 2027.",
     verification: "verified",
     riskNote: "IKI Small Grants 8th Call, closes 8 Jan 2027, EUR 60,000-200,000 per project, ODA-eligible countries incl Nigeria. ORGANISATIONS ONLY, no individuals, 3+ years operative.",
-    status: "active",
-  },
-  {
-    id: 765,
-    title: "People Powered Climate Democracy Accelerator 2027",
-    track: "scholarships",
-    estimatedValue: "$10,000 implementation grant (+$15,000 for top 6 action plans)",
-    valueUsd: 10000,
-    eligibility: "Global applicants; Nigeria listed as eligible; government + CSO partnership required",
-    costType: "truly-free",
-    expiresOn: "2026-12-04",
-    sourceUrl: "https://www.peoplepowered.org/news-content/apply-now-climate-funding-youth-participation-amp-mentorship-programs",
-    requirements: "Government-CSO partnership; focus on renewable energy or regenerative agriculture; CSO registered 1+ year",
-    actionSteps: "1. Form a government + CSO team. 2. Complete the official application form. 3. Submit by 4 Dec 2026 (deadline extended from 27 Nov).",
-    verification: "verified",
-    riskNote: "Deadline EXTENDED to 4 Dec 2026 per official People Powered news 23 Nov; programme runs Mar-Aug 2027. Re-checked 2 Dec 2026: still open; deadline extended to 4 Dec 2026, 11:59pm UTC per official People Powered news post 23 Nov ('Deadline extended... by December 4'). The linked application page still shows the old 27 Nov text, which misleads verifiers that read only that page. For government/civil-society teams, not individual applicants; $10,000 per participant plus $15,000 for the top six action plans.",
     status: "active",
   },
   {
@@ -4821,6 +4801,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "ETH Zurich SSRF, application window to 16 Dec 2026 13:00 CET, CHF 4,000 + travel/visa covered, 2 Jul-27 Aug 2027. Requires enrolment with graduation after the fellowship.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 788,
@@ -4837,6 +4819,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Deadline and $8,354 award confirmed on Caltech's official SFP page; continuing undergraduates only — recent graduates are not eligible.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 789,
@@ -5125,6 +5109,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Rolling, no fixed deadline;",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 815,
@@ -5141,6 +5127,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "UNDP Internship Programme, rolling throughout the year, up to 6 months (9 exceptionally), in-person or remote, monthly stipend varying by country of assignment, students in Masters or final year of Bachelors, and recent graduates up to 1 year post-graduation. $1,500 is an estimate.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 816,
@@ -5157,6 +5145,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "UNICEF Internship Programme, rolling throughout the year, 6-26 weeks, full/part-time, monthly stipend + one-time lump sum toward travel/visa when funding is available, 18+, enrolled in undergrad/graduate/PhD or graduated within the past two years. $3,400 is an estimate, no fixed amount published.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 817,
@@ -5221,6 +5211,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "UTokyo UTRIP, 12 Nov-25 Dec 2026, JPY 140,000-170,000 + free housing, 6 weeks. Requires current Bachelor enrolment outside Japan with return semester.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 822,
@@ -5237,6 +5229,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "IMF Fund Internship Program (FIP) Economists 2027, requisition 26-R9863 opened 28 Sep 2026, internship 7 Jun-27 Aug 2027, 10-12 weeks, Washington DC, paid, citizens of IMF member countries (Nigeria is a member). PhD economists ONLY — within 1-2 years of completing a PhD in macroeconomics or a related field, enrolled at the time, under 32 in June 2027. Caveat: one source says the posting ends 4 Dec, others 5 Dec; $5,000 is an estimate, no stipend amount published.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 823,
@@ -5509,6 +5503,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Year-round, no central deadline, confirmed on ISTA's official page; housing not free, travel not stated as covered.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 847,
@@ -5685,6 +5681,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Deadline 14 Dec 2026 confirmed on LPI's official page; one guide claims at least $13,639 total support — LPI's own figure is $8,056.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 860,
@@ -6053,6 +6051,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Dec 2026 cohort closed 2 Nov 2026; May 2027 dates not yet announced — no fixed deadline yet, hence expiresOn null.",
     status: "active",
+    placement: "international",
+    industry: "ai-tech",
   },
   {
     id: 889,
@@ -6117,6 +6117,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "CERN openlab Summer Student Programme, 9 weeks, 94 CHF/day, deadline 21 Jan 2027, enrolment certificate required.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 896,
@@ -6853,6 +6855,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "UW Institute for Protein Design Summer Undergraduate Research, application period open, deadline 10 Jan 2027 11:59pm PST, $3,200/mo for 9 weeks + housing, 21 Jun-20 Aug 2027, international students welcome. Must be a full-time undergrad registered for Fall classes after the summer.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 957,
@@ -6869,6 +6873,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Deadline 1 Feb 2027 confirmed on UiB's official page; stipends are competitive and only for registered PhD candidates — others pay their own travel/accommodation.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 958,
@@ -7397,6 +7403,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "pending",
     riskNote: "FLAG: OIST charges a JPY 5,000 (~$32) non-refundable application fee with no waivers — this violates the $0 rule. Confirmed 2 Dec 2026 on the official OIST page: \"The application fee for the Research Internship Program is 5,000 JPY. It is not refundable on any circumstances, nor are fee waivers offered for personal financial situations at this time.\" Fall 2027 round open, deadline 15 Apr 2027. Kept pending, not deleted.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 1006,
@@ -7413,6 +7421,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Summer 2027 deadline was 1 Nov 2026 and is closed; Sep-Dec 2027 starts are still open with no fixed deadline. No fixed stipend amount stated on the official page.",
     status: "active",
+    placement: "international",
+    industry: "ai-tech",
   },
   {
     id: 1007,
@@ -7429,6 +7439,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "RIKEN CBS Summer Program, applications 9 Nov 2026-8 Jan 2027 9:00am JST, Plan A lab internship 8 Jun-5 Aug 2027 / Plan B lecture course 5-9 Jul, airfare/housing support on request, no fee. $3,000 is an estimate, not a cash stipend.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 1010,
@@ -7653,6 +7665,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Eligibility is by enrolment region, not nationality — a student enrolled at a Nigerian university does not qualify for the Europe track.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 1026,
@@ -7669,6 +7683,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Eligibility is by enrolment region, not nationality — a student enrolled at a Nigerian university does not qualify for the Europe track.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 1027,
@@ -7685,6 +7701,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Eligibility is by enrolment region — a student enrolled at a Nigerian university does not qualify for the Asia track.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 1028,
@@ -7764,22 +7782,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "verified",
     riskNote: "Windsurf Free Plan, rolling, Free $0: light quota to code with agents, limited model availability, unlimited inline edits, unlimited Tab completions, no country restriction stated. Caveat: Windsurf is now Devin Desktop (renamed June 2026 by Cognition); plans and pricing carried over unchanged.",
-    status: "active",
-  },
-  {
-    id: 1033,
-    title: "Gemini CLI — Free 60 Requests/Min, 1,000 Requests/Day (Google account OAuth)",
-    track: "ai-tools",
-    estimatedValue: "Gemini CLI — free 60 requests/min, 1,000 requests/day (Google account OAuth)",
-    valueUsd: null,
-    eligibility: "Open to international applicants including Nigerians; confirm criteria on the official page.",
-    costType: "free-tier",
-    expiresOn: null,
-    sourceUrl: "https://lanmao.ai/zh/o/gemini-cli/",
-    requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-    actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-    verification: "pending",
-    riskNote: "Gemini CLI's free individual tier ended 18 Jun 2026. Official README verbatim: 'No free tier or Google AI plans: Free individual access and Google AI Pro / Ultra (Google One) moved to Antigravity CLI on June 18, 2026.' Gemini CLI is now Enterprise Code Assist only. The free path is Antigravity CLI (id 737, verified wave 13). Do not present the 60 req/min, 1,000/day Google-account free tier as live.",
     status: "active",
   },
   {
@@ -8053,6 +8055,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "NVIDIA Summer 2027 Internships, umbrella listing, not a single role, no single deadline — per-role; several postings state applications 'accepted at least until November 29, 2026', pay $20-$94/hr by role (e.g. Differentiable Simulation $50-86, SWE Simulation $20-86, PhD Vision $38-94), the listing's $9,600 approx 12 weeks x $20/hr x 40h, no country exclusion stated, roles in the US, Zurich, Toronto, Singapore and Germany, NVIDIA hires international interns. Caveats: the specific job link timed out on direct fetch; most roles require currently pursuing a degree",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 1056,
@@ -8693,6 +8697,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Term 1 closes 1 Dec 2026 noon JST; Term 2 closes 8 Feb 2027 noon JST. Primarily PhD students; master's/undergrads only where the host team list says so. Enrolment gate: must stay enrolled throughout the internship. Interns pay their own personal accident and liability insurance.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 1115,
@@ -8869,6 +8875,8 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Deadline is 3 Dec 2026, 05:59 AM (urgent). Duty station Accra, Ghana, UNDP Ghana Country Office, Operations Unit. No nationality restriction on the page; eligibility is by education criteria.",
     status: "active",
+    placement: "international",
+    industry: "other",
   },
   {
     id: 1127,
@@ -9780,22 +9788,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the micro1 job link. 2. Create a micro1 account. 3. Complete the AI interview and hiring-manager review. 4. Start on accepted tasks.",
     verification: "pending",
     riskNote: "Pay is per accepted task, not a guaranteed hourly salary.",
-    status: "active",
-  },
-  {
-    id: 1193,
-    title: "AREF Essential Grant Writing Skills Programme (April/June 2027)",
-    track: "scholarships",
-    estimatedValue: "Free online grant-writing training: eight 3-hour sessions over the weeks of 12 Apr and 14 Jun 2027 (no stipend; participants cover own internet/equipment)",
-    valueUsd: null,
-    eligibility: "Early-career biomedical/health researchers active in African countries (Nigeria qualifies); disciplines include biomedicine, clinical sciences, epidemiology, public health, data science, health policy and systems research",
-    costType: "truly-free",
-    expiresOn: "2026-12-15",
-    sourceUrl: "https://africaresearchexcellencefund.org.uk/funding-calls/the-grant-writing-skills-programme-april-june-2027-deadline-december-15-2026/",
-    requirements: "Active emerging biomedical/health researcher in Africa; apply via the AREF portal; call launched 18 Nov 2026",
-    actionSteps: "1. Open the official AREF call page and confirm eligibility. 2. Visit the AREF portal (portal.africaresearchexcellencefund.org.uk) and complete the application. 3. Submit before 15 Dec 2026. 4. Outcomes by 8 Feb 2027; programme runs Apr-Jun 2027.",
-    verification: "pending",
-    riskNote: "[NEW] — not on the board. Confirmed via search snippet of the official AREF page (deadline 15 Dec 2026, outcomes 8 Feb 2027); direct fetch rate-limited. Training only, no direct funding.",
     status: "active",
   },
   {

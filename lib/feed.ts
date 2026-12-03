@@ -38,7 +38,20 @@ function isValidDeal(d: unknown): d is Deal {
     typeof o.actionSteps === "string" &&
     typeof o.verification === "string" &&
     (o.valueUsd === null || typeof o.valueUsd === "number") &&
-    (o.expiresOn === null || typeof o.expiresOn === "string")
+    (o.expiresOn === null || typeof o.expiresOn === "string") &&
+    // Optional internship fields: absent, null, or one of the allowed
+    // values. Anything else fails the whole feed, so null is accepted
+    // here and treated as absent by the classifier.
+    (o.placement === undefined ||
+      o.placement === null ||
+      o.placement === "nigeria" ||
+      o.placement === "international") &&
+    (o.industry === undefined ||
+      o.industry === null ||
+      (typeof o.industry === "string" &&
+        ["oil-gas", "engineering", "ai-tech", "banking-finance", "other"].includes(
+          o.industry,
+        )))
   );
 }
 

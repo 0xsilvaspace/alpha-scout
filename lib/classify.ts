@@ -111,13 +111,13 @@ export type CompetitionKind =
  * apply. "Open to Nigerians" does NOT make an internship Nigerian:
  * most international programmes are open to Nigerians and stay
  * international. Nigerian means the placement is in Nigeria (title,
- * eligibility wording, or a .ng source). There are currently no
- * Nigerian internships in the feed, so this scope is honest about
- * that gap instead of relabelling international ones.
+ * eligibility wording, or a .ng source). Nigerian internships are in
+ * scope since 2026-12-03; the Nigeria subsection is hidden until it
+ * has items, so an empty subsection is never shown.
  */
 export type InternshipScope = "nigerian" | "international";
 
-/** Industry of a Nigerian internship, for the sub-filters under it. */
+/** Industry of an internship, for the sub-filters under each scope. */
 export type InternshipIndustry =
   | "oil-gas"
   | "engineering"
@@ -126,8 +126,8 @@ export type InternshipIndustry =
   | "other";
 
 export const INTERNSHIP_SCOPE_LABELS: Record<InternshipScope, string> = {
-  nigerian: "Nigerian Internships",
-  international: "International Internships",
+  nigerian: "Nigeria",
+  international: "International",
 };
 
 export const INTERNSHIP_INDUSTRY_LABELS: Record<InternshipIndustry, string> = {
