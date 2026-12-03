@@ -410,6 +410,7 @@ test("publication checks: private details, closed/unusable, Nigeria-based schola
     assert.match(lintDeal({ ...base, riskNote: note }).hold ?? "", /closed, paid or not open/, note);
   for (const ok of ["Nigeria not excluded.", "Closes 4 Dec 2026.", "Applications close on 8 December."])
     assert.equal(lintDeal({ ...base, riskNote: ok }).hold, null, ok);
+  assert.match(lintDeal({ ...base, riskNote: "CORRECTION: official T&Cs say 5 points, not 10 as listed." }).hold ?? "", /details are wrong/);
   const sch = { ...base, track: "scholarships" };
   for (const t of ["LALS Nigerian Law School Scholarship 2027", "KPMG Nigeria University Scholarship Programme 2026"])
     assert.match(lintDeal({ ...sch, title: t }).hold ?? "", /Nigeria-based scholarship/, t);

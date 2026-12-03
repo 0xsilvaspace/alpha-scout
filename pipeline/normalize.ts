@@ -376,6 +376,8 @@ export function lintDeal(d: Deal): LintResult {
   if (priv.test(d.title)) return { deal: d, hold: "private details in the title", scrubbed: false };
   const all = [d.title, d.estimatedValue, d.eligibility, d.requirements, d.actionSteps, d.riskNote].join(" \n ");
   if (UNUSABLE.test(all)) return { deal: d, hold: "its own text says closed, paid or not open to Nigerians", scrubbed: false };
+  if (/\bCORRECTION:|\bthe listing (says|conflates)\b/.test(d.riskNote ?? ""))
+    return { deal: d, hold: "its own note says the listed details are wrong", scrubbed: false };
   if (d.track === "scholarships" && NIGERIA_STUDY.test(`${d.title} ${d.eligibility}`))
     return { deal: d, hold: "Nigeria-based scholarship (international-only rule)", scrubbed: false };
 
