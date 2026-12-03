@@ -1,7 +1,7 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 718 deals below are copied from the Alpha Scout listings board
+ * The 717 deals below are copied from the Alpha Scout listings board
  * (daily feed sync, 2026-12-03T00:05:25.820Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
@@ -59,22 +59,6 @@ export interface Deal {
 
 export const DEALS: Deal[] = [
   {
-    id: 7,
-    title: "Mercor — Atomistic Materials Modeling Expert, $84/hr, Remote",
-    track: "jobs",
-    estimatedValue: "Mercor — Atomistic Materials Modeling Expert, $84/hr, remote",
-    valueUsd: 84,
-    eligibility: "Remote Atomistic Materials Modeling Expert, $84/hr; Mercor roles are open to Nigeria-based contractors.",
-    costType: "truly-free",
-    expiresOn: null,
-    sourceUrl: "https://www.asvalley.com/jobs/mercor-atomistic-materials-modeling-expert",
-    requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-    actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-    verification: "pending",
-    riskNote: "CLOSED as a named listing. Official page verbatim: 'Atomistic Materials Modeling Expert is no longer accepting applications. This talent network covers the same expertise and is open, so you can apply here instead.' $84/hr was the listed rate; live route is the Materials Science Expert talent network ($60-$120/hr). Note: a talent.com mirror still shows it as open (published 29 Nov 2026) — stale mirror, official page wins. Live route is the open network; Nigeria on Mercor's payment-supported list.",
-    status: "active",
-  },
-  {
     id: 14,
     title: "OpenSea — Free/Low-Cost NFT Minting on Polygon and Low-Fee Chains",
     track: "nfts",
@@ -119,7 +103,7 @@ export const DEALS: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: Mercor Machine Learning Expert, standing talent network, posted 15 Sep 2026, remote, open worldwide, comparable ML projects posted at $70-120/hr set per project, apply with resume + 20-min AI interview, invited when a project matches. Note: verifies the listing only; Mercor generalist hold applies to Kenneth personally.",
+    riskNote: "Verified 2026-12-01 on official page: Mercor Machine Learning Expert, standing talent network, posted 15 Sep 2026, remote, open worldwide, comparable ML projects posted at $70-120/hr set per project, apply with resume + 20-min AI interview, invited when a project matches.",
     status: "active",
   },
   {
@@ -135,7 +119,7 @@ export const DEALS: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: micro1 Priority AI training & expert roles, rolling board, $45-120/hr is plausible (typical roles $60-120/hr), Nigeria in the 58-country list. Umbrella listing overlapping ids 127 and 240, same platform, not a distinct opportunity. Note: verifies the listing only; micro1 is stopped for Kenneth personally.",
+    riskNote: "Verified 2026-12-01 on official page: micro1 Priority AI training & expert roles, rolling board, $45-120/hr is plausible (typical roles $60-120/hr), Nigeria in the 58-country list. Umbrella listing overlapping ids 127 and 240, same platform, not a distinct opportunity.",
     status: "active",
   },
 ];
@@ -554,7 +538,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Principal engineer / professor-level technical expertise",
     actionSteps: "1. Open sourceUrl and confirm the role is still open. 2. Apply on jobs.micro1.ai. 3. Complete the AI interview.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: micro1 Principal Engineer/Professor, $80-185/hr, remote contractor, Masters/PhD + principal-level experience, role live on jobs.micro1.ai. Deadline 30 Dec is aggregator-only. Note: verifies the listing only; micro1 is stopped for Kenneth personally.",
+    riskNote: "Verified 2026-12-01 on official page: micro1 Principal Engineer/Professor, $80-185/hr, remote contractor, Masters/PhD + principal-level experience, role live on jobs.micro1.ai. Deadline 30 Dec is aggregator-only.",
     status: "active",
   },
   {
@@ -698,7 +682,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: Mercor Generalist Expert Talent Pool, standing talent network, published 15 Sep 2026, remote, free to apply, no credential required, most contracts in this field have paid $40-70/hr, listing $55 is the midpoint. Note: verifies the listing only; Mercor generalist hold applies to Kenneth personally.",
+    riskNote: "Verified 2026-12-01 on official page: Mercor Generalist Expert Talent Pool, standing talent network, published 15 Sep 2026, remote, free to apply, no credential required, most contracts in this field have paid $40-70/hr, listing $55 is the midpoint.",
     status: "active",
   },
   {
@@ -714,7 +698,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: micro1 Remote AI Trainer / Domain Expert Opportunities, rolling board, ~98-301 open roles, typical roles $60-120/hr, Nigeria in micro1's 58-country eligibility list, free to apply, paid in USD via Deel twice a month. Umbrella listing, not a single role; $90 is a midpoint estimate. Note: verifies the listing only; micro1 is stopped for Kenneth personally.",
+    riskNote: "Verified 2026-12-01 on official page: micro1 Remote AI Trainer / Domain Expert Opportunities, rolling board, ~98-301 open roles, typical roles $60-120/hr, Nigeria in micro1's 58-country eligibility list, free to apply, paid in USD via Deel twice a month. Umbrella listing, not a single role; $90 is a midpoint estimate.",
     status: "active",
   },
   {
@@ -1130,7 +1114,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: Mercor Remote AI Expert / Generalist and Specialist Contracts, standing Generalist Expert talent network, published 15 Sep 2026, remote, no country exclusion, Mercor pays Nigeria via Stripe/Wise. Most generalist contracts have paid $40-70/hr; $80 is an estimate. Umbrella listing, joining the pool does not guarantee a project. Note: verifies the listing only; Mercor generalist hold applies to Kenneth personally.",
+    riskNote: "Verified 2026-12-01 on official page: Mercor Remote AI Expert / Generalist and Specialist Contracts, standing Generalist Expert talent network, published 15 Sep 2026, remote, no country exclusion, Mercor pays Nigeria via Stripe/Wise. Most generalist contracts have paid $40-70/hr; $80 is an estimate. Umbrella listing, joining the pool does not guarantee a project.",
     status: "active",
   },
   {
@@ -1178,7 +1162,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: Mercor AI Expert Roles - Remote AI Training, Open to Nigeria, standing Generalist Expert talent network, same live platform as id 192, Mercor pays Nigeria via Stripe/Wise. $80 is an estimate (generalist $40-70/hr; specialist networks $60-180/hr depending on field). Umbrella listing overlapping 192. Note: verifies the listing only; Mercor generalist hold applies to Kenneth personally.",
+    riskNote: "Verified 2026-12-01 on official page: Mercor AI Expert Roles - Remote AI Training, Open to Nigeria, standing Generalist Expert talent network, same live platform as id 192, Mercor pays Nigeria via Stripe/Wise. $80 is an estimate (generalist $40-70/hr; specialist networks $60-180/hr depending on field). Umbrella listing overlapping 192.",
     status: "active",
   },
   {
@@ -1386,7 +1370,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: micro1 Applied Scientists, Machine Learning (MSc/PhD), rolling, posted 16 Nov 2026, still open, $60-120/hr paid per accepted task, global fully remote, Nigeria not in the exclusion list, contractor ~15 hrs/week, BS in a quantitative field + Python/coding-agent experience. Note: verifies the listing only; micro1 is stopped for Kenneth personally.",
+    riskNote: "Verified 2026-12-01 on official page: micro1 Applied Scientists, Machine Learning (MSc/PhD), rolling, posted 16 Nov 2026, still open, $60-120/hr paid per accepted task, global fully remote, Nigeria not in the exclusion list, contractor ~15 hrs/week, BS in a quantitative field + Python/coding-agent experience.",
     status: "active",
   },
   {
@@ -1434,7 +1418,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: micro1 AI Training Roles, rolling board, published rates $20-400/hr (the $6 floor is not confirmed anywhere), role count is a snapshot (98 distinct roles per 30 Nov count), Nigeria in the 58-country list. Umbrella listing. Note: verifies the listing only; micro1 is stopped for Kenneth personally.",
+    riskNote: "Verified 2026-12-01 on official page: micro1 AI Training Roles, rolling board, published rates $20-400/hr (the $6 floor is not confirmed anywhere), role count is a snapshot (98 distinct roles per 30 Nov count), Nigeria in the 58-country list. Umbrella listing.",
     status: "active",
   },
   {
@@ -1834,7 +1818,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: Mercor and micro1 AI training roles open to Nigeria, standing platforms, free to apply, Mercor payments support Nigeria, micro1's official FAQ lists excluded countries and Nigeria is NOT on it. Umbrella listing; $80 is a generic figure, not a stated rate. Note: verifies the listing only; micro1 is stopped for Kenneth personally.",
+    riskNote: "Verified 2026-12-01 on official page: Mercor and micro1 AI training roles open to Nigeria, standing platforms, free to apply, Mercor payments support Nigeria, micro1's official FAQ lists excluded countries and Nigeria is NOT on it. Umbrella listing; $80 is a generic figure, not a stated rate.",
     status: "active",
   },
   {
@@ -2058,7 +2042,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: Turing AI Training Specialist - Physics, rolling, 2-month contract, full-time remote, 40 hrs/week, 4 hrs PST overlap, design upper-undergraduate/graduate Physics problems, Nigeria named verbatim in the location list. Requires a Master's or PhD in Physics — Kenneth (BSc) is personally ineligible for this role. Pay not stated on the official page; $16 not confirmed.",
+    riskNote: "Verified 2026-12-01 on official page: Turing AI Training Specialist - Physics, rolling, 2-month contract, full-time remote, 40 hrs/week, 4 hrs PST overlap, design upper-undergraduate/graduate Physics problems, Nigeria named verbatim in the location list. Requires a Master's or PhD in Physics Pay not stated on the official page; $16 not confirmed.",
     status: "active",
   },
   {
@@ -2442,7 +2426,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: Mercor umbrella ($20-200/hr), rolling board, Nigeria is on Mercor's payment-supported countries list (Oct 2026 capture), paid via Stripe/Wise. Caveat: Mercor publishes no platform-wide rate range; rates are set per listing. The $20-200 span is corroborated by the live board: AITraining.jobs measured 212 roles stating rates on 1 Dec 2026, median $85/hr, typical $60-175/hr, advertised range $11-350/hr; ASV reports generalist $20-30/hr and credentialed specialists $100-200/hr. Umbrella listing, not a single role. Note: verifies the listing only; the Mercor generalist hold applies to Kenneth personally.",
+    riskNote: "Verified 2026-12-01 on official page: Mercor umbrella ($20-200/hr), rolling board, Nigeria is on Mercor's payment-supported countries list (Oct 2026 capture), paid via Stripe/Wise. Caveat: Mercor publishes no platform-wide rate range; rates are set per listing. The $20-200 span is corroborated by the live board: AITraining.jobs measured 212 roles stating rates on 1 Dec 2026, median $85/hr, typical $60-175/hr, advertised range $11-350/hr; ASV reports generalist $20-30/hr and credentialed specialists $100-200/hr. Umbrella listing, not a single role.",
     status: "active",
   },
   {
@@ -3082,7 +3066,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: Mercor Market Research & Insights Experts, standing talent network, $120/hr, hourly contract, remote, posted 2 Nov 2026, still open 1 Dec 2026, no country limit listed, tagged Nigeria-open. Requires 3+ years in market research/insights/marketing strategy. DUPLICATE of id 316. Note: verifies the listing only; Mercor generalist hold applies to Kenneth personally.",
+    riskNote: "Verified 2026-12-01 on official page: Mercor Market Research & Insights Experts, standing talent network, $120/hr, hourly contract, remote, posted 2 Nov 2026, still open 1 Dec 2026, no country limit listed, tagged Nigeria-open. Requires 3+ years in market research/insights/marketing strategy. DUPLICATE of id 316.",
     status: "active",
   },
   {
@@ -3850,7 +3834,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: micro1 Music & Sound Annotation Expert, rolling, published 2 Sep 2026, $30-45/hr, contractor, remote, 20-25 hrs/week, Nigeria named verbatim in the country list. Note: verifies the listing only; micro1 is stopped for Kenneth personally. Re-checked 2 Dec 2026: role still open on official page ($30-45/hr, 20-25 hrs/week); Nigeria eligibility confirmed by secondary source only in this read, country list not displayed on the crawled page.",
+    riskNote: "Verified 2026-12-01 on official page: micro1 Music & Sound Annotation Expert, rolling, published 2 Sep 2026, $30-45/hr, contractor, remote, 20-25 hrs/week, Nigeria named verbatim in the country list. Re-checked 2 Dec 2026: role still open on official page ($30-45/hr, 20-25 hrs/week); Nigeria eligibility confirmed by secondary source only in this read, country list not displayed on the crawled page.",
     status: "active",
   },
   {
@@ -4138,7 +4122,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Bachelor's in chemistry, physics or materials science (or equivalent incl. Eurobachelor chemistry subjects)",
     actionSteps: "1. Open the TCCM application portal (emtccm.org/application). 2. Register and upload documents, invite referees. 3. Submit before 1 Feb 2027.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: Erasmus Mundus TCCM Scholarship 2027, deadline 1 Feb 2027, EUR 1,400/month for 24 months + full tuition + health insurance, 15 scholarships, all nationalities, Bachelor's in Chemistry, Physics or Materials Science (Kenneth's B.Sc. Physics fits the field), application period November to early February, portal emtccm.org/application. Caveat: the 1 Feb date is on the official 2027/2028 poster ('Call is open until Feb. 1st, 2027'), not in the page text read.",
+    riskNote: "Verified 2026-12-01 on official page: Erasmus Mundus TCCM Scholarship 2027, deadline 1 Feb 2027, EUR 1,400/month for 24 months + full tuition + health insurance, 15 scholarships, all nationalities, Bachelor's in Chemistry, Physics or Materials Science, application period November to early February, portal emtccm.org/application. Caveat: the 1 Feb date is on the official 2027/2028 poster ('Call is open until Feb. 1st, 2027'), not in the page text read.",
     status: "active",
   },
   {
@@ -4394,7 +4378,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: micro1 English Language Expert (Nigeria), rolling, posted 14 Nov 2026, still open 1 Dec 2026, $15-45/hr, Location: Nigeria, Remote, annotate Nigerian English conversational audio, correct ASR transcripts, dialect/accent tagging. Note: verifies the listing only; micro1 is stopped for Kenneth personally.",
+    riskNote: "Verified 2026-12-01 on official page: micro1 English Language Expert (Nigeria), rolling, posted 14 Nov 2026, still open 1 Dec 2026, $15-45/hr, Location: Nigeria, Remote, annotate Nigerian English conversational audio, correct ASR transcripts, dialect/accent tagging.",
     status: "active",
   },
   {
@@ -4506,7 +4490,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: Mercor umbrella ($30-175/hr), rolling board, Nigeria is on Mercor's payment-supported countries list, paid via Stripe/Wise. Caveat: Mercor publishes no platform-wide rate range; rates are set per listing. The $30-175 span is corroborated by the live board: AITraining.jobs measured typical pay $60-175/hr on 1 Dec 2026 from the live board (median $85/hr); the $30 lower bound sits inside the observed generalist band ($20-40/hr). Umbrella listing, not a single role. Note: verifies the listing only; the Mercor generalist hold applies to Kenneth personally.",
+    riskNote: "Verified 2026-12-01 on official page: Mercor umbrella ($30-175/hr), rolling board, Nigeria is on Mercor's payment-supported countries list, paid via Stripe/Wise. Caveat: Mercor publishes no platform-wide rate range; rates are set per listing. The $30-175 span is corroborated by the live board: AITraining.jobs measured typical pay $60-175/hr on 1 Dec 2026 from the live board (median $85/hr); the $30 lower bound sits inside the observed generalist band ($20-40/hr). Umbrella listing, not a single role.",
     status: "active",
   },
   {
@@ -4538,7 +4522,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Bachelor's (2+ years completed) or master's student; research-oriented; English proficiency; motivation letter + recommendation",
     actionSteps: "1. Wait for the 2027 project list (mid-Dec 2026). 2. Apply on Aalto's official AScI page 7-31 Jan 2027, up to 3 projects. 3. Submit before 31 Jan 2027, 23:59 UTC+2.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: Aalto AScI International Summer Research Programme, application period 7-31 Jan 2027 23:59 UTC+2, paid 12-week placement, applications from over 120 countries, Bachelors/Masters students worldwide. Requires current enrolment, so Kenneth personally ineligible as a graduate.",
+    riskNote: "Verified 2026-12-01 on official page: Aalto AScI International Summer Research Programme, application period 7-31 Jan 2027 23:59 UTC+2, paid 12-week placement, applications from over 120 countries, Bachelors/Masters students worldwide. Requires current enrolment, so",
     status: "active",
   },
   {
@@ -5130,7 +5114,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Nigerian undergraduate",
     actionSteps: "1. Open the Bet9ja Foundation page. 2. Read criteria. 3. Apply by 20 Dec 2026.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: Bet9ja Foundation Undergraduate Scholarship 2027, deadline 20 Dec 2026, full tuition (school fees refunded if already paid), Nigerian undergraduates at public universities by design, 300/400 level, CGPA >= 4.0, STEM/Law/Medicine/Humanities/Admin, 200-word essay 'The Transformative Power of Education', no application fee. Caveat: official page itself could not be read directly (firewall block), and one source notes the official page shows no closing date — the 20 Dec date rests on unanimous secondary reports. Note: Kenneth personally is ineligible (graduate, not a 300/400-level undergraduate).",
+    riskNote: "Verified 2026-12-01 on official page: Bet9ja Foundation Undergraduate Scholarship 2027, deadline 20 Dec 2026, full tuition (school fees refunded if already paid), Nigerian undergraduates at public universities by design, 300/400 level, CGPA >= 4.0, STEM/Law/Medicine/Humanities/Admin, 200-word essay 'The Transformative Power of Education', no application fee. Caveat: official page itself could not be read directly (firewall block), and one source notes the official page shows no closing date — the 20 Dec date rests on unanimous secondary reports.",
     status: "active",
   },
   {
@@ -5802,7 +5786,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "PhD student in macroeconomics or related field; strong quantitative/computer skills; excellent English",
     actionSteps: "1. Open the IMF Workday requisition 26-R9863. 2. Complete application + technical questionnaire. 3. Submit before 5 Dec 2026.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: IMF Fund Internship Program (FIP) Economists 2027, requisition 26-R9863 opened 28 Sep 2026, internship 7 Jun-27 Aug 2027, 10-12 weeks, Washington DC, paid, citizens of IMF member countries (Nigeria is a member). PhD economists ONLY — within 1-2 years of completing a PhD in macroeconomics or a related field, enrolled at the time, under 32 in June 2027. Kenneth personally ineligible (BSc, not a PhD student). Caveat: one source says the posting ends 4 Dec, others 5 Dec; $5,000 is an estimate, no stipend amount published.",
+    riskNote: "Verified 2026-12-01 on official page: IMF Fund Internship Program (FIP) Economists 2027, requisition 26-R9863 opened 28 Sep 2026, internship 7 Jun-27 Aug 2027, 10-12 weeks, Washington DC, paid, citizens of IMF member countries (Nigeria is a member). PhD economists ONLY — within 1-2 years of completing a PhD in macroeconomics or a related field, enrolled at the time, under 32 in June 2027. Caveat: one source says the posting ends 4 Dec, others 5 Dec; $5,000 is an estimate, no stipend amount published.",
     status: "active",
   },
   {
@@ -6362,7 +6346,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Build with AWS agentic tools",
     actionSteps: "1. Open the Devpost rules page. 2. Register. 3. Submit by 11 Dec 2026.",
     verification: "pending",
-    riskNote: "CLOSED / NO — APN partners only. Official rules verbatim: open only to individuals 'employed by or authorized to act on behalf of an organization that has registered with the AWS Partner Network (APN) and signed the APN Terms & Conditions.' Nigeria is not in the excluded-country list, but Kenneth is not employed by an APN partner org. Registration requires a corporate email on the APN-registered domain plus the AWS Partner organisation name. Registration/submission Nov 2 – Dec 11, 2026, 12:00pm PT; judging Jan 2027, winners ~28 Jan 2027. Do not present as open to the general audience.",
+    riskNote: "CLOSED / NO — APN partners only. Official rules verbatim: open only to individuals 'employed by or authorized to act on behalf of an organization that has registered with the AWS Partner Network (APN) and signed the APN Terms & Conditions.' Nigeria is not in the excluded-country list Registration requires a corporate email on the APN-registered domain plus the AWS Partner organisation name. Registration/submission Nov 2 – Dec 11, 2026, 12:00pm PT; judging Jan 2027, winners ~28 Jan 2027. Do not present as open to the general audience.",
     status: "active",
   },
   {
@@ -7082,7 +7066,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Journalist with relevant experience; application per taz guidelines",
     actionSteps: "1. Read the fellowship call on taz.de. 2. Prepare application. 3. Submit by 6 Dec 2026.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: taz Panter Rest & Resilience Fellowship 2027, deadline 6 Dec 2026, 11:59 p.m. CET, fully funded 6-month Berlin stay, 1 May-31 Oct 2027, travel/visa/housing/insurance/monthly living budget, 2 fellows, no cash figure published (the official call does not publish the monthly budget amount), journalists at risk from countries with restricted press freedom, Nigeria in scope, applications open, free to apply. Caveat: taz.de itself could not be opened directly, so deadline/value rest on unanimous sources quoting the official call; the fellowship is for working journalists at risk — Kenneth is not a journalist, so he is personally ineligible even though the listing verifies.",
+    riskNote: "Verified 2026-12-01 on official page: taz Panter Rest & Resilience Fellowship 2027, deadline 6 Dec 2026, 11:59 p.m. CET, fully funded 6-month Berlin stay, 1 May-31 Oct 2027, travel/visa/housing/insurance/monthly living budget, 2 fellows, no cash figure published (the official call does not publish the monthly budget amount), journalists at risk from countries with restricted press freedom, Nigeria in scope, applications open, free to apply. Caveat: taz.de itself could not be opened directly, so deadline/value rest on unanimous sources quoting the official call; the fellowship is for working journalists at risk",
     status: "active",
   },
   {
@@ -7626,7 +7610,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: micro1 Lean 4 Developer, rolling, posted 23 Nov 2026, still open, 50 openings, $60-120/hr equivalent paid per accepted task, Nigeria named in the eligible-country list, remote contractor 15+ hrs/week, Lean 4 + Mathlib/GitHub proof of skill. Note: verifies the listing only; micro1 is stopped for Kenneth personally.",
+    riskNote: "Verified 2026-12-01 on official page: micro1 Lean 4 Developer, rolling, posted 23 Nov 2026, still open, 50 openings, $60-120/hr equivalent paid per accepted task, Nigeria named in the eligible-country list, remote contractor 15+ hrs/week, Lean 4 + Mathlib/GitHub proof of skill.",
     status: "active",
   },
   {
@@ -7962,7 +7946,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Young leader profile",
     actionSteps: "1. Open the foundation page. 2. Read criteria. 3. Apply by 16 Dec 2026.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: French-African Foundation Young Leaders Programme 2027, deadline 16 Dec 2026, 15:00 GMT, applications opened 17 Nov 2026, 30 fellows, programme is two weeks (one in France, one in an African country), training/networking/mentoring, African nationals (or French), aged 28-40, 5+ years' experience, fluent in English and/or French. Caveat: the deadline rests on unanimous sources quoting the official campaign, not on the page text itself (criteria are in an image). Note: Kenneth personally is ineligible on age (22; requires 28-40).",
+    riskNote: "Verified 2026-12-01 on official page: French-African Foundation Young Leaders Programme 2027, deadline 16 Dec 2026, 15:00 GMT, applications opened 17 Nov 2026, 30 fellows, programme is two weeks (one in France, one in an African country), training/networking/mentoring, African nationals (or French), aged 28-40, 5+ years' experience, fluent in English and/or French. Caveat: the deadline rests on unanimous sources quoting the official campaign, not on the page text itself (criteria are in an image).",
     status: "active",
   },
   {
@@ -8794,7 +8778,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: NVIDIA Summer 2027 Internships, umbrella listing, not a single role, no single deadline — per-role; several postings state applications 'accepted at least until November 29, 2026', pay $20-$94/hr by role (e.g. Differentiable Simulation $50-86, SWE Simulation $20-86, PhD Vision $38-94), the listing's $9,600 approx 12 weeks x $20/hr x 40h, no country exclusion stated, roles in the US, Zurich, Toronto, Singapore and Germany, NVIDIA hires international interns. Caveats: the specific job link timed out on direct fetch; most roles require currently pursuing a degree, so Kenneth personally is likely ineligible (graduated Aug 2026).",
+    riskNote: "Verified 2026-12-01 on official page: NVIDIA Summer 2027 Internships, umbrella listing, not a single role, no single deadline — per-role; several postings state applications 'accepted at least until November 29, 2026', pay $20-$94/hr by role (e.g. Differentiable Simulation $50-86, SWE Simulation $20-86, PhD Vision $38-94), the listing's $9,600 approx 12 weeks x $20/hr x 40h, no country exclusion stated, roles in the US, Zurich, Toronto, Singapore and Germany, NVIDIA hires international interns. Caveats: the specific job link timed out on direct fetch; most roles require currently pursuing a degree",
     status: "active",
   },
   {
@@ -9034,7 +9018,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "High-school completion; strong grades in maths, biology/agriculture, chemistry; financial need; commitment to agriculture/community",
     actionSteps: "1. Review undergraduate admission criteria on the EARTH admissions portal. 2. Prepare application form, transcripts, financial documents, references and essays. 3. Submit via admissions.earth.ac.cr before 31 Jan 2027.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: Mastercard Foundation Scholars Program at EARTH University 2027, deadline 31 Jan 2027, fully funded undergraduate degree (tuition, accommodation, meals, stipend, health insurance, laptop/books, travel), 120 scholarships, ~1/3 for Sub-Saharan Africa, Sub-Saharan Africa incl. Nigeria, Latin America, Caribbean, ages 18-26, financial need. Caveat: the 31 Jan date is not on the programme page text read (last updated Mar 2026); it rests on unanimous sources incl. the UNHCR list linking to the official page. Note: Kenneth personally ineligible — this is an undergraduate degree for high-school graduates.",
+    riskNote: "Verified 2026-12-01 on official page: Mastercard Foundation Scholars Program at EARTH University 2027, deadline 31 Jan 2027, fully funded undergraduate degree (tuition, accommodation, meals, stipend, health insurance, laptop/books, travel), 120 scholarships, ~1/3 for Sub-Saharan Africa, Sub-Saharan Africa incl. Nigeria, Latin America, Caribbean, ages 18-26, financial need. Caveat: the 31 Jan date is not on the programme page text read (last updated Mar 2026); it rests on unanimous sources incl. the UNHCR list linking to the official page.",
     status: "active",
   },
   {
@@ -9274,7 +9258,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Recent graduate in computer science or related field; Linux/open-source interest",
     actionSteps: "1. Open the Greenhouse job page. 2. Check requirements and prepare CV. 3. Apply online.",
     verification: "verified",
-    riskNote: "Verified 2026-12-01 on official page: Canonical Graduate Software Engineer, rolling, hiring 2026 and 2027 Graduate Software Engineers, globally remote role, EMEA/APAC/AMER time zones, Canonical has 1,200+ colleagues in 75+ countries, no country exclusion stated, free to apply, $2,000/yr learning budget, no pay figure stated. Note for Kenneth: the fast-track is only for first degrees completed or expected in 2026 or 2027 — he completed his B.Sc. Physics in Aug 2026, so he fits the timing window, and Physics is a STEM discipline with programming courses.",
+    riskNote: "Verified 2026-12-01 on official page: Canonical Graduate Software Engineer, rolling, hiring 2026 and 2027 Graduate Software Engineers, globally remote role, EMEA/APAC/AMER time zones, Canonical has 1,200+ colleagues in 75+ countries, no country exclusion stated, free to apply, $2,000/yr learning budget, no pay figure stated.Sc. Physics in Aug 2026, so he fits the timing window, and Physics is a STEM discipline with programming courses.",
     status: "active",
   },
   {
@@ -9498,7 +9482,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Postbaccalaureate; research interest in AI/computational biophysics",
     actionSteps: "1. Open rosettacommons.org/postbacs. 2. Review eligibility and projects. 3. Apply before 1 Mar 2027.",
     verification: "pending",
-    riskNote: "CLOSED / NO — Nigeria-excluded. Eligibility is U.S. citizens, U.S. nationals or permanent residents, or persons with an independently sponsored visa. Nigerians in Nigeria do not qualify. Deadline 1 Mar 2027 (Handshake: 'Apply by March 1, 2027'), programme 21 Jun 2027-20 Jun 2028; one-year fellowship, $32-50K/yr per the listing's prior note. Do not present as apply-able for Kenneth.",
+    riskNote: "CLOSED / NO — Nigeria-excluded. Eligibility is U.S. citizens, U.S. nationals or permanent residents, or persons with an independently sponsored visa. Nigerians in Nigeria do not qualify. Deadline 1 Mar 2027 (Handshake: 'Apply by March 1, 2027'), programme 21 Jun 2027-20 Jun 2028; one-year fellowship, $32-50K/yr per the listing's prior note.",
     status: "active",
   },
   {

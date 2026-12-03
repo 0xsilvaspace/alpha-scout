@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  AlertTriangle,
   Bookmark,
   CalendarClock,
   CheckCircle2,
@@ -71,9 +70,6 @@ export default function DealCard({ deal, saved = false, onToggleSave }: DealCard
       ? googleCalendarUrl(deal)
       : null;
   const steps = parseSteps(deal.actionSteps);
-  // Risk notes come from the feed; a leading "URGENT:" marker is display
-  // noise, so it is softened at render time without changing the data.
-  const riskNote = clean(deal.riskNote.replace(/^URGENT:\s*/i, ""));
   const trackBadge =
     deal.track === "grants"
       ? `Grants · ${GRANT_KIND_LABELS[deal.grantKind ?? "other"]}`
@@ -237,18 +233,6 @@ export default function DealCard({ deal, saved = false, onToggleSave }: DealCard
           {deal.track === "grants" ? <li>Funded by {funder}.</li> : null}
         </ul>
       </div>
-
-      {riskNote ? (
-        <p className="mt-3 flex items-start gap-1.5 rounded border border-stone-200 bg-stone-50 p-2 text-xs text-stone-600">
-          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" />
-          <span>
-            <span className="font-semibold text-stone-700">
-              Before you apply:{" "}
-            </span>
-            {riskNote}
-          </span>
-        </p>
-      ) : null}
 
       <div className="mt-3">
         <button
