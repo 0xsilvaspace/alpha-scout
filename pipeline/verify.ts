@@ -290,8 +290,8 @@ export function judge(
     if (
       reading.isOfficialPage &&
       (reading.state === "open" || reading.state === "upcoming") &&
-      reading.openToNigerians === "yes" &&
-      hasEligibilityEvidence(reading.eligibilityEvidence)
+      ((reading.openToNigerians === "yes" && hasEligibilityEvidence(reading.eligibilityEvidence)) ||
+        (row.placement === "nigeria" && reading.openToNigerians !== "no"))
     ) {
       const expires = deadline && deadline >= today ? deadline : row.expires_on;
       const patched = { ...row, expires_on: expires, verification: "verified" as const };

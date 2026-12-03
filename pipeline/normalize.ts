@@ -180,7 +180,12 @@ export function decide(
   if (!ex.relevant) return { keep: false, status: "quarantined", reason: ex.rejectReason || "not relevant" };
   if (ex.feeRequired) return { keep: false, status: "quarantined", reason: "requires a fee" };
   if (ex.openToNigerians === "no") return { keep: false, status: "quarantined", reason: "not open to Nigerians" };
-  const eligibleOpen = ex.openToNigerians === "yes" && hasEligibilityEvidence(ex.eligibilityEvidence);
+  // An internship whose work happens in Nigeria (Lagos office, NYSC,
+  // SIWES…) is open to Nigerians by its nature; it needs no wording that says so.
+  const nigerianPlacement = ex.track === "internships" && placementFor(ex) === "nigeria";
+  const eligibleOpen =
+    (ex.openToNigerians === "yes" && hasEligibilityEvidence(ex.eligibilityEvidence)) ||
+    nigerianPlacement; // "no" was rejected above
   // Alpha Scout lists international scholarships only; local programmes
   // of other kinds (FATE, SMEDAN…) are fine.
   if (ex.track === "scholarships" && ex.nigeriaStudyOnly)
@@ -386,7 +391,7 @@ function privateTerms(): RegExp {
 
 /** Internal working notes (verification logs, instructions to the system). */
 const INTERNAL_NOTE =
-  /\b(muse|claude|the pipeline|verifier|the space)\b|re-?delivered from the prior scan|\bwave \d+\b|\bsame (finding|shutdown) as id\b|\bid \d{2,5}\b|do not present|flag for recheck|\bverbatim\b|unanimous source|secondary source/i;
+  /\b(muse|the pipeline|verifier|the space)\b|re-?delivered from the prior scan|\bwave \d+\b|\bsame (finding|shutdown|campaign) as (id )?\d|\bid \d{2,5}\b|do not present|flag for recheck|\b(the )?\d\d:\d\d sync\b|^CORRECTION:/i;
 
 /**
  * A listing whose own text says it can't be used: closed, ended, sold out,
@@ -411,6 +416,25 @@ function hostOf(url: string): string {
   }
 }
 
+/**
+ * A note saying "CORRECTION: … not 10 as listed" / "the listing says
+ * 'soulbound'" only blocks the listing while the wrong words are still on
+ * show. Once the title and summary are fixed, the note is just removed.
+ * A correction we can't tie to a phrase ("the listing conflates…") blocks.
+ */
+function correctionStillShown(d: Deal): boolean {
+  const note = d.riskNote ?? "";
+  if (!/\bcorrection:|\bthe listing (says|conflates)\b/i.test(note)) return false;
+  const visible = `${d.title} ${d.estimatedValue} ${d.eligibility} ${d.requirements}`.toLowerCase();
+  const wrong = [
+    ...[...note.matchAll(/listing(?:'s)? (?:says )?'([^']{2,60})'/g)].map((m) => m[1]),
+    ...[...note.matchAll(/not ([^,;.]{1,30}?) as listed/g)].map((m) => m[1]),
+    ...[...note.matchAll(/CORRECTION:[^.;]*?\bnot (?:a |an )?([^,;.—-]{2,40}?)(?:[,;.]| —)/gi)].map((m) => m[1]),
+  ].map((w) => w.trim().toLowerCase()).filter(Boolean);
+  if (!wrong.length) return /\bthe listing conflates\b/.test(note);
+  return wrong.some((w) => visible.includes(w.replace(/^~/, "")));
+}
+
 export interface LintResult {
   deal: Deal;
   hold: string | null;
@@ -431,7 +455,7 @@ export function lintDeal(d: Deal): LintResult {
     return { deal: d, hold: "links to an aggregator or short link, not the organiser", scrubbed: false };
   if ((d.track === "grants" || d.track === "scholarships") && /\bloans?\b|per annum|interest rate/i.test(`${d.title} ${d.estimatedValue}`))
     return { deal: d, hold: "a loan, not free money", scrubbed: false };
-  if (/\bCORRECTION:|\bthe listing (says|conflates)\b/.test(d.riskNote ?? ""))
+  if (correctionStillShown(d))
     return { deal: d, hold: "its own note says the listed details are wrong", scrubbed: false };
   if (d.track === "scholarships" && NIGERIA_STUDY.test(`${d.title} ${d.eligibility}`))
     return { deal: d, hold: "Nigeria-based scholarship (international-only rule)", scrubbed: false };
