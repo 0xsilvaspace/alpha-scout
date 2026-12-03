@@ -2830,7 +2830,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
-      "riskNote": "Railway, rolling, every new account starts with a 30-day trial that includes a one-time grant of $5 in credits, no credit card required. After the trial you downgrade to the Free plan ($1/month usage credits, $0/month) or upgrade to Hobby; 'then $1/month' is the Free plan's $1 monthly credit.",
+      "riskNote": "Railway, rolling, every new account starts with a 30-day trial that includes a one-time grant of $5 in credits, no credit card required. After the trial you downgrade to the Free plan ($0/month with $5 of usage credits every month) or upgrade to Hobby.",
       "status": "active"
     },
     {
@@ -7710,7 +7710,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "pending",
-      "riskNote": "OUTDATED: Gemini CLI's free individual tier ended 18 Jun 2026. Official README verbatim: 'No free tier or Google AI plans: Free individual access and Google AI Pro / Ultra (Google One) moved to Antigravity CLI on June 18, 2026.' Gemini CLI is now Enterprise Code Assist only. The free path is Antigravity CLI (id 737, verified wave 13). Do not present the 60 req/min, 1,000/day Google-account free tier as live.",
+      "riskNote": "Gemini CLI's free individual tier ended 18 Jun 2026. Official README verbatim: 'No free tier or Google AI plans: Free individual access and Google AI Pro / Ultra (Google One) moved to Antigravity CLI on June 18, 2026.' Gemini CLI is now Enterprise Code Assist only. The free path is Antigravity CLI (id 737, verified wave 13). Do not present the 60 req/min, 1,000/day Google-account free tier as live.",
       "status": "active"
     },
     {
