@@ -2,7 +2,7 @@
  * ALPHA SCOUT — seed data.
  *
  * The 681 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-03T18:18:34.531Z): same ids, titles, tracks, estimated values,
+ * (daily feed sync, 2026-12-03T19:26:54.676Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -1125,11 +1125,11 @@ export const DEALS_PART2: Deal[] = [
     eligibility: "Open to international applicants including Nigerians; confirm criteria on the official page.",
     costType: "truly-free",
     expiresOn: null,
-    sourceUrl: "https://en.beijing.gov.cn/",
+    sourceUrl: "https://www.whrgoc.com",
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "pending",
-    riskNote: "",
+    riskNote: "Source corrected 2026-12-03 to the official Games site whrgoc.com, live and crawled 2026-12-03. 2027 dates not yet announced on the site.",
     status: "active",
   },
   {
@@ -9440,8 +9440,8 @@ export const DEALS_PART2: Deal[] = [
     sourceUrl: "https://joinchic.org/jobs/director-of-research-and-ai/",
     requirements: "PhD in a related field; first-author publications on community health workers; research leadership experience",
     actionSteps: "1. Open the CHIC job page. 2. Read the full description and compensation policy. 3. Submit the application form before 4 Jan 2027. 4. Interview if shortlisted.",
-    verification: "pending",
-    riskNote: "Source is the official CHIC jobs page but the page itself was not opened this scan; deadline 4 Jan 2027 confirmed by CHIC's LinkedIn post 19 Nov 2026. Senior role, not entry-level.",
+    verification: "verified",
+    riskNote: "Verified 2026-12-03 on official CHIC page: applications accepted until 4 Jan 2027.",
     status: "active",
   },
   {
@@ -10786,8 +10786,8 @@ export const DEALS_PART2: Deal[] = [
     sourceUrl: "https://firstcapltd.com/graduate-trainee-program/",
     requirements: "A degree and an NYSC discharge or exemption certificate.",
     actionSteps: "1. Open the programme page. 2. Use 'Apply now' and complete the application in the application period.",
-    verification: "pending",
-    riskNote: "",
+    verification: "verified",
+    riskNote: "Verified 2026-12-03 on official FirstCap page: 2:1, NYSC completed, age 26 at 31 Dec 2026.",
     status: "active",
     placement: "nigeria",
     industry: "banking-finance",
