@@ -125,13 +125,13 @@ nigeriaStudyOnly: true only if the opportunity is a scholarship or bursary for s
 
 Fields:
 - title: the programme's real name and year, no site branding, no emoji, at most 110 characters.
-- estimatedValue: one short line on what the person gets (e.g. "Up to US$50,000 grant plus mentorship"). valueUsd: the largest cash amount converted to US dollars, or 0 if none or unknown.
-- eligibility: one or two plain sentences on who can apply.
+- estimatedValue: WHAT YOU GET, in one short line: the amount exactly as the page states it, what it covers, how long, and where (e.g. "EUR 1,400 a month for 24 months plus tuition waiver, Aarhus then a second EU city"). If the page states no amount, say "Amount not stated" rather than guessing. valueUsd: the largest cash amount converted to US dollars, or 0 if none or unknown.
+- eligibility: WHO FITS, hard facts only, in one or two sentences: age, level of study or degree, where you must be enrolled or live, nationality, field, years of experience. No vague praise ("motivated, talented").
 - deadline: YYYY-MM-DD if a closing date is stated, otherwise "".
 - officialUrl: the funder's own application or programme page, chosen ONLY from the links provided for that item. On a listing page where an item only links to a details page on the same site, use that details link. If no link fits, use "".
-- requirements: one sentence on what applicants must prepare.
+- requirements: start with "Not for: …" naming the blockers the page states (e.g. "Not for: students enrolled outside Asia, or anyone graduating before the programme."), only when it states some; then "You need: …" with the documents, tests and any application fee, as the page lists them. Never write generic lines like "meet the published eligibility criteria".
 - actionSteps: 3 to 5 short, specific steps to apply, taken from the text. No generic filler.
-- riskNote: one short sentence on anything to watch (partial funding, region limits, unclear terms), or "".
+- riskNote: one short sentence on anything else to watch, or "". The site does not show riskNote, so fees, partial funding and blockers must go in the fields above, not only here.
 - rejectReason: when relevant=false, a few words on why; otherwise "".
 Write in plain, neutral English. Never invent amounts, dates or links that are not in the text.`;
 }
