@@ -14,7 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Deal } from "../lib/deals";
-import { requireEnv } from "./config";
+import { requireEnv, todayLagos } from "./config";
 import { db, selectAll } from "./db";
 import { dealToRow, fingerprint, normalizeUrl, sameProgramme } from "./normalize";
 
@@ -79,14 +79,15 @@ async function main() {
   // and link even if Muse still has it as pending. When the link changes,
   // the stored page fingerprint is cleared so the Verifier re-reads it.
   const current = new Map(
-    (await selectAll<{ id: number; verification: string; last_verified_at: string | null; source_url: string }>(
+    (await selectAll<{ id: number; verification: string; last_verified_at: string | null; source_url: string; status: string; status_reason: string | null }>(
       "opportunities",
-      "id,verification,last_verified_at,source_url",
+      "id,verification,last_verified_at,source_url,status,status_reason",
       (q) => q.eq("origin", "muse"),
     )).map((r) => [Number(r.id), r]),
   );
   let upgraded = 0;
   let relinked = 0;
+  const restored: number[] = [];
   for (const d of toUpdate) {
     const r = dealToRow(d);
     const mine = current.get(d.id);
@@ -103,8 +104,26 @@ async function main() {
       action_steps: r.action_steps,
       risk_note: r.risk_note,
       fingerprint: r.fingerprint,
+      placement: r.placement,
+      industry: r.industry,
       updated_at: new Date().toISOString(),
     };
+    // A listing we removed only because it had left Muse's feed, or because
+    // its old date had passed, comes back when Muse lists it again (or
+    // moves its date forward). Removals for other reasons stay: they are
+    // disagreements, queued for review.
+    const today = todayLagos();
+    if (
+      mine?.status === "removed" &&
+      (mine.status_reason === "removed from Muse's feed" ||
+        (mine.status_reason === "expired" && r.expires_on !== null && r.expires_on >= today))
+    ) {
+      patch.status = "active";
+      patch.status_reason = null;
+      patch.status_changed_at = new Date().toISOString();
+      patch.next_check_at = new Date().toISOString();
+      restored.push(d.id);
+    }
     if (!keepOurs) {
       patch.verification = r.verification;
       if (mine && mine.verification !== "verified" && r.verification === "verified") upgraded++;
@@ -152,7 +171,7 @@ async function main() {
   if (srcErr) throw new Error(`sources: ${srcErr.message}`);
 
   console.log(
-    `Listings: ${toInsert.length} added, ${toUpdate.length} refreshed (${upgraded} newly verified by Muse, ${relinked} with a new link), ${gone.length} removed. Sources: ${sources.length} in the seed list.`,
+    `Listings: ${toInsert.length} added, ${toUpdate.length} refreshed (${upgraded} newly verified by Muse, ${relinked} with a new link), ${restored.length} back on Muse's feed${restored.length ? ` (${restored.join(", ")})` : ""}, ${gone.length} removed. Sources: ${sources.length} in the seed list.`,
   );
 }
 

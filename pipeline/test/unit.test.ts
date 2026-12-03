@@ -410,7 +410,12 @@ test("publication checks: private details, closed/unusable, Nigeria-based schola
     assert.match(lintDeal({ ...base, riskNote: note }).hold ?? "", /closed, paid or not open/, note);
   for (const ok of ["Nigeria not excluded.", "Closes 4 Dec 2026.", "Applications close on 8 December."])
     assert.equal(lintDeal({ ...base, riskNote: ok }).hold, null, ok);
-  assert.match(lintDeal({ ...base, riskNote: "CORRECTION: official T&Cs say 5 points, not 10 as listed." }).hold ?? "", /details are wrong/);
+  // A correction blocks only while the wrong figure is still on show; once fixed, the note is dropped.
+  assert.match(lintDeal({ ...base, title: "Token Lab free API key (10 points)", riskNote: "CORRECTION: official T&Cs say 5 points, not 10 as listed." }).hold ?? "", /details are wrong/);
+  const fixed = lintDeal({ ...base, title: "Token Lab free API key (5 points)", riskNote: "Free API key. CORRECTION: official T&Cs say 5 points, not 10 as listed." });
+  assert.equal(fixed.hold, null);
+  assert.equal(fixed.deal.riskNote, "Free API key.");
+  assert.match(lintDeal({ ...base, title: "Swarm Agent Pass — Free Soulbound NFT", riskNote: "CORRECTION: the listing says 'soulbound' — tradeable." }).hold ?? "", /details are wrong/);
   const sch = { ...base, track: "scholarships" };
   for (const t of ["LALS Nigerian Law School Scholarship 2027", "KPMG Nigeria University Scholarship Programme 2026"])
     assert.match(lintDeal({ ...sch, title: t }).hold ?? "", /Nigeria-based scholarship/, t);
@@ -465,4 +470,14 @@ test("verify: an official page that offers no money removes a grant/prize listin
   assert.notEqual(judge(vrow({ track: "software" }), { kind: "ok", detail: "" } as any, reading({ noValue: true }), "h", [], T2, NOW).outcome, "no-value");
   // A page that just doesn't mention money changes nothing.
   assert.notEqual(judge(vrow({ track: "grants" }), { kind: "ok", detail: "" } as any, reading({}), "h", [], T2, NOW).outcome, "no-value");
+});
+
+test("Nigerian-placement internships need no 'open to Nigerians' wording", () => {
+  const ng = decide(ex({ track: "internships", title: "Customer Service Intern (NYSC)", openToNigerians: "unclear", eligibilityEvidence: "" }), ctx);
+  assert.equal(ng.status, "active");
+  assert.equal(ng.row?.placement, "nigeria");
+  const abroad = decide(ex({ track: "internships", title: "WTO Internship 2027", openToNigerians: "unclear", eligibilityEvidence: "" }), ctx);
+  assert.equal(abroad.status, "quarantined");
+  const v = judge(vrow({ track: "internships", placement: "nigeria", status: "quarantined" }), ok, reading({ openToNigerians: "unclear", eligibilityEvidence: "" }), "h", [], T, NOW);
+  assert.equal(v.outcome, "verified");
 });

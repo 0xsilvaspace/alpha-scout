@@ -151,6 +151,19 @@ test("full pipeline run, twice", () => {
   assert.equal(pcopy.status, "removed");
   assert.equal(pcopy.status_reason, "duplicate of Muse #99001");
 
+  // A Muse listing that drops out of the feed is removed, and comes back when Muse lists it again.
+  const activeIds = new Set(JSON.parse(fs.readFileSync(dbFile, "utf8")).opportunities.filter((o: any) => o.origin === "muse" && o.status === "active").map((o: any) => o.id));
+  const dropped = liveFeed.deals.find((d: any) => activeIds.has(d.id) && d.id < 99000);
+  liveFeed.deals = liveFeed.deals.filter((d: any) => d.id !== dropped.id);
+  fs.writeFileSync(path.join(dir, "deals.json"), JSON.stringify(liveFeed));
+  run("seed.ts", dir, env);
+  assert.equal(JSON.parse(fs.readFileSync(dbFile, "utf8")).opportunities.find((o: any) => o.id === dropped.id).status, "removed");
+  liveFeed.deals.push(dropped);
+  fs.writeFileSync(path.join(dir, "deals.json"), JSON.stringify(liveFeed));
+  run("seed.ts", dir, env);
+  const back = JSON.parse(fs.readFileSync(dbFile, "utf8")).opportunities.find((o: any) => o.id === dropped.id);
+  assert.equal(back.status, "active", "back on Muse's feed -> restored");
+
   // Second run: nothing changed, so no AI calls at all.
   fs.writeFileSync(fetchLog, "");
   run("harvest.ts", dir, env);
