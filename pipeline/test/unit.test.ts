@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseFeed, htmlToText, extractLinks } from "../parse";
 import { parseRobots, robotsAllows } from "../http";
-import { decide, fingerprint, normalizeUrl, sameProgramme, prefilter, dealToRow, rowToDeal } from "../normalize";
+import { decide, fingerprint, normalizeUrl, sameProgramme, prefilter, dealToRow, rowToDeal, lintDeal } from "../normalize";
 import { devpostEndDate, devpostPrize, mapDevpost } from "../adapters/devpost";
 import { buildFeed } from "../guardian";
 import type { Extracted } from "../extract";
@@ -129,7 +129,12 @@ test("devpost mapping needs no AI", () => {
 
 /* ---------------- Guardian ---------------- */
 
-const live = JSON.parse(fs.readFileSync(path.join(ROOT, "deals.json"), "utf8")).deals;
+// Guardian tests use the live feed's listings that pass the publication
+// checks unchanged (the checks themselves are tested separately).
+const live = JSON.parse(fs.readFileSync(path.join(ROOT, "deals.json"), "utf8")).deals.filter((d: any) => {
+  const l = lintDeal(d);
+  return !l.hold && !l.scrubbed;
+});
 const asRows = (): OpportunityRow[] =>
   live.map((d: any) => ({ ...dealToRow(d), source_id: null, lead_url: null }) as OpportunityRow);
 
@@ -390,4 +395,25 @@ test("verifier: only the organiser's own page can close a listing", () => {
   const moved = judge(vrow(), ok, { ...blog, officialUrl: "https://vendor.com/giveaway" }, "h", ["https://vendor.com/giveaway"], T, NOW);
   assert.equal(moved.outcome, "moved-to-official");
   assert.equal(judge(vrow(), ok, reading({ state: "closed" }), "h", [], T, NOW).remove, true, "official page saying closed still removes");
+});
+
+/* ---------------- publication checks ---------------- */
+test("publication checks: private details, closed/unusable, Nigeria-based scholarships", () => {
+  const base = { ...live[0], track: "jobs", riskNote: "", eligibility: "Open worldwide" };
+  const p = lintDeal({ ...base, riskNote: "Pays $50/hr. Mercor generalist hold applies to Kenneth personally. Re-delivered from the prior scan." });
+  assert.equal(p.hold, null);
+  assert.equal(p.deal.riskNote, "Pays $50/hr.");
+  assert.ok(p.scrubbed);
+  assert.doesNotMatch(JSON.stringify(lintDeal({ ...base, eligibility: "Open worldwide. Kenneth applied already." }).deal), /kenneth/i);
+  assert.equal(lintDeal({ ...base, title: "Kenneth's Mercor role" }).hold, "private details in the title");
+  for (const note of ["CLOSED / NO — Nigeria-excluded.", "NOT open to Nigerians for new sign-ups.", "Official page: no longer accepting applications.", "CLOSED as a free offer — free pool gone."])
+    assert.match(lintDeal({ ...base, riskNote: note }).hold ?? "", /closed, paid or not open/, note);
+  for (const ok of ["Nigeria not excluded.", "Closes 4 Dec 2026.", "Applications close on 8 December."])
+    assert.equal(lintDeal({ ...base, riskNote: ok }).hold, null, ok);
+  const sch = { ...base, track: "scholarships" };
+  for (const t of ["LALS Nigerian Law School Scholarship 2027", "KPMG Nigeria University Scholarship Programme 2026"])
+    assert.match(lintDeal({ ...sch, title: t }).hold ?? "", /Nigeria-based scholarship/, t);
+  assert.match(lintDeal({ ...sch, eligibility: "Nigerian first-year undergraduates at 12 public universities (incl. UNILAG)" }).hold ?? "", /Nigeria-based/);
+  assert.equal(lintDeal({ ...sch, title: "NNPC / TotalEnergies International Scholarship 2027", eligibility: "Nigerians to study abroad" }).hold, null);
+  assert.equal(lintDeal({ ...base, track: "internships", title: "SIWES internship in Lagos" }).hold, null, "Nigeria-based internships are fine");
 });

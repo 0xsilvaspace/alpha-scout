@@ -328,3 +328,70 @@ export function isValidDeal(o: any): boolean {
     (o.expiresOn === null || typeof o.expiresOn === "string")
   );
 }
+
+/* ---------------- publication checks (last line of defence) ---------------- */
+
+/**
+ * Words that must never reach the public feed: the owner's identity and
+ * account details. Extra terms can be added with PIPELINE_PRIVATE_TERMS
+ * (comma-separated). deals.json is public on GitHub even for fields the
+ * site doesn't display, so these are checked in every field.
+ */
+const PRIVATE_DEFAULT = ["kenneth", "silva", "0xsilvaspace", "kennethsilva483"];
+function privateTerms(): RegExp {
+  const extra = (process.env.PIPELINE_PRIVATE_TERMS ?? "").split(",").map((t) => t.trim()).filter(Boolean);
+  const terms = [...PRIVATE_DEFAULT, ...extra].map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return new RegExp(`\\b(${terms.join("|")})\\b|\\bpersonally\\b`, "i");
+}
+
+/** Internal working notes (verification logs, instructions to the system). */
+const INTERNAL_NOTE =
+  /\b(muse|claude|the pipeline|verifier|the space)\b|re-?delivered from the prior scan|\bwave \d+\b|\bsame (finding|shutdown) as id\b|\bid \d{2,5}\b|do not present|flag for recheck|\bverbatim\b|unanimous source|secondary source/i;
+
+/**
+ * A listing whose own text says it can't be used: closed, ended, sold out,
+ * paid, or not open to Nigerians. Upper-case CLOSED / "NO —" are the
+ * markers verification notes use; the rest are plain phrases.
+ */
+const UNUSABLE =
+  /\bCLOSED\b|\bNO —|NOT open to Nigerians|Nigeria NOT accepted|Nigeria-excluded|\bexcludes? Nigeria\b|Do not present as|no longer accepting|giveaway (has )?ended|campaign has concluded|allocation exhausted|free pool gone|\bsold out\b|shut down entirely/;
+
+/** Scholarships for study in Nigeria (Alpha Scout lists international scholarships only). */
+const NIGERIA_STUDY =
+  /law school|nigerian (law school|universit\w*|institutions?|students? (in|at) nigeria)|nigeria university|universit\w* in nigeria|study(ing)? in nigeria|undergraduates? (in|at|of) nigeri\w*|nigerian( (first|second|final)-year)? undergraduates?|\b(unilag|uniben|unilorin|oau|abu zaria|university of (lagos|ibadan|nigeria|benin))\b/i;
+
+export interface LintResult {
+  deal: Deal;
+  hold: string | null;
+  scrubbed: boolean;
+}
+
+function sentences(text: string): string[] {
+  return text.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/);
+}
+
+export function lintDeal(d: Deal): LintResult {
+  const priv = privateTerms();
+  const fields = ["title", "estimatedValue", "eligibility", "requirements", "actionSteps"] as const;
+  if (priv.test(d.title)) return { deal: d, hold: "private details in the title", scrubbed: false };
+  const all = [d.title, d.estimatedValue, d.eligibility, d.requirements, d.actionSteps, d.riskNote].join(" \n ");
+  if (UNUSABLE.test(all)) return { deal: d, hold: "its own text says closed, paid or not open to Nigerians", scrubbed: false };
+  if (d.track === "scholarships" && NIGERIA_STUDY.test(`${d.title} ${d.eligibility}`))
+    return { deal: d, hold: "Nigeria-based scholarship (international-only rule)", scrubbed: false };
+
+  // Remove sentences with private details or internal notes; never publish them.
+  let scrubbed = false;
+  const clean = (text: string, internalToo: boolean) => {
+    const kept = sentences(text).filter((s) => !priv.test(s) && !(internalToo && INTERNAL_NOTE.test(s)));
+    if (kept.length !== sentences(text).length) scrubbed = true;
+    return kept.join(" ").trim();
+  };
+  const out: Deal = { ...d };
+  for (const f of fields) {
+    if (f === "title") continue;
+    const v = clean(String(out[f] ?? ""), false);
+    (out as any)[f] = v || (f === "actionSteps" ? "1. Open the official page and read the full terms." : "See the official page.");
+  }
+  out.riskNote = clean(out.riskNote ?? "", true).slice(0, 400);
+  return { deal: out, hold: null, scrubbed };
+}

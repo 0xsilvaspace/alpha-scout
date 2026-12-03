@@ -3,6 +3,7 @@
  * guardian -> harvest again -> guardian again, as separate processes
  * sharing a fake database file, with fetch and Gemini mocked.
  */
+import { lintDeal } from "../normalize";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -96,7 +97,7 @@ test("full pipeline run, twice", () => {
   const smRow = others[1];
   smRow.source_url = "https://smblocked.example.org/call-2027/";
   fs.writeFileSync(dbFile, JSON.stringify(dbv));
-  run("verify.ts", dir, { ...env, VERIFY_MAX_CHECKS: "700" });
+  run("verify.ts", dir, { ...env, VERIFY_MAX_CHECKS: "5000" });
   const v1 = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "verify-stats.json"), "utf8"));
   assert.ok(v1.newlyVerified.some((n: any) => n.title === "Africa Youth Innovation Grant 2027"), "grant verified on funder page");
   assert.ok(v1.outcomes["dead-once"] > 100, "unknown pages are a first strike, not a removal");
@@ -132,8 +133,10 @@ test("full pipeline run, twice", () => {
 
   // Side by side: Muse adds a listing the pipeline already had -> counted, pipeline copy removed as duplicate.
   const liveFeed = JSON.parse(fs.readFileSync(path.join(dir, "deals.json"), "utf8"));
-  const museCopy = { ...liveFeed.deals[0], id: 99001, title: "Africa Youth Innovation Grant 2027", sourceUrl: "https://funder.example.org/apply" };
-  const museOther = { ...liveFeed.deals[0], id: 99002, title: "Completely Different Muse Find 2027", sourceUrl: "https://muse-only.example.org/x" };
+  // Template: a live listing that passes the publication checks.
+  const tpl = liveFeed.deals.find((d: any) => !lintDeal(d).hold);
+  const museCopy = { ...tpl, id: 99001, title: "Africa Youth Innovation Grant 2027", sourceUrl: "https://funder.example.org/apply" };
+  const museOther = { ...tpl, id: 99002, title: "Completely Different Muse Find 2027", sourceUrl: "https://muse-only.example.org/x" };
   liveFeed.deals.push(museCopy, museOther);
   liveFeed.count = liveFeed.deals.length;
   fs.writeFileSync(path.join(dir, "deals.json"), JSON.stringify(liveFeed));

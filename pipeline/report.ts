@@ -73,6 +73,12 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
     for (const d of r.added.slice(0, 15)) lines.push(`• [${d.track}] ${d.title}`);
     if (r.added.length > 15) lines.push(`…and ${r.added.length - 15} more`);
   }
+  if (r.lintHeld?.length || r.scrubbed) {
+    const by: Record<string, number[]> = {};
+    for (const h of r.lintHeld ?? []) (by[h.reason] ??= []).push(h.id);
+    const parts = Object.entries(by).map(([reason, ids]) => `${ids.length} ${reason} (${ids.slice(0, 15).join(", ")}${ids.length > 15 ? "…" : ""})`);
+    lines.push(`Publication checks: held back ${parts.length ? parts.join("; ") : "none"}; private or internal sentences removed from ${r.scrubbed ?? 0} listings.`);
+  }
   if (r.invalid.length) lines.push(`Invalid rows skipped: ${r.invalid.map((i) => i.id).join(", ")}`);
   return lines.join("\n");
 }
