@@ -457,8 +457,8 @@ const UNUSABLE =
   /\bCLOSED\b|\bNO —|NOT open to Nigerians|Nigeria NOT accepted|Nigeria-excluded|\bexcludes? Nigeria\b|Do not present as|no longer accepting|giveaway (has )?ended|campaign has concluded|allocation exhausted|free pool gone|\bsold out\b|shut down entirely/;
 
 /** Scholarships for study in Nigeria (Alpha Scout lists international scholarships only). */
-const NIGERIA_STUDY =
-  /law school|nigerian (law school|universit\w*|institutions?|students? (in|at) nigeria)|nigeria university|universit\w* in nigeria|study(ing)? in nigeria|undergraduates? (in|at|of) nigeri\w*|nigerian( (first|second|final)-year)? undergraduates?|\b(unilag|uniben|unilorin|oau|abu zaria|university of (lagos|ibadan|nigeria|benin))\b/i;
+export const NIGERIA_STUDY =
+  /law school|nigerian (law school|universit\w*|institutions?|students? (in|at) nigeria)|nigeria university|national university scholarship|universit\w* in nigeria|study(ing)? in nigeria|undergraduates? (in|at|of) nigeri\w*|nigerian( (first|second|final)-year)? undergraduates?|\b(unilag|uniben|unilorin|oau|abu zaria|university of (lagos|ibadan|nigeria|benin))\b/i;
 
 /** Opportunity aggregators and link shorteners: fine for finding listings, never the link we publish. */
 const AGGREGATOR_HOST =

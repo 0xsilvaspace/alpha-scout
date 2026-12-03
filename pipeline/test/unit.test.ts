@@ -503,3 +503,79 @@ test("30-day rule: job-board internships with no deadline drop 30 days after pos
   assert.equal(fresh.keep, true);
   assert.equal(fresh.row?.posted_on, "2026-11-28");
 });
+
+/* ---------------- deadline calendar ---------------- */
+import { programmeName, isCalendarCandidate, schedule, syncPlan, isNextCycle } from "../calendar";
+test("calendar: programme names, candidates, schedule, sync and next cycle", () => {
+  assert.equal(programmeName("Amgen Scholars Program 2027 — Kyoto University"), "Amgen Scholars Program — Kyoto University");
+  assert.equal(programmeName("Erasmus Mundus GLODEP Joint Master 2027-2029"), "Erasmus Mundus GLODEP Joint Master");
+  assert.equal(programmeName("Harvard Loeb Fellowship 2027-28"), "Harvard Loeb Fellowship");
+
+  const r = (o: any) => ({ track: "scholarships", title: "Loeb Fellowship 2027", source_url: "https://www.gsd.harvard.edu/loeb-fellowship/apply/", expires_on: "2027-01-05", status: "active", status_reason: null, id: 1, ...o });
+  assert.equal(isCalendarCandidate(r({})), true);
+  assert.equal(isCalendarCandidate(r({ source_url: "https://www.opportunitiesforafricans.com/loeb/" })), false, "aggregator");
+  assert.equal(isCalendarCandidate(r({ source_url: "https://www.myjobmag.com/job/x" , track: "internships"})), false, "job board");
+  assert.equal(isCalendarCandidate(r({ expires_on: null })), false, "rolling");
+  for (const u of ["https://globalscholarshippoint.com/x/", "https://schoolcrib.com/richmond-scholars/", "https://gabata.com.ng/2027-x/", "https://www.facebook.com/UNDPNigeria/posts/1", "https://shorturl.at/HOzh5"])
+    assert.equal(isCalendarCandidate(r({ source_url: u })), false, u);
+  assert.equal(isCalendarCandidate(r({ source_url: "https://www.scholarships.gov.ng/x" })), true, "a government scholarship site is the organiser");
+  assert.equal(isCalendarCandidate(r({ title: "NNPC/SNEPCo National University Scholarship 2026" })), false, "Nigeria-based study");
+  assert.equal(isCalendarCandidate(r({ track: "software" })), false);
+  assert.equal(isCalendarCandidate(r({ status: "removed", status_reason: "expired" })), true);
+  assert.equal(isCalendarCandidate(r({ status: "removed", status_reason: "not open to Nigerians" })), false);
+
+  // Deadline 15 Dec 2026 -> next expected 15 Dec 2027: first look 150 days before, weekly, then every 2 days.
+  assert.equal(schedule("2026-12-15", "2026-12-20").nextCheck, "2027-07-18");
+  assert.equal(schedule("2026-12-15", "2027-08-01").nextCheck, "2027-08-08");
+  assert.equal(schedule("2026-12-15", "2027-11-20").nextCheck, "2027-11-22");
+  const missed = schedule("2025-01-10", "2026-12-03");
+  assert.equal(missed.rolled, true);
+  assert.equal(missed.lastDeadline, "2026-01-10");
+
+  const rows: any[] = [r({ id: 10 }), r({ id: 11, title: "Old Grant 2026", source_url: "https://funder.org/old-grant", expires_on: "2026-11-01", status: "removed", status_reason: "expired" })];
+  const plan = syncPlan(rows, [], new Set(), "2026-12-03");
+  assert.equal(plan.inserts.length, 2);
+  const loeb = plan.inserts.find((e) => e.url_key.includes("loeb"))!;
+  assert.equal(loeb.status, "waiting");
+  assert.equal(loeb.programme, "Loeb Fellowship");
+  assert.equal(plan.inserts.find((e) => e.url_key.includes("old-grant"))!.status, "watching");
+  // When the Loeb deadline passes, it becomes a watch for its next cycle.
+  const later = syncPlan([r({ id: 10, status: "removed", status_reason: "expired" })], [{ ...loeb, id: 1 }], new Set(), "2027-01-06");
+  assert.equal(later.updates[0].patch.status, "watching");
+  assert.equal(later.updates[0].patch.next_check_at, "2027-08-08");
+  // Banned listings never go on the calendar.
+  assert.equal(syncPlan(rows, [], new Set([10]), "2026-12-03").inserts.length, 1);
+
+  const e = { last_title: "Loeb Fellowship 2027", programme: "Loeb Fellowship", last_deadline: "2027-01-05" };
+  assert.equal(isNextCycle(e, "Loeb Fellowship 2028-29", "2028-01-06"), true);
+  assert.equal(isNextCycle(e, "Loeb Fellowship 2027", "2027-01-05"), false, "same cycle");
+  assert.equal(isNextCycle(e, "Some Other Prize", "2028-01-06"), false);
+});
+
+import { isNewCycleOf } from "../store";
+test("next cycle of a closed listing is a new listing, not a duplicate", () => {
+  const T3 = "2026-12-03";
+  assert.equal(isNewCycleOf({ status: "removed", status_reason: "expired", expires_on: "2026-01-05" }, { expires_on: "2027-01-05" }, T3), true);
+  assert.equal(isNewCycleOf({ status: "removed", status_reason: "closed per its page", expires_on: null }, { expires_on: "2027-01-05" }, T3), true);
+  assert.equal(isNewCycleOf({ status: "removed", status_reason: "expired", expires_on: "2027-01-05" }, { expires_on: "2027-01-05" }, T3), false, "same cycle");
+  assert.equal(isNewCycleOf({ status: "removed", status_reason: "not open to Nigerians", expires_on: "2026-01-05" }, { expires_on: "2027-01-05" }, T3), false);
+  assert.equal(isNewCycleOf({ status: "active", status_reason: null, expires_on: "2026-12-20" }, { expires_on: "2027-01-05" }, T3), false);
+  assert.equal(isNewCycleOf({ status: "removed", status_reason: "removed from Muse's feed", expires_on: "2026-11-01" }, { expires_on: "2027-11-01" }, T3), true);
+  assert.equal(isNewCycleOf({ status: "removed", status_reason: "removed from Muse's feed", expires_on: "2027-01-01" }, { expires_on: "2027-11-01" }, T3), false, "Muse removed it while still open: a decision, not a closed cycle");
+});
+
+/* ---------------- tips inbox ---------------- */
+import { isTip, tipLinks, tipQuery, triesSoFar } from "../tips";
+test("tips inbox: who can tip, which links are read, what is searched", () => {
+  const i = (o: any) => ({ number: 1, title: "Tip: Loeb Fellowship", body: "", labels: [], author_association: "OWNER", comments: 0, ...o });
+  assert.equal(isTip(i({})), true);
+  assert.equal(isTip(i({ title: "Bug in card", labels: [{ name: "tip" }] })), true);
+  assert.equal(isTip(i({ author_association: "NONE" })), false, "strangers can't feed the pipeline");
+  assert.equal(isTip(i({ title: "Tipping point" })), false);
+  assert.equal(isTip(i({ pull_request: {} })), false);
+  const l = tipLinks("See https://www.linkedin.com/posts/abc and https://lnkd.in/xyz, apply at https://www.gsd.harvard.edu/loeb/.");
+  assert.deepEqual(l.pages, ["https://www.gsd.harvard.edu/loeb/"]);
+  assert.equal(l.social.length, 2);
+  assert.match(tipQuery(i({ body: "Harvard Loeb Fellowship 2027 #opportunity https://lnkd.in/x" })), /^Loeb Fellowship Harvard Loeb Fellowship 2027 official application$/);
+  assert.equal(triesSoFar([{ body: "<!-- alpha-scout-tip-try --> x" }, { body: "thanks" }]), 1);
+});

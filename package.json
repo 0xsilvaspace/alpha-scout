@@ -34,7 +34,9 @@
     "pipeline:test": "tsx --test pipeline/test/*.test.ts",
     "pipeline:verify": "tsx pipeline/verify.ts",
     "pipeline:check-keys": "tsx pipeline/check-keys.ts",
-    "pipeline:scout": "tsx pipeline/scout.ts"
+    "pipeline:scout": "tsx pipeline/scout.ts",
+    "pipeline:calendar": "tsx pipeline/calendar.ts",
+    "pipeline:tips": "tsx pipeline/tips.ts"
   },
   "version": "1.0.0"
 }

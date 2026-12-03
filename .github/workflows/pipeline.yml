@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  issues: write # tips inbox: comment on and close tip issues
 
 concurrency:
   group: alpha-scout-pipeline
@@ -71,6 +72,23 @@ jobs:
         continue-on-error: true
         run: npm run pipeline:harvest
 
+      # Calendar: official programme pages whose next cycle is due
+      # (every expiring listing becomes a watch for its next cycle).
+      - name: Calendar
+        if: steps.gate.outputs.skip != 'true'
+        id: calendar
+        continue-on-error: true
+        run: npm run pipeline:calendar
+
+      # Tips inbox: issues titled "Tip ..." from the repo owner/collaborators.
+      - name: Tips inbox
+        if: steps.gate.outputs.skip != 'true'
+        id: tips
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run pipeline:tips
+
       # Scout: broad web search (Tavily); every result page is fetched and
       # checked like a source page. Without a working key it skips and the
       # report says so; the run carries on.
@@ -91,6 +109,25 @@ jobs:
       - name: Guardian
         if: steps.gate.outputs.skip != 'true'
         run: npm run pipeline:guardian
+
+      # Shadow mode: share the pipeline's new finds with Muse as a file in
+      # the repo (finds/new-finds.json). Never deals.json; the site never reads it.
+      - name: Share new finds (shadow mode only)
+        if: steps.gate.outputs.skip != 'true' && env.PIPELINE_MODE != 'live'
+        continue-on-error: true
+        run: |
+          git config user.name "alpha-scout-pipeline"
+          git config user.email "alpha-scout-pipeline@users.noreply.github.com"
+          git add finds/new-finds.json
+          if git diff --cached --quiet; then
+            echo "New finds unchanged."
+          else
+            git commit -m "finds: pipeline's new finds for Muse (shadow mode)"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 10
+            done
+          fi
 
       - name: Publish feed (live mode only)
         if: steps.gate.outputs.skip != 'true' && env.PIPELINE_MODE == 'live'
@@ -114,6 +151,6 @@ jobs:
           retention-days: 14
 
       - name: Flag a failed stage
-        if: steps.harvest.outcome == 'failure' || steps.scout.outcome == 'failure' || steps.verify.outcome == 'failure'
+        if: steps.harvest.outcome == 'failure' || steps.calendar.outcome == 'failure' || steps.tips.outcome == 'failure' || steps.scout.outcome == 'failure' || steps.verify.outcome == 'failure'
         run: |
-          echo "::warning::Harvester: ${{ steps.harvest.outcome }}, Scout: ${{ steps.scout.outcome }}, Verifier: ${{ steps.verify.outcome }}. The Guardian published from existing data; see the step logs."
+          echo "::warning::Harvester: ${{ steps.harvest.outcome }}, Calendar: ${{ steps.calendar.outcome }}, Tips: ${{ steps.tips.outcome }}, Scout: ${{ steps.scout.outcome }}, Verifier: ${{ steps.verify.outcome }}. The Guardian published from existing data; see the step logs."

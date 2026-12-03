@@ -164,6 +164,49 @@ test("full pipeline run, twice", () => {
   const back = JSON.parse(fs.readFileSync(dbFile, "utf8")).opportunities.find((o: any) => o.id === dropped.id);
   assert.equal(back.status, "active", "back on Muse's feed -> restored");
 
+  // Calendar: an expired listing on an organiser's page becomes a watch,
+  // and the page's next cycle is found and saved as a new listing.
+  const dbc = JSON.parse(fs.readFileSync(dbFile, "utf8"));
+  const lastCycle = new Date(Date.now() - 300 * 86_400_000).toISOString().slice(0, 10);
+  dbc.opportunities.push({
+    ...dbc.opportunities.find((o: any) => o.origin === "muse"),
+    id: 99700, title: "Calendar Test Fellowship 2027", track: "scholarships", fingerprint: "calendar test fellowship",
+    source_url: "https://calfunder.example.org/fellowship", expires_on: lastCycle, status: "removed", status_reason: "expired",
+  });
+  fs.writeFileSync(dbFile, JSON.stringify(dbc));
+  run("calendar.ts", dir, env);
+  const cal = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "calendar-stats.json"), "utf8"));
+  assert.ok(cal.synced.added > 0, "listings with organiser pages are on the calendar");
+  assert.equal(cal.found.length, 1, JSON.stringify(cal));
+  assert.equal(cal.found[0].title, "Calendar Test Fellowship 2028");
+  const dbc2 = JSON.parse(fs.readFileSync(dbFile, "utf8"));
+  const entry = dbc2.calendar.find((e: any) => e.official_url === "https://calfunder.example.org/fellowship");
+  assert.equal(entry.status, "waiting", "the new cycle is listed; wait for it to close");
+  assert.ok(dbc2.opportunities.some((o: any) => o.title === "Calendar Test Fellowship 2028" && o.status === "active"));
+  // Run again: nothing due, no AI.
+  run("calendar.ts", dir, env);
+  const cal2 = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "calendar-stats.json"), "utf8"));
+  assert.equal(cal2.found.length, 0);
+  assert.equal(cal2.aiCalls, 0);
+
+  // Tips inbox: only the owner's tip is read; social links are never opened; the issue is answered and closed.
+  fs.writeFileSync(fetchLog, "");
+  run("tips.ts", dir, { ...env, GITHUB_TOKEN: "fake", GITHUB_REPOSITORY: "owner/repo" });
+  const tipStats = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "tips-stats.json"), "utf8"));
+  assert.equal(tipStats.tips, 1, "only tips from the owner/collaborators");
+  assert.equal(tipStats.outcomes[0].added[0]?.title, "Tip Test Grant 2027", JSON.stringify(tipStats));
+  const tipLog = fs.readFileSync(fetchLog, "utf8");
+  assert.doesNotMatch(tipLog, /linkedin\.com/, "never opens LinkedIn");
+  assert.match(tipLog, /GITHUB POST \/repos\/owner\/repo\/issues\/7\/comments .*Added: \*\*Tip Test Grant 2027/);
+  assert.match(tipLog, /GITHUB PATCH \/repos\/owner\/repo\/issues\/7 .*closed/);
+  assert.doesNotMatch(tipLog, /issues\/8/);
+
+  // The shared new-finds file lists the pipeline's listings that aren't in the live feed.
+  run("guardian.ts", dir, env);
+  const finds = JSON.parse(fs.readFileSync(path.join(dir, "finds", "new-finds.json"), "utf8"));
+  assert.ok(finds.finds.some((f: any) => f.title === "Calendar Test Fellowship 2028" && f.isNew && f.foundBy?.startsWith("Calendar")), JSON.stringify(finds.counts));
+  assert.ok(finds.finds.every((f: any) => !liveFeed.deals.some((d: any) => d.id === f.pipelineId)), "never repeats a live-feed listing");
+
   // Second run: nothing changed, so no AI calls at all.
   fs.writeFileSync(fetchLog, "");
   run("harvest.ts", dir, env);

@@ -25,7 +25,8 @@ import { db, finishRun, selectAll, startRun, type OpportunityRow, type SourceRow
 import { AiBudgetExhausted, AiUnavailable, aiCallsUsed, extract, setAiBudget } from "./extract";
 import { SearchUnavailable, tavilySearch } from "./adapters/tavily";
 import { politeFetch, sha256 } from "./http";
-import { decide, fingerprint, normalizeUrl, sameProgramme } from "./normalize";
+import { decide, normalizeUrl } from "./normalize";
+import { loadIndex, save } from "./store";
 import { extractAllLinks, htmlToText, mainHtml } from "./parse";
 
 function int(name: string, fallback: number): number {
@@ -98,14 +99,13 @@ async function main() {
     "opportunities",
     "id,title,source_url,lead_url",
   );
+  // Pages already listed (as a listing or as its lead) aren't read again.
   const byUrl = new Map<string, number>();
-  const byFp = new Map<string, number>();
   for (const r of rows) {
     byUrl.set(normalizeUrl(r.source_url), r.id);
     if (r.lead_url) byUrl.set(normalizeUrl(r.lead_url), r.id);
-    const fp = fingerprint(r.title);
-    if (fp) byFp.set(fp, r.id);
   }
+  await loadIndex();
   const seenItems = new Map(
     (await selectAll<{ item_key: string; content_hash: string }>("source_items", "id,item_key,content_hash", (q) =>
       q.eq("source_id", source.id),
@@ -177,18 +177,15 @@ async function main() {
             continue;
           }
           const row = d.row;
-          let dupe = byUrl.get(normalizeUrl(row.source_url)) ?? byFp.get(row.fingerprint);
-          if (dupe === undefined) for (const [fp, id] of byFp) if (sameProgramme(fp, row.fingerprint)) { dupe = id; break; }
-          if (dupe !== undefined) {
+          // Shared store: dedupe by fingerprint, link or similar title, and
+          // a closed listing's next cycle counts as new.
+          const saved = await save(row);
+          byUrl.set(normalizeUrl(row.source_url), saved.id);
+          if (!saved.isNew) {
             stats.merged++;
-            await db().from("opportunities").update({ last_seen_at: new Date().toISOString() }).eq("id", dupe);
             continue;
           }
-          const { data, error } = await db().from("opportunities").insert(row).select("id").single();
-          if (error) throw new Error(`insert: ${error.message}`);
-          byUrl.set(normalizeUrl(row.source_url), data.id);
-          byFp.set(row.fingerprint, data.id);
-          stats.added.push({ id: data.id, title: row.title, track: row.track, status: row.status });
+          stats.added.push({ id: saved.id, title: row.title, track: row.track, status: row.status });
           kept++;
         }
         await db().from("source_items").upsert(

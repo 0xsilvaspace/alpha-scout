@@ -19,7 +19,11 @@ const DEFAULTS: Record<string, () => Row> = {
     status: "active", status_reason: null, pinned: false, verification: "pending", risk_note: "",
     origin: "pipeline", source_id: null, lead_url: null, value_usd: null, expires_on: null,
     last_checked_at: null, next_check_at: null, page_hash: null, dead_checks: 0, check_note: null,
-    last_verified_at: null,
+    last_verified_at: null, first_seen_at: new Date().toISOString(), last_seen_at: new Date().toISOString(),
+  }),
+  calendar: () => ({
+    page_hash: null, last_checked_at: null, checks: 0, misses: 0, cycles_found: 0, last_found_at: null,
+    last_error: null, added_by: "feed", notes: null, created_at: new Date().toISOString(),
   }),
   source_items: () => ({}),
   pipeline_runs: () => ({ stats: {} }),

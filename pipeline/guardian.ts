@@ -160,6 +160,52 @@ function readPrevious(): Deal[] {
   }
 }
 
+/** Writes finds/new-finds.json. Newest first, then closest deadline. */
+export function newFindsFile(
+  finds: Deal[],
+  rowById: Map<number, OpportunityRow>,
+  sourceNames: Map<number, string>,
+  today: string,
+  nowIso = new Date().toISOString(),
+) {
+  const recent = new Date(new Date(nowIso).getTime() - 36 * 3_600_000).toISOString();
+  const items = finds.map((d) => {
+    const row = rowById.get(d.id);
+    const firstSeen = row?.first_seen_at ? String(row.first_seen_at) : null;
+    return {
+      pipelineId: d.id,
+      isNew: Boolean(firstSeen && firstSeen >= recent),
+      firstSeen: firstSeen?.slice(0, 10) ?? null,
+      foundBy: row?.source_id ? sourceNames.get(Number(row.source_id)) ?? null : null,
+      leadUrl: row?.lead_url ?? null,
+      ...d,
+    };
+  });
+  items.sort(
+    (a, b) =>
+      Number(b.isNew) - Number(a.isNew) ||
+      (a.expiresOn ?? "9999").localeCompare(b.expiresOn ?? "9999") ||
+      a.pipelineId - b.pipelineId,
+  );
+  const byTrack = items.reduce((m: Record<string, number>, d) => ((m[d.track] = (m[d.track] ?? 0) + 1), m), {});
+  return {
+    date: today,
+    about:
+      "Listings the pipeline has found that are not in the live feed. Each passed the pipeline's checks; " +
+      "'verification: verified' means confirmed on the organiser's page, 'pending' means not yet. " +
+      "Check the official page before adding. pipelineId is the pipeline's id, not a site id. Never read by the site.",
+    counts: { total: items.length, new: items.filter((i) => i.isNew).length, byTrack },
+    finds: items,
+  };
+}
+
+function writeNewFinds(finds: Deal[], rowById: Map<number, OpportunityRow>, sourceNames: Map<number, string>, today: string) {
+  fs.mkdirSync("finds", { recursive: true });
+  const body = newFindsFile(finds, rowById, sourceNames, today);
+  fs.writeFileSync("finds/new-finds.json", JSON.stringify(body, null, 2) + "\n");
+  fs.writeFileSync("pipeline-output/new-finds.json", JSON.stringify(body, null, 2));
+}
+
 async function main() {
   requireEnv("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY");
   const runId = await startRun("guardian");
@@ -201,6 +247,8 @@ async function main() {
   const verify = readStats("verify-stats.json");
   const scout = readStats("scout-stats.json");
   const seed = readStats("seed-stats.json");
+  (result as any).calendar = readStats("calendar-stats.json");
+  (result as any).tips = readStats("tips-stats.json");
   // Pipeline-only: live in the pipeline's feed, not in the live (Muse) feed.
   const pipelineOnly = deals.filter((d) => !prevIds.has(d.id) && rowById.get(d.id)?.origin === "pipeline");
   (result as any).scorecard = {
@@ -215,6 +263,14 @@ async function main() {
     "pipeline-output/scorecard.json",
     JSON.stringify({ date: today, ...(result as any).scorecard, seed, pipelineOnly: pipelineOnly.map((d) => ({ id: d.id, track: d.track, title: d.title, sourceUrl: d.sourceUrl, verification: d.verification })) }, null, 2),
   );
+
+  // Shared new-finds file (idea 4): the pipeline's listings that are not
+  // in the live feed, for Muse to check before adding anything. A separate
+  // file in the repo, never deals.json.
+  const sourceNames = new Map(
+    (await selectAll<{ id: number; name: string }>("sources", "id,name")).map((s) => [Number(s.id), s.name]),
+  );
+  writeNewFinds(pipelineOnly, rowById, sourceNames, today);
 
   // Disagreements with the live feed (Muse's, while in shadow mode) are
   // listed for review, never applied to it.

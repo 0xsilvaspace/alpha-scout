@@ -20,10 +20,11 @@ import {
   requireEnv,
   todayLagos,
 } from "./config";
-import { db, finishRun, selectAll, startRun, type OpportunityRow, type SourceRow } from "./db";
+import { db, finishRun, selectAll, startRun, type SourceRow } from "./db";
 import { AiBudgetExhausted, AiUnavailable, aiCallsUsed, extract, type ExtractInput } from "./extract";
 import { politeFetch, sha256 } from "./http";
-import { decide, fingerprint, normalizeUrl, prefilter, sameProgramme } from "./normalize";
+import { decide, normalizeUrl, prefilter } from "./normalize";
+import { loadIndex, save, sourcePages, storeStats } from "./store";
 import { extractAllLinks, htmlToText, mainHtml, parseFeed, type RawItem } from "./parse";
 import { fetchDevpost, mapDevpost } from "./adapters/devpost";
 import { detailUrl, fetchGrantsGovText, keywordFromUrl, searchGrantsGov } from "./adapters/grantsgov";
@@ -57,74 +58,6 @@ const stats: Stats = {
 };
 
 const today = todayLagos();
-
-// In-memory dedupe index, loaded once.
-// Lead URLs are kept apart from listing URLs: one board page or roundup
-// post (the lead) can carry many different listings, so two listings that
-// share a lead are NOT the same listing. A lead only ever matches a
-// listing's own link.
-const byFingerprint = new Map<string, number>();
-const byUrl = new Map<string, number>(); // listing links (source_url)
-const byLead = new Map<string, number>(); // lead pages (lead_url)
-const sourcePages = new Set<string>(); // board/feed pages we harvest: never a listing link
-
-async function loadIndex() {
-  const rows = await selectAll<Pick<OpportunityRow, "id" | "title" | "source_url" | "lead_url">>(
-    "opportunities",
-    "id,title,source_url,lead_url",
-  );
-  for (const r of rows) {
-    // Recomputed from the title, so rows added by SQL or by hand dedupe
-    // exactly like rows added by the pipeline.
-    const fp = fingerprint(r.title);
-    if (fp) byFingerprint.set(fp, r.id);
-    byUrl.set(normalizeUrl(r.source_url), r.id);
-    if (r.lead_url) byLead.set(normalizeUrl(r.lead_url), r.id);
-  }
-}
-
-function findDuplicate(row: Omit<OpportunityRow, "id">): number | undefined {
-  const link = normalizeUrl(row.source_url);
-  const lead = row.lead_url ? normalizeUrl(row.lead_url) : null;
-  const exact =
-    byFingerprint.get(row.fingerprint) ??
-    (sourcePages.has(link) ? undefined : (byUrl.get(link) ?? byLead.get(link))) ??
-    (lead && !sourcePages.has(lead) ? byUrl.get(lead) : undefined);
-  if (exact !== undefined) return exact;
-  for (const [fp, id] of byFingerprint) if (sameProgramme(fp, row.fingerprint)) return id;
-  return undefined;
-}
-
-/** Insert a new listing, or refresh the one we already have. */
-async function save(row: Omit<OpportunityRow, "id">): Promise<{ id: number; isNew: boolean }> {
-  const dupe = findDuplicate(row);
-  if (dupe !== undefined) {
-    // Fill gaps only; never overwrite a listing that was checked by hand.
-    const { data: existing } = await db().from("opportunities").select("*").eq("id", dupe).single();
-    const patch: Record<string, unknown> = { last_seen_at: new Date().toISOString() };
-    if (existing && !existing.expires_on && row.expires_on) patch.expires_on = row.expires_on;
-    // Posted again (a newer post date) counts as re-confirmed for the 30-day rule.
-    if (existing && row.posted_on && (!existing.posted_on || row.posted_on > String(existing.posted_on))) patch.posted_on = row.posted_on;
-    if (existing && existing.verification !== "verified" && existing.origin === "pipeline") {
-      if (row.status === "active" && existing.status === "quarantined") {
-        patch.status = "active";
-        patch.status_reason = null;
-        patch.status_changed_at = new Date().toISOString();
-      }
-    }
-    await db().from("opportunities").update(patch).eq("id", dupe);
-    stats.merged++;
-    return { id: dupe, isNew: false };
-  }
-  const { data, error } = await db().from("opportunities").insert(row).select("id").single();
-  if (error) throw new Error(`insert: ${error.message}`);
-  const id = data.id as number;
-  byFingerprint.set(row.fingerprint, id);
-  byUrl.set(normalizeUrl(row.source_url), id);
-  if (row.lead_url) byLead.set(normalizeUrl(row.lead_url), id);
-  stats.added.push({ id, title: row.title, track: row.track, status: row.status });
-  return { id, isNew: true };
-}
 
 async function recordItem(
   source: SourceRow,
@@ -528,6 +461,7 @@ async function main() {
   const sources = allSources.filter(
     (s) =>
       s.kind !== "search" && // the Scout runs web search separately
+      s.kind !== "calendar" && s.kind !== "tips" && // own stages; not pages to fetch
       (s.status === "active" || s.status === "candidate" || (s.status === "paused" && isMonday)),
   );
   // Official sources first: they matter most if the AI budget runs out.
@@ -548,6 +482,8 @@ async function main() {
     }
   }
   stats.aiCalls = aiCallsUsed();
+  stats.added = storeStats.added;
+  stats.merged = storeStats.merged;
   await finishRun(runId, ok, stats);
   console.log(JSON.stringify({ harvest: { ...stats, added: stats.added.length } }, null, 2));
   // The Guardian reads this for the daily report.
