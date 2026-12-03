@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 681 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-03T19:26:54.676Z): same ids, titles, tracks, estimated values,
+ * The 684 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-03T23:00:13.575Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -10661,6 +10661,22 @@ export const DEALS_PART2: Deal[] = [
     status: "active",
   },
   {
+    id: 1250,
+    title: "Airtel 3MTT NextGen Fellowship — Free Tech Training for Young Nigerians",
+    track: "internships",
+    estimatedValue: "Free tech training, mentorship, hands-on projects and externships",
+    valueUsd: null,
+    eligibility: "Young Nigerians; no specific degree, CGPA or age limit stated on the official page",
+    costType: "truly-free",
+    expiresOn: null,
+    sourceUrl: "https://nextgen.3mttnigeria.com/",
+    requirements: "Register and take the online assessment; top applicants join the NextGen cohort. Skills tracks: Software Development, Data Science, UI/UX Design, Cloud Computing, Product Management, Cybersecurity, AI and Machine Learning.",
+    actionSteps: "1. Go to https://nextgen.3mttnigeria.com/ and click APPLY NOW. 2. Register and complete the online application. 3. Take the online assessment. 4. If selected, join the NextGen cohort for training, mentorship and externships. 5. Access externships, jobs and global opportunities through the fellowship.",
+    verification: "verified",
+    riskNote: "Fellowship and training with an externship pathway, not a workplace placement. Verified 2026-12-03 on the official page; rolling, no fixed deadline.",
+    status: "active",
+  },
+  {
     id: 1251,
     title: "Graduate Internship at Aradel Holdings Plc",
     track: "internships",
@@ -11073,6 +11089,38 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the YYAS eligibility page. 2. Prepare essay, transcripts and recommender. 3. Submit by 20 Jan 2027, 11:59 PM EST.",
     verification: "verified",
     riskNote: "Verified 2026-12-03 on official Yale pages and official-domain sample application: tuition free, grade 10-11 only, deadline 20 Jan 2027 11:59 PM EST.",
+    status: "active",
+  },
+  {
+    id: 1274,
+    title: "Elevate Africa Fellowship 2027",
+    track: "scholarships",
+    estimatedValue: "9-month pan-African mid-career leadership fellowship: virtual learning, mentorship, capstone, 3 in-person convenings; accommodation, meals, local travel covered; no stipend",
+    valueUsd: null,
+    eligibility: "Must be of African descent; mid-career professionals aged 30-45 with 10-15 years of experience and a track record of leadership and impact; based in Africa or the diaspora with commitment to the continent",
+    costType: "truly-free",
+    expiresOn: "2027-01-03",
+    sourceUrl: "https://weelevateafrica.org/fellowship.html",
+    requirements: "Mid-career professional aged 30-45 with 10-15 years of experience; online application form, updated CV, application essays and video-format questions; two references and one reference letter (PDF)",
+    actionSteps: "1. Open https://weelevateafrica.org/fellowship.html and read the eligibility criteria. 2. Complete the online application form with CV, essays and video responses. 3. Provide two references and upload one reference letter (PDF). 4. Submit by 3 January 2027, 11:59 pm WAT.",
+    verification: "verified",
+    riskNote: "Fellows cover their own international flights to the 3 convenings (Nigeria Mar 2027, May TBA, Sierra Leone Nov 2027); no stipend or project grant. Mid-career only: 30-45, 10-15 years experience.",
+    status: "active",
+  },
+  {
+    id: 1275,
+    title: "UNESCO-UNEVOC TVET Leadership Programme 2027",
+    track: "scholarships",
+    estimatedValue: "Free global TVET leadership programme: 15 self-paced modules, online phase, 5-day in-person programme in Bonn (June 2027), mentoring and UNESCO-UNEVOC certificate",
+    valueUsd: null,
+    eligibility: "Mid- to senior-level TVET professionals in leadership or management of TVET, skills or employment systems or institutions, or in public TVET authorities or policy roles; global programme, 100+ countries reached, no country exclusion stated",
+    costType: "truly-free",
+    expiresOn: "2027-01-31",
+    sourceUrl: "https://www.unevoc.unesco.org/en/tvet-leadership-programme",
+    requirements: "Mid- to senior-level TVET professional committed to becoming a change agent; role in TVET leadership or management, a public TVET authority, or policy framing or implementation",
+    actionSteps: "1. Open https://www.unevoc.unesco.org/en/tvet-leadership-programme and read the participant profile. 2. Prepare answers using the overview of questions in the form. 3. Submit the online application by 31 January 2027.",
+    verification: "verified",
+    riskNote: "Travel funding for the Bonn in-person week is not stated on the official page; the programme itself is free with no participation fee. Targets mid- to senior-level TVET professionals only.",
     status: "active",
   },
 ];
