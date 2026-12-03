@@ -214,6 +214,8 @@ export function decide(
     if (expires < ctx.today) return { keep: false, status: "quarantined", reason: "deadline passed" };
   }
 
+  const posted = ex.postedOn && DATE_RE.test(ex.postedOn) && ex.postedOn <= ctx.today ? ex.postedOn : null;
+
   // The official link must be one we actually saw in the content; this
   // stops the AI from making a URL up.
   const allowed = new Set(ctx.allowedLinks.map(normalizeUrl));
@@ -232,6 +234,11 @@ export function decide(
     if (!offSite) return { keep: false, status: "quarantined", reason: "no official link (discovery-only source)" };
   }
   const sourceUrl = official || ctx.itemUrl;
+  if (
+    !expires && posted && daysBetween(posted, ctx.today) > STALE_AFTER_DAYS &&
+    isJobBoardInternship({ track: ex.track, source_url: sourceUrl, lead_url: ctx.itemUrl })
+  )
+    return { keep: false, status: "quarantined", reason: `job-board internship posted ${posted} with no deadline (30-day rule)` };
   const confirmedOfficial = ctx.sourceRole === "official" || Boolean(official);
   // A homepage is never the place to apply.
   if (isSiteRoot(sourceUrl)) return { keep: false, status: "quarantined", reason: "no programme page (only a homepage)" };
@@ -277,10 +284,56 @@ export function decide(
       origin: "pipeline",
       source_id: ctx.sourceId,
       lead_url: ctx.itemUrl,
+      posted_on: posted,
       placement: ex.track === "internships" ? placementFor(ex) : null,
       industry: ex.track === "internships" ? (ex.industry ?? "other") : null,
     },
   };
+}
+
+/* ---------------- 30-day rule for job-board internships ---------------- */
+
+/** Job boards and job aggregators: postings there go stale fast. */
+export const JOB_BOARD_HOST =
+  /(^|\.)(myjobmag|jobberman|jobgurus|myschoolgist|hotnigerianjobs|jobnow|ngcareers|smartyacad|jobsregion|jooble|profolio|jobgether|careers24|fuzu|brightermonday|indeed|glassdoor)\.(com|ng|org|net|co|com\.ng)$/i;
+
+export const STALE_AFTER_DAYS = 30;
+
+function hostIs(url: string | null | undefined, re: RegExp): boolean {
+  if (!url) return false;
+  try {
+    return re.test(new URL(url).hostname.replace(/^www\d?\./, ""));
+  } catch {
+    return false;
+  }
+}
+
+/** An internship found on (or linking to) a job board. */
+export function isJobBoardInternship(r: { track: string; source_url: string; lead_url?: string | null }): boolean {
+  return r.track === "internships" && (hostIs(r.source_url, JOB_BOARD_HOST) || hostIs(r.lead_url, JOB_BOARD_HOST));
+}
+
+function daysBetween(a: string, b: string): number {
+  return Math.floor((new Date(b).getTime() - new Date(a).getTime()) / 86_400_000);
+}
+
+/**
+ * Agreed rule (2026-12-03): a job-board internship with no stated deadline
+ * drops off 30 days after it was posted, unless it was re-confirmed in the
+ * last 30 days (confirmed on its page, or posted again). Returns the date
+ * it drops off, or null when the rule doesn't apply.
+ */
+export function staleOn(r: {
+  track: string; source_url: string; lead_url?: string | null; expires_on: string | null;
+  posted_on?: string | null; first_seen_at?: string | null; last_verified_at?: string | null;
+}): string | null {
+  if (r.expires_on || !isJobBoardInternship(r)) return null;
+  const dates = [r.posted_on, r.last_verified_at?.slice(0, 10), r.posted_on ? null : r.first_seen_at?.slice(0, 10)].filter(
+    (d): d is string => Boolean(d),
+  );
+  if (!dates.length) return null;
+  const latest = dates.sort().at(-1)!;
+  return new Date(new Date(latest).getTime() + STALE_AFTER_DAYS * 86_400_000).toISOString().slice(0, 10);
 }
 
 /** Where an internship's work happens. The AI's answer, backed by plain signals it may have missed. */
@@ -327,6 +380,7 @@ export function rowToDeal(r: OpportunityRow, now = Date.now()): Deal {
   if (r.track === "internships") {
     if (r.placement) deal.placement = r.placement;
     if (r.industry) deal.industry = r.industry;
+    if (r.posted_on) deal.postedOn = String(r.posted_on).slice(0, 10);
   }
   return deal;
 }
@@ -353,6 +407,7 @@ export function dealToRow(d: Deal): Omit<OpportunityRow, "source_id" | "lead_url
     origin: "muse",
     placement: d.placement ?? null,
     industry: d.industry ?? null,
+    posted_on: d.postedOn ?? null,
   };
 }
 

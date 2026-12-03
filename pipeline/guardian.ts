@@ -221,7 +221,8 @@ async function main() {
   const prevById = new Map(previous.map((d) => [d.id, d]));
   const disagreements = {
     removedByPipeline: previous
-      .filter((d) => rowById.get(d.id)?.status === "removed" && !(d.expiresOn && d.expiresOn < today))
+      // Agreed removals (banned_ids) waiting for Muse's feed to catch up are not disagreements.
+      .filter((d) => rowById.get(d.id)?.status === "removed" && !banned.has(d.id) && !(d.expiresOn && d.expiresOn < today))
       .map((d) => ({ id: d.id, title: d.title, reason: rowById.get(d.id)?.status_reason ?? "" })),
     verifiedByPipelineOnly: deals
       .filter((d) => d.verification === "verified" && prevById.get(d.id)?.verification === "pending")

@@ -48,6 +48,7 @@ export interface Extracted {
   requirements: string;
   actionSteps: string[];
   riskNote: string;
+  postedOn?: string;
   placement?: "nigeria" | "international";
   industry?: "oil-gas" | "engineering" | "ai-tech" | "banking-finance" | "other";
 }
@@ -78,13 +79,14 @@ const SCHEMA = {
           requirements: { type: "STRING" },
           actionSteps: { type: "ARRAY", items: { type: "STRING" } },
           riskNote: { type: "STRING" },
+          postedOn: { type: "STRING" },
           placement: { type: "STRING", enum: ["nigeria", "international"] },
           industry: { type: "STRING", enum: ["oil-gas", "engineering", "ai-tech", "banking-finance", "other"] },
         },
         required: [
           "ref", "relevant", "rejectReason", "title", "track", "estimatedValue", "valueUsd",
           "eligibility", "openToNigerians", "costType", "feeRequired", "nigeriaStudyOnly", "eligibilityEvidence", "deadline",
-          "officialUrl", "requirements", "actionSteps", "riskNote", "placement", "industry",
+          "officialUrl", "requirements", "actionSteps", "riskNote", "postedOn", "placement", "industry",
         ],
       },
     },
@@ -112,6 +114,8 @@ openToNigerians: "yes" ONLY if the text itself says who can apply and that inclu
 track: pick the best fit. Use "grants" for non-repayable funding to people, organisations or startups (including funds, prizes framed as funding, and accelerators with grant money). Use "scholarships" for study funding and funded fellowships, residencies or exchanges for study, research or creative work. Use "jobs" or "internships" for paid work programmes, including work-based fellowships and graduate trainee schemes; internships, SIWES/industrial training, NYSC placements and graduate trainee programmes go to "internships". On a job board page, list only internships, SIWES, NYSC and graduate trainee roles, not other jobs. Use "hackathons" for hackathons, "competitions" for contests, challenges and awards decided by judging.
 
 For jobs and internships, the title must name the employer ("Graduate Intern (HR) at Starsight Energy"), not just the role; if the employer isn't named anywhere, say so in riskNote. Only state pay the posting gives for THIS role; a job board's salary filter, band or menu is not the role's pay (leave valueUsd 0 and say "Pay not stated").
+
+postedOn: the date the posting or announcement was published, as YYYY-MM-DD, if the text shows one ("Posted 27 Nov 2026", a post date); otherwise "". Not the deadline.
 
 placement and industry (used for internships; fill them for every object anyway):
 - placement: "nigeria" if the work happens in Nigeria: an office or site in a Nigerian city, NYSC or SIWES/industrial training, or remote work for a Nigerian employer. "international" for everything else, including programmes abroad that are open to Nigerians.

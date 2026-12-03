@@ -481,3 +481,25 @@ test("Nigerian-placement internships need no 'open to Nigerians' wording", () =>
   const v = judge(vrow({ track: "internships", placement: "nigeria", status: "quarantined" }), ok, reading({ openToNigerians: "unclear", eligibilityEvidence: "" }), "h", [], T, NOW);
   assert.equal(v.outcome, "verified");
 });
+
+/* ---------------- 30-day rule ---------------- */
+import { staleOn } from "../normalize";
+test("30-day rule: job-board internships with no deadline drop 30 days after posting unless re-confirmed", () => {
+  const board = { track: "internships", source_url: "https://www.myjobmag.com/job/x", lead_url: null, expires_on: null };
+  assert.equal(staleOn({ ...board, posted_on: "2026-11-02" }), "2026-12-02");
+  assert.equal(staleOn({ ...board, posted_on: "2026-11-02", last_verified_at: "2026-11-25T10:00:00Z" }), "2026-12-25", "re-confirmed");
+  assert.equal(staleOn({ ...board, posted_on: null, first_seen_at: "2026-12-01T00:00:00Z" }), "2026-12-31", "no post date: first seen");
+  assert.equal(staleOn({ ...board, expires_on: "2026-12-19", posted_on: "2026-09-01" }), null, "has a deadline");
+  assert.equal(staleOn({ ...board, track: "scholarships", posted_on: "2026-09-01" }), null);
+  // Employer link found via a job board counts as a job-board internship.
+  assert.equal(staleOn({ track: "internships", source_url: "https://careers.firm.com/x", lead_url: "https://www.myjobmag.com/cp/x", expires_on: null, posted_on: "2026-10-01" }), "2026-10-31");
+  assert.equal(staleOn({ track: "internships", source_url: "https://careers.firm.com/x", lead_url: null, expires_on: null, posted_on: "2026-10-01" }), null, "employer page found directly");
+  // At extraction, an old posting with no deadline is not added.
+  const ctxBoard = { ...ctx, itemUrl: "https://www.myjobmag.com/jobs-by-title/nysc-graduate-interns", allowedLinks: [] };
+  const old = decide(ex({ track: "internships", title: "Graduate Intern at Stockgap Fuels", postedOn: "2026-09-10" }), { ...ctxBoard, today: "2026-12-03" });
+  assert.equal(old.keep, false);
+  assert.match(old.reason, /30-day rule/);
+  const fresh = decide(ex({ track: "internships", title: "Graduate Trainee at Autogig", postedOn: "2026-11-28" }), { ...ctxBoard, today: "2026-12-03" });
+  assert.equal(fresh.keep, true);
+  assert.equal(fresh.row?.posted_on, "2026-11-28");
+});

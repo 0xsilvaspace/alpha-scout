@@ -62,6 +62,8 @@ export interface OpportunityRow {
   /** Internships only (see Deal.placement / Deal.industry). */
   placement?: "nigeria" | "international" | null;
   industry?: "oil-gas" | "engineering" | "ai-tech" | "banking-finance" | "other" | null;
+  /** When the posting was published (YYYY-MM-DD), if known. */
+  posted_on?: string | null;
   first_seen_at?: string;
   last_checked_at?: string | null;
   last_verified_at?: string | null;

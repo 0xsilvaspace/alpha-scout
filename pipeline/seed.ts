@@ -106,6 +106,7 @@ async function main() {
       fingerprint: r.fingerprint,
       placement: r.placement,
       industry: r.industry,
+      posted_on: r.posted_on,
       updated_at: new Date().toISOString(),
     };
     // A listing we removed only because it had left Muse's feed, or because

@@ -64,6 +64,12 @@ export interface Deal {
   placement?: "nigeria" | "international";
   /** Internships only: industry, for the sub-filters under Nigeria. */
   industry?: "oil-gas" | "engineering" | "ai-tech" | "banking-finance" | "other";
+  /**
+   * Internships only: when the posting was published (YYYY-MM-DD). A
+   * job-board internship with no deadline drops off 30 days after this
+   * unless re-confirmed.
+   */
+  postedOn?: string;
 }
 
 export const DEALS: Deal[] = [
