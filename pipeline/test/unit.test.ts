@@ -579,3 +579,18 @@ test("tips inbox: who can tip, which links are read, what is searched", () => {
   assert.match(tipQuery(i({ body: "Harvard Loeb Fellowship 2027 #opportunity https://lnkd.in/x" })), /^Loeb Fellowship Harvard Loeb Fellowship 2027 official application$/);
   assert.equal(triesSoFar([{ body: "<!-- alpha-scout-tip-try --> x" }, { body: "thanks" }]), 1);
 });
+
+import { newFindsFile } from "../guardian";
+test("new-finds file: newest first, skips listings closing within 3 days", () => {
+  const d = (id: number, expiresOn: string | null) => ({ ...live[0], id, expiresOn, title: `Find ${id}` });
+  const rows = new Map<number, any>([
+    [1, { id: 1, first_seen_at: "2026-12-03T10:00:00Z", source_id: 9 }],
+    [2, { id: 2, first_seen_at: "2026-11-20T10:00:00Z", source_id: 9 }],
+    [3, { id: 3, first_seen_at: "2026-12-03T10:00:00Z", source_id: 9 }],
+  ]);
+  const f = newFindsFile([d(2, "2027-01-10"), d(1, null), d(3, "2026-12-04")], rows, new Map([[9, "MyJobMag"]]), "2026-12-03", "2026-12-03T20:00:00Z");
+  assert.deepEqual(f.finds.map((x) => x.pipelineId), [1, 2], "3 closes tomorrow");
+  assert.equal(f.finds[0].isNew, true);
+  assert.equal(f.finds[0].foundBy, "MyJobMag");
+  assert.equal(f.counts.new, 1);
+});

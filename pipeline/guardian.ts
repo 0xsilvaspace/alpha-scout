@@ -169,7 +169,9 @@ export function newFindsFile(
   nowIso = new Date().toISOString(),
 ) {
   const recent = new Date(new Date(nowIso).getTime() - 36 * 3_600_000).toISOString();
-  const items = finds.map((d) => {
+  // Closing within 3 days: too late to add by the next sync.
+  const soon = new Date(new Date(today).getTime() + 3 * 86_400_000).toISOString().slice(0, 10);
+  const items = finds.filter((d) => !d.expiresOn || d.expiresOn >= soon).map((d) => {
     const row = rowById.get(d.id);
     const firstSeen = row?.first_seen_at ? String(row.first_seen_at) : null;
     return {
