@@ -26,7 +26,7 @@ import { db, finishRun, selectAll, startRun, type OpportunityRow } from "./db";
 import { AiBudgetExhausted, AiUnavailable, aiCallsUsed, callGemini, setAiBudget } from "./extract";
 import { robotsAllow, sha256 } from "./http";
 import { findInFeed, findInSitemap } from "./alt-source";
-import { hasEligibilityEvidence, isSiteRoot, normalizeUrl, pageNamesListing } from "./normalize";
+import { hasEligibilityEvidence, isSiteRoot, normalizeUrl, pageNamesListing, staleOn } from "./normalize";
 import { extractAllLinks, htmlToText, mainHtml } from "./parse";
 
 function int(name: string, fallback: number): number {
@@ -375,6 +375,7 @@ interface Stats {
   newlyVerified: { id: number; title: string }[];
   removalsDeferred: number;
   expiredRemoved: number;
+  staleRemoved: number;
   altTried: number;
   viaFeed: number;
   viaSitemap: number;
@@ -390,7 +391,7 @@ async function main() {
   const stats: Stats = {
     due: 0, checked: 0, aiRead: 0, aiCalls: 0, aiBudgetHit: false, outcomes: {},
     removed: [], newlyVerified: [], removalsDeferred: 0, expiredRemoved: 0,
-    altTried: 0, viaFeed: 0, viaSitemap: 0, aiErrors: 0,
+    altTried: 0, viaFeed: 0, viaSitemap: 0, aiErrors: 0, staleRemoved: 0,
   };
 
   const rows = await selectAll<Row>("opportunities", "*", (q) => q.in("status", ["active", "quarantined"]));
@@ -405,7 +406,22 @@ async function main() {
   }
   stats.expiredRemoved = expired.length;
 
-  const live = rows.filter((r) => !(r.expires_on !== null && r.expires_on < today));
+  // 30-day rule: job-board internships with no deadline, posted (or last
+  // re-confirmed) more than 30 days ago, drop off without a fetch.
+  const stale = rows.filter((r) => {
+    if (r.expires_on !== null && r.expires_on < today) return false;
+    const until = staleOn(r);
+    return until !== null && until < today;
+  });
+  for (const r of stale) {
+    await db().from("opportunities")
+      .update({ status: "removed", status_reason: `job-board internship with no deadline, posted ${r.posted_on ?? r.first_seen_at?.slice(0, 10)} (30-day rule)`, status_changed_at: nowIso })
+      .eq("id", r.id);
+  }
+  stats.staleRemoved = stale.length;
+  const staleIds = new Set(stale.map((r) => r.id));
+
+  const live = rows.filter((r) => !(r.expires_on !== null && r.expires_on < today) && !staleIds.has(r.id));
   const due = live
     .filter((r) => !r.next_check_at || r.next_check_at <= nowIso)
     .sort((a, b) => priority(a, today) - priority(b, today) || (a.last_checked_at ?? "").localeCompare(b.last_checked_at ?? "") || a.id - b.id)

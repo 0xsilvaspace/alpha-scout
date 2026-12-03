@@ -103,6 +103,8 @@ async function save(row: Omit<OpportunityRow, "id">): Promise<{ id: number; isNe
     const { data: existing } = await db().from("opportunities").select("*").eq("id", dupe).single();
     const patch: Record<string, unknown> = { last_seen_at: new Date().toISOString() };
     if (existing && !existing.expires_on && row.expires_on) patch.expires_on = row.expires_on;
+    // Posted again (a newer post date) counts as re-confirmed for the 30-day rule.
+    if (existing && row.posted_on && (!existing.posted_on || row.posted_on > String(existing.posted_on))) patch.posted_on = row.posted_on;
     if (existing && existing.verification !== "verified" && existing.origin === "pipeline") {
       if (row.status === "active" && existing.status === "quarantined") {
         patch.status = "active";

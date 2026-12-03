@@ -179,3 +179,6 @@ alter table public.sources add constraint sources_kind_check check (kind in ('rs
 alter table opportunities
   add column if not exists placement text check (placement in ('nigeria','international')),
   add column if not exists industry text check (industry in ('oil-gas','engineering','ai-tech','banking-finance','other'));
+
+-- 12. Posting date, for the 30-day rule on job-board internships (2026-12-03)
+alter table opportunities add column if not exists posted_on date;

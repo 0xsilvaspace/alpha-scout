@@ -121,3 +121,9 @@ Limits: at most 6 pages per search and 5 listings per page. Up to `SCOUT_MAX_AI_
 If Tavily is unavailable (no key, monthly limit reached, service down), the Scout skips, the run carries on with the fixed sources, and the daily report flags it. Gemini's Google Search grounding isn't used: its terms don't allow storing grounded results, and a feed pipeline stores links.
 
 Social-only posts (X, Instagram) can't be read without logging in, so the Scout covers the open web, not social feeds.
+
+## Internships: placement, industry and the 30-day rule
+
+- Every internship carries `placement` ("nigeria" or "international": where the work happens; NYSC, SIWES and remote work for a Nigerian employer count as Nigeria) and `industry` ("oil-gas", "engineering", "ai-tech", "banking-finance", "other"). The site's Internships sub-sections use them.
+- `postedOn` is the date the posting was published, when shown.
+- **30-day rule (agreed 2026-12-03):** a job-board internship with no stated deadline drops off 30 days after it was posted, unless it was re-confirmed in the last 30 days (confirmed on its page, or posted again with a newer date). With no posting date, the date it was first seen counts. Old postings are not added in the first place, and the Verifier drops the rest each night ("job-board internship… (30-day rule)").
