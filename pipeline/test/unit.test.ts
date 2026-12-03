@@ -455,3 +455,14 @@ test("publication checks: aggregator and short links", () => {
   assert.equal(lintDeal({ ...d, sourceUrl: "https://www.hfg.org/african-fellows/" }).hold, null);
   assert.equal(lintDeal({ ...d, track: "internships", sourceUrl: "https://www.afterschoolafrica.com/x" }).hold, null);
 });
+
+test("verify: an official page that offers no money removes a grant/prize listing", () => {
+  const T2 = "2026-12-03";
+  const r = judge(vrow({ track: "competitions" }), { kind: "ok", detail: "" } as any, reading({ noValue: true }), "h", [], T2, NOW);
+  assert.equal(r.outcome, "no-value");
+  assert.equal(r.remove, true);
+  // Free tools have no prize by nature; noValue doesn't apply to them.
+  assert.notEqual(judge(vrow({ track: "software" }), { kind: "ok", detail: "" } as any, reading({ noValue: true }), "h", [], T2, NOW).outcome, "no-value");
+  // A page that just doesn't mention money changes nothing.
+  assert.notEqual(judge(vrow({ track: "grants" }), { kind: "ok", detail: "" } as any, reading({}), "h", [], T2, NOW).outcome, "no-value");
+});
