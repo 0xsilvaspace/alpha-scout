@@ -94,6 +94,8 @@ export interface Reading {
   officialUrl: string;
   note: string;
   eligibilityEvidence?: string;
+  /** "no" only when the page itself says there is no money, funded place or prize. */
+  noValue?: boolean;
 }
 
 const SCHEMA = {
@@ -114,8 +116,9 @@ const SCHEMA = {
           officialUrl: { type: "STRING" },
           note: { type: "STRING" },
           eligibilityEvidence: { type: "STRING" },
+          noValue: { type: "BOOLEAN" },
         },
-        required: ["ref", "pageMatches", "isOfficialPage", "state", "deadline", "openToNigerians", "feeRequired", "officialUrl", "note", "eligibilityEvidence"],
+        required: ["ref", "pageMatches", "isOfficialPage", "state", "deadline", "openToNigerians", "feeRequired", "officialUrl", "note", "eligibilityEvidence", "noValue"],
       },
     },
   },
@@ -134,6 +137,7 @@ For each listing you get what Alpha Scout says about it and the text of the web 
 - feeRequired: true if applicants must pay to take part: application, processing, activation, registration, entry or team fees. Adding a card or payment method that is not charged is NOT a fee, and neither is an optional paid upgrade.
 - For free tools, credits, plans and accounts: state "open" only if the page itself shows the free offer available now (a free plan, $0 price, or the credit amount). If the free offer is gone or only a paid plan is shown, state "closed".
 - officialUrl: if this is not the official page, or it is a generic or shared page that does not name this listing, the URL of the page that does (chosen ONLY from the links listed, e.g. the product-specific page); otherwise "".
+- noValue: true ONLY if the page itself says there is no money, funded place or prize for this opportunity ("no awards", "recognition only", "unpaid", "self-funded", "no stipend"), or if the listing claims a cash amount, grant or prize that the page plainly contradicts. Otherwise false, including when the page simply does not mention money.
 - note: a few words on anything important, or "".
 Judge only from the page text. If the page is empty, a login wall, or about something else, set pageMatches=false and state="unclear".`;
 }
@@ -159,6 +163,9 @@ export async function readPages(
 
 /* ---------------- decisions (pure, tested) ---------------- */
 
+/** Tracks whose whole point is money, a funded place or a prize. */
+const MONEY_TRACKS = new Set(["grants", "scholarships", "competitions", "hackathons"]);
+
 export type Outcome =
   | "verified"
   | "still-verified"
@@ -172,7 +179,8 @@ export type Outcome =
   | "transient"
   | "blocked"
   | "unchanged"
-  | "exists";
+  | "exists"
+  | "no-value";
 
 export interface Judgement {
   outcome: Outcome;
@@ -272,6 +280,9 @@ export function judge(
     }
     if (reading.feeRequired) {
       return { outcome: "fee", remove: true, reason: "asks applicants for a fee", patch: { ...schedule, check_note: reading.note || "fee" } };
+    }
+    if (reading.isOfficialPage && reading.noValue && MONEY_TRACKS.has(row.track)) {
+      return { outcome: "no-value", remove: true, reason: "the official page offers no money, funded place or prize", patch: { ...schedule, check_note: reading.note || "no money, funded place or prize" } };
     }
     if (reading.isOfficialPage && reading.openToNigerians === "no") {
       return { outcome: "not-eligible", remove: true, reason: "not open to Nigerians per the official page", patch: { ...schedule, check_note: reading.note || "not eligible" } };
