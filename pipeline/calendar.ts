@@ -97,7 +97,7 @@ function siteLabel(host: string): string {
   return parts[parts.length - (twoPart ? 3 : 2)] ?? "";
 }
 /** Blogs that repost scholarships and jobs; their pages are never the programme's own. */
-const REPOSTER_LABEL = /scholar(ship)?s?|opportunit|afterschool|studytribune|schoolcrib|meritleaders|parwaz|gabata|afriwide|myschool|naija|jobs?$|careers?$|^(facebook|instagram|twitter|x|threads|youtube|medium|substack|blogspot|wordpress|shorturl|tinyurl|bitly)$/i;
+const REPOSTER_LABEL = /scholar(ship)?s?|opportunit|afterschool|studytribune|schoolcrib|meritleaders|parwaz|gabata|afriwide|myschool|naija|careeraidhub|myedegree|careershelpdesk|unlockitnow|pontly|youthworkshub|learnstar|aapbridge|jobs?$|careers?$|^(facebook|instagram|twitter|x|threads|youtube|medium|substack|blogspot|wordpress|shorturl|tinyurl|bitly)$/i;
 const EDU_OR_GOV = /\.(edu|gov|ac|int)(\.[a-z]{2})?$|\.(ac|edu|gov)\.[a-z]{2}$/i;
 
 function hostOf(url: string): string {
