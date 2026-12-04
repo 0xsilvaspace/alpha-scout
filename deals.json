@@ -335,7 +335,7 @@
       "requirements": "Personal GitHub account; proof of current student status (school email or dated document)",
       "actionSteps": "1. Open education.github.com/pack. 2. Start an application with school email/documents. 3. After approval, redeem each partner offer on the pack page.",
       "verification": "verified",
-      "riskNote": "Pack live and confirmed Nov 2026; one 2026 guide notes Copilot Student sign-ups were paused and DigitalOcean credit ended — check current offer list on the pack page.",
+      "riskNote": "Pack live and confirmed Nov 2026, re-checked 4 Dec 2026: Copilot Student listed as available again on the pack page; DigitalOcean confirmed gone from the offer list. Azure $100 credit, no card required.",
       "status": "active"
     },
     {
@@ -1513,7 +1513,7 @@
       "estimatedValue": "KingSumo Free Tier - unlimited giveaways for $0",
       "valueUsd": 49,
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
-      "costType": "free-tier",
+      "costType": "truly-free",
       "expiresOn": null,
       "sourceUrl": "https://kingsumo.com/compare/kingsumo-vs-gleam",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
@@ -1871,7 +1871,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "pending",
-      "riskNote": "",
+      "riskNote": "Pending: giveaway form live on WinningPC (updated 1 Dec 2026, email + free Erupt account, 1-year personal licence, Windows only per the FAQ, updates and support included); TickCoupon's older round closed. No giveaway on eruptdm.com itself, only a 14-day free trial, so this cannot be verified on the organiser's own page.",
       "status": "active"
     },
     {
@@ -1887,7 +1887,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
-      "riskNote": "ASCOMP Secure-PDF Professional, free lifetime licence giveaway, $19.90 private licence confirmed on ASCOMP's own pricing, registration page promises unlimited validity, 30 days free updates, 30 days technical support. Caveat: the direct official-page read was for the ASCOMP fullversion programme (905 today, 470 wave 9), not this specific product code; one source calls it a 1-year licence, but the official page says unlimited validity. Re-checked 2 Dec 2026: still offered free on the product-specific registration page; the bare fullversion URL shows a generic form naming no product.",
+      "riskNote": "Re-checked 4 Dec 2026 on the product-specific registration page: Secure-PDF free full version, unlimited validity, 30 days free updates, 30 days support. Email + newsletter consent required, no card. $19.90 private licence confirmed on ASCOMP's own pricing.",
       "status": "active"
     },
     {
@@ -2011,11 +2011,11 @@
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://www.sawahits.com/ashampoo-burning-studio-giveaway/",
+      "sourceUrl": "https://www.ashampoo.com/frontend/registration/php/trial_step1.php?edition_id=OeExxvIgSd1lwmyq6amD9c6uVHaKjztB",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
-      "riskNote": "Ashampoo Burning Studio 2027, full version, lifetime licence (1 PC, non-commercial), regular $30, publisher code BS2027_FREE, giveaway runs on Ashampoo's own servers, requires a free myAshampoo account and email-marketing consent, no free upgrades or tech support, code validity described as unlimited in Ashampoo's offer email. Caveat: no exact official URL surfaced; sourceUrl kept as the aggregator.",
+      "riskNote": "Ashampoo Burning Studio 2027, full version, lifetime licence (1 PC, non-commercial), regular $30, publisher code BS2027_FREE, giveaway runs on Ashampoo's own servers, requires a free myAshampoo account and email-marketing consent, no free upgrades or tech support, code validity described as unlimited in Ashampoo's offer email. Official registration page confirmed live 4 Dec 2026.",
       "status": "active"
     },
     {
@@ -2489,13 +2489,13 @@
       "estimatedValue": "DaVinci Resolve Free — professional video editor, free forever",
       "valueUsd": 0,
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
-      "costType": "free-tier",
+      "costType": "truly-free",
       "expiresOn": null,
       "sourceUrl": "https://www.blackmagicdesign.com/products/davinciresolve",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
-      "riskNote": "DaVinci Resolve Free, free forever, downloadable worldwide, Windows/Mac/Linux, same high quality processing as Studio 21.2, limited only on output resolution and GPU count. The free version costs $0; $295 in the listing is the paid Studio upgrade price.",
+      "riskNote": "DaVinci Resolve Free, free forever, downloadable worldwide, Windows/Mac/Linux, same high quality processing as Studio 21, limited only on output resolution and GPU count. The free version costs $0; $295 is the paid Studio upgrade price.",
       "status": "active"
     },
     {
@@ -2511,7 +2511,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
-      "riskNote": "ASCOMP PDF Imager Pro, free lifetime licence normally $13.90 via registration, full version with unlimited validity, 30 days of free updates, 30 days of technical support, non-commercial use only. Re-checked 2 Dec 2026: still offered free on the product-specific registration page; the bare fullversion URL shows a generic form naming no product.",
+      "riskNote": "ASCOMP PDF Imager Pro, free lifetime licence normally $13.90 via registration, full version with unlimited validity, 30 days of free updates, 30 days of technical support, non-commercial use only. Re-checked 4 Dec 2026: still offered free on the product-specific registration page.",
       "status": "active"
     },
     {
@@ -2847,7 +2847,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
-      "riskNote": "ASCOMP Cleaning Suite Professional, free lifetime licence, normally $19.90, lifetime licence for one PC, 1 month free updates/support, Windows 7-11, publisher handles registration and license delivery on its official website. Caveat: the direct official-page read was for the ASCOMP fullversion programme (905 today, 470 wave 9), not this specific product code. Re-checked 2 Dec 2026: still offered free on the product-specific registration page; the bare fullversion URL shows a generic form naming no product.",
+      "riskNote": "ASCOMP Cleaning Suite Professional, free lifetime licence, normally $19.90, lifetime licence for one PC, 1 month free updates/support, Windows 7-11, publisher handles registration and license delivery on its official website. Re-checked 4 Dec 2026 on the product-specific registration page: Cleaning Suite named on the page, full version with unlimited validity.",
       "status": "active"
     },
     {
@@ -3209,13 +3209,13 @@
       "estimatedValue": "Free Microsoft 365 A1: web/mobile Word, Excel, PowerPoint, OneNote, Teams + 50 GB mailbox; new web orders closed 5 Nov 2026, replaced by free A0 tier",
       "valueUsd": 100,
       "eligibility": "Students/teachers at accredited institutions with a school email; institution must run Microsoft 365 Education",
-      "costType": "free-tier",
+      "costType": "truly-free",
       "expiresOn": null,
       "sourceUrl": "https://www.microsoft.com/en-us/education/products/office",
       "requirements": "School-issued email; institution with Microsoft 365 Education tenant",
       "actionSteps": "1. Open microsoft.com education products page. 2. Enter school email and get started. 3. Verify student status and use the web apps.",
       "verification": "verified",
-      "riskNote": "A1 still listed free on Microsoft's page, BUT Microsoft is retiring the free A1 plan — new web orders closed 5 Nov 2026, full retirement 1 Jan 2028 (replaced by a free A0 without Exchange/Teams/SharePoint). Sign-up may already fail; confirm on the page.",
+      "riskNote": "A1 still listed free on Microsoft's page, BUT Microsoft is retiring the free A1 plan — new web orders closed 5 Nov 2026, full retirement 1 Jan 2028 (replaced by a free A0 without Exchange/Teams/SharePoint). Sign-up may already fail; confirm on the page. The $100 value is an estimate; Office 365 A1 has no list price.",
       "status": "active"
     },
     {
@@ -3478,16 +3478,16 @@
       "id": 592,
       "title": "Figma Starter, Free Design Plan",
       "track": "software",
-      "estimatedValue": "Free Figma Starter plan (3 files, unlimited collaborators)",
+      "estimatedValue": "Free Figma Starter plan (unlimited drafts, UI kits and templates, 150 AI credits/day up to 500/month)",
       "valueUsd": 192,
       "eligibility": "Open worldwide; free Figma account",
-      "costType": "free-tier",
+      "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://www.figma.com/pricing/?link=figma-pricing-page&utm_medium=affiliate&utm_source=christinevallaure4983&utm_campaign=christinevallaure4983&pscd=psxid.figma.com&ps_partner_key=Y2hyaXN0aW5ldmFsbGF1cmU0OTgz&ps_xid=ImvllGfYyHoblO&gsxid=ImvllGfYyHoblO&gspk=Y2hyaXN0aW5ldmFsbGF1cmU0OTgz",
+      "sourceUrl": "https://www.figma.com/pricing/",
       "requirements": "Figma account",
       "actionSteps": "1. Open figma.com/pricing. 2. Sign up for the free Starter plan. 3. Create up to 3 files.",
       "verification": "verified",
-      "riskNote": "Starter free plan confirmed on Figma's pricing FAQ; source URL carries affiliate parameters — the plan itself is Figma's own free tier.",
+      "riskNote": "Starter free plan confirmed on Figma's pricing page; the old 3-file limit no longer appears on the page. No card required.",
       "status": "active"
     },
     {
@@ -3497,7 +3497,7 @@
       "estimatedValue": "Notion Free, $0 personal plan",
       "valueUsd": 0,
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
-      "costType": "free-tier",
+      "costType": "truly-free",
       "expiresOn": null,
       "sourceUrl": "https://www.notion.com/pricing",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
@@ -4350,12 +4350,12 @@
     },
     {
       "id": 745,
-      "title": "GitHub Copilot Free, 2,000 completions + 50 chats/month",
+      "title": "GitHub Copilot Free, 2,000 completions/month",
       "track": "software",
-      "estimatedValue": "GitHub Copilot Free, 2,000 completions + 50 chats/month",
+      "estimatedValue": "GitHub Copilot Free, 2,000 completions/month, limited chat and agent usage (AI credits), no card",
       "valueUsd": 0,
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
-      "costType": "free-tier",
+      "costType": "truly-free",
       "expiresOn": null,
       "sourceUrl": "https://github.com/features/copilot/plans",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
@@ -4383,17 +4383,17 @@
     {
       "id": 748,
       "title": "HackSaigon: Innovation Sprint 2027",
-      "track": "software",
+      "track": "hackathons",
       "estimatedValue": "Hackathon prizes",
       "valueUsd": null,
-      "eligibility": "International hackers",
+      "eligibility": "Students 15-22 worldwide (high school Grades 10-12 and undergraduates); country must not be on Devpost's restricted list",
       "costType": "truly-free",
       "expiresOn": "2027-02-21",
       "sourceUrl": "https://hacksaigon.org/#about",
       "requirements": "Build an innovation project",
       "actionSteps": "1. Open the HackSaigon page. 2. Register. 3. Submit by 21 Feb 2027.",
       "verification": "verified",
-      "riskNote": "HackSaigon Innovation Sprint, event 19-21 Feb 2027, registration 15 Dec 2026-9 Feb 2027, Devpost submission 21 Feb 8:00am GMT+7, free fully online 3-day hackathon, students 15-22 worldwide (high school Grades 10-12 and undergraduates), prize pool TBD.",
+      "riskNote": "HackSaigon Innovation Sprint, event 19-21 Feb 2027, registration 15 Dec 2026-9 Feb 2027, Devpost submission 21 Feb 8:00am GMT+7, free fully online 3-day hackathon, students 15-22 worldwide (high school Grades 10-12 and undergraduates), prize pool TBD. Pre-registration open until 15 Dec 2026.",
       "status": "active"
     },
     {
@@ -4513,7 +4513,7 @@
     {
       "id": 767,
       "title": "Build Your First AI App 2026 — Free AI Learning + Certificate (Devpost)",
-      "track": "software",
+      "track": "hackathons",
       "estimatedValue": "Free AI learning + certificate",
       "valueUsd": null,
       "eligibility": "International learners",
@@ -4539,7 +4539,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
-      "riskNote": "Ashampoo Music Studio 2027 Free Lifetime Licence, no end date stated, lifetime licence, worth $40, non-commercial, no updates/support, no country restriction stated. Caveat: no ashampoo.com giveaway page was readable; confirmation rests on WinningPC (verified Dec 2026) and the VideoProc advent calendar — install via the official Ashampoo App, licence activates automatically on your Ashampoo account, no key entry. One forum thread labels an older Music Studio giveaway 'Expired', so re-check the free lane before presenting as live. Re-checked 2 Dec 2026: still open via the Ashampoo App / COMPUTER BILD giveaway, listed as claimable Dec 2026; the Sharewareonsale channel expired 2 Oct 2026, which does not end this giveaway. No public ashampoo.com giveaway page exists (in-app only); it can close without warning.",
+      "riskNote": "Ashampoo Music Studio 2027 Free Lifetime Licence, no end date stated, lifetime licence, worth $40, non-commercial, no updates/support, no country restriction stated. Caveat: no ashampoo.com giveaway page was readable; confirmation rests on WinningPC (verified Dec 2026) and the VideoProc advent calendar — install via the official Ashampoo App, licence activates automatically on your Ashampoo account, no key entry. One forum thread labels an older Music Studio giveaway 'Expired', so re-check the free lane before presenting as live. Re-checked 2 Dec 2026: still open via the Ashampoo App / COMPUTER BILD giveaway, listed as claimable Dec 2026; the Sharewareonsale channel expired 2 Oct 2026, which does not end this giveaway. No public ashampoo.com giveaway page exists (in-app only); it can close without warning. Advent calendar prices it at $30; US store $40.",
       "status": "active"
     },
     {
@@ -4794,12 +4794,12 @@
       "valueUsd": 60,
       "eligibility": "Open worldwide",
       "costType": "truly-free",
-      "expiresOn": "2026-12-29",
+      "expiresOn": "2026-12-26",
       "sourceUrl": "https://www.sawahits.com/allavsoft-downloader-free-license-giveaway/",
       "requirements": "Download and activate with the giveaway key",
       "actionSteps": "1. Open the Sawahits page. 2. Copy the licence key. 3. Download and activate by 29 Dec 2026.",
       "verification": "verified",
-      "riskNote": "Allavsoft Downloader Free Lifetime Licence, lifetime licence for v3.29.7.9809 at $0 (paid lifetime normally $59.99), no country restriction stated. Caveat: confirmation rests on Sawahits' tested activation, not a direct read of allavsoft.com; licence is version-locked to 3.29.7.9809 (no updates/support), codes can hit activation limits, do not update after activation. Allavsoft lists the giveaway until 26 Dec 2026 (listing says 29 Dec).",
+      "riskNote": "Allavsoft Downloader Free Lifetime Licence, lifetime licence for v3.29.7.9809 at $0 (paid lifetime normally $59.99), no country restriction stated. Caveat: confirmation rests on Sawahits' tested activation, not a direct read of allavsoft.com; licence is version-locked to 3.29.7.9809 (no updates/support), codes can hit activation limits, do not update after activation. Allavsoft lists the giveaway until 26 Dec 2026 (listing says 29 Dec). Allavsoft lists the giveaway until 26 Dec 2026 (feed previously said 29 Dec). WinningPC offers a unique code by email, which avoids the shared-code activation limit.",
       "status": "active"
     },
     {
@@ -5209,7 +5209,7 @@
       "requirements": "Current student at an accredited institution; school email or student card + proof of enrollment",
       "actionSteps": "1. Open altium.com/education/students. 2. Enroll for free with school email. 3. Complete verification and download Altium Designer.",
       "verification": "verified",
-      "riskNote": "Confirmed against Altium's Student Lab page (checked 1 Nov 2026); Windows only; education use only; one Altium agreement describes a 6-month licence vs the FAQ's 1 year — confirm term at enrollment.",
+      "riskNote": "Confirmed against Altium's Student Lab page (re-checked 4 Dec 2026); Windows only; education use only. FAQ confirms 1 year, renewable yearly while enrolled.",
       "status": "active"
     },
     {
@@ -5651,8 +5651,8 @@
     {
       "id": 865,
       "title": "SLAY HACKS 2026",
-      "track": "software",
-      "estimatedValue": "Hackathon prizes (amount not stated on listing)",
+      "track": "hackathons",
+      "estimatedValue": "$5,000 in prizes ($4,500 cash)",
       "valueUsd": 5000,
       "eligibility": "Open worldwide; free to enter",
       "costType": "truly-free",
@@ -5661,7 +5661,7 @@
       "requirements": "Build per the SLAY HACKS brief; submit on Devpost",
       "actionSteps": "1. Open the Devpost page. 2. Register and build. 3. Submit before 7 Dec 2026.",
       "verification": "verified",
-      "riskNote": "SLAY HACKS 2026, 7 Nov-7 Dec 2026 5pm EST, $4,500 cash + other prizes ($5,000 headline), global online, Nigeria not excluded. Students only per rules sidebar.",
+      "riskNote": "SLAY HACKS 2026, 7 Nov-7 Dec 2026, $5,000 prize pool ($4,500 cash + credits), global online, Nigeria not excluded. Open to students, developers, designers and researchers, not students only.",
       "status": "active"
     },
     {
@@ -5716,7 +5716,7 @@
       "id": 871,
       "title": "IObit Advanced SystemCare 20 Pro — Free 3-Month PRO Licence Giveaway",
       "track": "software",
-      "estimatedValue": "IObit Advanced SystemCare 20 Pro — free 1-year/6-month PRO licence giveaway (NEW)",
+      "estimatedValue": "IObit Advanced SystemCare 20 Pro — free ~3-month PRO licence (tested keys give ~90 days; page advertises 1-year/6-month)",
       "valueUsd": 30,
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "truly-free",
@@ -5725,7 +5725,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
-      "riskNote": "IObit Advanced SystemCare 20 Pro, free PRO activation confirmed via IObit-authorized partner-promotion codes activated in the official installer, multiple independent testers activated PRO in Nov 2026, worldwide licence codes, regular price $29.99/yr confirmed. Duration conflicts: listing says 1-year/6-month, tested keys give ~90 days Pro (until 11 Feb 2027; v20 key valid to 14 Jan 2027, v19.4 key to 13 May 2027). Caveat: no single official IObit giveaway page surfaced. Corrected 2 Dec 2026: the giveaway gives about 3 months PRO (keys expire Jan-Feb 2027), not 1 year / 6 months as first listed; WinningPC's own table now says '3-Month'. Activation may be capped.",
+      "riskNote": "IObit Advanced SystemCare 20 Pro, free PRO activation confirmed via IObit-authorized partner-promotion codes activated in the official installer, multiple independent testers activated PRO in Nov 2026, worldwide licence codes, regular price $29.99/yr confirmed. Duration conflicts: listing says 1-year/6-month, tested keys give ~90 days Pro (until 11 Feb 2027; v20 key valid to 14 Jan 2027, v19.4 key to 13 May 2027). Caveat: no single official IObit giveaway page surfaced. Corrected 2 Dec 2026: the giveaway gives about 3 months PRO (keys expire Jan-Feb 2027), not 1 year / 6 months as first listed; WinningPC's own table now says '3-Month'. Activation may be capped. Page warns the shared code may have reached its activation limit; activate quickly.",
       "status": "active"
     },
     {
@@ -6529,23 +6529,23 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
-      "riskNote": "SweepWise Free lifetime licence, rolling, official Microsoft Store promo codes unlock the full paid app (worth $24.99) on your Microsoft account for life, redeem at microsoft.com/redeem, no country restriction stated. Caveat: no SweepWise/intentlylabs-owned giveaway page; confirmation rests on WinningPC's verified giveaway (codes are official MS Store promo codes). Note: Black Friday price $7.99, 26 Nov-2 Dec.",
+      "riskNote": "SweepWise Free lifetime licence, rolling, official Microsoft Store promo codes unlock the full paid app (worth $24.99) on your Microsoft account for life, redeem at microsoft.com/redeem, no country restriction stated. Caveat: no SweepWise/intentlylabs-owned giveaway page; confirmation rests on WinningPC's verified giveaway (codes are official MS Store promo codes). Note: Black Friday price $7.99, 26 Nov-2 Dec. (Update 4 Dec 2026: Black Friday $7.99 window ended 2 Dec; current price $11.99. Personal use only; needs a Microsoft account to redeem.)",
       "status": "active"
     },
     {
       "id": 934,
       "title": "MobiKin Eraser for iOS — Free 1-Year Licence (valid to 3 Jul 2027)",
       "track": "software",
-      "estimatedValue": "Free 1-year licence, normally $69.95",
-      "valueUsd": 70,
+      "estimatedValue": "Free 1-year licence, normally $29.95",
+      "valueUsd": 30,
       "eligibility": "Open worldwide; iOS users",
       "costType": "truly-free",
       "expiresOn": "2027-07-03",
       "sourceUrl": "https://www.sawahits.com/mobikin-eraser-for-ios-free-license-giveaway/",
       "requirements": "iOS device; activate with giveaway key",
       "actionSteps": "1. Open the Sawahits page. 2. Copy the licence key. 3. Download and activate.",
-      "verification": "pending",
-      "riskNote": "Source is a giveaway blog; verify the key works.",
+      "verification": "verified",
+      "riskNote": "Verified 4 Dec 2026: SawaHits tested activation 17 Nov 2026 on Windows 11, 1-year subscription valid to 3 Jul 2027, 1 PC, personal use, no support; code is a Giveaway of the Day code, installer from mobikin.com. Regular price $29.95/yr (not $69.95). May stop without notice.",
       "status": "active"
     },
     {
@@ -7124,8 +7124,8 @@
       "sourceUrl": "https://winningpc.com/mobikin-doctor-for-ios-coupon-code-free/",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Official promotion run by WinningPC in partnership with MobiKin; key comes from the publisher. 1-year Windows licence, normally $69.95, no technical support, non-commercial use only, no future upgrades.",
       "status": "active"
     },
     {
@@ -7141,7 +7141,7 @@
       "requirements": "Download and install",
       "actionSteps": "1. Open the BPB free plugins page. 2. Follow the Scaler Detector link. 3. Download by 7 Dec 2026.",
       "verification": "verified",
-      "riskNote": "Scaler Detector free plugin, free until 7 Dec 2026, $0.00 (100% off), was $9.00, Plugin Boutique digital download. 7 Dec end date via secondary sources.",
+      "riskNote": "Scaler Detector free plugin, free until 7 Dec 2026, $0.00 (100% off), was $9.00, Plugin Boutique digital download. 7 Dec end date via secondary sources. A Scaler Music account is needed to access downloads; Scaler 3 owners already get it free from My Products.",
       "status": "active"
     },
     {
@@ -7153,11 +7153,11 @@
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://winningpc.com/smart-file-renamer-license-code-free-download/",
+      "sourceUrl": "https://gogrowtools.com/items/l/Smart-File-Renamer",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 4 Dec 2026: lifetime licence (2 PCs, worth $47) free via GoGrowTools' own claim page; name + email only, no card; commercial use included; free updates and support.",
       "status": "active"
     },
     {
@@ -7457,7 +7457,7 @@
     {
       "id": 1017,
       "title": "RoboRumble 2027 — Innovation in Motion",
-      "track": "software",
+      "track": "competitions",
       "estimatedValue": "Robotics competition prizes",
       "valueUsd": null,
       "eligibility": "International teams",
@@ -7466,8 +7466,8 @@
       "sourceUrl": "https://roborumble.net/",
       "requirements": "Robotics team entry",
       "actionSteps": "1. Open the RoboRumble site. 2. Read the 2027 rules. 3. Register by 31 Jan 2027.",
-      "verification": "verified",
-      "riskNote": "RoboRumble 2027, registration closes 31 Jan 2027, entry completely free, open to any team max 4 members, Grand Finale 16 Oct 2027 venue TBA. In-person finale; teams secure/build their own robot components 1-2 months before (build costs on the team).",
+      "verification": "pending",
+      "riskNote": "Could not verify 4 Dec 2026: roborumble.net did not resolve and the claimed 2027 dates appear nowhere; the only matching event is the South African Robo-Rumble, whose 2026 finale was 17 Oct 2026. Re-check with a live browser before presenting as live.",
       "status": "active"
     },
     {
@@ -8542,7 +8542,7 @@
       "estimatedValue": "6 free audio plugins with a free Plugin Alliance account",
       "valueUsd": null,
       "eligibility": "Open worldwide; sign up or log in and install via Installation Manager",
-      "costType": "free-tier",
+      "costType": "truly-free",
       "expiresOn": null,
       "sourceUrl": "https://www.plugin-alliance.com/pages/free-plugins",
       "requirements": "Free Plugin Alliance account; Installation Manager",
@@ -8875,18 +8875,18 @@
     },
     {
       "id": 1135,
-      "title": "[NEW] LaunchPad Hacks (580k In Prizes!)",
-      "track": "software",
-      "estimatedValue": "Prizes advertised as $580,000; $1,000 adaption credits for all participants",
-      "valueUsd": 580000,
+      "title": "[NEW] LaunchPad Hacks",
+      "track": "hackathons",
+      "estimatedValue": "Prizes: $300 cash (1st place) + $1,000 Adaption credits for all participants",
+      "valueUsd": 300,
       "eligibility": "Online student hackathon, students worldwide including Nigeria",
       "costType": "truly-free",
       "expiresOn": "2026-12-04",
       "sourceUrl": "https://launchpad-hacks.devpost.com/?ref_feature=challenge&ref_medium=discover",
       "requirements": "Student; build a project; Devpost account",
       "actionSteps": "1. Open the Devpost page. 2. Register. 3. Build and submit by 4 Dec 2026 5:00pm ET.",
-      "verification": "verified",
-      "riskNote": "Deadline confirmed 4 Dec 2026 on the official Devpost page. The $580k headline figure is unverified — treat prize claims with caution.",
+      "verification": "pending",
+      "riskNote": "Deadline 4 Dec 2026 5:00 PM ET on the official Devpost page; submissions closed. Real prize pool: $300 cash (1st place) plus $1,000 Adaption credits for all participants; the $580k headline figure appears nowhere on the page.",
       "status": "active"
     },
     {
@@ -9094,7 +9094,7 @@
       "requirements": "Windows PC; email address.",
       "actionSteps": "1. Open the giveaway page and follow the claim steps. 2. Enter your email to receive the licence code. 3. Download and install Coolmuster PDF Converter Pro. 4. Enter the code to activate the 1-year licence.",
       "verification": "pending",
-      "riskNote": "1-year licence only; confirm the exact version and terms on the page before claiming.",
+      "riskNote": "Giveaway ENDED 4 Dec 2026 (per WinningPC); was live 30 Nov 2026 per SawaHits' tested claim (1-year licence, $29.95, name + email + captcha on Coolmuster's own page). Do not present as live. Terms conflict: SawaHits says free updates and tech support included, WinningPC's table says no future upgrades and no support.",
       "status": "active"
     },
     {
@@ -9106,11 +9106,11 @@
       "eligibility": "Windows; email for the licence code.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://www.sawahits.com/coolmuster-pdf-to-epub-converter-giveaway/",
+      "sourceUrl": "https://www.coolmuster.com/giveaway/pdf-to-epub-converter.html",
       "requirements": "Windows PC; email address.",
       "actionSteps": "1. Open the giveaway page and follow the claim steps. 2. Enter your email to receive the licence code. 3. Download and install Coolmuster PDF to ePub Converter. 4. Enter the code to activate the 1-year licence.",
       "verification": "pending",
-      "riskNote": "1-year licence only; confirm the exact version and terms on the page before claiming.",
+      "riskNote": "EXPIRED (confirmed 4 Dec 2026 on Coolmuster's own giveaway page: 'This Giveaway has been expired', timer 0 Hr 0 Min 0 Sec). Keys claimed while live run 1 year.",
       "status": "active"
     },
     {
@@ -9267,18 +9267,18 @@
       "eligibility": "Open worldwide; Windows users, personal use",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://softwaregiveaway.co.uk/product/winx-mediatrans/",
+      "sourceUrl": "https://www.winxdvd.com/giveaway/advent-calendar.htm",
       "requirements": "Windows PC, download and activate with the giveaway licence code",
       "actionSteps": "1. Open the giveaway page. 2. Download winx-mediatrans-setup.exe. 3. Install and register with the posted lifetime licence code CAM3T-ECLR2-V3357-PSZRH. 4. Use the full version (v8.7, no free upgrades).",
-      "verification": "pending",
-      "riskNote": "NEW find. Source is a giveaway roundup; giveaway marked 'end soon' on the page, claim promptly; licence is for v8.7 with no free upgrades or tech support.",
+      "verification": "verified",
+      "riskNote": "Claim via the WinXDVD Christmas Mega Giveaway calendar, Round 1, ends 14 Dec 2026 (whole event ends 28 Dec 2026). WinX MediaTrans 8.6 lifetime, no free updates, 1,000 copies/day, $39.95 value on the calendar page. The standalone giveaway page is expired; the calendar is the live route.",
       "status": "active"
     },
     {
       "id": 1163,
       "title": "AOMEI Christmas Giveaway 2026 — 21 Premium Tools Free [NEW]",
       "track": "software",
-      "estimatedValue": "21 premium Windows/iPhone tools free (backup, partition, cleanup, remote access), worth $500+",
+      "estimatedValue": "21 premium Windows/iPhone tools free (backup, partition, cleanup, remote access), worth $1,213",
       "valueUsd": 1213,
       "eligibility": "Open worldwide; Windows users, personal use",
       "costType": "truly-free",
@@ -11303,8 +11303,8 @@
       "sourceUrl": "https://winningpc.com/audio-silence-cutter-free-license-key-giveaway/",
       "requirements": "Windows PC; email address to receive the licence key.",
       "actionSteps": "1. Open the giveaway page. 2. Enter your email in the giveaway form before 10 Dec 2026. 3. Download the installer from GRTSoft. 4. Paste the emailed licence code in the Register dialog to unlock v1.0 for life.",
-      "verification": "pending",
-      "riskNote": "Giveaway licence covers personal v1.0 use only, no future upgrades and no support; built for voice, not music.",
+      "verification": "verified",
+      "riskNote": "Giveaway licence covers personal v1.0 use only, no future upgrades and no support; built for voice, not music. Giveaway hosted by WinningPC (authorized partner); installer comes from GRTSoft directly. Email only, no card.",
       "status": "active",
       "postedOn": null
     },
@@ -11317,11 +11317,11 @@
       "eligibility": "Open worldwide; Windows 10/11; personal, non-commercial use; register with email on the official Nero partner page.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://winningpc.com/nero-video-license-key-free-coupon-code/",
+      "sourceUrl": "https://www.nero.com/eng/promotions/CoBi/VideoSE.php?vlang=en",
       "requirements": "Windows 10/11 PC; email address for registration on the Nero partner claim page.",
       "actionSteps": "1. Open the giveaway page. 2. Click Reveal claim link to open the official Nero partner page. 3. Register with your email. 4. Download Nero Video 2026 SE and activate the lifetime licence in Nero Start.",
-      "verification": "pending",
-      "riskNote": "Special Edition: no future upgrades and no technical support. No end date published for the giveaway; claim while it is listed.",
+      "verification": "verified",
+      "riskNote": "Free lifetime Nero Video SE via Nero's official promo page (ComputerBild/CHIP Czechia partner). Register with email, install Nero Start, licence unlocks on the Nero account; no code needed. Windows 10/11 only, one PC, no future upgrades or support. No end date published; can close without notice.",
       "status": "active",
       "postedOn": null
     },
@@ -11334,11 +11334,11 @@
       "eligibility": "Open worldwide; Mac users; email only to receive the activation code.",
       "costType": "truly-free",
       "expiresOn": "2027-02-28",
-      "sourceUrl": "https://www.financialcontent.com/article/marketersmedia-2026-12-3-amagicsoft-releases-magic-ntfs-for-mac-with-free-lifetime-licenses-through-february-28",
+      "sourceUrl": "https://www.amagicsoft.com/magic-ntfs-for-mac",
       "requirements": "Mac; email address to receive the activation code.",
       "actionSteps": "1. Open the Amagicsoft Magic NTFS for Mac product page via the source article. 2. Enter your email to claim a free lifetime Basic activation code before 28 Feb 2027. 3. Install the app and activate with the code.",
-      "verification": "pending",
-      "riskNote": "Giveaway covers the Basic edition only; from 1 Mar 2027 Basic becomes a paid $10 app, but claimed licences stay free for life.",
+      "verification": "verified",
+      "riskNote": "Free lifetime Basic activation codes through 28 Feb 2027, claimed by email on the product page (per Amagicsoft's 3 Dec 2026 release); from 1 Mar 2027 Basic becomes paid ($10 per the release). Note: the product page headline reads 'Free for 1 Year' and lists a $14.95 one-time purchase tier, so confirm the lifetime Basic terms on the claim form.",
       "status": "active",
       "postedOn": null
     },
@@ -11351,11 +11351,11 @@
       "eligibility": "Open worldwide; Windows and Mac; email only to receive codes and download links, no card.",
       "costType": "truly-free",
       "expiresOn": "2026-12-27",
-      "sourceUrl": "https://techno360.in/videoproc-christmas-advent-calendar-2026-free-software-giveaway/",
+      "sourceUrl": "https://www.videoproc.com/campaign/adventscalender.htm",
       "requirements": "Email address; Windows or Mac depending on the app.",
       "actionSteps": "1. Open the VideoProc Advent Calendar page via the source article. 2. Pick a gift and click Get It Now / Get Giveaway Version. 3. Enter your email to receive the code and download link. 4. Install and activate before the calendar ends around 27 Dec 2026.",
-      "verification": "pending",
-      "riskNote": "Giveaway builds have no free updates and newer AI models are locked; some gifts are capped at 200-1,500 copies. Source is a roundup, not Digiarty's own page.",
+      "verification": "verified",
+      "riskNote": "27 apps free, email only, no card; some gifts capped (AskSia 1,000, PopPop 1,500, TTSFree 1,500, Donemax 200 copies) and first come first served. VideoProc giveaway build has no free updates and newer AI models locked. Digiarty's own FAQ says version 7.6 while the roundup says 7.8; the installer version in the claim email is the one that counts. Ends about 27 Dec 2026.",
       "status": "active",
       "postedOn": null
     }
