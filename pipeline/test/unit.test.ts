@@ -594,3 +594,13 @@ test("new-finds file: newest first, skips listings closing within 3 days", () =>
   assert.equal(f.finds[0].foundBy, "MyJobMag");
   assert.equal(f.counts.new, 1);
 });
+
+import { nightWindow } from "../already-ran";
+test("gate: a night runs from 22:00 WAT the evening before", () => {
+  // The early 23:08 WAT run on 3 Dec belongs to the night of 4 Dec.
+  assert.deepEqual(nightWindow(new Date("2026-12-03T22:08:00Z")), { night: "2026-12-04", since: "2026-12-03T21:00:00.000Z" });
+  // The 02:47 WAT backup on 4 Dec: same night, so it skips after a 23:08 success.
+  assert.equal(nightWindow(new Date("2026-12-04T01:47:00Z")).since, "2026-12-03T21:00:00.000Z");
+  // A manual run at 19:38 WAT on 3 Dec is before that window, so it doesn't make the night's run skip.
+  assert.ok("2026-12-03T18:38:00.000Z" < nightWindow(new Date("2026-12-03T23:17:00Z")).since);
+});

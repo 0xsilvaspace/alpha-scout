@@ -8,6 +8,18 @@
 import fs from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 
+/**
+ * The night a scheduled run belongs to. GitHub sometimes fires the 00:17
+ * run an hour early (23:08 WAT on 3 Dec), so a night runs from 22:00 WAT
+ * the evening before: a run at 23:08 counts for the next night, while a
+ * manual run during the day (before 22:00) doesn't make tonight's skip.
+ */
+export function nightWindow(now: Date): { night: string; since: string } {
+  const night = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos" }).format(new Date(now.getTime() + 2 * 3_600_000));
+  const since = new Date(new Date(`${night}T00:00:00+01:00`).getTime() - 2 * 3_600_000).toISOString();
+  return { night, since };
+}
+
 async function main() {
   const out = process.env.GITHUB_OUTPUT;
   const write = (skip: boolean, why: string) => {
@@ -16,9 +28,7 @@ async function main() {
   };
   if (process.env.GITHUB_EVENT_NAME !== "schedule") return write(false, "manual run");
 
-  // Midnight in Lagos (UTC+1, no daylight saving) as a UTC timestamp.
-  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos" }).format(new Date());
-  const since = new Date(`${today}T00:00:00+01:00`).toISOString();
+  const { night: today, since } = nightWindow(new Date());
   try {
     const db = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
       auth: { persistSession: false },
@@ -40,4 +50,4 @@ async function main() {
   }
 }
 
-main();
+if (process.argv[1]?.endsWith("already-ran.ts")) main();
