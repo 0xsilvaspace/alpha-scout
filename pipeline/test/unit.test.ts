@@ -516,7 +516,7 @@ test("calendar: programme names, candidates, schedule, sync and next cycle", () 
   assert.equal(isCalendarCandidate(r({ source_url: "https://www.opportunitiesforafricans.com/loeb/" })), false, "aggregator");
   assert.equal(isCalendarCandidate(r({ source_url: "https://www.myjobmag.com/job/x" , track: "internships"})), false, "job board");
   assert.equal(isCalendarCandidate(r({ expires_on: null })), false, "rolling");
-  for (const u of ["https://globalscholarshippoint.com/x/", "https://schoolcrib.com/richmond-scholars/", "https://gabata.com.ng/2027-x/", "https://www.facebook.com/UNDPNigeria/posts/1", "https://shorturl.at/HOzh5"])
+  for (const u of ["https://careeraidhub.com/erasmus-mundus/", "https://pontly.africa/blog/x", "https://globalscholarshippoint.com/x/", "https://schoolcrib.com/richmond-scholars/", "https://gabata.com.ng/2027-x/", "https://www.facebook.com/UNDPNigeria/posts/1", "https://shorturl.at/HOzh5"])
     assert.equal(isCalendarCandidate(r({ source_url: u })), false, u);
   assert.equal(isCalendarCandidate(r({ source_url: "https://www.scholarships.gov.ng/x" })), true, "a government scholarship site is the organiser");
   assert.equal(isCalendarCandidate(r({ title: "NNPC/SNEPCo National University Scholarship 2026" })), false, "Nigeria-based study");
