@@ -2,7 +2,7 @@
  * ALPHA SCOUT — seed data.
  *
  * The 702 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-04T00:10:03.534Z): same ids, titles, tracks, estimated values,
+ * (daily feed sync, 2026-12-04T23:07:52.355Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -4460,7 +4460,7 @@ export const DEALS_PART2: Deal[] = [
     track: "hackathons",
     estimatedValue: "Hackathon prizes",
     valueUsd: null,
-    eligibility: "International hackers",
+    eligibility: "Students 15-22 worldwide (high school Grades 10-12 and undergraduates); country must not be on Devpost's restricted list",
     costType: "truly-free",
     expiresOn: "2027-02-21",
     sourceUrl: "https://hacksaigon.org/#about",
@@ -11375,6 +11375,38 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the VideoProc Advent Calendar page via the source article. 2. Pick a gift and click Get It Now / Get Giveaway Version. 3. Enter your email to receive the code and download link. 4. Install and activate before the calendar ends around 27 Dec 2026.",
     verification: "verified",
     riskNote: "27 apps free, email only, no card; some gifts capped (AskSia 1,000, PopPop 1,500, TTSFree 1,500, Donemax 200 copies) and first come first served. VideoProc giveaway build has no free updates and newer AI models locked. Digiarty's own FAQ says version 7.6 while the roundup says 7.8; the installer version in the claim email is the one that counts. Ends about 27 Dec 2026.",
+    status: "active",
+  },
+  {
+    id: 1294,
+    title: "ATF AI Challenge 2026-2027: Free AI Training and $10,000 Nigeria Prize Pool",
+    track: "software",
+    estimatedValue: "$10,000 prize pool in Nigeria; free AI School training, certificate, mentorship and compute credits for top teams",
+    valueUsd: 10000,
+    eligibility: "Based in Ghana, Kenya, Nigeria or South Africa; university student or graduated in the last 3 years; no prior AI or coding experience needed.",
+    costType: "truly-free",
+    expiresOn: "2026-12-30",
+    sourceUrl: "https://www.atfchallenge.org/",
+    requirements: "University student or graduated within the last 3 years; based in Nigeria (or Ghana, Kenya, South Africa); able to set aside about 2 hours a day for 1-2 weeks to finish the AI School; passionate about technology.",
+    actionSteps: "1. Open https://www.atfchallenge.org/ and click Enroll now. 2. Enroll by 15 Dec 2026 to join Cohort 3 (enrollment open until 30 Dec 2026). 3. Complete the AI School by 30 Dec 2026. 4. Register a team 11-22 Jan 2027, build from 15 Feb 2027, submit MVP by 30 Apr 2027.",
+    verification: "verified",
+    riskNote: "Enroll by 15 Dec 2026 to join Cohort 3; enrollment open until 30 Dec 2026 per the live official page. One secondary source cites a 30 Nov enrolment close from an earlier page version; the live official page says 30 Dec, which governs. Source post URL is the THiNK LinkedIn company page; the exact post URL was not retrievable via public search.",
+    status: "active",
+  },
+  {
+    id: 1295,
+    title: "Data Analyst, gt.school (Remote) - $30,000/year USD",
+    track: "jobs",
+    estimatedValue: "Full-time remote role, $15/hour, $30,000/year (40 hrs/week, 50 weeks), paid weekly",
+    valueUsd: 30000,
+    eligibility: "Remote role posted for Lagos, Nigeria; hired globally via Crossover; must work primarily during US Central business hours (6am-6pm CST).",
+    costType: "truly-free",
+    expiresOn: null,
+    sourceUrl: "https://ng.linkedin.com/jobs/view/data-analyst-gt-school-remote-%2430-000-year-usd-at-crossover-3691874602",
+    requirements: "Proficient in Python, JavaScript or another object-oriented programming language; experience building and improving generative AI models; available primarily during US Central business hours; complete Crossover's screening assessments and job-specific assignments.",
+    actionSteps: "1. Open the LinkedIn job posting and click Apply. 2. Complete Crossover's self-paced online application and screening assessments. 3. Complete the real-world job-specific assignments. 4. Sign an independent contractor agreement with Crossover if selected.",
+    verification: "verified",
+    riskNote: "No closing date stated; open until filled. Application starts on the LinkedIn posting and continues on Crossover's hiring platform with screening assessments. Page copy last crawled 19 Nov 2026; re-check it is still open at the next sync.",
     status: "active",
   },
 ];
