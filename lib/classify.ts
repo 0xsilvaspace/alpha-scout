@@ -206,7 +206,7 @@ const AI_HINT_RE =
   /artificial intelligence|\bAI\b|machine learning|large language|\bLLM\b|neural|generative ai|ai agent/i;
 /** Chain-foundation / ecosystem funders: their builder grants are Crypto, not Grants. */
 const CHAIN_FUNDER_RE =
-  /\b(solana|ethereum|bnb|near|okx|superteam|base|arbitrum|polygon|avalanche|chainlink)\b/i;
+  /\b(solana|ethereum|bnb|near|okx|superteam|base|arbitrum|polygon|avalanche|chainlink|circle|starknet)\b/i;
 
 /** [pattern, display name]: first match wins. */
 const FUNDERS: [RegExp, string][] = [
