@@ -61,6 +61,28 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
     for (const a of verify.removed.slice(0, 10)) lines.push(`  − ${a.title} (${a.reason})`);
     if (verify.removed.length > 10) lines.push(`  …and ${verify.removed.length - 10} more removed`);
   }
+  const q = (r as any).quality;
+  if (q) {
+    const m = q.metrics;
+    lines.push(
+      `Quality (accuracy plan §9): ${m.directLinkShare}% direct official links · ${m.verifiedWithin7DaysShare}% verified in the last 7 days · ${m.pending} pending (median ${m.pendingMedianAgeDays ?? "–"} days, oldest ${m.pendingOldestDays ?? "–"})${m.deadLinkRate !== null ? ` · dead-link rate ${m.deadLinkRate}% of tonight's checks` : ""} · ${m.miscategorised} raw tracks that disagree with lib/classify.ts · ${m.duplicateGroups} duplicate groups`,
+    );
+    if (q.hides.length) {
+      const by: Record<string, number> = {};
+      for (const h of q.hides) by[h.reason] = (by[h.reason] ?? 0) + 1;
+      lines.push(`Hidden tonight (reversible, evidence in each note): ${q.hides.length} · ${Object.entries(by).map(([k, n]) => `${n} ${k}`).join(" · ")}`);
+      for (const h of q.hides.slice(0, 10)) lines.push(`  − ${h.id} ${h.title.slice(0, 60)}: ${h.evidence.slice(0, 120)}`);
+    }
+    const f = q.flags ?? {};
+    const parts = [
+      q.categoryMoves.length ? `${q.categoryMoves.length} category moves (${q.categoryMoves.slice(0, 8).join(", ")})` : "",
+      q.costTypeFixed.length ? `${q.costTypeFixed.length} cost types corrected` : "",
+      f["value-corrected"]?.length ? `${f["value-corrected"].length} values corrected (${f["value-corrected"].slice(0, 8).join(", ")})` : "",
+      f["value-not-on-page"]?.length ? `${f["value-not-on-page"].length} values not found on the official page` : "",
+      f["deadline-not-on-page"]?.length ? `${f["deadline-not-on-page"].length} deadlines not confirmed on the official page` : "",
+    ].filter(Boolean);
+    if (parts.length) lines.push(`Corrections and flags: ${parts.join(" · ")}`);
+  }
   const sc = (r as any).scorecard;
   if (sc) {
     const tracks = Object.entries(sc.pipelineOnlyByTrack ?? {}).map(([t, n]) => `${t} ${n}`).join(", ");

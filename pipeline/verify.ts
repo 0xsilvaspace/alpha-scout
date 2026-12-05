@@ -100,6 +100,11 @@ export interface Reading {
   noValue?: boolean;
   /** The page's own words that THIS opportunity closed, when state is "closed". */
   closedEvidence?: string;
+  /** A3: what access costs, per the page. */
+  costOnPage?: "truly-free" | "free-tier" | "free-trial-card" | "paid" | "unclear";
+  /** A4: the main amount exactly as the page states it ("" if none), and in US dollars (0 if none). */
+  valueOnPage?: string;
+  valueUsdOnPage?: number;
 }
 
 const SCHEMA = {
@@ -122,8 +127,11 @@ const SCHEMA = {
           eligibilityEvidence: { type: "STRING" },
           noValue: { type: "BOOLEAN" },
           closedEvidence: { type: "STRING" },
+          costOnPage: { type: "STRING", enum: ["truly-free", "free-tier", "free-trial-card", "paid", "unclear"] },
+          valueOnPage: { type: "STRING" },
+          valueUsdOnPage: { type: "NUMBER" },
         },
-        required: ["ref", "pageMatches", "isOfficialPage", "state", "deadline", "openToNigerians", "feeRequired", "officialUrl", "note", "eligibilityEvidence", "noValue", "closedEvidence"],
+        required: ["ref", "pageMatches", "isOfficialPage", "state", "deadline", "openToNigerians", "feeRequired", "officialUrl", "note", "eligibilityEvidence", "noValue", "closedEvidence", "costOnPage", "valueOnPage", "valueUsdOnPage"],
       },
     },
   },
@@ -145,6 +153,8 @@ For each listing you get what Alpha Scout says about it and the text of the web 
 - For free tools, credits, plans and accounts: state "open" only if the page itself shows the free offer available now (a free plan, $0 price, or the credit amount). If the free offer is gone or only a paid plan is shown, state "closed".
 - officialUrl: if this is not the official page, or it is a generic or shared page that does not name this listing, the URL of the page that does (chosen ONLY from the links listed, e.g. the product-specific page); otherwise "".
 - noValue: true ONLY if the page itself says there is no money, funded place or prize for this opportunity ("no awards", "recognition only", "unpaid", "self-funded", "no stipend"), or if the listing claims a cash amount, grant or prize that the page plainly contradicts. Otherwise false, including when the page simply does not mention money.
+- costOnPage: what getting it costs, per the page: "truly-free" (free with no card and no trial, e.g. a giveaway, free credits, a free product), "free-tier" (a free plan of a paid product, no card needed), "free-trial-card" (a free trial that needs a card), "paid" (payment or subscription before access), "unclear" if the page doesn't say. For scholarships, grants, jobs and similar, "truly-free" unless applicants must pay.
+- valueOnPage: the main amount the page states for this opportunity, copied as written ("EUR 1,400 a month", "$50,000 in prizes", "$300 in credits"), or "" if it states none. valueUsdOnPage: that amount in US dollars (largest single cash figure), 0 if none.
 - note: a few words on anything important, or "".
 Judge only from the page text. If the page is empty, a login wall, or about something else, set pageMatches=false and state="unclear".`;
 }
@@ -157,7 +167,7 @@ export async function readPages(
       [
         `### ref: ${it.ref}`,
         `listing title: ${it.row.title}`,
-        `listing says: ${it.row.estimated_value} | eligibility: ${it.row.eligibility} | deadline: ${it.row.expires_on ?? "none given"}`,
+        `listing says: ${it.row.estimated_value} (≈US$${it.row.value_usd ?? 0}) | cost: ${it.row.cost_type} | eligibility: ${it.row.eligibility} | deadline: ${it.row.expires_on ?? "none given"}`,
         `page url: ${it.row.source_url}`,
         it.links.length ? `links:\n${it.links.map((l) => `- ${l}`).join("\n")}` : "links: (none)",
         `page text:\n${it.text}`,
@@ -169,6 +179,48 @@ export async function readPages(
 }
 
 /* ---------------- decisions (pure, tested) ---------------- */
+
+const PARTNERS: [RegExp, string][] = [
+  [/(^|\.)winningpc\.com$/i, "WinningPC"],
+  [/(^|\.)giveawayoftheday\.com$/i, "Giveaway of the Day"],
+  [/(^|\.)ashampoo\.com$/i, "Ashampoo"],
+];
+export function partnerName(url: string): string | null {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    return PARTNERS.find(([re]) => re.test(host))?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A3/A4/A9 corrections from an official reading: cost type and the dollar
+ * value when the page proves them, and flags (never silent changes) when
+ * the page doesn't state the value or the deadline.
+ */
+export function corrections(row: Row, reading: Reading, deadline: string | null): { patch: Record<string, unknown>; notes: string[]; flags: string[] } {
+  const patch: Record<string, unknown> = {};
+  const notes: string[] = [];
+  const flags: string[] = [];
+  const cost = reading.costOnPage;
+  if (cost && cost !== "unclear" && cost !== "paid" && cost !== row.cost_type) {
+    patch.cost_type = cost;
+    notes.push(`cost type ${row.cost_type} → ${cost} per its page`);
+  }
+  const pageUsd = Number(reading.valueUsdOnPage ?? 0);
+  const rowUsd = Number(row.value_usd ?? 0);
+  if (pageUsd > 0 && rowUsd > 0 && Math.abs(pageUsd - rowUsd) / Math.max(pageUsd, rowUsd) > 0.25) {
+    // Correct the dollar figure; the headline text stays for Kenneth/Muse unless only the number moved.
+    patch.value_usd = Math.round(pageUsd);
+    notes.push(`value ≈US$${rowUsd} → ≈US$${Math.round(pageUsd)} per its page ("${(reading.valueOnPage ?? "").slice(0, 60)}")`);
+    flags.push("value-corrected");
+  } else if (rowUsd > 0 && pageUsd === 0 && !reading.valueOnPage) {
+    flags.push("value-not-on-page");
+  }
+  if (row.expires_on && !deadline) flags.push("deadline-not-on-page");
+  return { patch, notes, flags };
+}
 
 /** Held back (not removed): the Verifier lets it through once the organiser's page confirms it open. */
 const HOLD_UNTIL_OPEN = { status: "quarantined" as const, status_reason: "a third-party page says closed" };
@@ -199,6 +251,7 @@ export type Outcome =
   | "exists"
   | "no-value"
   | "closed-once"
+  | "deadline-unconfirmed"
   | "form-closed"
   | "reopened";
 
@@ -207,6 +260,8 @@ export interface Judgement {
   remove: boolean;
   reason: string;
   patch: Record<string, unknown>;
+  /** A3/A4/A9 flags for the report (value-corrected, value-not-on-page, deadline-not-on-page). */
+  flags?: string[];
 }
 
 const DAY = 86_400_000;
@@ -230,7 +285,7 @@ function stripLeadNotes(note: string): string {
 export function judge(
   row: Row,
   check: PageCheck,
-  reading: Reading | null,
+  readingIn: Reading | null,
   pageHash: string | null,
   links: string[],
   today: string,
@@ -238,6 +293,7 @@ export function judge(
 ): Judgement {
   const checkedAt = new Date(now).toISOString();
   const base = { last_checked_at: checkedAt };
+  let reading = readingIn;
 
   if (check.kind === "dead") {
     const dead = row.dead_checks + 1;
@@ -262,6 +318,12 @@ export function judge(
   }
 
   const deadline = DATE_RE.test(reading.deadline) && !Number.isNaN(new Date(reading.deadline).getTime()) ? reading.deadline : null;
+
+  // A1 partner exception: giveaways claimed through a named partner site
+  // (WinningPC, Giveaway of the Day, Ashampoo) — the partner's page is the
+  // claim route, so it can confirm or close the offer.
+  const partner = partnerName(row.source_url);
+  if (partner && reading.pageMatches && !reading.isOfficialPage) reading = { ...reading, isOfficialPage: true, note: `claimed through ${partner}${reading.note ? `; ${reading.note}` : ""}` };
 
   if (reading.pageMatches) {
     // "Closed" must agree with the dates: the AI sometimes calls a future
@@ -340,18 +402,30 @@ export function judge(
         (row.placement === "nigeria" && reading.openToNigerians !== "no"))
     ) {
       const expires = deadline && deadline >= today ? deadline : row.expires_on;
+      const fix = corrections(row, reading, deadline);
+      // A9: a deadline the official page doesn't show keeps a new listing
+      // pending ("not confirmed on the official page"); the date is kept.
+      if (row.verification !== "verified" && fix.flags.includes("deadline-not-on-page")) {
+        return {
+          outcome: "deadline-unconfirmed", remove: false, reason: "deadline not confirmed on the official page",
+          flags: fix.flags,
+          patch: { ...schedule, ...fix.patch, ...(row.status === "quarantined" ? { status: "active", status_reason: null, status_changed_at: checkedAt } : {}), check_note: [`deadline ${row.expires_on} not confirmed on the official page`, ...fix.notes].join("; "), next_check_at: nextCheck(row, today, now) },
+        };
+      }
       const patched = { ...row, expires_on: expires, verification: "verified" as const };
       return {
         outcome: row.verification === "verified" ? "still-verified" : "verified",
         remove: false,
         reason: "confirmed on the official page",
+        flags: fix.flags,
         patch: {
           ...schedule,
+          ...fix.patch,
           verification: "verified",
           last_verified_at: checkedAt,
           expires_on: expires,
           risk_note: stripLeadNotes(row.risk_note),
-          check_note: reading.note || null,
+          check_note: [reading.note, ...fix.notes].filter(Boolean).join("; ") || null,
           ...(row.status === "quarantined" ? { status: "active", status_reason: null, status_changed_at: checkedAt } : {}),
           next_check_at: nextCheck(patched, today, now),
         },
@@ -423,6 +497,9 @@ interface Stats {
   expiredRemoved: number;
   staleRemoved: number;
   reopened: { id: number; title: string }[];
+  flags: Record<string, number[]>;
+  costTypeFixed: { id: number; from: string; to: string }[];
+  hides: { id: number; title: string; reason: string; evidence: string }[];
   altTried: number;
   viaFeed: number;
   viaSitemap: number;
@@ -438,7 +515,7 @@ async function main() {
   const stats: Stats = {
     due: 0, checked: 0, aiRead: 0, aiCalls: 0, aiBudgetHit: false, outcomes: {},
     removed: [], newlyVerified: [], removalsDeferred: 0, expiredRemoved: 0,
-    altTried: 0, viaFeed: 0, viaSitemap: 0, aiErrors: 0, staleRemoved: 0, reopened: [],
+    altTried: 0, viaFeed: 0, viaSitemap: 0, aiErrors: 0, staleRemoved: 0, reopened: [], flags: {}, costTypeFixed: [], hides: [],
   };
 
   const rows = await selectAll<Row>("opportunities", "*", (q) => q.in("status", ["active", "quarantined"]));
@@ -610,6 +687,9 @@ async function main() {
       }
     }
     if (outcome === "verified") stats.newlyVerified.push({ id: f.row.id, title: f.row.title });
+    for (const fl of j.flags ?? []) (stats.flags[fl] ??= []).push(f.row.id);
+    if (typeof patch.cost_type === "string") stats.costTypeFixed.push({ id: f.row.id, from: f.row.cost_type, to: patch.cost_type });
+    if (patch.status === "removed") stats.hides.push({ id: f.row.id, title: f.row.title, reason: j.reason, evidence: String(patch.check_note ?? "") });
     stats.outcomes[outcome] = (stats.outcomes[outcome] ?? 0) + 1;
     const { error } = await db().from("opportunities").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", f.row.id);
     if (error) throw new Error(`update ${f.row.id}: ${error.message}`);

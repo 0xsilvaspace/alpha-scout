@@ -636,3 +636,57 @@ test("closed application forms and closed listings at extraction", () => {
   // Internships found through any third party (not only job boards) fall under the 30-day rule.
   assert.equal(staleOn({ track: "internships", source_url: "https://careers.chevron.com/job/x", lead_url: "https://www.scholarshipbob.com/internship", expires_on: null, posted_on: "2026-11-25" }), "2026-12-25");
 });
+
+/* ---------------- accuracy plan (5 Dec 2026): A1 partners, A3, A4, A9, A6, A7, §9 ---------------- */
+import { corrections, partnerName } from "../verify";
+import { categoryFixes, duplicateGroups, metrics, isDirectLink } from "../quality";
+test("accuracy plan: partner claim routes, cost type, value and deadline checks", () => {
+  assert.equal(partnerName("https://winningpc.com/erupt-dm-license-code-free-download-review/"), "WinningPC");
+  assert.equal(partnerName("https://www.giveawayoftheday.com/x/"), "Giveaway of the Day");
+  assert.equal(partnerName("https://blog.example.com/x"), null);
+  // A WinningPC page counts as the claim route: an open reading verifies (with the partner named).
+  const w = judge(vrow({ source_url: "https://winningpc.com/x/", track: "software" }), ok, reading({ isOfficialPage: false, state: "open", openToNigerians: "yes", eligibilityEvidence: "worldwide" }), "h", [], T, NOW);
+  assert.equal(w.outcome, "verified");
+  assert.match(String(w.patch.check_note), /claimed through WinningPC/);
+
+  const r = (o: any) => reading({ ...o });
+  const c1 = corrections(vrow({ cost_type: "free-trial-card", value_usd: 100 }), r({ costOnPage: "free-tier", valueOnPage: "$1.58 credit", valueUsdOnPage: 1.58 }), "2026-12-20");
+  assert.equal(c1.patch.cost_type, "free-tier");
+  assert.equal(c1.patch.value_usd, 2);
+  assert.ok(c1.flags.includes("value-corrected"));
+  const c2 = corrections(vrow({ value_usd: 5000, expires_on: "2027-01-10" }), r({ costOnPage: "unclear", valueOnPage: "", valueUsdOnPage: 0 }), null);
+  assert.deepEqual(c2.patch, {}, "nothing changed without proof");
+  assert.ok(c2.flags.includes("value-not-on-page") && c2.flags.includes("deadline-not-on-page"));
+  assert.equal(corrections(vrow({ cost_type: "truly-free" }), r({ costOnPage: "paid" }), null).patch.cost_type, undefined, "paid is a closure question, not a cost-type fix");
+
+  // A9: a new verification whose deadline the official page doesn't show stays pending; the date is kept.
+  const a9 = judge(vrow({ expires_on: "2027-01-10", verification: "pending" }), ok, reading({ state: "open", deadline: "" }), "h", [], T, NOW);
+  assert.equal(a9.outcome, "deadline-unconfirmed");
+  assert.equal(a9.patch.verification, undefined);
+  assert.equal(a9.patch.expires_on, undefined);
+  assert.equal(judge(vrow({ expires_on: "2027-01-10", verification: "pending" }), ok, reading({ state: "open", deadline: "2027-01-10" }), "h", [], T, NOW).outcome, "verified");
+});
+
+test("accuracy plan: category (lib/classify.ts), duplicates and metrics", () => {
+  const d = (o: any) => ({ ...live[0], riskNote: "", ...o });
+  const fixes = categoryFixes([d({ id: 1, track: "software", title: "Codegeist 2026 Hackathon" }), d({ id: 2, track: "hackathons", title: "Codegeist 2026 Hackathon" })]);
+  assert.deepEqual(fixes.map((f) => [f.id, f.classify]), [[1, "hackathons"]]);
+  const groups = duplicateGroups([
+    d({ id: 10, title: "Figma for Education", sourceUrl: "https://www.figma.com/education/" }),
+    d({ id: 11, title: "Figma Education plan", sourceUrl: "https://www.figma.com/education/" }),
+    d({ id: 12, title: "Something else", sourceUrl: "https://other.org/x" }),
+  ]);
+  assert.deepEqual(groups.map((g) => g.ids), [[10, 11]]);
+  assert.equal(isDirectLink({ sourceUrl: "https://www2.fundsforngos.org/fellowships/x" }), false);
+  assert.equal(isDirectLink({ sourceUrl: "https://www.hfg.org/african-fellows/" }), true);
+  const m = metrics(
+    [d({ id: 1, verification: "verified", sourceUrl: "https://funder.org/call" }), d({ id: 2, verification: "pending", sourceUrl: "https://www.opportunitydesk.org/x" })],
+    new Map([[1, { last_verified_at: "2026-12-04T00:00:00Z" }], [2, { first_seen_at: "2026-11-25T00:00:00Z" }]]),
+    { checked: 10, outcomes: { "dead-once": 1 } },
+    "2026-12-05T12:00:00Z",
+  );
+  assert.equal(m.directLinkShare, 50);
+  assert.equal(m.verifiedWithin7DaysShare, 50);
+  assert.equal(m.pendingOldestDays, 10);
+  assert.equal(m.deadLinkRate, 10);
+});
