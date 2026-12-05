@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseFeed, htmlToText, extractLinks } from "../parse";
 import { parseRobots, robotsAllows } from "../http";
-import { decide, fingerprint, normalizeUrl, sameProgramme, prefilter, regionSkip, dealToRow, rowToDeal, lintDeal } from "../normalize";
+import { decide, fingerprint, normalizeUrl, sameProgramme, prefilter, regionSkip, dealToRow, rowToDeal, lintDeal, isValidDeal } from "../normalize";
 import { devpostEndDate, devpostPrize, mapDevpost } from "../adapters/devpost";
 import { buildFeed } from "../guardian";
 import type { Extracted } from "../extract";
@@ -705,4 +705,23 @@ test("remote-job feeds: region is read and limited regions are skipped", () => {
   assert.match(regionSkip(items[1].text) ?? "", /region limited: USA Only/);
   assert.equal(regionSkip("Region: Africa, Europe."), null);
   assert.equal(regionSkip("No region line here."), null);
+});
+
+test("fellowships are a raw track of their own (5 Dec 2026)", async () => {
+  const { resolveDeal } = await import("../../lib/classify");
+  const fellow = decide(ex({ track: "fellowships" as any, title: "Knight-Wallace Fellowship 2027-28", estimatedValue: "$85,000 stipend" }), ctx);
+  assert.equal(fellow.keep, true);
+  assert.equal(fellow.row?.track, "fellowships");
+  assert.equal(fellow.row?.placement, null, "the Fellowships tab has no location subsections");
+  // A Muse retag survives the import (dealToRow) and the write back (rowToDeal).
+  const retagged = JSON.parse(fs.readFileSync(path.join(ROOT, "deals.json"), "utf8")).deals.filter((d: any) => d.track === "fellowships");
+  assert.ok(retagged.length > 0, "the live feed carries fellowships");
+  for (const d of retagged) {
+    assert.ok(isValidDeal(d));
+    const back = rowToDeal({ ...dealToRow(d), id: d.id, status: "active" } as any);
+    assert.equal(back.track, "fellowships");
+    assert.equal(resolveDeal(back).track, "fellowships");
+  }
+  const kw = retagged.find((d: any) => /fellowship/i.test(d.title) && d.expiresOn);
+  if (kw) assert.equal(isCalendarCandidate({ ...dealToRow(kw), status: "active" } as any), true, "fellowships come round every year");
 });

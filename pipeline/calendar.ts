@@ -82,7 +82,7 @@ export function programmeName(title: string): string {
 const NOT_ORGANISER =
   /(^|\.)(opportunit\w*|fundsforngos|scholarwing|scholarshipregion|scholars4dev|scholarshipair|afterschoolafrica|msmeafricaonline|terravivagrants|worldscholarshipforum|youthopportunitieshub|devpost|linkedin|lnkd|bit|tinyurl|airtable|tally|typeform|jotform)\.(com|org|net|info|in|ly|so|me)$|^(forms\.gle|docs\.google\.com|forms\.office\.com|funding\.unima\.ac\.mw)$/i;
 
-const CYCLE_TRACKS = new Set(["scholarships", "grants", "competitions", "internships"]);
+const CYCLE_TRACKS = new Set(["scholarships", "fellowships", "grants", "competitions", "internships"]);
 const PROGRAMME_WORDS = /\b(fellowships?|programmes?|programs?|scholars?|scholarships?|residency|academy|summer school|award|prize|challenge|competition|internships?)\b/i;
 /** Removed for a reason that should not bring the programme back next year. */
 const NO_RETURN = /not open to Nigerians|fee|Nigeria-based|no money|Kenneth|loan|duplicate|aggregator|homepage|no funding|private/i;

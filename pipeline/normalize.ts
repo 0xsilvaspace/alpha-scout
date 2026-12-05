@@ -175,7 +175,7 @@ function cleanText(s: unknown, max: number): string {
     .slice(0, max);
 }
 
-const MONEY_TRACKS = new Set(["grants", "scholarships", "competitions", "hackathons"]);
+const MONEY_TRACKS = new Set(["grants", "scholarships", "fellowships", "competitions", "hackathons"]);
 const MONEY_SIGNAL =
   /[$€£₦]|\b(usd|eur|gbp|ngn|chf|cad|kes|zar|aud)\b|\d[\d,.]*\s*(k|m|million|bn)\b|fully[- ]funded|\bfunded\b|stipend|scholarships?|tuition|\bgrants?\b|prizes?|\bawards?\b|funding|allowance|fellowships?|salary|\bpaid\b|travel|accommodation|cash|bursar/i;
 
@@ -565,7 +565,7 @@ export function lintDeal(d: Deal): LintResult {
   if (UNUSABLE.test(all)) return { deal: d, hold: "its own text says closed, paid or not open to Nigerians", scrubbed: false };
   if (AGGREGATOR_HOST.test(hostOf(d.sourceUrl)) && d.track !== "internships" && d.track !== "jobs")
     return { deal: d, hold: "links to an aggregator or short link, not the organiser", scrubbed: false };
-  if ((d.track === "grants" || d.track === "scholarships") && /\bloans?\b|per annum|interest rate/i.test(`${d.title} ${d.estimatedValue}`))
+  if ((d.track === "grants" || d.track === "scholarships" || d.track === "fellowships") && /\bloans?\b|per annum|interest rate/i.test(`${d.title} ${d.estimatedValue}`))
     return { deal: d, hold: "a loan, not free money", scrubbed: false };
   if (correctionStillShown(d))
     return { deal: d, hold: "its own note says the listed details are wrong", scrubbed: false };
