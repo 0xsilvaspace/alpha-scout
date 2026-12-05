@@ -59,10 +59,11 @@ export interface Deal {
    */
   unconfirmed?: boolean;
   /**
-   * Internships only: where the work happens. "nigeria" includes remote
-   * work for a Nigerian employer, NYSC and SIWES placements. Set by the
-   * pipeline (and by Muse on its own listings); absent = work it out
-   * from the title (lib/classify.ts).
+   * Jobs, scholarships and internships: where the work or study
+   * happens. "nigeria" includes remote work for a Nigerian employer,
+   * NYSC and SIWES placements, and study at a Nigerian institution.
+   * Set by the pipeline (and by Muse on its own listings); absent =
+   * work it out from the title (lib/classify.ts).
    */
   placement?: "nigeria" | "international" | "remote";
   /** Internships only: industry, for the sub-filters under Nigeria. */

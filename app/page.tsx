@@ -36,6 +36,8 @@ import {
   HACKATHON_KIND_LABELS,
   INTERNSHIP_INDUSTRY_LABELS,
   INTERNSHIP_SCOPE_LABELS,
+  JOB_SCOPE_LABELS,
+  SCHOLARSHIP_SCOPE_LABELS,
   prepareDeals,
   type CompetitionKind,
   type DisplayTrack,
@@ -43,7 +45,9 @@ import {
   type HackathonKind,
   type InternshipIndustry,
   type InternshipScope,
+  type JobScope,
   type ResolvedDeal,
+  type ScholarshipScope,
 } from "@/lib/classify";
 import { fetchLiveFeed } from "@/lib/feed";
 import {
@@ -206,6 +210,12 @@ export default function Home() {
     useState<"all" | InternshipScope>("all");
   const [internshipIndustry, setInternshipIndustry] =
     useState<"all" | InternshipIndustry>("all");
+  // Jobs tab: Remote vs Nigeria vs International. Scholarships tab:
+  // Nigeria vs International. Both follow the Internships pattern:
+  // the Nigeria subsection stays hidden until it has items.
+  const [jobScope, setJobScope] = useState<"all" | JobScope>("all");
+  const [scholarshipScope, setScholarshipScope] =
+    useState<"all" | ScholarshipScope>("all");
   // Deals start as the baked-in snapshot; the GitHub live feed replaces
   // them in place when it loads. Any feed failure keeps the snapshot.
   const [deals, setDeals] = useState<Deal[]>(ALL_DEALS);
@@ -638,6 +648,29 @@ export default function Home() {
     };
   }, [filteredActive]);
 
+  const jobCounts = useMemo(() => {
+    const list = filteredActive.filter((d) => d.track === "jobs");
+    const countScope = (scope: JobScope) =>
+      list.filter((d) => d.jobScope === scope).length;
+    return {
+      all: list.length,
+      remote: countScope("remote"),
+      nigerian: countScope("nigerian"),
+      international: countScope("international"),
+    };
+  }, [filteredActive]);
+
+  const scholarshipCounts = useMemo(() => {
+    const list = filteredActive.filter((d) => d.track === "scholarships");
+    const countScope = (scope: ScholarshipScope) =>
+      list.filter((d) => d.scholarshipScope === scope).length;
+    return {
+      all: list.length,
+      nigerian: countScope("nigerian"),
+      international: countScope("international"),
+    };
+  }, [filteredActive]);
+
   const grantCounts = useMemo(() => {
     const grants = filteredActive.filter((d) => d.track === "grants");
     const count = (kind: GrantKind) =>
@@ -716,6 +749,12 @@ export default function Home() {
         );
       }
     }
+    if (tab === "jobs" && jobScope !== "all") {
+      base = base.filter((d) => d.jobScope === jobScope);
+    }
+    if (tab === "scholarships" && scholarshipScope !== "all") {
+      base = base.filter((d) => d.scholarshipScope === scholarshipScope);
+    }
 
     const q = search.trim().toLowerCase();
     if (q) {
@@ -732,7 +771,7 @@ export default function Home() {
     if (filters.expiringSoon) base = base.filter(isExpiringSoon);
     if (filters.vettedOnly) base = base.filter((d) => d.verification === "verified");
     return base;
-  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, search, filters, filteredActive, savedDeals]);
+  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, scholarshipScope, search, filters, filteredActive, savedDeals]);
 
   const toggleFilter = (key: keyof Filters) =>
     setFilters((f) => ({ ...f, [key]: !f[key] }));
@@ -913,6 +952,8 @@ export default function Home() {
                       setInternshipScope("all");
                       setInternshipIndustry("all");
                     }
+                    if (id !== "jobs") setJobScope("all");
+                    if (id !== "scholarships") setScholarshipScope("all");
                   }}
                   aria-pressed={active}
                   className={
@@ -1067,6 +1108,108 @@ export default function Home() {
                     })}
                 </div>
               ) : null}
+            </div>
+          ) : null}
+
+          {tab === "jobs" && jobCounts.all > 0 ? (
+            <div className="mt-4">
+              <div
+                className="flex flex-wrap gap-2"
+                role="group"
+                aria-label="Job location"
+              >
+                {(
+                  [
+                    { id: "all", label: "All Jobs" },
+                    { id: "remote", label: JOB_SCOPE_LABELS.remote },
+                    { id: "nigerian", label: JOB_SCOPE_LABELS.nigerian },
+                    {
+                      id: "international",
+                      label: JOB_SCOPE_LABELS.international,
+                    },
+                  ] as const
+                )
+                  // The Nigeria subsection stays hidden until it has items.
+                  .filter(
+                    ({ id }) =>
+                      id !== "nigerian" || jobCounts.nigerian > 0,
+                  )
+                  .map(({ id, label }) => {
+                    const count =
+                      id === "all" ? jobCounts.all : jobCounts[id];
+                    const active = jobScope === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setJobScope(id)}
+                        className={
+                          "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium " +
+                          (active
+                            ? "border-green-800 bg-green-800 text-white"
+                            : "border-stone-300 bg-white text-stone-600 hover:border-stone-400")
+                        }
+                      >
+                        {label}
+                        <span className="text-[11px] opacity-70">{count}</span>
+                      </button>
+                    );
+                  })}
+              </div>
+            </div>
+          ) : null}
+
+          {tab === "scholarships" && scholarshipCounts.all > 0 ? (
+            <div className="mt-4">
+              <div
+                className="flex flex-wrap gap-2"
+                role="group"
+                aria-label="Scholarship location"
+              >
+                {(
+                  [
+                    { id: "all", label: "All Scholarships" },
+                    {
+                      id: "nigerian",
+                      label: SCHOLARSHIP_SCOPE_LABELS.nigerian,
+                    },
+                    {
+                      id: "international",
+                      label: SCHOLARSHIP_SCOPE_LABELS.international,
+                    },
+                  ] as const
+                )
+                  // The Nigeria subsection stays hidden until it has items.
+                  .filter(
+                    ({ id }) =>
+                      id !== "nigerian" || scholarshipCounts.nigerian > 0,
+                  )
+                  .map(({ id, label }) => {
+                    const count =
+                      id === "all"
+                        ? scholarshipCounts.all
+                        : scholarshipCounts[id];
+                    const active = scholarshipScope === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setScholarshipScope(id)}
+                        className={
+                          "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium " +
+                          (active
+                            ? "border-green-800 bg-green-800 text-white"
+                            : "border-stone-300 bg-white text-stone-600 hover:border-stone-400")
+                        }
+                      >
+                        {label}
+                        <span className="text-[11px] opacity-70">{count}</span>
+                      </button>
+                    );
+                  })}
+              </div>
             </div>
           ) : null}
 

@@ -132,6 +132,35 @@ export const INTERNSHIP_SCOPE_LABELS: Record<InternshipScope, string> = {
   international: "International",
 };
 
+/**
+ * Job scope: where the work happens. Remote means the role is done
+ * from anywhere; Nigerian means the role is based in Nigeria,
+ * including remote work for a Nigerian employer; International is a
+ * role based abroad. A remote role that merely lists Nigeria as an
+ * eligible country stays Remote: "open to Nigerians" is not a
+ * Nigeria-based role.
+ */
+export type JobScope = "remote" | "nigerian" | "international";
+
+export const JOB_SCOPE_LABELS: Record<JobScope, string> = {
+  remote: "Remote",
+  nigerian: "Nigeria",
+  international: "International",
+};
+
+/**
+ * Scholarship scope: where the study happens. Nigerian means study
+ * at a Nigerian institution or on a Nigerian programme; a scholarship
+ * for Nigerians to study abroad stays International. "Open to
+ * Nigerians" does not make a scholarship Nigerian.
+ */
+export type ScholarshipScope = "nigerian" | "international";
+
+export const SCHOLARSHIP_SCOPE_LABELS: Record<ScholarshipScope, string> = {
+  nigerian: "Nigeria",
+  international: "International",
+};
+
 export const INTERNSHIP_INDUSTRY_LABELS: Record<InternshipIndustry, string> = {
   "oil-gas": "Oil and Gas",
   engineering: "Engineering",
@@ -178,6 +207,8 @@ export interface ResolvedDeal extends Omit<Deal, "track"> {
   competitionKind?: CompetitionKind;
   internshipScope?: InternshipScope;
   internshipIndustry?: InternshipIndustry;
+  jobScope?: JobScope;
+  scholarshipScope?: ScholarshipScope;
   /** Funder / provider name, derived from the title or source domain. */
   funder: string;
 }
@@ -386,6 +417,59 @@ export function internshipScopeFor(deal: Deal): InternshipScope {
   return "international";
 }
 
+/** Remote / work-from-home wording in a job title. */
+const REMOTE_TITLE_RE = /remote|work from home|work-from-home/i;
+
+export function jobScopeFor(deal: Deal): JobScope {
+  // Set explicitly by the pipeline / Muse: wins over the title rules.
+  if (deal.placement) {
+    return deal.placement === "nigeria"
+      ? "nigerian"
+      : deal.placement === "remote"
+        ? "remote"
+        : "international";
+  }
+  // Remote first: most "Nigeria" job titles are remote roles that
+  // merely list Nigeria as an eligible country ("Remote, Nigeria
+  // listed"), and those are Remote, not Nigeria-based.
+  if (REMOTE_TITLE_RE.test(deal.title)) return "remote";
+  if (NIGERIAN_TITLE_RE.test(deal.title)) return "nigerian";
+  if (NIGERIAN_ELIGIBILITY_RE.test(deal.eligibility)) return "nigerian";
+  try {
+    if (new URL(deal.sourceUrl).hostname.endsWith(".ng")) return "nigerian";
+  } catch {
+    // Not a URL: fall through to international.
+  }
+  return "international";
+}
+
+/**
+ * Nigerian study, not a Nigerian applicant: a scholarship for
+ * Nigerians to study abroad names its foreign destination in the
+ * title or eligibility ("Nigerian students at Southampton",
+ * "Master's in Australia"), and that destination wins over a bare
+ * Nigeria tag. A Nigerian programme (SMEDAN, FG TVET, NLNG, FATE
+ * Lagos) names no foreign destination, so it stays Nigerian.
+ */
+const NIGERIAN_STUDY_RE =
+  /lagos|abuja|port harcourt|nigerian (university|institution|college|polytechnic)|federal government of nigeria|federal or state-owned university|university of (lagos|ibadan|ilorin|nsukka|benin|abuja)|in nigeria|based in nigeria/i;
+const FOREIGN_STUDY_RE =
+  /(master'?s|degree|study|studies|programme|program) (in|at) (australia|canada|germany|france|the uk|uk|usa|america|netherlands|sweden|norway|finland|denmark|switzerland|ireland|belgium|austria|japan|china|turkey|turkiye|hungary|poland|spain|italy|portugal|south korea|new zealand)|at (southampton|cambridge|oxford|edinburgh)|in australia|in the uk/i;
+
+export function scholarshipScopeFor(deal: Deal): ScholarshipScope {
+  // Set explicitly by the pipeline / Muse: wins over the title rules.
+  if (deal.placement) return deal.placement === "nigeria" ? "nigerian" : "international";
+  const hay = `${deal.title} ${deal.eligibility}`;
+  if (FOREIGN_STUDY_RE.test(hay)) return "international";
+  if (NIGERIAN_STUDY_RE.test(hay)) return "nigerian";
+  try {
+    if (new URL(deal.sourceUrl).hostname.endsWith(".ng")) return "nigerian";
+  } catch {
+    // Not a URL: fall through to international.
+  }
+  return "international";
+}
+
 const OIL_GAS_RE =
   /shell|chevron|totalenergies|nnpc|exxonmobil|\bmobil\b|nlng|seplat|oando|oil|gas|petroleum/i;
 const ENGINEERING_RE =
@@ -463,7 +547,14 @@ export function resolveDeal(deal: Deal): ResolvedDeal {
     return { ...base, track: "grants", grantKind: grantKindFor(deal) };
   }
 
-  return { ...base, track: deal.track as DisplayTrack };
+  return {
+    ...base,
+    track: deal.track as DisplayTrack,
+    ...(deal.track === "jobs" ? { jobScope: jobScopeFor(deal) } : null),
+    ...(deal.track === "scholarships"
+      ? { scholarshipScope: scholarshipScopeFor(deal) }
+      : null),
+  };
 }
 
 /* ------------------------------------------------------------------ */
