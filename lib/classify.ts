@@ -8,7 +8,7 @@
  * syncs that re-push the same raw data. Raw feed data is never edited.
  *
  * Display tracks: Scholarships, Fellowships, Grants, International
- * Internships, AI Tools, Hackathons, Competitions, Remote Jobs, Cloud,
+ * Internships, AI Tools, Hackathons, Competitions, Jobs, Cloud,
  * Software, Banking, Crypto. Internships are display-classified like Grants and Hackathons: there
  * is no raw internships track, so an internship is filed under the closest
  * raw track (jobs) with "Internship" in its title, and the rule below
@@ -76,7 +76,7 @@ export const DISPLAY_LABELS: Record<DisplayTrack, string> = {
   "ai-tools": "AI Tools",
   hackathons: "Hackathons",
   competitions: "Competitions",
-  jobs: "Remote Jobs",
+  jobs: "Jobs",
   cloud: "Cloud",
   software: "Software",
   banking: "Banking",

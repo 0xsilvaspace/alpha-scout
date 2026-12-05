@@ -80,7 +80,7 @@ const TABS: { id: Tab; label: string; icon: typeof LayoutGrid }[] = [
   { id: "ai-tools", label: "AI Tools", icon: Bot },
   { id: "hackathons", label: "Hackathons", icon: Trophy },
   { id: "competitions", label: "Competitions", icon: Medal },
-  { id: "jobs", label: "Remote Jobs", icon: Briefcase },
+  { id: "jobs", label: "Jobs", icon: Briefcase },
   { id: "cloud", label: "Cloud", icon: Cloud },
   { id: "software", label: "Software", icon: AppWindow },
   { id: "banking", label: "Banking", icon: Banknote },

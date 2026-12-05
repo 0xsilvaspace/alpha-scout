@@ -38,7 +38,7 @@ export const INTEREST_OPTIONS: InterestOption[] = [
   { id: "ai-tools", label: "AI Tools", description: "Free AI tools, credits and student offers" },
   { id: "hackathons", label: "Hackathons", description: "Build, compete and win prizes" },
   { id: "competitions", label: "Competitions", description: "Contests, challenges and cups" },
-  { id: "jobs", label: "Remote Jobs", description: "Remote work, open to Nigerians" },
+  { id: "jobs", label: "Jobs", description: "Remote and Nigeria-based roles" },
   { id: "cloud", label: "Cloud", description: "Free cloud credits and hosting" },
   { id: "software", label: "Software", description: "Free software, licences and student packs" },
   { id: "banking", label: "Banking", description: "Free accounts, cards and money tools" },
