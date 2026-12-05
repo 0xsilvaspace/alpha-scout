@@ -125,12 +125,18 @@ export default function DealCard({ deal, saved = false, onToggleSave }: DealCard
             "inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium " +
             (deal.costType === "truly-free"
               ? "bg-green-50 text-green-800"
-              : "bg-amber-50 text-amber-800")
+              : deal.costType === "free-tier"
+                ? "bg-green-50 text-green-800"
+                : "bg-amber-50 text-amber-800")
           }
         >
           {deal.costType === "truly-free" ? (
             <>
               <ShieldCheck className="h-3 w-3" /> Free · No card
+            </>
+          ) : deal.costType === "free-tier" ? (
+            <>
+              <ShieldCheck className="h-3 w-3" /> Free plan · No card
             </>
           ) : (
             <>

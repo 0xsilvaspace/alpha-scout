@@ -1,7 +1,7 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 689 deals below are copied from the Alpha Scout listings board
+ * The 688 deals below are copied from the Alpha Scout listings board
  * (daily feed sync, 2026-12-05T00:07:12.012Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links

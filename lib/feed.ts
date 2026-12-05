@@ -41,11 +41,13 @@ function isValidDeal(d: unknown): d is Deal {
     (o.expiresOn === null || typeof o.expiresOn === "string") &&
     // Optional internship fields: absent, null, or one of the allowed
     // values. Anything else fails the whole feed, so null is accepted
-    // here and treated as absent by the classifier.
+    // here and treated as absent by the classifier. "remote" is allowed
+    // because the pipeline now sets placement for jobs too.
     (o.placement === undefined ||
       o.placement === null ||
       o.placement === "nigeria" ||
-      o.placement === "international") &&
+      o.placement === "international" ||
+      o.placement === "remote") &&
     (o.industry === undefined ||
       o.industry === null ||
       (typeof o.industry === "string" &&
