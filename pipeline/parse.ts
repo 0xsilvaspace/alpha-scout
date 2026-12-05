@@ -50,7 +50,12 @@ export function parseFeed(xml: string): RawItem[] {
       title: htmlToText(str(it.title)).slice(0, 300),
       url,
       published: toIso(str(it.pubDate) || str(it["dc:date"])),
-      text: htmlToText(html).slice(0, 6000),
+      // Job feeds (We Work Remotely) carry where the role is open and when the post expires.
+      text: [
+        str(it.region) ? `Region: ${htmlToText(str(it.region))}.` : "",
+        str(it.expires_at) ? `Post expires: ${str(it.expires_at).slice(0, 10)}.` : "",
+        htmlToText(html),
+      ].filter(Boolean).join(" ").slice(0, 6000),
       links: extractLinks(html, url),
     });
   }

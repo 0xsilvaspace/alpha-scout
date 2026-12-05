@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseFeed, htmlToText, extractLinks } from "../parse";
 import { parseRobots, robotsAllows } from "../http";
-import { decide, fingerprint, normalizeUrl, sameProgramme, prefilter, dealToRow, rowToDeal, lintDeal } from "../normalize";
+import { decide, fingerprint, normalizeUrl, sameProgramme, prefilter, regionSkip, dealToRow, rowToDeal, lintDeal } from "../normalize";
 import { devpostEndDate, devpostPrize, mapDevpost } from "../adapters/devpost";
 import { buildFeed } from "../guardian";
 import type { Extracted } from "../extract";
@@ -689,4 +689,20 @@ test("accuracy plan: category (lib/classify.ts), duplicates and metrics", () => 
   assert.equal(m.verifiedWithin7DaysShare, 50);
   assert.equal(m.pendingOldestDays, 10);
   assert.equal(m.deadLinkRate, 10);
+});
+
+test("remote-job feeds: region is read and limited regions are skipped", () => {
+  const xml = `<?xml version="1.0"?><rss><channel>
+    <item><title>Acme: Support Specialist</title><link>https://weworkremotely.com/remote-jobs/acme-support</link>
+      <region>Anywhere in the World</region><expires_at>2027-01-04</expires_at><description>Help customers.</description></item>
+    <item><title>Beta: Sales Rep</title><link>https://weworkremotely.com/remote-jobs/beta-sales</link>
+      <region>USA Only</region><description>Sell.</description></item>
+  </channel></rss>`;
+  const items = parseFeed(xml);
+  assert.equal(items.length, 2);
+  assert.match(items[0].text, /^Region: Anywhere in the World\. Post expires: 2027-01-04\./);
+  assert.equal(regionSkip(items[0].text), null);
+  assert.match(regionSkip(items[1].text) ?? "", /region limited: USA Only/);
+  assert.equal(regionSkip("Region: Africa, Europe."), null);
+  assert.equal(regionSkip("No region line here."), null);
 });

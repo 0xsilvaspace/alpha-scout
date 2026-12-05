@@ -23,7 +23,7 @@ import {
 import { db, finishRun, selectAll, startRun, type SourceRow } from "./db";
 import { AiBudgetExhausted, AiUnavailable, aiCallsUsed, extract, type ExtractInput } from "./extract";
 import { politeFetch, sha256 } from "./http";
-import { decide, normalizeUrl, prefilter } from "./normalize";
+import { decide, normalizeUrl, prefilter, regionSkip } from "./normalize";
 import { loadIndex, save, sourcePages, storeStats } from "./store";
 import { extractAllLinks, htmlToText, mainHtml, parseFeed, type RawItem } from "./parse";
 import { fetchDevpost, mapDevpost } from "./adapters/devpost";
@@ -110,7 +110,7 @@ async function harvestRss(source: SourceRow, body: string): Promise<number> {
       stats.itemsUnchanged++;
       continue;
     }
-    const skip = prefilter(it.title, it.published, MAX_ITEM_AGE_DAYS);
+    const skip = prefilter(it.title, it.published, MAX_ITEM_AGE_DAYS) ?? regionSkip(it.text);
     if (skip) {
       stats.itemsPrefiltered++;
       await recordItem(source, it.key, hash, it.title, "skipped", skip, null);
