@@ -283,12 +283,12 @@ test("badge: 'couldn't confirm' only after 30 days of failed checks", () => {
 
 /* ---------------- Muse's rules (2026-12-01) ---------------- */
 
-test("international-only rule for scholarships; local non-scholarships stay", () => {
-  const kpmg = decide(ex({ track: "scholarships", nigeriaStudyOnly: true }), ctx);
-  assert.equal(kpmg.keep, false);
-  assert.match(kpmg.reason, /international-only/);
+test("scholarships cover Nigeria and International (5 Dec 2026)", () => {
+  const kpmg = decide(ex({ track: "scholarships", nigeriaStudyOnly: true, title: "KPMG Nigeria University Scholarship 2026" }), ctx);
+  assert.equal(kpmg.keep, true);
+  assert.equal(kpmg.row?.placement, "nigeria");
+  assert.equal(decide(ex({ track: "scholarships", nigeriaStudyOnly: false, title: "Chevening Scholarship 2027" }), ctx).row?.placement, "international");
   assert.equal(decide(ex({ track: "grants", nigeriaStudyOnly: true }), ctx).keep, true, "e.g. FATE, SMEDAN");
-  assert.equal(decide(ex({ track: "scholarships", nigeriaStudyOnly: false }), ctx).keep, true);
 });
 
 test("discovery-only sources are never cited", () => {
@@ -376,12 +376,18 @@ test("verifier: a page must name the listing (ASCOMP shared-form case)", () => {
 /* ---------------- 2026-12-02: internships, Tavily ---------------- */
 import { tavilySearch } from "../adapters/tavily";
 
-test("internships are internships: telemarketer is not", () => {
+test("internships are placements; trainee programmes are jobs (5 Dec 2026)", () => {
   const board = { ...ctx, internshipsOnly: true };
-  assert.equal(decide(ex({ title: "Technology Telemarketer", track: "internships" }), board).keep, false);
+  assert.equal(decide(ex({ title: "Technology Telemarketer", track: "internships", eligibility: "3 years of sales experience" }), board).keep, false);
   assert.equal(decide(ex({ title: "Technology Telemarketer", track: "internships" }), ctx).row?.track, "jobs");
-  for (const t of ["Graduate Intern (NYSC) - HR Intern at Starsight Energy", "Diageo Business Support Coordinator Graduate Trainee Programme 2027", "SIWES Industrial Training Placement 2027", "Sundry Foods Restaurant Management Trainee Program 2026"])
+  for (const t of ["Graduate Intern (NYSC) - HR Intern at Starsight Energy", "SIWES Industrial Training Placement 2027"])
     assert.equal(decide(ex({ title: t, track: "internships" }), board).row?.track, "internships", t);
+  for (const t of ["Diageo Business Support Coordinator Graduate Trainee Programme 2027", "Sundry Foods Restaurant Management Trainee Program 2026", "9PSB Graduate Trainee Programme"]) {
+    const d = decide(ex({ title: t, track: "internships", eligibility: "Young Nigerian graduates in Lagos" }), board);
+    assert.equal(d.row?.track, "jobs", t);
+    assert.equal(d.row?.placement, "nigeria", t);
+  }
+  assert.equal(decide(ex({ title: "Customer Support Specialist (Remote)", track: "jobs", placement: "remote" }), ctx).row?.placement, "remote");
 });
 
 test("tavily: no key means the Scout skips, not fails", async () => {
@@ -434,8 +440,7 @@ test("publication checks: private details, closed/unusable, Nigeria-based schola
   assert.match(lintDeal({ ...base, title: "Swarm Agent Pass — Free Soulbound NFT", riskNote: "CORRECTION: the listing says 'soulbound' — tradeable." }).hold ?? "", /details are wrong/);
   const sch = { ...base, track: "scholarships" };
   for (const t of ["LALS Nigerian Law School Scholarship 2027", "KPMG Nigeria University Scholarship Programme 2026"])
-    assert.match(lintDeal({ ...sch, title: t }).hold ?? "", /Nigeria-based scholarship/, t);
-  assert.match(lintDeal({ ...sch, eligibility: "Nigerian first-year undergraduates at 12 public universities (incl. UNILAG)" }).hold ?? "", /Nigeria-based/);
+    assert.equal(lintDeal({ ...sch, title: t }).hold, null, `${t}: Nigeria-based scholarships are in scope since 5 Dec`);
   assert.equal(lintDeal({ ...sch, title: "NNPC / TotalEnergies International Scholarship 2027", eligibility: "Nigerians to study abroad" }).hold, null);
   assert.equal(lintDeal({ ...base, track: "internships", title: "SIWES internship in Lagos" }).hold, null, "Nigeria-based internships are fine");
 });
@@ -535,7 +540,7 @@ test("calendar: programme names, candidates, schedule, sync and next cycle", () 
   for (const u of ["https://careeraidhub.com/erasmus-mundus/", "https://pontly.africa/blog/x", "https://globalscholarshippoint.com/x/", "https://schoolcrib.com/richmond-scholars/", "https://gabata.com.ng/2027-x/", "https://www.facebook.com/UNDPNigeria/posts/1", "https://shorturl.at/HOzh5"])
     assert.equal(isCalendarCandidate(r({ source_url: u })), false, u);
   assert.equal(isCalendarCandidate(r({ source_url: "https://www.scholarships.gov.ng/x" })), true, "a government scholarship site is the organiser");
-  assert.equal(isCalendarCandidate(r({ title: "NNPC/SNEPCo National University Scholarship 2026" })), false, "Nigeria-based study");
+  assert.equal(isCalendarCandidate(r({ title: "NNPC/SNEPCo National University Scholarship 2026" })), true, "Nigeria-based study is in scope since 5 Dec");
   assert.equal(isCalendarCandidate(r({ track: "software" })), false);
   assert.equal(isCalendarCandidate(r({ status: "removed", status_reason: "expired" })), true);
   assert.equal(isCalendarCandidate(r({ status: "removed", status_reason: "not open to Nigerians" })), false);

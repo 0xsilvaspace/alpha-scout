@@ -12,7 +12,7 @@
  *   3. fetch the page politely (robots.txt respected) and run the normal
  *      Extractor + decide() on it, exactly like a source page, so every
  *      rule applies: open, free, evidence that Nigerians can apply,
- *      international-only scholarships, official link only from the page.
+ *      official link only from the page.
  *
  * Everything it adds starts "pending" and goes through the Verifier.
  * If search is unavailable (no key, limit reached, Tavily down) the Scout

@@ -50,7 +50,7 @@ export interface Extracted {
   riskNote: string;
   postedOn?: string;
   applicationsClosed?: boolean;
-  placement?: "nigeria" | "international";
+  placement?: "nigeria" | "international" | "remote";
   industry?: "oil-gas" | "engineering" | "ai-tech" | "banking-finance" | "other";
 }
 
@@ -82,7 +82,7 @@ const SCHEMA = {
           riskNote: { type: "STRING" },
           postedOn: { type: "STRING" },
           applicationsClosed: { type: "BOOLEAN" },
-          placement: { type: "STRING", enum: ["nigeria", "international"] },
+          placement: { type: "STRING", enum: ["nigeria", "international", "remote"] },
           industry: { type: "STRING", enum: ["oil-gas", "engineering", "ai-tech", "banking-finance", "other"] },
         },
         required: [
@@ -113,17 +113,17 @@ An object is relevant only if ALL of these hold:
 
 openToNigerians: "yes" ONLY if the text itself says who can apply and that includes Nigerians: Nigeria/Nigerians, a job or internship located in a Nigerian city (Lagos, Abuja, Ibadan, Port Harcourt…) or for NYSC/SIWES, all African countries or Africans generally, sub-Saharan Africa, developing/low- and middle-income countries, "all countries", "worldwide", "any nationality" or "international applicants". Then copy those exact words into eligibilityEvidence. "no" if it is limited to other named countries, citizens, residents or regions (for example one African country, Europe, the EU). "unclear" in every other case, including when the text does not say who is eligible, when the programme is simply held in some country, or when the only hint is the website's name (such as "Opportunities for Africans"). Leave eligibilityEvidence "" unless the answer is "yes".
 
-track: pick the best fit. Use "grants" for non-repayable funding to people, organisations or startups (including funds, prizes framed as funding, and accelerators with grant money). Use "scholarships" for study funding and funded fellowships, residencies or exchanges for study, research or creative work. Use "jobs" or "internships" for paid work programmes, including work-based fellowships and graduate trainee schemes; internships, SIWES/industrial training, NYSC placements and graduate trainee programmes go to "internships". On a job board page, list only internships, SIWES, NYSC and graduate trainee roles, not other jobs. Use "hackathons" for hackathons, "competitions" for contests, challenges and awards decided by judging.
+track: pick the best fit. Use "grants" for non-repayable funding to people, organisations or startups (including funds, prizes framed as funding, and accelerators with grant money). Use "scholarships" for study funding and funded fellowships, residencies or exchanges for study, research or creative work. Use "jobs" or "internships" for paid work programmes, including work-based fellowships and graduate trainee schemes; internships, SIWES/industrial training and NYSC placements go to "internships"; structured graduate trainee programmes and other full-time paid roles go to "jobs". On a job board page, list internships, SIWES, NYSC placements and entry-level graduate roles (graduate trainee programmes, junior roles for fresh graduates), not roles needing years of experience. Mid-career professional fellowships (Loeb, Knight-Wallace, Nieman) go to "scholarships"; the site files them under Fellowships. Use "hackathons" for hackathons, "competitions" for contests, challenges and awards decided by judging.
 
 For jobs and internships, the title must name the employer ("Graduate Intern (HR) at Starsight Energy"), not just the role; if the employer isn't named anywhere, say so in riskNote. Only state pay the posting gives for THIS role; a job board's salary filter, band or menu is not the role's pay (leave valueUsd 0 and say "Pay not stated").
 
 postedOn: the date the posting or announcement was published, as YYYY-MM-DD, if the text shows one ("Posted 27 Nov 2026", a post date); otherwise "". Not the deadline.
 
 placement and industry (used for internships; fill them for every object anyway):
-- placement: "nigeria" if the work happens in Nigeria: an office or site in a Nigerian city, NYSC or SIWES/industrial training, or remote work for a Nigerian employer. "international" for everything else, including programmes abroad that are open to Nigerians.
+- placement: for internships and scholarships, "nigeria" if it happens in Nigeria (an office or site in a Nigerian city, NYSC or SIWES/industrial training, remote work for a Nigerian employer, study at a Nigerian institution), else "international" (including programmes abroad open to Nigerians). For jobs, "nigeria" if the role is on site in Nigeria, "remote" if it can be done remotely from Nigeria.
 - industry: "oil-gas" for oil, gas and petroleum companies and roles (NNPC, Shell, Chevron, TotalEnergies, Seplat, Aradel, NLNG and the like); "banking-finance" for banks, microfinance, fintech, insurance, accounting and audit; "ai-tech" for software, AI, data, product and design roles at tech companies; "engineering" for engineering roles outside oil and gas (civil, mechanical, electrical, manufacturing); otherwise "other".
 
-nigeriaStudyOnly: true only if the opportunity is a scholarship or bursary for studying at institutions in Nigeria, or is limited to students enrolled at Nigerian universities. Otherwise false.
+nigeriaStudyOnly: true only if the opportunity is a scholarship or bursary for studying at institutions in Nigeria, or is limited to students enrolled at Nigerian universities. Otherwise false. (Such scholarships are listed, under the Nigeria section.)
 
 Fields:
 - title: the programme's real name and year, no site branding, no emoji, at most 110 characters.

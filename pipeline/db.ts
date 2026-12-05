@@ -60,7 +60,7 @@ export interface OpportunityRow {
   lead_url: string | null;
   pinned_value_usd?: number | null;
   /** Internships only (see Deal.placement / Deal.industry). */
-  placement?: "nigeria" | "international" | null;
+  placement?: "nigeria" | "international" | "remote" | null;
   industry?: "oil-gas" | "engineering" | "ai-tech" | "banking-finance" | "other" | null;
   /** When the posting was published (YYYY-MM-DD), if known. */
   posted_on?: string | null;

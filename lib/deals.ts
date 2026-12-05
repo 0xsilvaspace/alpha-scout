@@ -61,7 +61,7 @@ export interface Deal {
    * pipeline (and by Muse on its own listings); absent = work it out
    * from the title (lib/classify.ts).
    */
-  placement?: "nigeria" | "international";
+  placement?: "nigeria" | "international" | "remote";
   /** Internships only: industry, for the sub-filters under Nigeria. */
   industry?: "oil-gas" | "engineering" | "ai-tech" | "banking-finance" | "other";
   /**

@@ -114,7 +114,7 @@ The search answer itself is never turned into listings. Only its result links ar
 
 1. Social sites (LinkedIn, X, Facebook…) are skipped, along with pages already listed or already read with the same content.
 2. Each remaining page is fetched politely, respecting robots.txt.
-3. The page goes through the same Extractor and rules as any source: open now, free, quoted evidence that Nigerians can apply, international-only scholarships, and an official link taken only from the page.
+3. The page goes through the same Extractor and rules as any source: open now, free, quoted evidence that Nigerians can apply, and an official link taken only from the page.
 
 Limits: at most 6 pages per search and 5 listings per page. Up to `SCOUT_MAX_AI_CALLS` (default 30) a night, about 4 searches plus page reads. New finds start `pending` and go through the Verifier like everything else.
 
@@ -149,3 +149,10 @@ Open an issue in the repo (the GitHub app works) whose title starts with **Tip**
 - links to any page except social sites are fetched and checked with every rule;
 - a social link (LinkedIn, X, Facebook, WhatsApp...) is never opened: the tip's text is used to search the web for the organiser's page instead;
 - the pipeline comments on the issue with what it added, already had, or turned down (and why), then closes it. A tip it couldn't read stays open and is tried again (3 nights).
+
+## Category contract (approved 5 Dec 2026)
+
+- **Scholarships** cover Nigeria and International (two sub-sections): `placement` is `"nigeria"` for study at a Nigerian institution, otherwise `"international"`. The international-only rule no longer stands.
+- **Internships** are placements with a start and end (internships, SIWES, NYSC): `placement` `"nigeria"` / `"international"`.
+- **Jobs** are paid roles, remote or Nigeria-based, including structured graduate trainee programmes: `placement` `"nigeria"` (on site in Nigeria) or `"remote"`, plus `industry`. The 30-day rule applies to job-board jobs too.
+- **Fellowships** (mid-career professional fellowships) are extracted as `scholarships`; the site files them under the Fellowships tab.
