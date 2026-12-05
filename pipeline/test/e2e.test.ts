@@ -42,7 +42,7 @@ test("full pipeline run, twice", () => {
 
   run("seed.ts", dir, env);
   const afterSeed = JSON.parse(fs.readFileSync(dbFile, "utf8"));
-  const liveCount = JSON.parse(fs.readFileSync(path.join(dir, "deals.json"), "utf8")).count;
+  const liveCount = JSON.parse(fs.readFileSync(path.join(dir, "deals.json"), "utf8")).deals.length;
   assert.equal(afterSeed.opportunities.length, liveCount);
   assert.ok(afterSeed.sources.length >= 15);
 
@@ -129,7 +129,7 @@ test("full pipeline run, twice", () => {
   run("guardian.ts", dir, env);
   const out = JSON.parse(fs.readFileSync(path.join(dir, "pipeline-output", "deals.json"), "utf8"));
   const live = JSON.parse(fs.readFileSync(path.join(dir, "deals.json"), "utf8"));
-  assert.equal(live.count, liveCount, "shadow mode leaves deals.json alone");
+  assert.equal(live.deals.length, liveCount, "shadow mode leaves deals.json alone");
   assert.ok(out.deals.some((d: any) => d.title === "Africa Youth Innovation Grant 2027" && d.track === "grants"));
   assert.ok(!out.deals.some((d: any) => /Unclear Eligibility/.test(d.title)), "held-back listing not published");
 

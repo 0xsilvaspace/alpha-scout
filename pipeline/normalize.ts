@@ -124,6 +124,13 @@ export function pageNamesListing(title: string, pageText: string): boolean {
 
 /* ---------------- internships ---------------- */
 
+/** Graduate trainee schemes and trainee roles: Jobs, not Internships (5 Dec 2026). */
+export const TRAINEE_TITLE = /\b(graduate (trainee|programme|program|scheme|academy)|(management|graduate|technical|sales|engineering) trainees?|trainee)\b/i;
+/** A placement with a start and end: Internships, even if "trainee" is in the name. */
+export const PLACEMENT_TITLE = /\bintern(s|ship|ships)?\b|\bsiwes\b|\bnysc\b|\bcorps members?\b|\bindustrial (training|attachment)\b/i;
+/** Entry-level roles a graduate board may list under Jobs. */
+export const GRADUATE_ROLE = /\b(graduate|trainee|entry[- ]level|fresh graduates?|freshers?|nysc|0-?[12] years?|no experience|junior)\b/i;
+
 /** Titles that really are internships / trainee schemes. */
 export const INTERNSHIP_TITLE =
   /\bintern(s|ship|ships)?\b|\bsiwes\b|\bnysc\b|\bcorps members?\b|\bindustrial (training|attachment)\b|\bgraduate (trainee|programme|program|scheme|academy)\b|\b(management|graduate|technical) trainees?\b|\btrainee\b|\bapprentice(ship)?\b|\bfellows? programme\b|\bplacement\b|\bearly[- ]career programme\b/i;
@@ -182,23 +189,25 @@ export function decide(
   if (ex.openToNigerians === "no") return { keep: false, status: "quarantined", reason: "not open to Nigerians" };
   // An internship whose work happens in Nigeria (Lagos office, NYSC,
   // SIWES…) is open to Nigerians by its nature; it needs no wording that says so.
-  const nigerianPlacement = ex.track === "internships" && placementFor(ex) === "nigeria";
+  const nigerianPlacement = (ex.track === "internships" || ex.track === "jobs") && placementFor({ ...ex, track: ex.track }) === "nigeria";
   const eligibleOpen =
     (ex.openToNigerians === "yes" && hasEligibilityEvidence(ex.eligibilityEvidence)) ||
     nigerianPlacement; // "no" was rejected above
-  // Alpha Scout lists international scholarships only; local programmes
-  // of other kinds (FATE, SMEDAN…) are fine.
-  if (ex.track === "scholarships" && ex.nigeriaStudyOnly)
-    return { keep: false, status: "quarantined", reason: "Nigeria-based scholarship (international-only rule)" };
+  // Since 5 Dec 2026 scholarships cover Nigeria and International (two
+  // sub-sections); the international-only rule no longer stands.
 
   const title = cleanText(ex.title, 140);
   if (title.length < 8) return { keep: false, status: "quarantined", reason: "no usable title" };
-  // "Internships" means internships, SIWES, NYSC and trainee schemes, by
-  // title; other roles are jobs. Internship boards keep internships only.
+  // Category contract (5 Dec 2026): Internships are placements with a start
+  // and end (internships, SIWES, NYSC); structured graduate trainee
+  // programmes and other full-time roles are Jobs. Graduate/entry boards
+  // keep internships and entry-level graduate roles only.
   const isInternship = INTERNSHIP_TITLE.test(title);
-  if (ctx.internshipsOnly && !isInternship)
-    return { keep: false, status: "quarantined", reason: "not an internship (internship-only source)" };
-  if (ex.track === "internships" && !isInternship) ex = { ...ex, track: "jobs" };
+  const isTrainee = TRAINEE_TITLE.test(title) && !PLACEMENT_TITLE.test(title);
+  if (ctx.internshipsOnly && !isInternship && !GRADUATE_ROLE.test(`${title} ${ex.eligibility}`))
+    return { keep: false, status: "quarantined", reason: "not an internship or graduate role (graduate board)" };
+  if (ex.track === "internships" && (!isInternship || isTrainee)) ex = { ...ex, track: "jobs" };
+  if (ctx.internshipsOnly && ex.track !== "internships") ex = { ...ex, track: "jobs" };
 
   // Loans are not grants: they have to be paid back.
   if (/\bloans?\b|per annum|interest rate/i.test(`${title} ${ex.estimatedValue}`))
@@ -287,8 +296,8 @@ export function decide(
       source_id: ctx.sourceId,
       lead_url: ctx.itemUrl,
       posted_on: posted,
-      placement: ex.track === "internships" ? placementFor(ex) : null,
-      industry: ex.track === "internships" ? (ex.industry ?? "other") : null,
+      placement: PLACED_TRACKS.has(ex.track) ? placementFor({ ...ex, track: ex.track }) : null,
+      industry: ex.track === "internships" || ex.track === "jobs" ? (ex.industry ?? "other") : null,
     },
   };
 }
@@ -315,7 +324,8 @@ function hostIs(url: string | null | undefined, re: RegExp): boolean {
  * third party (the page we found it on is not the employer's own site).
  */
 export function isJobBoardInternship(r: { track: string; source_url: string; lead_url?: string | null }): boolean {
-  if (r.track !== "internships") return false;
+  // Jobs too: trainee programmes moved from Internships to Jobs on 5 Dec.
+  if (r.track !== "internships" && r.track !== "jobs") return false;
   if (hostIs(r.source_url, JOB_BOARD_HOST) || hostIs(r.lead_url, JOB_BOARD_HOST)) return true;
   const site = (u: string | null | undefined) => {
     try {
@@ -350,9 +360,30 @@ export function staleOn(r: {
   return new Date(new Date(latest).getTime() + STALE_AFTER_DAYS * 86_400_000).toISOString().slice(0, 10);
 }
 
-/** Where an internship's work happens. The AI's answer, backed by plain signals it may have missed. */
+/** Tracks that show a Nigeria / International (or Remote) split on the site. */
+export const PLACED_TRACKS = new Set(["internships", "jobs", "scholarships"]);
+
+/**
+ * Where it happens. Internships and scholarships: "nigeria" or
+ * "international"; jobs: "nigeria" (on site in Nigeria) or "remote".
+ * The AI's answer, backed by plain signals it may have missed.
+ */
 const NIGERIA_PLACE = /\b(NYSC|SIWES|corps members?|industrial (training|attachment)|Lagos|Abuja|Port Harcourt|Ibadan|Kano|Enugu|Benin City|Warri|Kaduna|Onitsha|Nigeria)\b/;
-export function placementFor(ex: Pick<Extracted, "placement" | "title" | "eligibility" | "officialUrl">): "nigeria" | "international" {
+export function placementFor(
+  ex: Pick<Extracted, "placement" | "title" | "eligibility" | "officialUrl"> & { track?: string; nigeriaStudyOnly?: boolean },
+): "nigeria" | "international" | "remote" {
+  if (ex.track === "scholarships") {
+    return ex.nigeriaStudyOnly || ex.placement === "nigeria" || NIGERIA_STUDY.test(`${ex.title} ${ex.eligibility}`) ? "nigeria" : "international";
+  }
+  if (ex.track === "jobs") {
+    if (ex.placement === "remote") return "remote";
+    if (ex.placement === "nigeria" || (NIGERIA_PLACE.test(ex.title) && !/\b(for|open to) Nigerians\b/i.test(ex.title))) return "nigeria";
+    if (/\b(NYSC|corps members?|Lagos|Abuja|Port Harcourt|Ibadan|Kano|Enugu|Benin City|Warri|Kaduna|Onitsha)\b/.test(ex.eligibility)) return "nigeria";
+    try {
+      if (new URL(ex.officialUrl).hostname.endsWith(".ng")) return "nigeria";
+    } catch {}
+    return "remote";
+  }
   if (ex.placement === "nigeria") return "nigeria";
   // Only the role itself counts, not "open to Nigerians".
   if (NIGERIA_PLACE.test(ex.title) && !/\b(for|open to) Nigerians\b/i.test(ex.title)) return "nigeria";
@@ -360,7 +391,7 @@ export function placementFor(ex: Pick<Extracted, "placement" | "title" | "eligib
   try {
     if (new URL(ex.officialUrl).hostname.endsWith(".ng")) return "nigeria";
   } catch {}
-  return ex.placement ?? "international";
+  return ex.placement === "remote" ? "international" : (ex.placement ?? "international");
 }
 
 /* ---------------- DB row <-> site Deal ---------------- */
@@ -391,7 +422,7 @@ export function rowToDeal(r: OpportunityRow, now = Date.now()): Deal {
   // Value guard: a pinned listing's value is locked.
   if (r.pinned_value_usd !== null && r.pinned_value_usd !== undefined) deal.valueUsd = Number(r.pinned_value_usd);
   if (isUnconfirmed(r, now)) deal.unconfirmed = true;
-  if (r.track === "internships") {
+  if (PLACED_TRACKS.has(r.track)) {
     if (r.placement) deal.placement = r.placement;
     if (r.industry) deal.industry = r.industry;
     if (r.posted_on) deal.postedOn = String(r.posted_on).slice(0, 10);
@@ -526,8 +557,6 @@ export function lintDeal(d: Deal): LintResult {
     return { deal: d, hold: "a loan, not free money", scrubbed: false };
   if (correctionStillShown(d))
     return { deal: d, hold: "its own note says the listed details are wrong", scrubbed: false };
-  if (d.track === "scholarships" && NIGERIA_STUDY.test(`${d.title} ${d.eligibility}`))
-    return { deal: d, hold: "Nigeria-based scholarship (international-only rule)", scrubbed: false };
 
   // Remove sentences with private details or internal notes; never publish them.
   let scrubbed = false;

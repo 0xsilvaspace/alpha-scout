@@ -27,7 +27,7 @@ import { requireEnv, todayLagos } from "./config";
 import { db, finishRun, selectAll, startRun, type OpportunityRow } from "./db";
 import { AiBudgetExhausted, AiUnavailable, aiCallsUsed, extract, setAiBudget, type ExtractInput } from "./extract";
 import { politeFetch, sha256 } from "./http";
-import { decide, fingerprint, isSiteRoot, JOB_BOARD_HOST, NIGERIA_STUDY, normalizeUrl, sameProgramme } from "./normalize";
+import { decide, fingerprint, isSiteRoot, JOB_BOARD_HOST, normalizeUrl, sameProgramme } from "./normalize";
 import { extractAllLinks, htmlToText, mainHtml } from "./parse";
 import { loadIndex, save, storeStats } from "./store";
 
@@ -114,8 +114,6 @@ export function isCalendarCandidate(r: Pick<OpportunityRow, "track" | "title" | 
   const host = hostOf(r.source_url);
   if (!host || NOT_ORGANISER.test(host) || JOB_BOARD_HOST.test(host) || isSiteRoot(r.source_url)) return false;
   if (!EDU_OR_GOV.test(host) && REPOSTER_LABEL.test(siteLabel(host))) return false;
-  // International-only rule for scholarships: no Nigeria-based study.
-  if (r.track === "scholarships" && NIGERIA_STUDY.test(`${r.title} ${r.eligibility ?? ""}`)) return false;
   const tracked = CYCLE_TRACKS.has(r.track) || ((r.track === "jobs" || r.track === "hackathons") && PROGRAMME_WORDS.test(r.title));
   if (!tracked) return false;
   if (r.status === "active") return true;
