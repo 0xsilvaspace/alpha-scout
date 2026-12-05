@@ -80,6 +80,9 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
       f["value-corrected"]?.length ? `${f["value-corrected"].length} values corrected (${f["value-corrected"].slice(0, 8).join(", ")})` : "",
       f["value-not-on-page"]?.length ? `${f["value-not-on-page"].length} values not found on the official page` : "",
       f["deadline-not-on-page"]?.length ? `${f["deadline-not-on-page"].length} deadlines not confirmed on the official page` : "",
+      f["eligibility-not-stated"]?.length ? `${f["eligibility-not-stated"].length} funder pages never say who can apply, Kenneth's call (${f["eligibility-not-stated"].slice(0, 8).join(", ")})` : "",
+      q.funderSearched ? `funder-page search: ${q.funderFound.length} of ${q.funderSearched} blog-only listings moved to the funder's own page${q.funderSearchError ? ` (search stopped: ${q.funderSearchError})` : ""}` : "",
+      q.eligFollowed ? `who-can-apply settled from the funder's eligibility page for ${q.eligSettled.length} of ${q.eligFollowed}` : "",
     ].filter(Boolean);
     if (parts.length) lines.push(`Corrections and flags: ${parts.join(" · ")}`);
   }

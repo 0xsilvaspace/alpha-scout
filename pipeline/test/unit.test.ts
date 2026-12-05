@@ -725,3 +725,39 @@ test("fellowships are a raw track of their own (5 Dec 2026)", async () => {
   const kw = retagged.find((d: any) => /fellowship/i.test(d.title) && d.expiresOn);
   if (kw) assert.equal(isCalendarCandidate({ ...dealToRow(kw), status: "active" } as any), true, "fellowships come round every year");
 });
+
+import { needsFunderSearch, funderCandidates, eligibilityLinks } from "../verify";
+import { euTopicId } from "../adapters/eufunding";
+import { readiness } from "../guardian";
+test("grants push (5 Dec 2026): funder-page search, eligibility pages, EU topics, ready-to-add", () => {
+  // Blog-only grants get a search; funder pages and jobs don't.
+  assert.equal(needsFunderSearch({ track: "grants", source_url: "https://www2.fundsforngos.org/fellowships/x/" }), true);
+  assert.equal(needsFunderSearch({ track: "grants", source_url: "https://lnkd.in/p/abc" }), true);
+  assert.equal(needsFunderSearch({ track: "grants", source_url: "https://www.globalsouthopportunities.com/2026/12/03/grants-17/" }), true);
+  assert.equal(needsFunderSearch({ track: "grants", source_url: "https://wellcome.org/research-funding/schemes/x" }), false);
+  assert.equal(needsFunderSearch({ track: "jobs", source_url: "https://opportunitydesk.org/x" }), false);
+  // Candidates: no blogs, social, site roots or PDFs; one per site.
+  const hits = [
+    { url: "https://opportunitydesk.org/2026/x", title: "" },
+    { url: "https://www.linkedin.com/posts/x", title: "" },
+    { url: "https://funder.org/", title: "" },
+    { url: "https://funder.org/grants/2027-call", title: "" },
+    { url: "https://funder.org/grants/faq", title: "" },
+    { url: "https://other.org/call.pdf", title: "" },
+    { url: "https://partner.org/news/call", title: "" },
+  ];
+  assert.deepEqual(funderCandidates({ source_url: "https://www2.fundsforngos.org/x" }, hits), ["https://funder.org/grants/2027-call", "https://partner.org/news/call"]);
+  // Eligibility pages: same site, eligibility-like path, no documents.
+  const links = ["https://funder.org/grants/2027-call", "https://funder.org/grants/eligibility", "https://other.org/eligibility", "https://funder.org/faq", "https://funder.org/guidelines.pdf", "https://funder.org/about"];
+  assert.deepEqual(eligibilityLinks(links, "https://funder.org/grants/2027-call"), ["https://funder.org/grants/eligibility", "https://funder.org/faq"]);
+  // EU topic ids from portal links.
+  assert.equal(euTopicId("https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/ERASMUS-YOUTH-2027-CB-SSA"), "ERASMUS-YOUTH-2027-CB-SSA");
+  assert.equal(euTopicId("https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/44087099"), null);
+  // Ready to add only when verified on the funder's page with eligibility settled.
+  const base = { ...live[0], track: "grants", verification: "verified", sourceUrl: "https://funder.org/grants/2027-call", eligibility: "Open to researchers based in Africa", estimatedValue: "$10,000", actionSteps: "1. Apply" } as any;
+  assert.deepEqual(readiness(base, undefined), { readyToAdd: true, notReadyBecause: [] });
+  assert.equal(readiness({ ...base, verification: "pending" }, undefined).readyToAdd, false);
+  assert.equal(readiness({ ...base, sourceUrl: "https://opportunitydesk.org/x" }, undefined).readyToAdd, false);
+  assert.match(readiness({ ...base, eligibility: "Open to eligible applicants" }, undefined).notReadyBecause.join(), /who can apply/);
+  assert.equal(readiness({ ...base, eligibility: "Lagos-based startups", placement: "nigeria" }, undefined).readyToAdd, true);
+});

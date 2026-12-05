@@ -26,7 +26,9 @@ import { db, finishRun, selectAll, startRun, type OpportunityRow } from "./db";
 import { AiBudgetExhausted, AiUnavailable, aiCallsUsed, callGemini, setAiBudget } from "./extract";
 import { robotsAllow, sha256 } from "./http";
 import { findInFeed, findInSitemap } from "./alt-source";
-import { hasEligibilityEvidence, isSiteRoot, normalizeUrl, pageNamesListing, staleOn } from "./normalize";
+import { AGGREGATOR_HOST, hasEligibilityEvidence, hostOf, isSiteRoot, normalizeUrl, pageNamesListing, staleOn } from "./normalize";
+import { SearchUnavailable, tavilySearch, type SearchHit } from "./adapters/tavily";
+import { euTopic, euTopicId } from "./adapters/eufunding";
 import { extractAllLinks, htmlToText, mainHtml } from "./parse";
 
 function int(name: string, fallback: number): number {
@@ -38,6 +40,10 @@ export const MAX_VERIFY_AI_CALLS = int("VERIFY_MAX_AI_CALLS", 60);
 export const VERIFY_BATCH = int("VERIFY_AI_BATCH", 3);
 /** Listings per run that may try the site's RSS feed / sitemap when the page itself is blocked. */
 export const MAX_ALT = int("VERIFY_MAX_ALT", 60);
+/** Web searches a night for the funder's own page of listings that only have a blog/aggregator link (Tavily credits). */
+export const MAX_FUNDER_SEARCH = int("VERIFY_MAX_FUNDER_SEARCH", 12);
+/** Funder pages silent on who can apply: linked eligibility/guidelines pages read a night. */
+export const MAX_ELIG_FOLLOW = int("VERIFY_MAX_ELIG_FOLLOW", 15);
 
 export type Row = OpportunityRow & {
   last_checked_at: string | null;
@@ -176,6 +182,67 @@ export async function readPages(
     .join("\n\n");
   const out = await callGemini<{ checks?: Reading[] }>(system(), user, SCHEMA);
   return Array.isArray(out.checks) ? out.checks : [];
+}
+
+/* ---------------- funder pages and eligibility pages (pure, tested) ---------------- */
+
+const FUNDER_TRACKS = new Set(["grants", "scholarships", "fellowships", "competitions", "hackathons"]);
+const SOCIAL_HOST = /(^|\.)(linkedin|facebook|instagram|x|twitter|tiktok|youtube|reddit|medium|quora|t|telegram|whatsapp)\.(com|me|org)$/i;
+/** Repost blogs and listing sites that are not in AGGREGATOR_HOST: never a funder's own page. */
+const REPOST_HOST =
+  /(^|\.)(scholarshipbob|afri-carrieres|developmentaid|menterprise|opportunitiesradar|scholarshipunion|scholarshipsads|scholarshiptab|ukscholarships|uscholarships|scholarshipair|myschoolgist|schoolnews|legit|nigerianbulletin|allschool|crispng|primeprogressng|fellowshipsguide|opportunitiesfeed|grantable|instrumentl|startupgrantsindia|eufundingportal|euagenda|nextbillion|vc4a|impactpool|untalent|devex|gksscholarship|daadscholarship|globalscholarships|scholyhub|scholarshipsforafricans|pathlins|mabumbe|zabursaries|tuitionfreetrek)\.[a-z.]+$/i;
+
+export function isRepostHost(host: string): boolean {
+  return AGGREGATOR_HOST.test(host) || SOCIAL_HOST.test(host) || REPOST_HOST.test(host);
+}
+
+/** A listing whose only link is a blog, aggregator or social post: worth a search for the funder's own page. */
+export function needsFunderSearch(row: Pick<Row, "track" | "source_url">): boolean {
+  return FUNDER_TRACKS.has(row.track) && isRepostHost(hostOf(row.source_url));
+}
+
+/** Search results that could be the funder's own page: no blogs, social posts, site roots or PDFs; one per site. */
+export function funderCandidates(row: Pick<Row, "source_url">, hits: SearchHit[], max = 2): string[] {
+  const own = hostOf(row.source_url);
+  const out: string[] = [];
+  for (const h of hits) {
+    const host = hostOf(h.url);
+    if (!host || host === own || isRepostHost(host) || isSiteRoot(h.url) || /\.pdf($|[?#])/i.test(h.url)) continue;
+    if (out.some((u) => hostOf(u) === host)) continue;
+    out.push(h.url);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+const ELIG_LINK = /eligib|criteria|who-can-apply|who-should-apply|who-may-apply|guideline|faq|how-to-apply|call-for|terms-and-conditions|requirements/i;
+/** Links on the funder's own site that usually say who can apply. */
+export function eligibilityLinks(links: string[], pageUrl: string, max = 2): string[] {
+  const host = hostOf(pageUrl);
+  const page = normalizeUrl(pageUrl);
+  const out: string[] = [];
+  for (const l of links) {
+    if (hostOf(l) !== host || normalizeUrl(l) === page || /\.(pdf|docx?|xlsx?)($|[?#])/i.test(l)) continue;
+    if (!ELIG_LINK.test(l)) continue;
+    if (!out.includes(l)) out.push(l);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+/** An EU Funding & Tenders topic read through the portal's search API (the topic page itself needs JavaScript). */
+async function euTopicCheck(url: string): Promise<PageCheck> {
+  const id = euTopicId(url);
+  if (!id) return checkPage(url);
+  try {
+    const call = await euTopic(id);
+    if (!call) return { kind: "transient", detail: `topic ${id} not among open or forthcoming EU calls` };
+    const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const html = `<main><h1>${esc(call.title)}</h1><p>Topic ${esc(call.id)} on the EU Funding &amp; Tenders Portal (official).</p>${call.text.split("\n").map((p) => `<p>${esc(p)}</p>`).join("")}</main>`;
+    return { kind: "ok", html, finalUrl: url };
+  } catch (e) {
+    return { kind: "transient", detail: `EU search API: ${(e as Error).message.slice(0, 80)}` };
+  }
 }
 
 /* ---------------- decisions (pure, tested) ---------------- */
@@ -504,6 +571,11 @@ interface Stats {
   viaFeed: number;
   viaSitemap: number;
   aiErrors: number;
+  funderSearched: number;
+  funderFound: { id: number; title: string; url: string }[];
+  funderSearchError?: string;
+  eligFollowed: number;
+  eligSettled: { id: number; answer: string }[];
 }
 
 async function main() {
@@ -516,6 +588,7 @@ async function main() {
     due: 0, checked: 0, aiRead: 0, aiCalls: 0, aiBudgetHit: false, outcomes: {},
     removed: [], newlyVerified: [], removalsDeferred: 0, expiredRemoved: 0,
     altTried: 0, viaFeed: 0, viaSitemap: 0, aiErrors: 0, staleRemoved: 0, reopened: [], flags: {}, costTypeFixed: [], hides: [],
+    funderSearched: 0, funderFound: [], eligFollowed: 0, eligSettled: [],
   };
 
   const rows = await selectAll<Row>("opportunities", "*", (q) => q.in("status", ["active", "quarantined"]));
@@ -571,10 +644,12 @@ async function main() {
     links: string[];
     via?: "rss";
     inSitemap?: string;
+    /** Set when a web search found what looks like the funder's own page; kept only if the reading confirms it. */
+    candidate?: { from: string; leadUrl: string | null; url: string };
   }[] = [];
   for (let i = 0; i < due.length; i += 4) {
     const group = due.slice(i, i + 4);
-    const results = await Promise.all(group.map((r) => checkPage(r.source_url)));
+    const results = await Promise.all(group.map((r) => (euTopicId(r.source_url) ? euTopicCheck(r.source_url) : checkPage(r.source_url))));
     group.forEach((row, j) => {
       const check = results[j];
       if (check.kind !== "ok") return fetched.push({ row, check, hash: null, text: "", links: [] });
@@ -606,6 +681,40 @@ async function main() {
     if (sm) {
       f.inSitemap = sm.lastmod ? sm.lastmod.slice(0, 10) : "date not given";
       stats.viaSitemap++;
+    }
+  }
+
+  // 1c. Listings whose only link is a blog, aggregator or social post:
+  // search the web for the funder's own page. A candidate replaces the
+  // link only if the AI reading below confirms it is the official page
+  // for this same opportunity.
+  for (const f of fetched) {
+    if (stats.funderSearched >= MAX_FUNDER_SEARCH || stats.funderSearchError) break;
+    if (!needsFunderSearch(f.row)) continue;
+    stats.funderSearched++;
+    let hits: SearchHit[] = [];
+    try {
+      hits = await tavilySearch(`${f.row.title} official call apply`, process.env.TAVILY_API_KEY, { maxResults: 8 });
+    } catch (e) {
+      if (!(e instanceof SearchUnavailable)) throw e;
+      stats.funderSearchError = e.message.slice(0, 160);
+      break;
+    }
+    for (const url of funderCandidates(f.row, hits)) {
+      const c = await checkPage(url);
+      if (c.kind !== "ok") continue;
+      const main = mainHtml(c.html);
+      const text = htmlToText(main).slice(0, 5000);
+      if (text.length < 200 || !pageNamesListing(f.row.title, text)) continue;
+      f.candidate = { from: f.row.source_url, leadUrl: f.row.lead_url ?? null, url: c.finalUrl };
+      f.row = { ...f.row, source_url: c.finalUrl, page_hash: null };
+      f.check = c;
+      f.text = text;
+      f.hash = sha256(text);
+      f.links = extractAllLinks(main, c.finalUrl).slice(0, 40);
+      f.via = undefined;
+      f.inSitemap = undefined;
+      break;
     }
   }
 
@@ -642,6 +751,57 @@ async function main() {
     stats.aiBudgetHit = true;
   }
 
+  // 2b. Funder's page is open but silent on who can apply: read its own
+  // eligibility / guidelines / FAQ page as well, so the question gets
+  // settled instead of staying open.
+  const eligQueue: { f: (typeof fetched)[number]; url: string; text: string }[] = [];
+  for (const f of fetched) {
+    if (eligQueue.length >= MAX_ELIG_FOLLOW || f.check.kind !== "ok") continue;
+    const r = readings.get(f.row.id);
+    if (!r || !r.isOfficialPage || !r.pageMatches || r.openToNigerians !== "unclear" || f.row.placement === "nigeria") continue;
+    if (r.state !== "open" && r.state !== "upcoming") continue;
+    for (const url of eligibilityLinks(f.links, f.check.finalUrl)) {
+      const c = await checkPage(url);
+      if (c.kind !== "ok") continue;
+      const text = htmlToText(mainHtml(c.html)).slice(0, 3500);
+      if (text.length < 200) continue;
+      eligQueue.push({ f, url, text });
+      break;
+    }
+  }
+  stats.eligFollowed = eligQueue.length;
+  try {
+    for (let i = 0; i < eligQueue.length; i += VERIFY_BATCH) {
+      const batch = eligQueue.slice(i, i + VERIFY_BATCH);
+      let out: Reading[];
+      try {
+        out = await readPages(batch.map((e, j) => ({
+          ref: `e${j}`, row: e.f.row, links: e.f.links,
+          text: `${e.f.text.slice(0, 2500)}\n\n--- the organiser's linked page ${e.url} ---\n${e.text}`,
+        })));
+      } catch (e) {
+        if (!(e instanceof AiUnavailable)) throw e;
+        stats.aiErrors++;
+        break;
+      }
+      batch.forEach((e, j) => {
+        const r = out.find((o) => o.ref === `e${j}`);
+        const orig = readings.get(e.f.row.id);
+        if (!r || !orig || r.openToNigerians === "unclear") return;
+        readings.set(e.f.row.id, {
+          ...orig,
+          openToNigerians: r.openToNigerians,
+          eligibilityEvidence: r.eligibilityEvidence,
+          note: [orig.note, `who can apply read on ${e.url}`].filter(Boolean).join("; "),
+        });
+        stats.eligSettled.push({ id: e.f.row.id, answer: r.openToNigerians });
+      });
+    }
+  } catch (e) {
+    if (!(e instanceof AiBudgetExhausted)) throw e;
+    stats.aiBudgetHit = true;
+  }
+
   // 3. Decide and write.
   for (const f of fetched) {
     const needsReading = f.check.kind === "ok" && f.hash !== f.row.page_hash && f.text.length >= 200;
@@ -656,6 +816,20 @@ async function main() {
       : tooThin
       ? { outcome: "unclear" as Outcome, remove: false, reason: "page has almost no text (JavaScript site?)", patch: { last_checked_at: new Date().toISOString(), dead_checks: 0, check_note: "page has almost no readable text", next_check_at: new Date(Date.now() + 7 * DAY).toISOString() } }
       : judge(f.row, f.check, reading, f.hash, f.links, today);
+    if (f.candidate) {
+      if (reading && reading.isOfficialPage && reading.pageMatches) {
+        // The search found the funder's own page: keep it as the link.
+        j = { ...j, patch: { source_url: f.candidate.url, lead_url: f.candidate.leadUrl ?? f.candidate.from, ...j.patch } };
+        stats.funderFound.push({ id: f.row.id, title: f.row.title, url: f.candidate.url });
+      } else {
+        // Not the funder's page after all: nothing changes but the next look.
+        j = { outcome: "unclear", remove: false, reason: "web search found no funder page", patch: { last_checked_at: new Date().toISOString(), check_note: `searched for the funder's own page; ${f.candidate.url} was not it`, next_check_at: new Date(Date.now() + 7 * DAY - 3_600_000).toISOString() } };
+      }
+    }
+    if (reading && reading.isOfficialPage && reading.pageMatches && reading.openToNigerians === "unclear" && !j.remove && f.row.placement !== "nigeria") {
+      // Settled as far as the funder's pages go: they never say who can apply. Kenneth's call.
+      j = { ...j, flags: [...(j.flags ?? []), "eligibility-not-stated"] };
+    }
     stats.checked++;
     if (f.row.status === "removed") {
       // A recently closed listing, looked at again.

@@ -28,7 +28,8 @@ import {
 } from "./config";
 import { db, finishRun, selectAll, startRun, type OpportunityRow } from "./db";
 import { categoryFixes, duplicateGroups, metrics } from "./quality";
-import { isValidDeal, lintDeal, rowToDeal } from "./normalize";
+import { hasEligibilityEvidence, hostOf, isValidDeal, lintDeal, rowToDeal } from "./normalize";
+import { isRepostHost } from "./verify";
 import { sendReport } from "./report";
 
 const LIVE_FEED_PATH = "deals.json";
@@ -162,6 +163,22 @@ function readPrevious(): Deal[] {
 }
 
 /** Writes finds/new-finds.json. Newest first, then closest deadline. */
+/**
+ * Ready to add: confirmed on the funder's own page, link is that page (not
+ * a blog), who-can-apply settled with the page's words (or it happens in
+ * Nigeria), and every field the card needs filled. Otherwise the reason.
+ */
+export function readiness(d: Deal, row: OpportunityRow | undefined): { readyToAdd: boolean; notReadyBecause: string[] } {
+  const why: string[] = [];
+  if (d.verification !== "verified") why.push("not yet confirmed on the organiser's page");
+  if (isRepostHost(hostOf(d.sourceUrl))) why.push("link is a blog or aggregator, not the funder's page");
+  const placedHere = (d as any).placement === "nigeria";
+  if (!placedHere && !hasEligibilityEvidence(d.eligibility)) why.push("who can apply not settled (no words naming Nigeria, Africa, developing countries or worldwide)");
+  if (!d.estimatedValue?.trim() || !d.actionSteps?.trim() || !d.eligibility?.trim()) why.push("a card field is empty");
+  if (/not confirmed on the official page/i.test(String((row as any)?.check_note ?? ""))) why.push("deadline not confirmed on the official page");
+  return { readyToAdd: why.length === 0, notReadyBecause: why };
+}
+
 export function newFindsFile(
   finds: Deal[],
   rowById: Map<number, OpportunityRow>,
@@ -181,11 +198,15 @@ export function newFindsFile(
       firstSeen: firstSeen?.slice(0, 10) ?? null,
       foundBy: row?.source_id ? sourceNames.get(Number(row.source_id)) ?? null : null,
       leadUrl: row?.lead_url ?? null,
+      ...readiness(d, row),
+      checkNote: (row as any)?.check_note ?? null,
+      lastVerifiedAt: row?.last_verified_at ? String(row.last_verified_at).slice(0, 10) : null,
       ...d,
     };
   });
   items.sort(
     (a, b) =>
+      Number(b.readyToAdd) - Number(a.readyToAdd) ||
       Number(b.isNew) - Number(a.isNew) ||
       (a.expiresOn ?? "9999").localeCompare(b.expiresOn ?? "9999") ||
       a.pipelineId - b.pipelineId,
@@ -196,8 +217,16 @@ export function newFindsFile(
     about:
       "Listings the pipeline has found that are not in the live feed. Each passed the pipeline's checks; " +
       "'verification: verified' means confirmed on the organiser's page, 'pending' means not yet. " +
+      "'readyToAdd: true' items (listed first) are confirmed on the funder's own page with who-can-apply settled and every card field filled; " +
+      "the others say why in notReadyBecause. " +
       "Check the official page before adding. pipelineId is the pipeline's id, not a site id. Never read by the site.",
-    counts: { total: items.length, new: items.filter((i) => i.isNew).length, byTrack },
+    counts: {
+      total: items.length,
+      new: items.filter((i) => i.isNew).length,
+      readyToAdd: items.filter((i) => i.readyToAdd).length,
+      readyByTrack: items.filter((i) => i.readyToAdd).reduce((m: Record<string, number>, d) => ((m[d.track] = (m[d.track] ?? 0) + 1), m), {}),
+      byTrack,
+    },
     finds: items,
   };
 }
@@ -271,6 +300,11 @@ async function main() {
     hides: verify?.hides ?? [],
     flags: verify?.flags ?? {},
     costTypeFixed: verify?.costTypeFixed ?? [],
+    funderSearched: verify?.funderSearched ?? 0,
+    funderFound: verify?.funderFound ?? [],
+    funderSearchError: verify?.funderSearchError,
+    eligFollowed: verify?.eligFollowed ?? 0,
+    eligSettled: verify?.eligSettled ?? [],
     reopened: verify?.reopened ?? [],
   };
   (result as any).scorecard = {
