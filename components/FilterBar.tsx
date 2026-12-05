@@ -29,6 +29,7 @@ interface FilterBarProps {
   filters: Filters;
   onToggle: (key: keyof Filters) => void;
   resultCount: number;
+  shownCount: number;
 }
 
 const TOGGLES: { key: keyof Filters; label: string; icon: typeof Globe }[] = [
@@ -45,6 +46,7 @@ export default function FilterBar({
   filters,
   onToggle,
   resultCount,
+  shownCount,
 }: FilterBarProps) {
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-stone-200 bg-white p-3">
@@ -61,7 +63,9 @@ export default function FilterBar({
           />
         </label>
         <span className="text-xs text-stone-500">
-          {resultCount} {resultCount === 1 ? "opportunity" : "opportunities"} shown
+          {shownCount < resultCount
+            ? `Showing ${shownCount} of ${resultCount} opportunities`
+            : `${resultCount} ${resultCount === 1 ? "opportunity" : "opportunities"} shown`}
         </span>
       </div>
       <div className="flex flex-wrap gap-2">

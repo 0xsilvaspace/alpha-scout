@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import {
   AppWindow,
@@ -180,6 +180,10 @@ const HOW_IT_WORKS: { title: string; text: string }[] = [
   },
 ];
 
+// Infinite scroll page size: only this many cards render at first;
+// more load as the sentinel at the bottom scrolls into view (like X).
+const PAGE_SIZE = 24;
+
 export default function Home() {
   const [tab, setTab] = useState<Tab>("all");
   const [grantFilter, setGrantFilter] = useState<GrantFilter>("all");
@@ -219,6 +223,11 @@ export default function Home() {
   // Deals start as the baked-in snapshot; the GitHub live feed replaces
   // them in place when it loads. Any feed failure keeps the snapshot.
   const [deals, setDeals] = useState<Deal[]>(ALL_DEALS);
+  // Infinite scroll: only the first PAGE_SIZE cards render; more load
+  // as the sentinel at the bottom scrolls into view. The count resets
+  // whenever the filtered list changes (tab, search, filters, new feed).
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
   // "checking" until the live fetch settles, so the first render (and
   // search engines) never show "Offline snapshot" while the feed is fine.
   const [feedSource, setFeedSource] = useState<"live" | "snapshot" | "checking">(
@@ -773,6 +782,28 @@ export default function Home() {
     return base;
   }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, scholarshipScope, search, filters, filteredActive, savedDeals]);
 
+  const shown = visible.slice(0, visibleCount);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [visible]);
+
+  useEffect(() => {
+    if (visibleCount >= visible.length) return;
+    const el = loadMoreRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((c) => Math.min(c + PAGE_SIZE, visible.length));
+        }
+      },
+      { rootMargin: "600px" },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [visibleCount, visible.length]);
+
   const toggleFilter = (key: keyof Filters) =>
     setFilters((f) => ({ ...f, [key]: !f[key] }));
 
@@ -1220,6 +1251,7 @@ export default function Home() {
               filters={filters}
               onToggle={toggleFilter}
               resultCount={visible.length}
+              shownCount={shown.length}
             />
           </div>
 
@@ -1269,16 +1301,31 @@ export default function Home() {
           ) : (
             <>
               {visible.length > 0 ? (
-                <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-                  {visible.map((deal) => (
-                    <DealCard
-                      key={deal.id}
-                      deal={deal}
-                      saved={savedIds.includes(deal.id)}
-                      onToggleSave={() => toggleSave(deal)}
-                    />
-                  ))}
-                </div>
+                <>
+                  <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                    {shown.map((deal) => (
+                      <DealCard
+                        key={deal.id}
+                        deal={deal}
+                        saved={savedIds.includes(deal.id)}
+                        onToggleSave={() => toggleSave(deal)}
+                      />
+                    ))}
+                  </div>
+                  {visible.length > shown.length ? (
+                    <div
+                      ref={loadMoreRef}
+                      className="mt-6 flex justify-center py-4 text-sm text-stone-500"
+                    >
+                      Showing {shown.length} of {visible.length} opportunities
+                      · Loading more as you scroll
+                    </div>
+                  ) : visible.length > PAGE_SIZE ? (
+                    <p className="mt-6 text-center text-sm text-stone-500">
+                      Showing all {visible.length} opportunities
+                    </p>
+                  ) : null}
+                </>
               ) : null}
               {archivedVisible.length > 0 ? (
                 <div className="mt-8">
