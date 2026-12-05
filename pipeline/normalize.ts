@@ -377,6 +377,7 @@ export function placementFor(
   }
   if (ex.track === "jobs") {
     if (ex.placement === "remote") return "remote";
+    if (ex.placement === "international") return "international"; // on site abroad
     if (ex.placement === "nigeria" || (NIGERIA_PLACE.test(ex.title) && !/\b(for|open to) Nigerians\b/i.test(ex.title))) return "nigeria";
     if (/\b(NYSC|corps members?|Lagos|Abuja|Port Harcourt|Ibadan|Kano|Enugu|Benin City|Warri|Kaduna|Onitsha)\b/.test(ex.eligibility)) return "nigeria";
     try {
