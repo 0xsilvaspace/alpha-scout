@@ -128,6 +128,17 @@ Social-only posts (X, Instagram) can't be read without logging in, so the Scout 
 - `postedOn` is the date the posting was published, when shown.
 - **30-day rule (agreed 2026-12-03):** a job-board internship with no stated deadline drops off 30 days after it was posted, unless it was re-confirmed in the last 30 days (confirmed on its page, or posted again with a newer date). With no posting date, the date it was first seen counts. Old postings are not added in the first place, and the Verifier drops the rest each night ("job-board internship… (30-day rule)").
 
+## Remote and Nigerian jobs beyond AI annotation
+
+Four We Work Remotely category feeds (customer support, design, sales and
+marketing, all other roles) are candidate sources. Each post carries a
+region; posts limited to places that exclude Nigeria ("USA Only", "UK
+Only") are skipped before any AI. We Work Remotely is a board, so it is
+only a lead: a listing is published from the employer's own careers or
+application page, never from the board. The Scout also rotates queries for
+remote support, data, content, design, operations and sales roles, and for
+graduate trainee and entry-level roles at Nigerian employers.
+
 ## Deadline calendar (official programme pages)
 
 Most scholarships, fellowships and programmes come round every year on the organiser's own page. `pipeline/calendar.ts` (step "Calendar", after the Harvester) remembers each one:

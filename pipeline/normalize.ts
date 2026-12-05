@@ -67,6 +67,17 @@ const NOT_AN_OPPORTUNITY =
   /^(\d+\s+)?(tips|ways|reasons|pieces of evidence|things|mistakes|steps)\b|^how to\b|^why\b|^what\b|\bwinners? announced\b|\bshortlist(ed)?\b|\bresults? (are )?out\b/i;
 
 /** Returns a reason to skip without calling the AI, or null to send it on. */
+/**
+ * Remote-job feeds state where a role is open ("Region: USA Only").
+ * Roles limited to places that exclude Nigeria are skipped without AI.
+ */
+const REGION_OPEN = /anywhere|worldwide|global|international|africa|nigeria|emea|europe, middle east|any (country|location)|all countries/i;
+export function regionSkip(text: string): string | null {
+  const m = text.match(/^Region: ([^.]+)\./);
+  if (!m) return null;
+  return REGION_OPEN.test(m[1]) ? null : `region limited: ${m[1].slice(0, 60)}`;
+}
+
 export function prefilter(title: string, published: string | null, maxAgeDays: number): string | null {
   if (published) {
     const ageDays = (Date.now() - new Date(published).getTime()) / 86_400_000;
@@ -306,7 +317,7 @@ export function decide(
 
 /** Job boards and job aggregators: postings there go stale fast. */
 export const JOB_BOARD_HOST =
-  /(^|\.)(myjobmag|jobberman|jobgurus|myschoolgist|hotnigerianjobs|jobnow|ngcareers|smartyacad|jobsregion|jooble|profolio|jobgether|careers24|fuzu|brightermonday|indeed|glassdoor)\.(com|ng|org|net|co|com\.ng)$/i;
+  /(^|\.)(myjobmag|jobberman|jobgurus|myschoolgist|hotnigerianjobs|jobnow|ngcareers|smartyacad|jobsregion|jooble|profolio|jobgether|careers24|fuzu|brightermonday|indeed|glassdoor|weworkremotely|remotive|remoteok|himalayas|jobicy|workingnomads)\.(com|ng|org|net|co|io|app|com\.ng)$/i;
 
 export const STALE_AFTER_DAYS = 30;
 

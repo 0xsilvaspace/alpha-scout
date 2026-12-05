@@ -188,7 +188,7 @@
     "notes": "Daily Google Search via Gemini grounding; every result page is fetched and checked like any other source."
   },
   {
-    "name": "Terra Viva Grants \u2013 Funding News",
+    "name": "Terra Viva Grants – Funding News",
     "url": "https://www.terravivagrants.org/funding-news/",
     "kind": "html",
     "role": "lead",
@@ -197,7 +197,7 @@
     "notes": "Found by the grant-source research agent, 2026-12-01."
   },
   {
-    "name": "Global South Opportunities \u2013 Funding",
+    "name": "Global South Opportunities – Funding",
     "url": "https://www.globalsouthopportunities.com/category/funding/",
     "kind": "html",
     "role": "lead",
@@ -206,7 +206,7 @@
     "notes": "Found by the grant-source research agent, 2026-12-01."
   },
   {
-    "name": "VC4A \u2013 Programs",
+    "name": "VC4A – Programs",
     "url": "https://vc4a.com/programs/",
     "kind": "html",
     "role": "lead",
@@ -215,7 +215,7 @@
     "notes": "Found by the grant-source research agent, 2026-12-01."
   },
   {
-    "name": "UNIMA Funding Aggregator \u2013 Calls",
+    "name": "UNIMA Funding Aggregator – Calls",
     "url": "https://funding.unima.ac.mw/calls",
     "kind": "html",
     "role": "lead",
@@ -224,7 +224,7 @@
     "notes": "Found by the grant-source research agent, 2026-12-01."
   },
   {
-    "name": "DevelopmentAid \u2013 Nigeria portal",
+    "name": "DevelopmentAid – Nigeria portal",
     "url": "https://www.developmentaid.org/country-portal/nigeria",
     "kind": "html",
     "role": "lead",
@@ -242,7 +242,7 @@
     "notes": "Found by the grant-source research agent, 2026-12-01."
   },
   {
-    "name": "IFRA-Nigeria \u2013 Calls & Grants",
+    "name": "IFRA-Nigeria – Calls & Grants",
     "url": "https://ifra-nigeria.org/opportunities/calls-grants",
     "kind": "html",
     "role": "official",
@@ -251,7 +251,7 @@
     "notes": "Found by the grant-source research agent, 2026-12-01."
   },
   {
-    "name": "ACT Foundation \u2013 Grant Cycle",
+    "name": "ACT Foundation – Grant Cycle",
     "url": "https://actrustfoundation.org/grants",
     "kind": "html",
     "role": "official",
@@ -260,7 +260,7 @@
     "notes": "Found by the grant-source research agent, 2026-12-01."
   },
   {
-    "name": "EEAS EU delegations \u2013 Grants",
+    "name": "EEAS EU delegations – Grants",
     "url": "https://www.eeas.europa.eu/eeas/grants_en?s=43",
     "kind": "html",
     "role": "official",
@@ -269,7 +269,7 @@
     "notes": "Found by the grant-source research agent, 2026-12-01."
   },
   {
-    "name": "Grand Challenges Canada \u2013 Funding",
+    "name": "Grand Challenges Canada – Funding",
     "url": "https://www.grandchallenges.ca/funding-opportunities/",
     "kind": "html",
     "role": "official",
@@ -278,7 +278,7 @@
     "notes": "Found by the grant-source research agent, 2026-12-01."
   },
   {
-    "name": "National Geographic Society \u2013 Grants",
+    "name": "National Geographic Society – Grants",
     "url": "https://www.nationalgeographic.org/society/grants-and-investments/",
     "kind": "html",
     "role": "official",
@@ -287,7 +287,7 @@
     "notes": "Found by the grant-source research agent, 2026-12-01."
   },
   {
-    "name": "Tony Elumelu Foundation \u2013 Press releases",
+    "name": "Tony Elumelu Foundation – Press releases",
     "url": "https://www.tonyelumelufoundation.org/category/press-releases",
     "kind": "html",
     "role": "official",
@@ -296,7 +296,7 @@
     "notes": "Found by the grant-source research agent, 2026-12-01."
   },
   {
-    "name": "Grants.gov \u2013 Nigeria",
+    "name": "Grants.gov – Nigeria",
     "url": "grantsgov://Nigeria",
     "kind": "grantsgov",
     "role": "official",
@@ -305,7 +305,7 @@
     "notes": "Found by the grant-source research agent, 2026-12-01."
   },
   {
-    "name": "Grants.gov \u2013 Africa",
+    "name": "Grants.gov – Africa",
     "url": "grantsgov://Africa",
     "kind": "grantsgov",
     "role": "official",
@@ -314,7 +314,7 @@
     "notes": "Found by the grant-source research agent, 2026-12-01."
   },
   {
-    "name": "Jobberman \u2013 Internship & Graduate",
+    "name": "Jobberman – Internship & Graduate",
     "url": "https://www.jobberman.com/jobs/internship-graduate",
     "kind": "html",
     "role": "lead",
@@ -323,7 +323,7 @@
     "notes": "Found by the internship-source research agent, 2026-12-02."
   },
   {
-    "name": "MyJobMag \u2013 Graduate jobs Lagos",
+    "name": "MyJobMag – Graduate jobs Lagos",
     "url": "https://www.myjobmag.com/cp/graduate-jobs-lagos",
     "kind": "html",
     "role": "lead",
@@ -332,7 +332,7 @@
     "notes": "Found by the internship-source research agent, 2026-12-02."
   },
   {
-    "name": "MyJobMag \u2013 NYSC graduate interns",
+    "name": "MyJobMag – NYSC graduate interns",
     "url": "https://www.myjobmag.com/job-tags/nysc-graduate-interns",
     "kind": "html",
     "role": "lead",
@@ -341,7 +341,7 @@
     "notes": "Found by the internship-source research agent, 2026-12-02."
   },
   {
-    "name": "MyJobMag \u2013 feed",
+    "name": "MyJobMag – feed",
     "url": "https://www.myjobmag.com/feeds/",
     "kind": "rss",
     "role": "lead",
@@ -350,7 +350,7 @@
     "notes": "Found by the internship-source research agent, 2026-12-02."
   },
   {
-    "name": "Jobgurus \u2013 Internship / Industrial Training",
+    "name": "Jobgurus – Internship / Industrial Training",
     "url": "https://jobgurus.com.ng/jobs/specialization/internship-industrial-training",
     "kind": "html",
     "role": "lead",
@@ -359,7 +359,7 @@
     "notes": "Found by the internship-source research agent, 2026-12-02."
   },
   {
-    "name": "Jobgurus \u2013 Graduates / Freshers",
+    "name": "Jobgurus – Graduates / Freshers",
     "url": "https://www.jobgurus.com.ng/jobs/specialization/graduate-freshers",
     "kind": "html",
     "role": "lead",
@@ -368,7 +368,7 @@
     "notes": "Found by the internship-source research agent, 2026-12-02."
   },
   {
-    "name": "Jobgurus \u2013 feed",
+    "name": "Jobgurus – feed",
     "url": "https://www.jobgurus.com.ng/jobs/feed",
     "kind": "rss",
     "role": "lead",
@@ -377,7 +377,7 @@
     "notes": "Found by the internship-source research agent, 2026-12-02."
   },
   {
-    "name": "Jobnow.ng \u2013 Intern",
+    "name": "Jobnow.ng – Intern",
     "url": "https://jobnow.ng/category/intern/",
     "kind": "html",
     "role": "lead",
@@ -386,7 +386,7 @@
     "notes": "Found by the internship-source research agent, 2026-12-02."
   },
   {
-    "name": "Jobnow.ng \u2013 feed",
+    "name": "Jobnow.ng – feed",
     "url": "https://jobnow.ng/feed",
     "kind": "rss",
     "role": "lead",
@@ -395,7 +395,7 @@
     "notes": "Found by the internship-source research agent, 2026-12-02."
   },
   {
-    "name": "Opportunities for Africans \u2013 Nigeria (feed)",
+    "name": "Opportunities for Africans – Nigeria (feed)",
     "url": "https://www.opportunitiesforafricans.com/category/nigeria/feed/",
     "kind": "rss",
     "role": "lead",
@@ -404,7 +404,7 @@
     "notes": "Found by the internship-source research agent, 2026-12-02."
   },
   {
-    "name": "Opportunities for Africans \u2013 Internships",
+    "name": "Opportunities for Africans – Internships",
     "url": "https://www.opportunitiesforafricans.com/category/internships/",
     "kind": "html",
     "role": "lead",
@@ -413,7 +413,7 @@
     "notes": "Found by the internship-source research agent, 2026-12-02."
   },
   {
-    "name": "Smartyacad Jobs \u2013 internship",
+    "name": "Smartyacad Jobs – internship",
     "url": "https://jobs.smartyacad.com/tag/internship/",
     "kind": "html",
     "role": "lead",
@@ -422,7 +422,7 @@
     "notes": "Found by the internship-source research agent, 2026-12-02."
   },
   {
-    "name": "Myschoolgist \u2013 internship",
+    "name": "Myschoolgist – internship",
     "url": "https://www.myschoolgist.com/ng/tag/internship",
     "kind": "html",
     "role": "lead",
@@ -431,7 +431,7 @@
     "notes": "Found by the internship-source research agent, 2026-12-02."
   },
   {
-    "name": "HotNigerianJobs \u2013 SIWES / industrial attachment",
+    "name": "HotNigerianJobs – SIWES / industrial attachment",
     "url": "https://www.hotnigerianjobs.com/field/240/industrial-attachment-siwes-jobs-in-nigeria",
     "kind": "html",
     "role": "lead",
@@ -440,7 +440,7 @@
     "notes": "Found by the internship-source research agent, 2026-12-02."
   },
   {
-    "name": "HotNigerianJobs \u2013 Graduate jobs",
+    "name": "HotNigerianJobs – Graduate jobs",
     "url": "https://www.hotnigerianjobs.com/field/231/graduate-jobs-nigeria",
     "kind": "html",
     "role": "lead",
@@ -449,12 +449,52 @@
     "notes": "Found by the internship-source research agent, 2026-12-02."
   },
   {
-    "name": "EU Funding & Tenders \u2013 Africa",
+    "name": "EU Funding & Tenders – Africa",
     "url": "eufunding://Africa",
     "kind": "eufunding",
     "role": "official",
     "status": "candidate",
     "track_hint": "grants",
     "notes": "Open/forthcoming EU calls matching 'Africa'; read by the Extractor."
+  },
+  {
+    "name": "We Work Remotely – Customer support",
+    "url": "https://weworkremotely.com/categories/remote-customer-support-jobs.rss",
+    "kind": "rss",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "jobs",
+    "cite_allowed": true,
+    "notes": "Remote jobs beyond AI annotation (accuracy plan, 5 Dec 2026). Items limited to regions that exclude Nigeria are skipped before any AI."
+  },
+  {
+    "name": "We Work Remotely – Design",
+    "url": "https://weworkremotely.com/categories/remote-design-jobs.rss",
+    "kind": "rss",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "jobs",
+    "cite_allowed": true,
+    "notes": "Remote jobs beyond AI annotation (accuracy plan, 5 Dec 2026). Items limited to regions that exclude Nigeria are skipped before any AI."
+  },
+  {
+    "name": "We Work Remotely – Sales and marketing",
+    "url": "https://weworkremotely.com/categories/remote-sales-and-marketing-jobs.rss",
+    "kind": "rss",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "jobs",
+    "cite_allowed": true,
+    "notes": "Remote jobs beyond AI annotation (accuracy plan, 5 Dec 2026). Items limited to regions that exclude Nigeria are skipped before any AI."
+  },
+  {
+    "name": "We Work Remotely – All other roles",
+    "url": "https://weworkremotely.com/categories/all-other-remote-jobs.rss",
+    "kind": "rss",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "jobs",
+    "cite_allowed": true,
+    "notes": "Remote jobs beyond AI annotation (accuracy plan, 5 Dec 2026). Items limited to regions that exclude Nigeria are skipped before any AI."
   }
 ]
