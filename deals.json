@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-05T17:18:59.866Z",
-  "count": 729,
+  "generatedAt": "2026-12-05T18:38:20.321Z",
+  "count": 728,
   "deals": [
     {
       "id": 25,
@@ -1104,22 +1104,6 @@
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
       "riskNote": "Push Chain Testnet Season 3, final points season before mainnet, no TGE/mainnet date set, official tokenomics proposes 10% of 10B $PC supply for airdrops, distributions from TGE over multiple seasons, Season 3 live on the official portal with free testnet tokens from the faucet, open to everyone, no invite codes or waitlists, no country exclusion stated. Points are NOT tokens: no points-to-$PC conversion, no individual allocation, no TGE date.",
-      "status": "active"
-    },
-    {
-      "id": 250,
-      "title": "GSMA Innovation Fund Grant for AI-Enabled Financial Health",
-      "track": "scholarships",
-      "estimatedValue": "GSMA Innovation Fund grant",
-      "valueUsd": 236000,
-      "eligibility": "Organisations in low/middle-income countries incl. Nigeria",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-17",
-      "sourceUrl": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/gsma-innovation-fund/the-gsma-innovation-fund-for-ai-enabled-financial-health/",
-      "requirements": "AI-enabled financial health solution; organisation applicant",
-      "actionSteps": "1. Open the GSMA page. 2. Read eligibility. 3. Apply by 17 Dec 2026.",
-      "verification": "verified",
-      "riskNote": "GSMA Innovation Fund, closes 17 Dec 2026, GBP 100,000-250,000 grant, Nigeria eligible. ENTERPRISE-ONLY: for-profit SMEs, individuals cannot apply, 25% match funding required.",
       "status": "active"
     },
     {
