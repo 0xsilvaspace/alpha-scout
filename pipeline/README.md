@@ -149,6 +149,18 @@ Most scholarships, fellowships and programmes come round every year on the organ
 - A cycle that never appears counts as a miss and the entry rolls on a year; two misses in a row retire it.
 - Seeded on 2026-12-03 from the live feed and from listings in the feed's history since 16 Nov 2026.
 
+### Starter list (5 Dec 2026)
+
+Thirteen annual programmes were added by hand (`added_by = manual`), each
+with its last cycle's deadline as read on the organiser's own page and a
+first check set a few weeks before the next window usually opens: TEF
+Entrepreneurship Programme, Türkiye Scholarships, PTDF Overseas Scholarship,
+WBG Pioneers, World Bank Legal Internship, AfDB Internship, Schwarzman,
+MEXT (Embassy of Japan in Nigeria), Rhodes West Africa, Knight-Hennessy,
+Fulbright Foreign Student Program (Nigeria; date flagged as unconfirmed),
+Chevening (Nigeria) and World Bank YPP. A new round found on these pages is
+saved as a new listing, never merged into the closed one.
+
 ## Shared new-finds file
 
 Each night (shadow mode) the pipeline commits `finds/new-finds.json`: its live listings that are not in the live feed, in feed format plus `pipelineId`, `isNew`, `firstSeen`, `foundBy` and `leadUrl`. Muse checks it before adding anything. It is never `deals.json`; the site never reads it, and changes to `finds/` don't trigger a Vercel build.
