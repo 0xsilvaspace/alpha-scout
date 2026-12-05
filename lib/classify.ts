@@ -500,6 +500,11 @@ export function resolveDeal(deal: Deal): ResolvedDeal {
     return { ...base, track: "competitions", competitionKind: competitionKindFor(deal) };
   }
   if (deal.track === "grants") {
+    // Chain-foundation builder grants are ecosystem funding: they stay
+    // in Crypto (C2). The raw grants track must not bypass that rule.
+    if (CHAIN_FUNDER_RE.test(deal.title)) {
+      return { ...base, track: "crypto" };
+    }
     return { ...base, track: "grants", grantKind: grantKindFor(deal) };
   }
   if (deal.track === "fellowships") {
