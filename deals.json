@@ -7869,14 +7869,14 @@
       "track": "crypto",
       "estimatedValue": "DAWN Points for sharing bandwidth via browser extension; no token or cash value confirmed",
       "valueUsd": null,
-      "eligibility": "Open internationally; official docs describe Bytes Season 1 for eligible non-U.S. persons (Nigeria not excluded); extension route needs only email signup",
+      "eligibility": "Open internationally; extension route needs only email signup, no deposit, no country restriction stated.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://infrastructure.finance/",
+      "sourceUrl": "https://chromewebstore.google.com/detail/dawn-validator-chrome-ext/fpdkjdnhkakefebpekbdhillbhonfjjp",
       "requirements": "Desktop Chromium browser (Chrome/Brave/Edge); email account; DAWN Validator extension from the official Chrome Web Store listing (offered by DAWN/Andrena, Inc.)",
-      "actionSteps": "1. Open the official DAWN site at infrastructure.finance and verify the extension link there. 2. Install the DAWN Validator extension from the Chrome Web Store. 3. Create an account with your email. 4. Keep the browser running while connected to earn DAWN Points. 5. Complete social tasks in the extension rewards tab for bonus points. 6. Do NOT use the USD.infra Vault route — it requires capital and is separate from the free points path.",
+      "actionSteps": "1. Open the official DAWN site at dawninternet.com and follow its link to the extension. 2. Install the DAWN Validator extension from the Chrome Web Store. 3. Create an account with your email. 4. Keep the browser running while connected to earn DAWN Points. 5. Complete social tasks in the extension rewards tab for bonus points. 6. Do NOT use the USD.infra Vault route — it requires capital and is separate from the free points path.",
       "verification": "verified",
-      "riskNote": "DAWN Validator Extension, rolling, no end date published, install, create account, stay connected, earn DAWN Points free, no deposit, no country restriction stated for the extension. CORRECTION: the listing conflates two programmes. 'Bytes Season 1' is the USD.infra Vault programme — it requires capital deposits, is for eligible non-U.S. persons, and Bytes have no cash value and no promised token conversion. The free path is DAWN Points via the extension, not Bytes. Points only — no cash value, no token, no snapshot/claim date announced.",
+      "riskNote": "DAWN Validator Extension, rolling, no end date published: install from the official Chrome Web Store listing (offered by DAWN, developer Andrena, Inc.), create an account with email, stay connected, earn DAWN Points free, no deposit, no country restriction stated. Points only, no cash value, no token, no snapshot or claim date announced. Do not confuse this with Bytes Season 1, a separate USD.infra Vault programme on infrastructure.finance that requires capital deposits; Bytes have no cash value and no promised token conversion.",
       "status": "active"
     },
     {
