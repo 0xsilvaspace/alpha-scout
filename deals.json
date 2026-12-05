@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-05T18:38:20.321Z",
-  "count": 728,
+  "generatedAt": "2026-12-05T18:53:39.883Z",
+  "count": 717,
   "deals": [
     {
       "id": 25,
@@ -32,22 +32,6 @@
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
       "verification": "verified",
       "riskNote": "Mercor Machine Learning Expert, standing talent network, posted 15 Sep 2026, remote, open worldwide, comparable ML projects posted at $70-120/hr set per project, apply with resume + 20-min AI interview, invited when a project matches.",
-      "status": "active"
-    },
-    {
-      "id": 27,
-      "title": "micro1 — Priority AI training & expert roles ($45–$120/hr)",
-      "track": "jobs",
-      "estimatedValue": "micro1 — priority AI training & expert roles ($45–$120/hr)",
-      "valueUsd": 80,
-      "eligibility": "Priority AI training & expert roles ($45–$120/hr); open to international applicants including Nigerians.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://jobs.micro1.ai",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "verified",
-      "riskNote": "micro1 Priority AI training & expert roles, rolling board, $45-120/hr is plausible (typical roles $60-120/hr), Nigeria in the 58-country list. Umbrella listing overlapping ids 127 and 240, same platform, not a distinct opportunity.",
       "status": "active"
     },
     {
@@ -224,22 +208,6 @@
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
       "riskNote": "Asentum incentivized testnet, live since 17 Sep 2026, no end date published, public testnet producing blocks, live XP leaderboard, free faucet, validator/app/social XP, no country exclusion stated. XP is your share of the $ASE airdrop at mainnet; pool size and XP-to-ASE rate not published, no claim yet, mainnet undated. Staking multiplier is paid (optional, from ~$11); ASE down 89.5% from its June high; 3.7M XP revoked from 3,316 accounts in an anti-bot cleanup.",
-      "status": "active"
-    },
-    {
-      "id": 70,
-      "title": "Solana Foundation Grants - Milestone Grants for Public Goods",
-      "track": "crypto",
-      "estimatedValue": "Solana Foundation Grants - milestone grants for public goods",
-      "valueUsd": 25000,
-      "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://4irelabs.com/articles/top-15-blockchain-grants-to-get-funding/",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "verified",
-      "riskNote": "Solana Foundation Grants - Milestone Grants for Public Goods, rolling, review ~1 week, decision ~3 weeks, anyone can apply. No fixed figure published by the Foundation; $25,000 in the listing is not a stated figure.",
       "status": "active"
     },
     {
@@ -851,22 +819,6 @@
       "status": "active"
     },
     {
-      "id": 192,
-      "title": "Mercor - Remote AI Expert / Generalist and Specialist Contracts",
-      "track": "jobs",
-      "estimatedValue": "Mercor - remote AI expert / generalist and specialist contracts",
-      "valueUsd": 80,
-      "eligibility": "Remote AI expert / generalist and specialist contracts; open to Nigeria per the listing.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://work.mercor.com/jobs/list_AAABoKORCF2dakrez4FCAo_G/generalist-expert",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "verified",
-      "riskNote": "Mercor Remote AI Expert / Generalist and Specialist Contracts, standing Generalist Expert talent network, published 15 Sep 2026, remote, no country exclusion, Mercor pays Nigeria via Stripe/Wise. Most generalist contracts have paid $40-70/hr; $80 is an estimate. Umbrella listing, joining the pool does not guarantee a project.",
-      "status": "active"
-    },
-    {
       "id": 200,
       "title": "Turing SWE Bench Engineer - Java ($25 per approved task)",
       "track": "jobs",
@@ -896,22 +848,6 @@
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
       "verification": "verified",
       "riskNote": "Mercor AI Expert Roles - Remote AI Training, Open to Nigeria, standing Generalist Expert talent network, Mercor pays Nigeria via Stripe/Wise. $80 is an estimate (generalist $40-70/hr; specialist networks $60-180/hr depending on field). Umbrella listing overlapping 192.",
-      "status": "active"
-    },
-    {
-      "id": 202,
-      "title": "Google Summer of Code 2027 - paid open-source contributor programme",
-      "track": "jobs",
-      "estimatedValue": "Google Summer of Code 2027 - paid open-source contributor programme",
-      "valueUsd": 1500,
-      "eligibility": "Paid open-source contributor programme; open to international applicants including Nigerians.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://summerofcode.withgoogle.com/",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "verified",
-      "riskNote": "Google Summer of Code 2027, global online programme, Nigeria base tier $750 / $1,500 / $3,000 by project size; $1,500 = medium project. 2027 dates not yet announced.",
       "status": "active"
     },
     {
@@ -1395,22 +1331,6 @@
       "status": "active"
     },
     {
-      "id": 295,
-      "title": "Turing AI training and expert roles - open remote roles",
-      "track": "jobs",
-      "estimatedValue": "Turing AI training and expert roles - open remote roles",
-      "valueUsd": 20,
-      "eligibility": "207 open remote roles; open to international applicants including Nigerians.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://work.turing.com",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "verified",
-      "riskNote": "Turing AI training and expert roles, rolling board, live 4 Dec 2026: 228-256 open roles, median $100/hr among the 36 of 246 roles stating a rate, typical range $15-100/hr, Nigeria is not in Turing's OFAC exclusion list and many individual roles name Nigeria. Umbrella listing, not a single role.",
-      "status": "active"
-    },
-    {
       "id": 296,
       "title": "Mercor and micro1 AI training roles open to Nigeria (no application fee)",
       "track": "jobs",
@@ -1488,22 +1408,6 @@
       "actionSteps": "1. Check your course's funding deadline in the Course Directory (8 Dec 2026 or 6 Jan 2027). 2. Complete the combined course + Gates application. 3. Submit by 11:59pm UK time on your course deadline.",
       "verification": "verified",
       "riskNote": "Gates Cambridge, applications open, full-cost award. Deadline is course-dependent: 8 Dec 2026 OR 6 Jan 2027. $70,000 is an estimate.",
-      "status": "active"
-    },
-    {
-      "id": 337,
-      "title": "France Excellence Eiffel Scholarship 2027 - EUR 1,200 per Month Masters/PhD in France",
-      "track": "scholarships",
-      "estimatedValue": "EUR 1,200/month master's / PhD allowance",
-      "valueUsd": 33500,
-      "eligibility": "Foreign nationals via French institution nomination",
-      "costType": "truly-free",
-      "expiresOn": "2027-01-06",
-      "sourceUrl": "https://euroscholarhub.com/eiffel-excellence-scholarship-2027/",
-      "requirements": "French institution nomination",
-      "actionSteps": "1. Open the listing. 2. Contact your French institution. 3. Institution submits by 6 Jan 2027.",
-      "verification": "verified",
-      "riskNote": "France Excellence Eiffel, institutional deadline 6 Jan 2027, EUR 1,200/mo Masters stipend, foreign nationals. Students cannot apply directly, must be nominated by a French institution whose internal deadlines are earlier.",
       "status": "active"
     },
     {
@@ -1920,22 +1824,6 @@
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
       "verification": "verified",
       "riskNote": "Turing Video Data Annotators, rolling, 4-week contract, expected start next week, live role, remote, 40 hrs/week with 4 hrs PST overlap, first-person (egocentric) video annotation for vision-language models, assessment required, Nigeria named verbatim in the location list. No pay stated on the official page.",
-      "status": "active"
-    },
-    {
-      "id": 407,
-      "title": "Mercor - Remote AI Training Expert Contracts ($20-$200/hr)",
-      "track": "jobs",
-      "estimatedValue": "Mercor - remote AI training expert contracts ($20-$200/hr)",
-      "valueUsd": 80,
-      "eligibility": "Remote AI training expert contracts ($20-$200/hr); Mercor roles are open to Nigeria-based contractors.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://work.mercor.com/explore",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "verified",
-      "riskNote": "Mercor umbrella ($20-200/hr), rolling board, Nigeria is on Mercor's payment-supported countries list (Oct 2026 capture), paid via Stripe/Wise. Caveat: Mercor publishes no platform-wide rate range; rates are set per listing. The $20-200 span is corroborated by the live board: AITraining.jobs measured 212 roles stating rates on 1 Dec 2026, median $85/hr, typical $60-175/hr, advertised range $11-350/hr; ASV reports generalist $20-30/hr and credentialed specialists $100-200/hr. Umbrella listing, not a single role.",
       "status": "active"
     },
     {
@@ -2483,22 +2371,6 @@
       "status": "active"
     },
     {
-      "id": 484,
-      "title": "Mercor Market Research & Insights Experts - $120/hr AI Training Contract (Nigeria open)",
-      "track": "jobs",
-      "estimatedValue": "$120/hr AI training contract, Market Research & Insights Experts (Mercor)",
-      "valueUsd": 120,
-      "eligibility": "Remote contract; Mercor roles are open to Nigeria-based contractors and pay via Stripe/Wise.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://www.asvalley.com/jobs/mercor-market-research-insights-experts",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "verified",
-      "riskNote": "Mercor Market Research & Insights Experts, standing talent network, $120/hr, hourly contract, remote, posted 2 Nov 2026, still open 1 Dec 2026, no country limit listed, tagged Nigeria-open. Requires 3+ years in market research/insights/marketing strategy.",
-      "status": "active"
-    },
-    {
       "id": 486,
       "title": "NVIDIA build.nvidia.com — Free NIM API Prototyping",
       "track": "ai-tools",
@@ -2768,22 +2640,6 @@
       "actionSteps": "1. Open the Microsoft page. 2. Read the call. 3. Apply by 31 Dec 2026.",
       "verification": "verified",
       "riskNote": "Microsoft AI Economy Institute Senior Fellows, closes 31 Dec 2026, $75,000 research gift + $20,000 travel, worldwide. PIs must hold PhD/terminal degree.",
-      "status": "active"
-    },
-    {
-      "id": 517,
-      "title": "Turing - Image/Video Annotator, Remote",
-      "track": "jobs",
-      "estimatedValue": "Turing - Image/Video Annotator, remote",
-      "valueUsd": null,
-      "eligibility": "Remote image/video annotator; open to international applicants including Nigerians.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://work.turing.com/r/0vY7I-ShMy",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "verified",
-      "riskNote": "Turing Image/Video Annotator, rolling, 4 hrs/day, 20 hrs/week, 4 hrs PST overlap, live role, annotate/analyse videos and images for multimodal AI, English proficiency, no prior annotation experience required, 100% remote, Nigeria NOT in the exclusion list. Pay not stated on the official page.",
       "status": "active"
     },
     {
@@ -3896,22 +3752,6 @@
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
       "verification": "verified",
       "riskNote": "Turing Remote Image Annotator, rolling role, live, remote, 4 hrs/day, 20 hrs/week, 4 hrs overlap with PST, Nigeria NOT in the exclusion list. $8-10/hr appears in the aggregator mirror of the same posting, not in the official-page text read.",
-      "status": "active"
-    },
-    {
-      "id": 714,
-      "title": "Orbinum Network Season 1 testnet airdrop (20M ORB pool, free testnet)",
-      "track": "crypto",
-      "estimatedValue": "Orbinum Network Season 1 testnet airdrop (20M ORB pool, free testnet)",
-      "valueUsd": null,
-      "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://orbinum.network",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "verified",
-      "riskNote": "Orbinum Network Season 1 testnet airdrop, free testnet, 20,000,000 ORB pool (2% of supply) confirmed in official docs, 20% at TGE + 80% vested over 6 months, proportional to ORB Credits, snapshot 14 days before mainnet, no TGE/mainnet date published (roadmap: Q4 2026), no country exclusion stated, free testnet, no deposit, test ORB from faucet. Caveats: founders not publicly verified; no funding/backers disclosed; $0.014 seed price is a planned-round figure, not a market price.",
       "status": "active"
     },
     {
@@ -5486,22 +5326,6 @@
       "actionSteps": "1. Open the Devpost page. 2. Register and build. 3. Submit before 7 Dec 2026.",
       "verification": "verified",
       "riskNote": "SLAY HACKS 2026, 7 Nov-7 Dec 2026, $5,000 prize pool ($4,500 cash + credits), global online, Nigeria not excluded. Open to students, developers, designers and researchers, not students only.",
-      "status": "active"
-    },
-    {
-      "id": 868,
-      "title": "Mozilla Foundation Fellowship 2027 Call for Applications",
-      "track": "fellowships",
-      "estimatedValue": "Mozilla Foundation fellowship",
-      "valueUsd": 125000,
-      "eligibility": "International fellows",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-17",
-      "sourceUrl": "https://assets.mofoprod.net/network/documents/PUBLIC_2027_2028_Fellowship_RFP-2.pdf",
-      "requirements": "Fellowship proposal",
-      "actionSteps": "1. Open the RFP PDF. 2. Read the call. 3. Apply by 17 Dec 2026.",
-      "verification": "verified",
-      "riskNote": "Mozilla Foundation Fellowship 2027, Letters of Intent close 17 Dec 2026, 11:59 PM Pacific, fellowships begin June 2027, 10 fellowships, up to $125,000 each over 12 months (Embedded $100,000 / Independent $125,000), global programme, fellows from 37 countries incl. Kenya, Uganda, Namibia, Tunisia, no country exclusion stated.",
       "status": "active"
     },
     {
