@@ -6,6 +6,7 @@ import {
   AppWindow,
   Archive,
   ArrowRight,
+  Award,
   Banknote,
   Bot,
   Briefcase,
@@ -69,6 +70,7 @@ type CompetitionFilter = "all" | CompetitionKind;
 const TABS: { id: Tab; label: string; icon: typeof LayoutGrid }[] = [
   { id: "all", label: "All", icon: LayoutGrid },
   { id: "scholarships", label: "Scholarships", icon: GraduationCap },
+  { id: "fellowships", label: "Fellowships", icon: Award },
   { id: "grants", label: "Grants", icon: HandCoins },
   { id: "internships", label: "Internships", icon: Globe },
   { id: "ai-tools", label: "AI Tools", icon: Bot },

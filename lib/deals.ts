@@ -27,7 +27,10 @@ export type Track =
   // classifies at extraction time instead of relying on title words.
   | "grants"
   | "hackathons"
-  | "competitions";
+  | "competitions"
+  // Mid-career professional fellowships, retagged from scholarships
+  // by hand (2026-12-05): degree-study fellowships stay scholarships.
+  | "fellowships";
 
 export type CostType = "truly-free" | "free-tier" | "free-trial-card";
 export type Verification = "verified" | "pending";
@@ -2223,7 +2226,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 450,
     title: "CEGA Fellowship Program: 2027-2028 Request for Applications",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "CEGA research fellowship, Berkeley",
     valueUsd: null,
     eligibility: "African researchers; early-career",
@@ -2543,7 +2546,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 481,
     title: "ANH Academy Science-Policy Fellowships Round 3 (2027-28)",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Science-policy fellowship support",
     valueUsd: 71000,
     eligibility: "Researchers worldwide including Nigerians",
@@ -2831,7 +2834,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 511,
     title: "SSRC APDD Individual Research Fellowships 2027",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Research fellowship on African peacebuilding/development",
     valueUsd: 12000,
     eligibility: "African researchers",
@@ -2847,7 +2850,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 513,
     title: "Microsoft AI Economy Institute Senior Fellows 2027 (Open Call 4)",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Senior fellowship at Microsoft AI Economy Institute",
     valueUsd: 95000,
     eligibility: "International senior researchers",
@@ -3551,7 +3554,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 609,
     title: "CRASSH Visiting Fellowships for Scholars from the Global South 2027",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Visiting fellowship at Cambridge CRASSH",
     valueUsd: 6000,
     eligibility: "Scholars from the Global South incl. Nigeria",
@@ -3695,7 +3698,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 631,
     title: "Mozilla Foundation Fellowship 2027-2028",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Mozilla Foundation fellowship",
     valueUsd: 125000,
     eligibility: "International fellows",
@@ -4025,7 +4028,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 718,
     title: "GIJC27 Fellowship to the 2027 Global Investigative Journalism Conference",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Fellowship to GIJC 2027",
     valueUsd: 2000,
     eligibility: "Investigative journalists worldwide incl. Nigeria",
@@ -5225,7 +5228,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 839,
     title: "Hurford Youth Fellows Program 2027",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Youth fellowship at NED (stipend + support, per programme page)",
     valueUsd: 15000,
     eligibility: "Open to young leaders worldwide including Nigerians",
@@ -5581,7 +5584,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 868,
     title: "Mozilla Foundation Fellowship 2027 Call for Applications",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Mozilla Foundation fellowship",
     valueUsd: 125000,
     eligibility: "International fellows",
@@ -5887,7 +5890,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 889,
     title: "Fellowship for Advancing Science Journalism in Africa and the Middle East 2027-28 (KSJ at MIT)",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Science journalism fellowship at MIT",
     valueUsd: 45000,
     eligibility: "Journalists in Africa and the Middle East incl. Nigeria",
@@ -5903,7 +5906,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 893,
     title: "FFVT Fellowship Programme 2027 (Forced Migration and Refugee Studies, Germany)",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Fellowship in forced migration/refugee studies",
     valueUsd: null,
     eligibility: "International researchers",
@@ -5919,7 +5922,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 894,
     title: "Innocent Chukwuma Social Impact (ICSI) Youth Fellowship 2027",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Youth social-impact fellowship in Nigeria",
     valueUsd: 700,
     eligibility: "Nigerian youth changemakers",
@@ -6225,7 +6228,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 917,
     title: "ZeMKI Visiting Research Fellowship 2027",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Visiting research fellowship at University of Bremen (ZeMKI)",
     valueUsd: 5200,
     eligibility: "Open to international researchers",
@@ -6257,7 +6260,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 919,
     title: "taz Panter Rest & Resilience Fellowship 2027",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Fellowship for journalists (rest and resilience)",
     valueUsd: null,
     eligibility: "Journalists worldwide including Nigerians",
@@ -6657,7 +6660,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 955,
     title: "MOPGA 2027 Visiting Fellowship — €2,500/Month Postdoctoral Research in France",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "EUR 2,500/month for 12 months + EUR 500 settling-in allowance + health cover",
     valueUsd: 35500,
     eligibility: "All nationalities except French; early-career researchers with PhD defended Dec 2021-Dec 2026; not residing/working in France at application",
@@ -6741,7 +6744,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 961,
     title: "New America Fellows Program Class of 2028",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "New America fellowship",
     valueUsd: 22500,
     eligibility: "International fellows",
@@ -7923,7 +7926,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 1057,
     title: "ARUA Early Career Research Fellowship Programme 2027 (Cohort 3)",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "US$2,000/month for 6 months + accommodation allowance + return air ticket",
     valueUsd: 12000,
     eligibility: "African nationals with a PhD, aged 35 or younger (age exemption possible for some women); at least 70% of places go to women; 40 fellowships",
@@ -8531,7 +8534,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 1113,
     title: "Better Futures Fellowship Winter 2026/27 (AI Safety Collab by ENAIS)",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Free 9-week remote part-time fellowship (4 Jan-7 Mar 2027): facilitated discussion plus guided project; facilitators paid $100 per session",
     valueUsd: null,
     eligibility: "Age 18+; no country restriction stated ('You don't need to be a student or in the UK'); no technical background or prior AI safety knowledge required per the live announcement.",
@@ -8613,7 +8616,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 1119,
     title: "JSPS-UNU Postdoctoral Fellowship Programme 2027",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "JPY 362,000/month maintenance allowance for 24 months, plus round-trip airfare, JPY 200,000 settling-in allowance, overseas travel insurance and a research grant",
     valueUsd: 55000,
     eligibility: "Citizens of countries with diplomatic relations with Japan (Nigeria qualifies); PhD on or after 2 Apr 2021 or expected by end Jul 2027; Japanese nationals and permanent residents not eligible; previous JSPS Standard/Pathway fellows not eligible; host researcher in Japan must be confirmed first.",
@@ -8693,7 +8696,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 1124,
     title: "UNESCO-Equatorial Guinea Fellowship Programme (young African women in life sciences)",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "$25,000 research grant for young African women scientists",
     valueUsd: 25000,
     eligibility: "African nationals under 45; hold a PhD in life sciences; actively engaged in research at a recognised laboratory in Africa; applications submitted through governments of African Member States via National Commissions; Nigeria eligible",
@@ -8709,7 +8712,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 1125,
     title: "STIAS Iso Lomso Fellowship 2028 for African Researchers",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Residential fellowship at STIAS, Stellenbosch, South Africa",
     valueUsd: null,
     eligibility: "National of an African country (Nigeria qualifies); 42 years or younger by 1 Jan 2027; affiliated with a research or higher education institution in an African country; doctoral degree obtained after 1 Jan 2019; completed a post-doctoral fellowship; able to commence residency at STIAS during 2028",
@@ -8757,7 +8760,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 1129,
     title: "Digispace Africa Research Fellowship 2027",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Free fully virtual 5-month fellowship (11 Jan-18 Jun 2027): expert-led sessions, mentorship, guided research, policy paper and symposium; no stipend stated",
     valueUsd: null,
     eligibility: "Emerging African researchers, professionals and changemakers; undergrad/postgrad students, early-career professionals, researchers, civil-society workers and independent professionals; interest in digital rights, media development or internet governance",
@@ -10727,7 +10730,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 1269,
     title: "Harvard Loeb Fellowship 2027-2028",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "US$57,500 stipend + tuition-free auditing across Harvard and MIT + housing + travel grant; 1 academic year",
     valueUsd: 57500,
     eligibility: "Mid-career practitioners in built and natural environment fields, with at least 8 years of experience. No degree required. International candidates welcome, must be eligible for J-1 visa.",
@@ -10779,7 +10782,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 1272,
     title: "Global Burden of Disease Fellowship 2027 (IHME, University of Washington)",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Year 1 US$105,000, Year 2 US$108,156, plus benefits; 2-year postdoctoral fellowship in Seattle, in person",
     valueUsd: 105000,
     eligibility: "PhD, MD, DPhil or foreign equivalent, or current doctoral student who will complete before Sep 2027, with strong quantitative methods and R or Python. International applicants welcome, visa sponsored.",
@@ -10811,7 +10814,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 1274,
     title: "Elevate Africa Fellowship 2027",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "9-month pan-African mid-career leadership fellowship: virtual learning, mentorship, capstone, 3 in-person convenings; accommodation, meals, local travel covered; no stipend",
     valueUsd: null,
     eligibility: "Must be of African descent; mid-career professionals aged 30-45 with 10-15 years of experience and a track record of leadership and impact; based in Africa or the diaspora with commitment to the continent",
@@ -10923,7 +10926,7 @@ export const DEALS_PART2: Deal[] = [
   {
     id: 1282,
     title: "RSF Berlin Fellowship 2027 — Fully Funded Digital Security Fellowship in Berlin for Journalists at Risk",
-    track: "scholarships",
+    track: "fellowships",
     estimatedValue: "Fully funded 6-month fellowship in Berlin (travel, visa, housing, monthly stipend, insurance)",
     valueUsd: null,
     eligibility: "Journalists from any country, including Nigeria, at significant risk because of their reporting; applicants must be able to return to their home country afterwards.",

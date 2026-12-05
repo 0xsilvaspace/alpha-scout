@@ -7,9 +7,9 @@
  * equally to the feed and the fallback, and survive future daily feed
  * syncs that re-push the same raw data. Raw feed data is never edited.
  *
- * Display tracks: Scholarships, Grants, International Internships, AI Tools,
- * Hackathons, Competitions, Remote Jobs, Cloud, Software, Banking, Crypto.
- * Internships are display-classified like Grants and Hackathons: there
+ * Display tracks: Scholarships, Fellowships, Grants, International
+ * Internships, AI Tools, Hackathons, Competitions, Remote Jobs, Cloud,
+ * Software, Banking, Crypto. Internships are display-classified like Grants and Hackathons: there
  * is no raw internships track, so an internship is filed under the closest
  * raw track (jobs) with "Internship" in its title, and the rule below
  * re-routes it here. A future raw "internships" track is also accepted.
@@ -56,6 +56,7 @@ import { daysLeft, type Deal, type Track } from "./deals";
 
 export type DisplayTrack =
   | "scholarships"
+  | "fellowships"
   | "grants"
   | "internships"
   | "ai-tools"
@@ -69,6 +70,7 @@ export type DisplayTrack =
 
 export const DISPLAY_LABELS: Record<DisplayTrack, string> = {
   scholarships: "Scholarships",
+  fellowships: "Fellowships",
   grants: "Grants",
   internships: "Internships",
   "ai-tools": "AI Tools",
@@ -415,6 +417,9 @@ export function resolveDeal(deal: Deal): ResolvedDeal {
   }
   if (deal.track === "grants") {
     return { ...base, track: "grants", grantKind: grantKindFor(deal) };
+  }
+  if (deal.track === "fellowships") {
+    return { ...base, track: "fellowships" };
   }
 
   // Hackathons win over everything, including competitions.

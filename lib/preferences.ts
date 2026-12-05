@@ -27,6 +27,7 @@ export interface InterestOption {
 
 export const INTEREST_OPTIONS: InterestOption[] = [
   { id: "scholarships", label: "Scholarships", description: "Fully funded study, in Nigeria and abroad" },
+  { id: "fellowships", label: "Fellowships", description: "Mid-career professional fellowships" },
   { id: "grants", label: "Grants", description: "Funding for projects, businesses and research" },
   {
     id: "internships",
