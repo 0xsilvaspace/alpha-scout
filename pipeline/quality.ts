@@ -9,7 +9,7 @@
 import type { Deal } from "../lib/deals";
 import { normalizeUrl as siteUrlKey, resolveDeal, titleKey } from "../lib/classify";
 import { EXTRACT_TRACKS } from "./extract";
-import { AGGREGATOR_HOST, hostOf, isSiteRoot } from "./normalize";
+import { AGGREGATOR_HOST, hostOf, isSiteRoot, sameProgramme, titleKeys } from "./normalize";
 
 export interface CategoryFix {
   id: number;
@@ -33,7 +33,12 @@ export function categoryFixes(deals: Deal[]): CategoryFix[] {
 export function duplicateGroups(deals: Deal[]): { key: string; ids: number[]; titles: string[] }[] {
   const groups = new Map<string, Deal[]>();
   for (const d of deals) {
-    const keys = [`url:${siteUrlKey(d.sourceUrl)}`, ...(titleKey(d.title) ? [`title:${titleKey(d.title)}`] : [])];
+    const keys = [
+      `url:${siteUrlKey(d.sourceUrl)}`,
+      ...(titleKey(d.title) ? [`title:${titleKey(d.title)}`] : []),
+      // The name before ":" or a dash, when it is at least four words.
+      ...titleKeys(d.title).slice(1).map((k) => `name:${k}`),
+    ];
     for (const k of keys) (groups.get(k) ?? groups.set(k, []).get(k)!).push(d);
   }
   const seen = new Set<string>();
@@ -46,6 +51,21 @@ export function duplicateGroups(deals: Deal[]): { key: string; ids: number[]; ti
     if (seen.has(sig)) continue;
     seen.add(sig);
     out.push({ key, ids, titles: ds.map((d) => d.title.slice(0, 70)) });
+  }
+  // Same programme worded differently (the pipeline's own dedupe rule):
+  // "GSMA Innovation Fund Grant for AI-Enabled Financial Health" vs
+  // "GSMA Innovation Fund for AI-Enabled Financial Health: £100,000 to …".
+  const keyed = deals.map((d) => ({ d, keys: titleKeys(d.title) }));
+  for (let i = 0; i < keyed.length; i++) {
+    for (let j = i + 1; j < keyed.length; j++) {
+      const a = keyed[i], b = keyed[j];
+      if (a.d.id === b.d.id || !a.keys.some((x) => b.keys.some((y) => sameProgramme(x, y)))) continue;
+      const ids = [a.d.id, b.d.id].sort((x, y) => x - y);
+      const sig = ids.join(",");
+      if (seen.has(sig)) continue;
+      seen.add(sig);
+      out.push({ key: "similar-title", ids, titles: [a.d.title.slice(0, 70), b.d.title.slice(0, 70)] });
+    }
   }
   return out;
 }

@@ -761,3 +761,22 @@ test("grants push (5 Dec 2026): funder-page search, eligibility pages, EU topics
   assert.match(readiness({ ...base, eligibility: "Open to eligible applicants" }, undefined).notReadyBecause.join(), /who can apply/);
   assert.equal(readiness({ ...base, eligibility: "Lagos-based startups", placement: "nigeria" }, undefined).readyToAdd, true);
 });
+
+import { titleKeys } from "../normalize";
+test("dedupe covers live-feed titles with a value suffix (GSMA 250 vs 1340, 5 Dec 2026)", () => {
+  const live1340 = "GSMA Innovation Fund for AI-Enabled Financial Health: £100,000 to £250,000 for AI Fintech Enterprises in Africa and Asia";
+  const old250 = "GSMA Innovation Fund Grant for AI-Enabled Financial Health";
+  const keys = titleKeys(live1340);
+  assert.equal(keys.length, 2);
+  for (const find of ["GSMA Innovation Fund for AI-Enabled Financial Health", "The GSMA Innovation Fund for AI-Enabled Financial Health 2026"]) {
+    assert.ok(titleKeys(find).some((k) => keys.some((x) => sameProgramme(x, k))), find);
+  }
+  assert.ok(!titleKeys("GSMA Innovation Fund for Green Transition for Mobile").some((k) => keys.some((x) => sameProgramme(x, k))), "a different GSMA round is not a duplicate");
+  const groups = duplicateGroups([
+    { ...live[0], id: 250, title: old250, sourceUrl: "https://www.gsma.com/x/gsma-innovation-fund/the-gsma-innovation-fund-for-ai-enabled-financial-health/" },
+    { ...live[0], id: 1340, title: live1340, sourceUrl: "https://www.gsma.com/x/blog/announcing-the-launch/" },
+  ] as any);
+  assert.ok(groups.some((g) => g.ids.join() === "250,1340"));
+  // A suffix that names a different listing keeps it distinct.
+  assert.equal(titleKeys("UNDP timbuktoo Launchpad Grant - EdTech Startups").length, 1);
+});
