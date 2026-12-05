@@ -4,7 +4,7 @@
  */
 import { todayLagos } from "./config";
 import { db, selectAll, type OpportunityRow } from "./db";
-import { fingerprint, normalizeUrl, sameProgramme } from "./normalize";
+import { fingerprint, normalizeUrl, sameProgramme, titleKeys } from "./normalize";
 
 export const storeStats = {
   added: [] as { id: number; title: string; track: string; status: string }[],
@@ -29,8 +29,9 @@ export async function loadIndex() {
   for (const r of rows) {
     // Recomputed from the title, so rows added by SQL or by hand dedupe
     // exactly like rows added by the pipeline.
-    const fp = fingerprint(r.title);
-    if (fp) byFingerprint.set(fp, r.id);
+    // Whole title and the name before a ":" or dash (live-feed titles often
+    // add the value and audience after it).
+    for (const fp of titleKeys(r.title)) if (!byFingerprint.has(fp)) byFingerprint.set(fp, r.id);
     byUrl.set(normalizeUrl(r.source_url), r.id);
     if (r.lead_url) byLead.set(normalizeUrl(r.lead_url), r.id);
   }
@@ -39,12 +40,13 @@ export async function loadIndex() {
 export function findDuplicate(row: Omit<OpportunityRow, "id">): number | undefined {
   const link = normalizeUrl(row.source_url);
   const lead = row.lead_url ? normalizeUrl(row.lead_url) : null;
+  const keys = [row.fingerprint, ...titleKeys(row.title)].filter(Boolean);
   const exact =
-    byFingerprint.get(row.fingerprint) ??
+    keys.map((k) => byFingerprint.get(k)).find((id) => id !== undefined) ??
     (sourcePages.has(link) ? undefined : (byUrl.get(link) ?? byLead.get(link))) ??
     (lead && !sourcePages.has(lead) ? byUrl.get(lead) : undefined);
   if (exact !== undefined) return exact;
-  for (const [fp, id] of byFingerprint) if (sameProgramme(fp, row.fingerprint)) return id;
+  for (const [fp, id] of byFingerprint) if (keys.some((k) => sameProgramme(fp, k))) return id;
   return undefined;
 }
 
@@ -108,7 +110,7 @@ async function insert(row: Omit<OpportunityRow, "id">): Promise<{ id: number; is
   const { data, error } = await db().from("opportunities").insert(row).select("id").single();
   if (error) throw new Error(`insert: ${error.message}`);
   const id = data.id as number;
-  byFingerprint.set(row.fingerprint, id);
+  for (const fp of [row.fingerprint, ...titleKeys(row.title)]) if (fp && !byFingerprint.has(fp)) byFingerprint.set(fp, id);
   byUrl.set(normalizeUrl(row.source_url), id);
   if (row.lead_url) byLead.set(normalizeUrl(row.lead_url), id);
   storeStats.added.push({ id, title: row.title, track: row.track, status: row.status });
