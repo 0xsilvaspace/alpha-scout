@@ -26,7 +26,8 @@ import {
   requireEnv,
   todayLagos,
 } from "./config";
-import { finishRun, selectAll, startRun, type OpportunityRow } from "./db";
+import { db, finishRun, selectAll, startRun, type OpportunityRow } from "./db";
+import { categoryFixes, duplicateGroups, metrics } from "./quality";
 import { isValidDeal, lintDeal, rowToDeal } from "./normalize";
 import { sendReport } from "./report";
 
@@ -253,7 +254,27 @@ async function main() {
   (result as any).tips = readStats("tips-stats.json");
   // Pipeline-only: live in the pipeline's feed, not in the live (Muse) feed.
   const pipelineOnly = deals.filter((d) => !prevIds.has(d.id) && rowById.get(d.id)?.origin === "pipeline");
+  // Accuracy plan A6 / A7 / §9.
+  const catFixes = categoryFixes(deals);
+  const moves = catFixes.filter((c) => rowById.get(c.id)?.origin === "pipeline");
+  for (const m of moves) {
+    // The pipeline's own listings move to the tab lib/classify.ts gives them.
+    await db().from("opportunities").update({ track: m.classify, check_note: `category ${m.raw} → ${m.classify} (lib/classify.ts)` }).eq("id", m.id);
+  }
+  const dupes = duplicateGroups(deals);
+  const m9 = metrics(deals, rowById as any, verify, new Date().toISOString());
+  (result as any).quality = {
+    metrics: m9,
+    categoryMoves: moves.map((c) => `${c.id} ${c.raw}→${c.classify}`),
+    categoryFlags: catFixes.filter((c) => rowById.get(c.id)?.origin !== "pipeline"),
+    duplicates: dupes,
+    hides: verify?.hides ?? [],
+    flags: verify?.flags ?? {},
+    costTypeFixed: verify?.costTypeFixed ?? [],
+    reopened: verify?.reopened ?? [],
+  };
   (result as any).scorecard = {
+    metrics: m9,
     museNew: seed?.museNew ?? null,
     alreadyFoundByPipeline: seed?.alreadyFound?.length ?? null,
     museOnly: seed?.museOnly?.length ?? null,
@@ -314,6 +335,10 @@ async function main() {
     verifiedIds: disagreements.verifiedByPipelineOnly.map((d) => d.id),
     heldBack: disagreements.heldBackByPipeline.map((d) => `${d.id} (${d.reason})`),
   };
+  fs.writeFileSync(
+    "pipeline-output/disagreements.json",
+    JSON.stringify({ ...disagreements, categoryFlags: (result as any).quality.categoryFlags, duplicates: (result as any).quality.duplicates }, null, 2),
+  );
 
   const { deals: _omit, ...summary } = result;
   await finishRun(runId, result.ok, {

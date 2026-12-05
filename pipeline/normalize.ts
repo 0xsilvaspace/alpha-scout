@@ -507,9 +507,9 @@ export const NIGERIA_STUDY =
   /law school|nigerian (law school|universit\w*|institutions?|students? (in|at) nigeria)|nigeria university|national university scholarship|universit\w* in nigeria|study(ing)? in nigeria|undergraduates? (in|at|of) nigeri\w*|nigerian( (first|second|final)-year)? undergraduates?|\b(unilag|uniben|unilorin|oau|abu zaria|university of (lagos|ibadan|nigeria|benin))\b/i;
 
 /** Opportunity aggregators and link shorteners: fine for finding listings, never the link we publish. */
-const AGGREGATOR_HOST =
+export const AGGREGATOR_HOST =
   /(^|\.)(opportunitiesforyouth|opportunitiesforafricans|opportunitydesk|opportunitiescircle|opportunitiescorners|fundsforngos|globalsouthopportunities|terravivagrants|scholarwing|msmeafricaonline|afterschoolafrica|scholarshipregion|scholars4dev|worldscholarshipforum|youthopportunitieshub)\.(com|org|net|info)$|^funding\.unima\.ac\.mw$|^(lnkd\.in|bit\.ly|tinyurl\.com|t\.co|rebrand\.ly|buff\.ly|ow\.ly)$/i;
-function hostOf(url: string): string {
+export function hostOf(url: string): string {
   try {
     return new URL(url).hostname.replace(/^www\d?\./, "");
   } catch {
