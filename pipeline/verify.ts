@@ -153,7 +153,7 @@ For each listing you get what Alpha Scout says about it and the text of the web 
 - For free tools, credits, plans and accounts: state "open" only if the page itself shows the free offer available now (a free plan, $0 price, or the credit amount). If the free offer is gone or only a paid plan is shown, state "closed".
 - officialUrl: if this is not the official page, or it is a generic or shared page that does not name this listing, the URL of the page that does (chosen ONLY from the links listed, e.g. the product-specific page); otherwise "".
 - noValue: true ONLY if the page itself says there is no money, funded place or prize for this opportunity ("no awards", "recognition only", "unpaid", "self-funded", "no stipend"), or if the listing claims a cash amount, grant or prize that the page plainly contradicts. Otherwise false, including when the page simply does not mention money.
-- costOnPage: what getting it costs, per the page: "truly-free" (free with no card and no trial, e.g. a giveaway, free credits, a free product), "free-tier" (a free plan of a paid product, no card needed), "free-trial-card" (a free trial that needs a card), "paid" (payment or subscription before access), "unclear" if the page doesn't say. For scholarships, grants, jobs and similar, "truly-free" unless applicants must pay.
+- costOnPage: what getting it costs, per the page: "truly-free" (free with no card and no trial, e.g. a giveaway, free credits, a free product), "free-tier" (a free plan of a paid product, no card needed), "free-trial-card" (a free trial that needs a card), "paid" (payment or subscription before access), "unclear" if the page doesn't say. For scholarships, fellowships, grants, jobs and similar, "truly-free" unless applicants must pay.
 - valueOnPage: the main amount the page states for this opportunity, copied as written ("EUR 1,400 a month", "$50,000 in prizes", "$300 in credits"), or "" if it states none. valueUsdOnPage: that amount in US dollars (largest single cash figure), 0 if none.
 - note: a few words on anything important, or "".
 Judge only from the page text. If the page is empty, a login wall, or about something else, set pageMatches=false and state="unclear".`;
@@ -233,7 +233,7 @@ export function isFormUrl(url: string): boolean {
 export const FORM_CLOSED = /no longer accepting responses|is not accepting responses|this form (is|has been) closed|form is no longer (open|available)|applications? (are|is) (now )?closed|we are no longer accepting applications/i;
 
 /** Tracks whose whole point is money, a funded place or a prize. */
-const MONEY_TRACKS = new Set(["grants", "scholarships", "competitions", "hackathons"]);
+const MONEY_TRACKS = new Set(["grants", "scholarships", "fellowships", "competitions", "hackathons"]);
 
 export type Outcome =
   | "verified"
