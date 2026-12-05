@@ -139,6 +139,17 @@ application page, never from the board. The Scout also rotates queries for
 remote support, data, content, design, operations and sales roles, and for
 graduate trainee and entry-level roles at Nigerian employers.
 
+## Grants (5 Dec 2026)
+
+Grant sources: 27 grant sources feed the pipeline (Grants.gov and EU Funding & Tenders connectors, funder pages such as Wellcome, IDRC, AECF, TWAS, Gates Grand Challenges, IKI, SMEDAN, Pollination Project, Africa's Business Heroes, and lead sites such as Terra Viva, UNIMA, Global South Opportunities, VC4A), plus GSMA Innovation Fund, Cambridge-Africa, ADEA and an Opportunities for Africans grants feed added on 5 Dec. fundsforNGOs answers HTTP 403 to automated readers every night, so it is retired rather than worked around; the Scout's grant searches still surface its posts as leads.
+
+Three Verifier steps exist for grants (and other funding listings):
+- **Funder-page search.** A listing whose only link is a blog, aggregator or social post gets a web search (up to 12 a night, Tavily credits) for the funder's own page. A result replaces the link only if the AI reading confirms it is the official page for the same opportunity; the old link is kept as `lead_url`.
+- **Who can apply.** When the funder's page is open but silent on eligibility, the Verifier reads the funder's own eligibility / guidelines / FAQ page too (up to 15 a night). Pages that never say are flagged `eligibility-not-stated` in the report for Kenneth's call; they are not removed.
+- **EU portal topics** (`.../topic-details/<ID>`) are read through the portal's search API (deadline, budget, conditions), since the topic pages need JavaScript.
+
+`finds/new-finds.json` marks each find `readyToAdd` (verified on the funder's page, funder link, who-can-apply settled, card fields filled) and lists ready ones first; the rest carry `notReadyBecause`.
+
 ## Deadline calendar (official programme pages)
 
 Most scholarships, fellowships and programmes come round every year on the organiser's own page. `pipeline/calendar.ts` (step "Calendar", after the Harvester) remembers each one:

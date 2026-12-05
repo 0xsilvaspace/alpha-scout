@@ -496,5 +496,41 @@
     "track_hint": "jobs",
     "cite_allowed": true,
     "notes": "Remote jobs beyond AI annotation (accuracy plan, 5 Dec 2026). Items limited to regions that exclude Nigeria are skipped before any AI."
+  },
+  {
+    "name": "GSMA Innovation Fund",
+    "url": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/gsma-innovation-fund/",
+    "kind": "html",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Funder page (5 Dec 2026): £100k-£250k grants for enterprises in LMICs incl. Africa; AI-Enabled Financial Health round open to 17 Dec 2026."
+  },
+  {
+    "name": "Cambridge-Africa – open calls",
+    "url": "https://www.cambridge-africa.cam.ac.uk/",
+    "kind": "html",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Funder page (5 Dec 2026): Africa Climate Collaborative and ALBORADA research funds for researchers at African institutions."
+  },
+  {
+    "name": "ADEA – calls for applications",
+    "url": "https://www.adeanet.org/en/call-applications",
+    "kind": "html",
+    "role": "official",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Funder page (5 Dec 2026): Rebecca H. Rhodes literacy research prize and other ADEA calls for African scholars."
+  },
+  {
+    "name": "Opportunities for Africans – Grants (feed)",
+    "url": "https://www.opportunitiesforafricans.com/category/grants/feed/",
+    "kind": "rss",
+    "role": "lead",
+    "status": "candidate",
+    "track_hint": "grants",
+    "notes": "Lead only (5 Dec 2026), replaces fundsforNGOs (HTTP 403 every night). Listings still need the funder's own page; the Verifier now searches for it."
   }
 ]

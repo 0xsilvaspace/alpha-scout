@@ -49,12 +49,18 @@ export function mapEuResult(r: any): EuCall | null {
   const deadline = /^\d{4}-\d{2}-\d{2}/.test(deadlineRaw) ? deadlineRaw.slice(0, 10) : null;
   const desc = strip(first(md.descriptionByte) || first(md.description) || first(md.objective) || first(r?.content) || "");
   const extra = [first(md.callTitle), first(md.frameworkProgramme), first(md.typesOfAction)].map(strip).filter(Boolean);
+  // Budget and conditions, when the API returns them, so the topic can be
+  // verified without the JavaScript-only topic page.
+  const more = ["budgetOverview", "topicConditions", "conditions", "eligibilityConditions", "supportInfo"]
+    .map((k) => strip(first(md[k])))
+    .filter((t) => t && t !== "[]" && t !== "{}")
+    .map((t) => t.slice(0, 1500));
   return {
     id,
     title,
     url,
     deadline,
-    text: [`Call: ${extra.join(" | ")}`, deadline ? `Deadline: ${deadline}` : "", desc].filter(Boolean).join("\n").slice(0, 5000),
+    text: [`Call: ${extra.join(" | ")}`, deadline ? `Deadline: ${deadline}` : "", desc, ...more].filter(Boolean).join("\n").slice(0, 7000),
   };
 }
 
@@ -83,4 +89,16 @@ export async function searchEuCalls(text: string, pageSize = 50): Promise<EuCall
   // One call can appear once per language/version; keep the first per id.
   const seen = new Set<string>();
   return calls.filter((c) => (seen.has(c.id) ? false : (seen.add(c.id), true)));
+}
+
+/** The topic identifier in a portal topic-details link, e.g. ERASMUS-EDU-2027-CBHE-REGION-9. */
+export function euTopicId(url: string): string | null {
+  const m = url.match(/ec\.europa\.eu\/info\/funding-tenders\/opportunities\/portal\/screen\/opportunities\/topic-details\/([^/?#]+)/i);
+  return m ? decodeURIComponent(m[1]).toUpperCase() : null;
+}
+
+/** One open or forthcoming topic by identifier, read from the portal's search API. */
+export async function euTopic(id: string): Promise<EuCall | null> {
+  const calls = await searchEuCalls(id, 20);
+  return calls.find((c) => c.id.toUpperCase() === id.toUpperCase()) ?? null;
 }

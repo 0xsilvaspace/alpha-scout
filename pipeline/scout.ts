@@ -34,12 +34,12 @@ function int(name: string, fallback: number): number {
   return Number.isFinite(v) && v > 0 ? v : fallback;
 }
 /** Searches per day (rotating through scout-queries.json). */
-export const QUERIES_PER_RUN = int("SCOUT_QUERIES_PER_RUN", 4);
+export const QUERIES_PER_RUN = int("SCOUT_QUERIES_PER_RUN", 8);
 /** Result pages read per search. */
 export const PAGES_PER_QUERY = int("SCOUT_PAGES_PER_QUERY", 6);
 /** Listings kept from any one page (list articles can name dozens). */
 export const MAX_PER_PAGE = int("SCOUT_MAX_PER_PAGE", 5);
-export const MAX_SCOUT_AI_CALLS = int("SCOUT_MAX_AI_CALLS", 30); // page reads only; searches are Tavily credits
+export const MAX_SCOUT_AI_CALLS = int("SCOUT_MAX_AI_CALLS", 50); // page reads only; searches are Tavily credits
 
 const SKIP_HOSTS =
   /(^|\.)(linkedin|facebook|instagram|x|twitter|tiktok|youtube|reddit|pinterest|t|telegram|whatsapp|medium|quora|wikipedia)\.(com|org|me)$|(^|\.)(google|bing|duckduckgo)\.[a-z.]+$/i;
