@@ -208,6 +208,8 @@ export function decide(
   if (MONEY_TRACKS.has(ex.track) && !(ex.valueUsd > 0) && !MONEY_SIGNAL.test(`${title} ${ex.estimatedValue}`))
     return { keep: false, status: "quarantined", reason: "no funding, funded place or prize stated" };
 
+  if (ex.applicationsClosed) return { keep: false, status: "quarantined", reason: "applications already closed" };
+
   let expires: string | null = null;
   if (ex.deadline && DATE_RE.test(ex.deadline) && !Number.isNaN(new Date(ex.deadline).getTime())) {
     expires = ex.deadline;
@@ -308,9 +310,21 @@ function hostIs(url: string | null | undefined, re: RegExp): boolean {
   }
 }
 
-/** An internship found on (or linking to) a job board. */
+/**
+ * An internship found on (or linking to) a job board, or found through any
+ * third party (the page we found it on is not the employer's own site).
+ */
 export function isJobBoardInternship(r: { track: string; source_url: string; lead_url?: string | null }): boolean {
-  return r.track === "internships" && (hostIs(r.source_url, JOB_BOARD_HOST) || hostIs(r.lead_url, JOB_BOARD_HOST));
+  if (r.track !== "internships") return false;
+  if (hostIs(r.source_url, JOB_BOARD_HOST) || hostIs(r.lead_url, JOB_BOARD_HOST)) return true;
+  const site = (u: string | null | undefined) => {
+    try {
+      return u ? new URL(u).hostname.replace(/^www\d?\./, "").split(".").slice(-2).join(".") : "";
+    } catch {
+      return "";
+    }
+  };
+  return Boolean(r.lead_url) && site(r.lead_url) !== site(r.source_url);
 }
 
 function daysBetween(a: string, b: string): number {

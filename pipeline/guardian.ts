@@ -288,6 +288,21 @@ async function main() {
     pendingInPipelineOnly: deals
       .filter((d) => d.verification === "pending" && prevById.get(d.id)?.verification === "verified")
       .map((d) => ({ id: d.id, title: d.title })),
+    // Live listings the pipeline's copy leaves out without removing them:
+    // never a quiet gap, always with the reason.
+    heldBackByPipeline: (() => {
+      const outIds = new Set(deals.map((d) => d.id));
+      const lintReason = new Map((result.lintHeld ?? []).map((h) => [h.id, h.reason]));
+      return previous
+        .filter((d) => !outIds.has(d.id) && !banned.has(d.id) && !(d.expiresOn && d.expiresOn < today) && rowById.get(d.id)?.status !== "removed")
+        .map((d) => {
+          const row = rowById.get(d.id);
+          const reason =
+            lintReason.get(d.id) ??
+            (!row ? "not in the pipeline's copy yet" : row.status === "quarantined" ? `held back: ${row.status_reason ?? "awaiting checks"}` : "left out by the feed checks (invalid or expired)");
+          return { id: d.id, title: d.title, reason };
+        });
+    })(),
   };
   fs.mkdirSync("pipeline-output", { recursive: true });
   fs.writeFileSync("pipeline-output/disagreements.json", JSON.stringify(disagreements, null, 2));
@@ -297,6 +312,7 @@ async function main() {
     pendingInPipelineOnly: disagreements.pendingInPipelineOnly.length,
     removedIds: disagreements.removedByPipeline.map((d) => d.id),
     verifiedIds: disagreements.verifiedByPipelineOnly.map((d) => d.id),
+    heldBack: disagreements.heldBackByPipeline.map((d) => `${d.id} (${d.reason})`),
   };
 
   const { deals: _omit, ...summary } = result;
