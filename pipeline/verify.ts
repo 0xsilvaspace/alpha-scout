@@ -44,6 +44,8 @@ export type Row = OpportunityRow & {
   next_check_at: string | null;
   page_hash: string | null;
   dead_checks: number;
+  closed_checks?: number;
+  status_changed_at?: string | null;
   check_note: string | null;
   last_verified_at: string | null;
 };
@@ -96,6 +98,8 @@ export interface Reading {
   eligibilityEvidence?: string;
   /** "no" only when the page itself says there is no money, funded place or prize. */
   noValue?: boolean;
+  /** The page's own words that THIS opportunity closed, when state is "closed". */
+  closedEvidence?: string;
 }
 
 const SCHEMA = {
@@ -117,8 +121,9 @@ const SCHEMA = {
           note: { type: "STRING" },
           eligibilityEvidence: { type: "STRING" },
           noValue: { type: "BOOLEAN" },
+          closedEvidence: { type: "STRING" },
         },
-        required: ["ref", "pageMatches", "isOfficialPage", "state", "deadline", "openToNigerians", "feeRequired", "officialUrl", "note", "eligibilityEvidence", "noValue"],
+        required: ["ref", "pageMatches", "isOfficialPage", "state", "deadline", "openToNigerians", "feeRequired", "officialUrl", "note", "eligibilityEvidence", "noValue", "closedEvidence"],
       },
     },
   },
@@ -131,6 +136,8 @@ For each listing you get what Alpha Scout says about it and the text of the web 
 - pageMatches: true only if the page is clearly about this same opportunity.
 - isOfficialPage: true only if the page is published by the organisation that runs or funds the opportunity (not a blog, aggregator or news site).
 - deadline: the FINAL closing date. Priority, early-bird or first-round deadlines are not final. If the page mentions an extension, use the extended date.
+- Banners, sidebars and lists about OTHER items ("Today's giveaway", "More giveaways", related posts, "ended" badges on other offers) say nothing about this opportunity: ignore them when deciding state.
+- closedEvidence: when state is "closed", copy the exact words from the page that say THIS opportunity has closed or ended (or its past closing date); otherwise "".
 - state: "open" only if the page says applications for THIS opportunity are open now or gives a closing date that is today or later; "upcoming" if it says they will open; "closed" only if it says applications have closed, gives a closing date BEFORE today, or says the programme ended; otherwise "unclear". A deadline of today means still open. A general page (an education fair, a newsletter sign-up, "applications usually open in…") is "unclear". A page that shows no dates and no closed wording is "unclear", not "closed".
 - deadline: the closing date as YYYY-MM-DD if the page states one, otherwise "".
 - openToNigerians: "yes" ONLY if the page itself says who can apply and that includes Nigerians (Nigeria, all of Africa, sub-Saharan Africa, developing/low- and middle-income countries, worldwide, all countries, any nationality, international applicants); copy those exact words into eligibilityEvidence. "no" if it limits applicants to other named countries, citizens, residents or regions. "unclear" otherwise, including when it is simply held in some country. Leave eligibilityEvidence "" unless "yes".
@@ -163,6 +170,16 @@ export async function readPages(
 
 /* ---------------- decisions (pure, tested) ---------------- */
 
+/** Held back (not removed): the Verifier lets it through once the organiser's page confirms it open. */
+const HOLD_UNTIL_OPEN = { status: "quarantined" as const, status_reason: "a third-party page says closed" };
+
+export function isFormUrl(url: string): boolean {
+  return /^https?:\/\/(docs\.google\.com\/forms|forms\.gle|forms\.office\.com|forms\.cloud\.microsoft|[^/]*typeform\.com|[^/]*jotform\.com|tally\.so|airtable\.com)/i.test(url);
+}
+
+/** A form that has stopped taking applications (Google Forms and similar show this server-side). */
+export const FORM_CLOSED = /no longer accepting responses|is not accepting responses|this form (is|has been) closed|form is no longer (open|available)|applications? (are|is) (now )?closed|we are no longer accepting applications/i;
+
 /** Tracks whose whole point is money, a funded place or a prize. */
 const MONEY_TRACKS = new Set(["grants", "scholarships", "competitions", "hackathons"]);
 
@@ -180,7 +197,10 @@ export type Outcome =
   | "blocked"
   | "unchanged"
   | "exists"
-  | "no-value";
+  | "no-value"
+  | "closed-once"
+  | "form-closed"
+  | "reopened";
 
 export interface Judgement {
   outcome: Outcome;
@@ -236,7 +256,7 @@ export function judge(
     };
   }
 
-  const schedule = { ...base, dead_checks: 0, page_hash: pageHash };
+  const schedule = { ...base, dead_checks: 0, closed_checks: 0, page_hash: pageHash };
   if (!reading) {
     return { outcome: "unchanged", remove: false, reason: "page unchanged", patch: { ...schedule, next_check_at: nextCheck(row, today, now) } };
   }
@@ -261,16 +281,32 @@ export function judge(
       if (reading.officialUrl && allowed.has(normalizeUrl(reading.officialUrl)) && !isSiteRoot(reading.officialUrl) && normalizeUrl(reading.officialUrl) !== normalizeUrl(row.source_url)) {
         return {
           outcome: "moved-to-official", remove: false, reason: "a third-party page says closed; checking the organiser's page",
-          patch: { ...schedule, page_hash: null, source_url: reading.officialUrl, lead_url: row.lead_url ?? row.source_url, check_note: "third-party page says closed; moved to the organiser's link", next_check_at: checkedAt },
+          patch: { ...schedule, ...HOLD_UNTIL_OPEN, page_hash: null, source_url: reading.officialUrl, lead_url: row.lead_url ?? row.source_url, check_note: "third-party page says closed; moved to the organiser's link and held back until it shows the call open", next_check_at: checkedAt },
         };
       }
+      // Not removed (only the organiser can close it), but not shown either
+      // until the organiser's page shows it open.
       return {
         outcome: "unclear", remove: false, reason: "only a third-party page says closed",
-        patch: { ...schedule, check_note: `a third-party page says closed (${reading.note || "no detail"}); not removed`, next_check_at: new Date(now + 3 * DAY - 3_600_000).toISOString() },
+        patch: { ...schedule, ...HOLD_UNTIL_OPEN, check_note: `a third-party page says closed (${reading.note || "no detail"}); held back until the organiser's page shows it open`, next_check_at: new Date(now + 3 * DAY - 3_600_000).toISOString() },
       };
     }
     if (saysClosed && !futureDeadline) {
-      return { outcome: "closed", remove: true, reason: "closed per its page", patch: { ...schedule, check_note: reading.note || "closed" } };
+      const datePassed = deadline !== null && deadline < today;
+      const evidence = (reading.closedEvidence ?? "").trim().slice(0, 160);
+      // A "closed" reading with no past date is confirmed on a second night
+      // before the listing goes: one misread (a sidebar's "ended" badge for
+      // another giveaway) must not remove a live offer.
+      if (!datePassed && (row.closed_checks ?? 0) < 1) {
+        return {
+          outcome: "closed-once", remove: false, reason: "page read as closed; confirming next run",
+          patch: { ...schedule, page_hash: null, closed_checks: 1, check_note: `page says closed${evidence ? ` ("${evidence}")` : ""}; confirming next run`, next_check_at: new Date(now + DAY - 3_600_000).toISOString() },
+        };
+      }
+      return {
+        outcome: "closed", remove: true, reason: "closed per its page",
+        patch: { ...schedule, closed_checks: (row.closed_checks ?? 0) + 1, check_note: evidence ? `"${evidence}"` : reading.note || "closed" },
+      };
     }
     if (saysClosed && futureDeadline) {
       return {
@@ -286,6 +322,16 @@ export function judge(
     }
     if (reading.isOfficialPage && reading.openToNigerians === "no") {
       return { outcome: "not-eligible", remove: true, reason: "not open to Nigerians per the official page", patch: { ...schedule, check_note: reading.note || "not eligible" } };
+    }
+    if (
+      row.status === "quarantined" && row.status_reason === HOLD_UNTIL_OPEN.status_reason &&
+      reading.isOfficialPage && (reading.state === "open" || reading.state === "upcoming") && reading.openToNigerians !== "no"
+    ) {
+      // Held only because a third party said closed: the organiser says open.
+      return {
+        outcome: "reopened", remove: false, reason: "the organiser's page shows it open",
+        patch: { ...schedule, status: "active", status_reason: null, status_changed_at: checkedAt, check_note: "the organiser's page shows it open; released", next_check_at: nextCheck(row, today, now) },
+      };
     }
     if (
       reading.isOfficialPage &&
@@ -376,6 +422,7 @@ interface Stats {
   removalsDeferred: number;
   expiredRemoved: number;
   staleRemoved: number;
+  reopened: { id: number; title: string }[];
   altTried: number;
   viaFeed: number;
   viaSitemap: number;
@@ -391,10 +438,16 @@ async function main() {
   const stats: Stats = {
     due: 0, checked: 0, aiRead: 0, aiCalls: 0, aiBudgetHit: false, outcomes: {},
     removed: [], newlyVerified: [], removalsDeferred: 0, expiredRemoved: 0,
-    altTried: 0, viaFeed: 0, viaSitemap: 0, aiErrors: 0, staleRemoved: 0,
+    altTried: 0, viaFeed: 0, viaSitemap: 0, aiErrors: 0, staleRemoved: 0, reopened: [],
   };
 
   const rows = await selectAll<Row>("opportunities", "*", (q) => q.in("status", ["active", "quarantined"]));
+  // Listings removed as closed in the last 28 days are looked at again
+  // weekly: a page that shows the offer open again brings it back.
+  const reopenSince = new Date(Date.now() - 28 * DAY).toISOString();
+  const closedRecently = (await selectAll<Row>("opportunities", "*", (q) =>
+    q.eq("status", "removed").in("status_reason", ["closed per its page", "its application form is no longer accepting responses"]),
+  )).filter((r) => (r.status_changed_at ?? "") >= reopenSince && (!r.expires_on || r.expires_on >= today));
 
   // Expired listings: remove without fetching anything.
   const expired = rows.filter((r) => r.expires_on !== null && r.expires_on < today);
@@ -421,7 +474,10 @@ async function main() {
   stats.staleRemoved = stale.length;
   const staleIds = new Set(stale.map((r) => r.id));
 
-  const live = rows.filter((r) => !(r.expires_on !== null && r.expires_on < today) && !staleIds.has(r.id));
+  const live = [
+    ...rows.filter((r) => !(r.expires_on !== null && r.expires_on < today) && !staleIds.has(r.id)),
+    ...closedRecently,
+  ];
   const due = live
     .filter((r) => !r.next_check_at || r.next_check_at <= nowIso)
     .sort((a, b) => priority(a, today) - priority(b, today) || (a.last_checked_at ?? "").localeCompare(b.last_checked_at ?? "") || a.id - b.id)
@@ -515,12 +571,24 @@ async function main() {
     const reading = readings.get(f.row.id) ?? null;
     if (needsReading && !reading) continue; // AI budget ran out; stays due for the next run
     const tooThin = f.check.kind === "ok" && f.text.length < 200;
-    const j: Judgement = f.inSitemap
+    const formClosed = f.check.kind === "ok" && f.text.length < 4000 && FORM_CLOSED.test(f.text) && isFormUrl(f.row.source_url);
+    let j: Judgement = formClosed
+      ? { outcome: "form-closed", remove: true, reason: "its application form is no longer accepting responses", patch: { last_checked_at: new Date().toISOString(), dead_checks: 0, page_hash: f.hash, check_note: (f.text.match(FORM_CLOSED)?.[0] ?? "form closed") } }
+      : f.inSitemap
       ? existsInSitemap(f.row, f.inSitemap, f.check.kind === "ok" ? "page shows no text without JavaScript" : (f.check as { detail: string }).detail)
       : tooThin
       ? { outcome: "unclear" as Outcome, remove: false, reason: "page has almost no text (JavaScript site?)", patch: { last_checked_at: new Date().toISOString(), dead_checks: 0, check_note: "page has almost no readable text", next_check_at: new Date(Date.now() + 7 * DAY).toISOString() } }
       : judge(f.row, f.check, reading, f.hash, f.links, today);
     stats.checked++;
+    if (f.row.status === "removed") {
+      // A recently closed listing, looked at again.
+      const r = readings.get(f.row.id);
+      const open = r && r.pageMatches && (r.state === "open" || r.state === "upcoming") && !j.remove;
+      j = open
+        ? { outcome: "reopened", remove: false, reason: "open again per its page", patch: { ...j.patch, status: "active", status_reason: null, status_changed_at: new Date().toISOString(), closed_checks: 0, check_note: "its page shows it open again; restored" } }
+        : { outcome: "unchanged", remove: false, reason: "still closed", patch: { last_checked_at: new Date().toISOString(), page_hash: f.hash ?? f.row.page_hash, next_check_at: new Date(Date.now() + 7 * DAY - 3_600_000).toISOString() } };
+      if (open) stats.reopened.push({ id: f.row.id, title: f.row.title });
+    }
     let patch = j.patch;
     if (f.via === "rss" && typeof patch.check_note !== "undefined") {
       patch = { ...patch, check_note: `${patch.check_note ?? "checked"} (read via the site's RSS feed)` };

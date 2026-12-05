@@ -207,7 +207,16 @@ test("verifier: official open page verifies and cleans the lead note", () => {
 });
 
 test("verifier: closed, fee and not-eligible remove; blogs are not trusted for eligibility", () => {
-  assert.equal(judge(vrow(), ok, reading({ state: "closed" }), "h", [], T, NOW).remove, true);
+  // A "closed" reading is confirmed on a second run; a past closing date removes at once.
+  const once = judge(vrow(), ok, reading({ state: "closed", closedEvidence: "This giveaway has ended" }), "h", [], T, NOW);
+  assert.equal(once.remove, false);
+  assert.equal(once.outcome, "closed-once");
+  assert.equal(once.patch.closed_checks, 1);
+  assert.equal(once.patch.page_hash, null, "re-read next run");
+  const twice = judge(vrow({ closed_checks: 1 }), ok, reading({ state: "closed", closedEvidence: "This giveaway has ended" }), "h", [], T, NOW);
+  assert.equal(twice.remove, true);
+  assert.match(String(twice.patch.check_note), /This giveaway has ended/, "evidence quoted");
+  assert.equal(judge(vrow({ closed_checks: 1 }), ok, reading({ state: "open" }), "h", [], T, NOW).patch.closed_checks, 0, "an open reading resets the count");
   assert.equal(judge(vrow(), ok, reading({ state: "unclear", deadline: "2026-10-01" }), "h", [], T, NOW).remove, true);
   assert.equal(judge(vrow(), ok, reading({ feeRequired: true }), "h", [], T, NOW).reason, "asks applicants for a fee");
   assert.equal(judge(vrow(), ok, reading({ openToNigerians: "no" }), "h", [], T, NOW).outcome, "not-eligible");
@@ -302,7 +311,7 @@ test("verifier: never removes as closed while the deadline is today or later", (
   assert.equal(judge(vrow({ expires_on: "2026-12-04" }), ok, reading({ state: "closed", deadline: "2026-11-23" }), "h", [], T, NOW).remove, false);
   // A deadline that has really passed, with no later listing date, still removes.
   assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: "2026-11-27" }), "h", [], T, NOW).remove, true);
-  assert.equal(judge(vrow(), ok, reading({ state: "closed", deadline: "" }), "h", [], T, NOW).remove, true);
+  assert.equal(judge(vrow({ closed_checks: 1 }), ok, reading({ state: "closed", deadline: "" }), "h", [], T, NOW).remove, true);
 });
 
 /* ---------------- 2026-12-01: eligibility evidence, value guard ---------------- */
@@ -394,7 +403,14 @@ test("verifier: only the organiser's own page can close a listing", () => {
   assert.equal(judge(vrow(), ok, blog, "h", [], T, NOW).remove, false);
   const moved = judge(vrow(), ok, { ...blog, officialUrl: "https://vendor.com/giveaway" }, "h", ["https://vendor.com/giveaway"], T, NOW);
   assert.equal(moved.outcome, "moved-to-official");
-  assert.equal(judge(vrow(), ok, reading({ state: "closed" }), "h", [], T, NOW).remove, true, "official page saying closed still removes");
+  assert.equal(judge(vrow({ closed_checks: 1 }), ok, reading({ state: "closed" }), "h", [], T, NOW).remove, true, "official page saying closed still removes (second reading)");
+  // A third party saying closed holds the listing back (not removed) until the organiser shows it open.
+  const held = judge(vrow(), ok, blog, "h", [], T, NOW);
+  assert.equal(held.patch.status, "quarantined");
+  assert.equal(moved.patch.status, "quarantined");
+  const back = judge(vrow({ status: "quarantined", status_reason: "a third-party page says closed" }), ok, reading({ state: "open", openToNigerians: "unclear", eligibilityEvidence: "" }), "h", [], T, NOW);
+  assert.equal(back.outcome, "reopened");
+  assert.equal(back.patch.status, "active");
 });
 
 /* ---------------- publication checks ---------------- */
@@ -603,4 +619,15 @@ test("gate: a night runs from 22:00 WAT the evening before", () => {
   assert.equal(nightWindow(new Date("2026-12-04T01:47:00Z")).since, "2026-12-03T21:00:00.000Z");
   // A manual run at 19:38 WAT on 3 Dec is before that window, so it doesn't make the night's run skip.
   assert.ok("2026-12-03T18:38:00.000Z" < nightWindow(new Date("2026-12-03T23:17:00Z")).since);
+});
+
+import { FORM_CLOSED, isFormUrl } from "../verify";
+test("closed application forms and closed listings at extraction", () => {
+  assert.ok(FORM_CLOSED.test("The form Egbin PowerUp Internship is no longer accepting responses."));
+  assert.ok(isFormUrl("https://docs.google.com/forms/d/e/abc/viewform"));
+  assert.ok(isFormUrl("https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=x"));
+  assert.ok(!isFormUrl("https://careers.chevron.com/job/x"));
+  assert.equal(decide(ex({ applicationsClosed: true }), ctx).reason, "applications already closed");
+  // Internships found through any third party (not only job boards) fall under the 30-day rule.
+  assert.equal(staleOn({ track: "internships", source_url: "https://careers.chevron.com/job/x", lead_url: "https://www.scholarshipbob.com/internship", expires_on: null, posted_on: "2026-11-25" }), "2026-12-25");
 });
