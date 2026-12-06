@@ -40,6 +40,8 @@ export const MAX_VERIFY_AI_CALLS = int("VERIFY_MAX_AI_CALLS", 60);
 export const VERIFY_BATCH = int("VERIFY_AI_BATCH", 3);
 /** Listings per run that may try the site's RSS feed / sitemap when the page itself is blocked. */
 export const MAX_ALT = int("VERIFY_MAX_ALT", 60);
+/** Checks a night kept for re-reading listings hidden as closed in the last 28 days. */
+export const REOPEN_SLOTS = int("VERIFY_REOPEN_SLOTS", 20);
 /** Web searches a night for the funder's own page of listings that only have a blog/aggregator link (Tavily credits). */
 export const MAX_FUNDER_SEARCH = int("VERIFY_MAX_FUNDER_SEARCH", 12);
 /** Funder pages silent on who can apply: linked eligibility/guidelines pages read a night. */
@@ -628,10 +630,13 @@ async function main() {
     ...rows.filter((r) => !(r.expires_on !== null && r.expires_on < today) && !staleIds.has(r.id)),
     ...closedRecently,
   ];
-  const due = live
-    .filter((r) => !r.next_check_at || r.next_check_at <= nowIso)
-    .sort((a, b) => priority(a, today) - priority(b, today) || (a.last_checked_at ?? "").localeCompare(b.last_checked_at ?? "") || a.id - b.id)
-    .slice(0, MAX_CHECKS);
+  const order = (a: Row, b: Row) => priority(a, today) - priority(b, today) || (a.last_checked_at ?? "").localeCompare(b.last_checked_at ?? "") || a.id - b.id;
+  const dueAll = live.filter((r) => !r.next_check_at || r.next_check_at <= nowIso).sort(order);
+  // Re-reads of listings hidden as closed get reserved slots, so a busy
+  // night of new finds can't keep a reopened offer hidden (384 and 987,
+  // 5 Dec 2026).
+  const reopenDue = dueAll.filter((r) => r.status === "removed").slice(0, REOPEN_SLOTS);
+  const due = [...reopenDue, ...dueAll.filter((r) => r.status !== "removed")].slice(0, MAX_CHECKS);
   stats.due = due.length;
   const removalCap = Math.max(10, Math.floor(live.length * 0.08));
 
