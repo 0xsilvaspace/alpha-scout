@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T00:11:43.466Z",
-  "count": 775,
+  "generatedAt": "2026-12-06T23:00:26.623Z",
+  "count": 776,
   "deals": [
     {
       "id": 25,
@@ -12613,6 +12613,23 @@
       "actionSteps": "1. Open kado.so/docs. 2. Sign up and get a Managed Free API key (kado_live_.). 3. Point your OpenAI SDK at https://api.kado.so/v1. 4. Stay within 1,000 requests and 2M tokens per end user per day.",
       "verification": "verified",
       "riskNote": "Ad-funded: sponsored offers can be inserted into model context on commercial-intent turns. Built for consumer apps, not offline batch pipelines; per-user daily fair-use limits apply.",
+      "status": "active",
+      "postedOn": null
+    },
+    {
+      "id": 1415,
+      "title": "Hult Prize 2027 - $1,000,000 Student Startup Competition",
+      "track": "software",
+      "estimatedValue": "Up to $1,000,000 in seed funding for the winning student startup",
+      "valueUsd": 1000000,
+      "eligibility": "Teams of 2-4 university students from almost every country, including Nigeria; all members 18+ by 28 Feb 2027, enrolled in a degree programme of at least two years (or graduated on or after Sep 2026); for-profit business supporting at least one UN SDG. No entry fee.",
+      "costType": "truly-free",
+      "expiresOn": "2027-02-28",
+      "sourceUrl": "http://hultprize.org/",
+      "requirements": "Team of 2-4 students, all 18+ by 28 Feb 2027, enrolled in a degree programme of at least 2 years; for-profit startup supporting at least one UN SDG; 1-minute team video, 2-minute pitch video and pitch deck, all in English. No entry fee. Travel, meals and accommodation for in-person phases are the participant's own cost; the $1,000,000 prize is paid against a warrant for 10% of the winning company's equity.",
+      "actionSteps": "1. Form a team of 2-4 eligible students and choose the SDG your startup addresses. 2. Register on the official Hult Prize site (hultprize.org); if your university runs a campus competition, enter through it (campus rounds finish by 15 Feb 2027). 3. Prepare a 1-minute team video, a 2-minute pitch video and a pitch deck, all in English. 4. Submit on the startup application portal by 28 Feb 2027, 11:59 PM GMT.",
+      "verification": "verified",
+      "riskNote": "Travel, meals and accommodation for in-person phases are the participant's own cost; the $1,000,000 prize is paid against a warrant for 10% of the winning company's equity. Campus competitions finish by 15 Feb 2027, earlier than the 28 Feb open-application deadline.",
       "status": "active",
       "postedOn": null
     }
