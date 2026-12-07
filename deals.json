@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T00:10:52.145Z",
-  "count": 769,
+  "generatedAt": "2026-12-07T01:59:52.727Z",
+  "count": 767,
   "deals": [
     {
       "id": 25,
@@ -11619,23 +11619,6 @@
       "postedOn": null
     },
     {
-      "id": 1359,
-      "title": "Erasmus Mundus Neurasmus Scholarship 2027-2029 - Joint Master in Neuroscience (NEW)",
-      "track": "scholarships",
-      "estimatedValue": "€1,400/month for 24 months + tuition contribution and insurance",
-      "valueUsd": 33600,
-      "eligibility": "Open to students from any country; Neurasmus scholarships fund the 2027-2029 cohort worldwide, including Nigerians.",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-15",
-      "sourceUrl": "https://scholarshipclaude.com/scholarships/neurasmus-erasmus-mundus-scholarship-2027",
-      "requirements": "Bachelor's in neuroscience, biology or related field; apply via eMundus platform; self-funded window runs to 20 Feb 2027",
-      "actionSteps": "1. Read the Neurasmus programme pages (neurasmus.u-bordeaux.fr). 2. Choose the campaign 'Neurasmus 4.0, Cohort 2027-2029 EMJM Scholarships' on eMundus. 3. Upload documents (5 MB limit). 4. Submit by 15 Dec 2026, 12:00 noon Paris time (extended from 1 Dec due to platform outage).",
-      "verification": "pending",
-      "riskNote": "Deadline confirmed on the official eMundus campaign page as reported; source here is a roundup, confirm on the official Neurasmus page. Scholarship deadline was extended from 1 Dec to 15 Dec 2026.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
       "id": 1360,
       "title": "Erasmus Mundus EMPHID Scholarship 2027 - Joint Master in Public Health in Disasters (NEW)",
       "track": "scholarships",
@@ -11768,23 +11751,6 @@
       "actionSteps": "1. Read the DEAI admission page and download the application manual. 2. Register on the DEAI eMundus portal. 3. Upload all documents (each max 2 MB) and enter referees early. 4. Submit before 11 January 2027, 11:00 UTC (strict).",
       "verification": "verified",
       "riskNote": "Deadline is 11:00 UTC sharp, not midnight; reference letters must arrive by 18 January 2027.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
-      "id": 1368,
-      "title": "Erasmus Mundus Joint Master in Imaging 2027-2029 (Fully Funded)",
-      "track": "scholarships",
-      "estimatedValue": "€1,400/month living allowance for up to 24 months + tuition, insurance, travel and installation contributions; ~15 scholarships per year",
-      "valueUsd": 39000,
-      "eligibility": "Students from all countries, including Nigeria; first round open to EU/EEA and non-EU/EEA citizens.",
-      "costType": "truly-free",
-      "expiresOn": "2027-01-12",
-      "sourceUrl": "https://www.emjm-imaging.eu/application-and-admission/",
-      "requirements": "Bachelor's in a relevant field (computing/mathematics); English proficiency (e.g. IELTS/TOEFL/PTE); apply via the consortium portal and select the scholarship option.",
-      "actionSteps": "1. Read the application and admission page on the official consortium site. 2. Prepare transcripts, English test results and documents. 3. Apply through the consortium portal and select scholarship consideration. 4. Submit before 12 January 2027, 15:00 UTC+2.",
-      "verification": "verified",
-      "riskNote": "Second application round is restricted to EU/EEA/Swiss citizens, so non-EU applicants must use this first round.",
       "status": "active",
       "postedOn": null
     },
