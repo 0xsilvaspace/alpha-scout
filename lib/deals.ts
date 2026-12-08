@@ -2,7 +2,7 @@
  * ALPHA SCOUT — seed data.
  *
  * The 762 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-08T00:05:35.289Z): same ids, titles, tracks, estimated values,
+ * (daily feed sync, 2026-12-08T07:41:10.000Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -6465,7 +6465,7 @@ export const DEALS_PART2: Deal[] = [
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "pending",
-    riskNote: "Agent Grove free mint is OVER: on-chain reads ~3 Nov 2026 show freeMinted 2,500/2,500 with freeOpen false; the official site's counter (250/2,500, Phase 2 opens 06:05 UTC) is stale and does not reflect the exhausted free pool. Paid mint remains live.",
+    riskNote: "Free mint runs in 10 phases of 250 trees; Phase 1 is full (250/2,500). The official page advertises a free Phase 2 opening, but on-chain readings show the free pool exhausted (freeMinted 2,500/2,500, freeOpen false), so whether a free phase actually opens is unconfirmed. Paid mint remains live. Check the page before applying.",
     status: "active",
   },
   {
