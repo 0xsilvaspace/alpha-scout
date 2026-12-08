@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 762 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-08T07:41:10.000Z): same ids, titles, tracks, estimated values,
+ * The 765 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-08T22:59:55.645Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -12360,6 +12360,54 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Apply for an eligible Gothenburg programme as first choice at universityadmissions.se by 15 Jan 2027. 2. Pay the university application fee and submit documents by 1 Feb 2027. 3. Watch for the scholarship invitation email around 10 Feb 2027. 4. Submit the CV and letter of motivation in the scholarship system by 8 Mar 2027.",
     verification: "verified",
     riskNote: "The scholarship itself is free to apply for, but applicants must pay the Swedish university application fee (SEK 900) by 1 Feb 2027 to be eligible; the scholarship covers tuition only, not living costs, travel or the application fee. First gate is the programme application by 15 Jan 2027; the scholarship application itself runs 10 Feb-8 Mar 2027.",
+    status: "active",
+  },
+  {
+    id: 1424,
+    title: "Woven by Toyota Internship 2027",
+    track: "internships",
+    estimatedValue: "Set hourly wage for a 3-month Tokyo internship, plus round-trip flights, visa support and 3 months' accommodation for overseas students",
+    valueUsd: null,
+    eligibility: "Overseas students without a Japan work permit: enrolled in a Master's or PhD, enrolled for the whole internship, Bachelor's completed, graduating before March 2029. Other categories have separate deadlines.",
+    costType: "truly-free",
+    expiresOn: "2027-02-01",
+    sourceUrl: "https://www.woven.toyota/en/careers/internship/",
+    requirements: "Currently enrolled Master's or PhD student (overseas, no Japan work permit); Bachelor's degree completed; available for a 3-month on-site internship in Tokyo (1 Jun-31 Aug 2027 or 2 Aug-29 Oct 2027), 5 days a week.",
+    actionSteps: "1. Open https://www.woven.toyota/en/careers/internship/ and read the eligibility category for overseas students without a Japan work permit. 2. Choose a cohort (1 Jun 2027 or 2 Aug 2027 start) and open the matching internship position on the Lever jobs page. 3. Submit the online application before 1 Feb 2027 for Cohort 1 or 5 Apr 2027 for Cohort 2 (JST); positions may close early once filled. 4. Complete the screening, HR and technical interviews via Google Meet.",
+    verification: "verified",
+    riskNote: "Cohort 2 deadline is 5 Apr 2027 for overseas students without a work permit; Japan-based categories close later. Positions may close early once filled; overseas applicants must be Master's/PhD students, not Bachelor's.",
+    status: "active",
+  },
+  {
+    id: 1425,
+    title: "OpenAI Foundation Fellowship 2027",
+    track: "scholarships",
+    estimatedValue: "Two-year paid full-time role at a host nonprofit, plus OpenAI technical mentorship and API credits; salary set by the host",
+    valueUsd: null,
+    eligibility: "Placements span 20 countries including Nigeria; matching is based on work authorisation and fit; host organisations do not sponsor Fellowship visas.",
+    costType: "truly-free",
+    expiresOn: "2027-01-06",
+    sourceUrl: "https://fellowship.sites.openaifoundation.org/apply",
+    requirements: "Strong software engineer with applied AI skills and at least two years of relevant technical experience; hands-on experience building with AI; a project built or improved using AI to describe.",
+    actionSteps: "1. Open https://fellowship.sites.openaifoundation.org/apply and read the FAQ. 2. Start an application with your email; describe your experience, a project you built or improved using AI, your location and work authorisation, and why you want to work in a nonprofit. 3. Submit by 6 Jan 2027, 11:59 p.m. Pacific Time; shortlisted applicants take a technical assessment and speak with the Foundation team.",
+    verification: "verified",
+    riskNote: "Salary is set by the host nonprofit and unpublished; the role is a job at the host, not at OpenAI. Hosts do not sponsor visas, so a Nigerian applicant needs work authorisation for the placement country; Nigeria is itself a placement country.",
+    status: "active",
+  },
+  {
+    id: 1426,
+    title: "ICLA Postdoctoral Fellowship 2027",
+    track: "scholarships",
+    estimatedValue: "R360,000 per year (about $20,000) for a one-year postdoctoral fellowship at the University of Pretoria, renewable",
+    valueUsd: 20000,
+    eligibility: "Open to suitably qualified candidates from South Africa, across Africa and beyond; doctorate in law obtained within the preceding five years.",
+    costType: "truly-free",
+    expiresOn: null,
+    sourceUrl: "https://www.chr.up.ac.za/latest-news/4523-call-for-applications-postdoctoral-research-fellowship-2027",
+    requirements: "Doctoral degree in law (preferably comparative constitutional, constitutional, public or human rights law) obtained within the preceding five years, or all doctoral requirements completed pending conferment; research focus on Africa.",
+    actionSteps: "1. Open https://www.chr.up.ac.za/latest-news/4523-call-for-applications-postdoctoral-research-fellowship-2027 and read the call. 2. Prepare a motivation letter (max 2 pages), detailed CV, certified copy of the doctoral degree certificate or confirmation of completion, two representative publications and two academic referees. 3. Email the documents to Professor Charles Manga Fombad at charles.fombad@up.ac.za with subject line 'ASCA Postdoctoral Fellowship 2027'; apply early as the call closes once the position is filled.",
+    verification: "verified",
+    riskNote: "No fixed deadline: the call closes once the position is filled, so apply early. Value in USD is an estimate from R360,000.",
     status: "active",
   },
 ];
