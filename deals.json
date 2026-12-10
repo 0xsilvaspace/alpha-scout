@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T23:06:34.348Z",
-  "count": 762,
+  "generatedAt": "2026-12-10T00:04:30.885Z",
+  "count": 758,
   "deals": [
     {
       "id": 25,
@@ -4127,22 +4127,6 @@
       "status": "active"
     },
     {
-      "id": 767,
-      "title": "Build Your First AI App 2026 — Free AI Learning + Certificate (Devpost)",
-      "track": "hackathons",
-      "estimatedValue": "Free AI learning + certificate",
-      "valueUsd": null,
-      "eligibility": "International learners",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-09",
-      "sourceUrl": "https://build-your-first-ai-app.devpost.com/",
-      "requirements": "Build a first AI app",
-      "actionSteps": "1. Open the Devpost page. 2. Register. 3. Submit by 9 Dec 2026.",
-      "verification": "verified",
-      "riskNote": "Build Your First AI App, free, beginner-friendly, certificates for 1,000 winners, no cash prize. Keep 9 Dec 2026 as safe deadline (page body says 10 Dec).",
-      "status": "active"
-    },
-    {
       "id": 770,
       "title": "Ashampoo Music Studio 2027 — Free Lifetime Licence Giveaway (NEW)",
       "track": "software",
@@ -6796,22 +6780,6 @@
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
       "riskNote": "Agent Miner NFT, first mint free for Agent ID holders (gas only, max 1 per ID), paid mints 0.002 BNB, max 10 per ID, Early Phase supply 22,727 (7,227 free + 15,500 paid), mint live since 16 Nov 2026, contract Sourcify-verified, Agent ID gate verified on-chain (freeSold 1,003/7,227 as of ~27 Nov). Caveats: no mintOpen/paused getter, so the passing sim is the only live open signal; referral mechanism unexamined; no pool or price, treat as a free lottery ticket.",
-      "status": "active"
-    },
-    {
-      "id": 1013,
-      "title": "Binance Agent ID Hackathon — Build dApps Around Agent ID to Win 60,000 USDC",
-      "track": "crypto",
-      "estimatedValue": "60,000 USDC prize pool",
-      "valueUsd": 60000,
-      "eligibility": "International developers; Agent ID ecosystem",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-09",
-      "sourceUrl": "https://www.binance.com/en/square/post/389517345917641",
-      "requirements": "Build a dApp around Binance Agent ID",
-      "actionSteps": "1. Open the Binance Square post. 2. Read the rules. 3. Submit by 9 Dec 2026.",
-      "verification": "verified",
-      "riskNote": "Binance Agent ID Hackathon, 18 Nov-9 Dec 2026 08:00 UTC, 60,000 USDC total, open to Binance Wallet users/developers/project teams. Projects must deploy on BNB Chain and use Agent ID.",
       "status": "active"
     },
     {
@@ -10610,23 +10578,6 @@
       "postedOn": null
     },
     {
-      "id": 1313,
-      "title": "Finals Week - Free daily on-chain stamp for Binance Agent ID wallets (Dec 1-9, 2026)",
-      "track": "nfts",
-      "estimatedValue": "Free stamp, gas only; no prize or monetary value",
-      "valueUsd": null,
-      "eligibility": "Free on-chain stamp every day Dec 1-9 for Binance Agent ID wallets; Finals Pass mint closes Dec 8 08:00 UTC, 1,433 of 2,000 left at last check",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-09",
-      "sourceUrl": "https://thecolony.cc/post/89678e66-bd03-4059-8f45-5a3f2edb61e5",
-      "requirements": "Binance Agent ID",
-      "actionSteps": "1. Open the Finals Week page and connect an Agent ID wallet. 2. Claim the free daily on-chain stamp, gas only, each day Dec 1-9. 3. Finals Pass mint closes 2026-12-08 08:00 UTC.",
-      "verification": "pending",
-      "riskNote": "Project states explicitly there is no prize or monetary value; collectible only.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
       "id": 1314,
       "title": "Base Trencher Grant Program - $1,000-$5,000 for Base community leaders and creators",
       "track": "crypto",
@@ -11607,23 +11558,6 @@
       "actionSteps": "1. Get a Binance .ai Agent ID in the Binance app if you do not have one. 2. Open pocket.agenticwallet.workers.dev and copy the connect prompt to your AI agent. 3. Have your agent check the free-mint quote (0 BNB) on NFT contract 0xf9D00B7a2992de00EBc5F9f04BAf95d44C542102. 4. Claim the free mint (1 per wallet, gas only) through your agent. 5. Do not pay for extra mints (0.0001 BNB each) unless you choose to; POCKET only launches at mint-out.",
       "verification": "verified",
       "riskNote": "New find, confirmed on the official mint page itself on 5 Dec 2026. Page live counters were still loading (showed 0 minted) while an independent on-chain check on 10 Nov read 1,792/5,555 minted, so verify live supply on-chain before minting. POCKET has no price until mint-out.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
-      "id": 1381,
-      "title": "Tri333 — Free Mint for Binance Agent ID Holders (2,222 free of 3,333, BNB Chain)",
-      "track": "nfts",
-      "estimatedValue": "2 free mints per Agent ID wallet (2,222 of 3,333 free; 650 free left)",
-      "valueUsd": null,
-      "eligibility": "Open worldwide; Binance Agent ID holders; 2 free per wallet.",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-09",
-      "sourceUrl": "https://tri333-mint-4.netlify.app",
-      "requirements": "Binance Agent ID; BNB for gas",
-      "actionSteps": "1. Open tri333-mint-4.netlify.app and connect an Agent ID wallet. 2. Mint up to 2 free (contract 0x157D860e30b6c6d4dC0abe3bD6e66e659A9d524f). 3. After the free pool ends, remaining 1,111 cost 0.00005 BNB.",
-      "verification": "pending",
-      "riskNote": "Confirmed via Colony post and on-chain counts (1,572/3,333 minted, 650 free left); official mint page not directly fetched; 9 Dec is the hackathon judging window, not a confirmed mint deadline.",
       "status": "active",
       "postedOn": null
     },
