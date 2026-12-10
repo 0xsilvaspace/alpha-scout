@@ -2,7 +2,7 @@
  * ALPHA SCOUT — seed data.
  *
  * The 758 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-10T00:04:30.885Z): same ids, titles, tracks, estimated values,
+ * (daily feed sync, 2026-12-10T07:43:36.000Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -11904,7 +11904,7 @@ export const DEALS_PART2: Deal[] = [
     eligibility: "AWS free tier is global; sign up with an email and a payment method on file. No country restriction published for the Textract free tier.",
     costType: "free-tier",
     expiresOn: null,
-    sourceUrl: "https://lanmao.ai/zh/o/amazon-textract-free-tier-3-months-1000-pages/",
+    sourceUrl: "https://aws.amazon.com/textract/pricing/",
     requirements: "AWS account; email; payment method on file for verification",
     actionSteps: "1. Open the AWS Free Tier page for Textract. 2. Create or sign in to your AWS account. 3. Enable Amazon Textract. 4. Process up to 1,000 pages per month free for the first 3 months.",
     verification: "pending",
