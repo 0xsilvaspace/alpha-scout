@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 758 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-11T00:02:29.628Z): same ids, titles, tracks, estimated values,
+ * The 759 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-11T22:57:34.896Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -12290,6 +12290,22 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the UNDP vacancy page for the role you want (Communications and Outreach job 38290 is the anchor; the other five 2027 roles are Green Transition, Private Sector Partnerships, Development Cooperation, Governance and Applied Innovation) and read its requirements, including language. 2. Apply through the UNDP careers portal before 31 December 2026, 16:59 UTC. 3. Note: UNDP charges no application fee; travel, accommodation and visa are at the intern's own cost.",
     verification: "verified",
     riskNote: "Travel, accommodation and visa are the intern's own cost; the stipend supports living expenses only. Communications role requires fluency in English and Korean; check language requirements per role. Interns must have the legal right to reside and work in Korea. Filed as one programme entry; the anchor vacancy is the Communications and Outreach role (job 38290).",
+    status: "active",
+  },
+  {
+    id: 1438,
+    title: "AWF-Wall Youth Leadership Program 2027",
+    track: "scholarships",
+    estimatedValue: "Fully funded 9-month fellowship: training, mentorship, travel and accommodation for in-person sessions; no general living stipend stated",
+    valueUsd: null,
+    eligibility: "African nationals aged 20-35 living and working in Africa; Nigeria not excluded",
+    costType: "truly-free",
+    expiresOn: "2027-01-20",
+    sourceUrl: "https://awfchuckwallprogram.submit.com",
+    requirements: "Age 20-35, African national living/working in Africa, conservation or environmental work. Leadership & Management track: diploma/degree or relevant experience. Policy track: bachelor's in a relevant field or relevant experience. Apply in English.",
+    actionSteps: "1. Open the official AWF application portal. 2. Choose the Leadership & Management or Policy Fellowship track. 3. Complete the online application in English before 20 January 2027, 11:59 PM EAT.",
+    verification: "verified",
+    riskNote: "Deadline per AWF's official LinkedIn post is 20 Jan 2027; one secondary summary says 15 Jan 2027, so apply by 15 Jan to be safe. Application portal is JS-driven. No general living stipend stated.",
     status: "active",
   },
 ];
