@@ -2,7 +2,7 @@
  * ALPHA SCOUT — seed data.
  *
  * The 748 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-12T19:38:33.000Z): same ids, titles, tracks, estimated values,
+ * (daily feed sync, 2026-12-12T19:39:04.000Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -907,7 +907,7 @@ export const DEALS_PART2: Deal[] = [
     expiresOn: null,
     sourceUrl: "https://tefconnect.com/",
     requirements: "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-    actionSteps: "1. Go to TEFConnect and create your account. 2. Complete your profile and the application form when the 2027 call opens on 1 January 2027. 3. Upload a valid government ID and headshot. 4. Submit before the deadline. Applying is free.",
+    actionSteps: "Applications open 1 January 2027. Until then TEFConnect shows no open programmes, that is expected. 1. Create your TEFConnect account now so you are ready. 2. On 1 January 2027, open the 2027 Entrepreneurship Programme and complete the application form. 3. Upload a valid government ID and headshot. 4. Submit before the deadline. Applying is free.",
     verification: "verified",
     riskNote: "Tony Elumelu Foundation Entrepreneurship Programme, applications open 1 Jan 2027, $5,000 non-refundable seed capital + business training + mentorship, open to entrepreneurs in all 54 African countries, free to apply, apply only on TEFConnect. Closing date not yet announced (expected 1 Mar 2027 per annual pattern).",
     status: "active",
