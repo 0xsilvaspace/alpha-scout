@@ -2,7 +2,7 @@
  * ALPHA SCOUT — seed data.
  *
  * The 752 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-12T19:30:39.000Z): same ids, titles, tracks, estimated values,
+ * (daily feed sync, 2026-12-12T19:31:01.000Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -7090,13 +7090,13 @@ export const DEALS_PART2: Deal[] = [
   },
   {
     id: 1041,
-    title: "FRONTIER//26 — Global Online AI Innovation Challenge (Devpost, 4–11 Dec 2026)",
+    title: "FRONTIER//26 — Global Online AI Innovation Challenge (Devpost, 4–24 Dec 2026)",
     track: "software",
     estimatedValue: "Non-cash prizes: 500 n8n Cloud Pro licences, 350 free .xyz domains (1 year), letters of recognition",
     valueUsd: null,
     eligibility: "International online challenge, ages 13+, open worldwide including Nigeria",
     costType: "truly-free",
-    expiresOn: "2026-12-11",
+    expiresOn: "2026-12-24",
     sourceUrl: "https://frontier26.devpost.com/",
     requirements: "Register on Devpost; choose SPARK (ideathon) or SHIP (buildathon) track",
     actionSteps: "1. Register for FRONTIER//26 on Devpost. 2. Choose SPARK or SHIP track. 3. Submit your project before 11 Dec 2026 AoE.",
