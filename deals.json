@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-12T19:31:01.000Z",
-  "count": 752,
+  "generatedAt": "2026-12-12T19:38:33.000Z",
+  "count": 748,
   "deals": [
     {
       "id": 25,
@@ -4403,22 +4403,6 @@
       "status": "active"
     },
     {
-      "id": 802,
-      "title": "Midnight (NIGHT) Glacier Drop — Thaw phase ends 4 Dec 2026",
-      "track": "crypto",
-      "estimatedValue": "Final 25% NIGHT thaw tranche for Glacier Drop / Scavenger Mine allocations",
-      "valueUsd": null,
-      "eligibility": "Past Glacier Drop (5 Aug–20 Oct 2025) and Scavenger Mine claimants only; worldwide",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-04",
-      "sourceUrl": "https://midnight.gd",
-      "requirements": "Wallet that claimed NIGHT in the Glacier Drop or Scavenger Mine",
-      "actionSteps": "1. Go to the official Midnight Redemption Portal at midnight.gd (type it yourself). 2. Connect your eligible wallet. 3. Redeem the thawed tranche; a 90-day grace period follows 4 Dec.",
-      "verification": "verified",
-      "riskNote": "Midnight (NIGHT) Glacier Drop, thawing ends 4 Dec 2026, followed by 90-day grace period. PRIOR CLAIMANTS ONLY, not open to new users; redemption needs a small ADA gas fee.",
-      "status": "active"
-    },
-    {
       "id": 805,
       "title": "Cosmic Sentinel Series, First Mint Free for Agent ID Holders",
       "track": "nfts",
@@ -4432,22 +4416,6 @@
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
       "riskNote": "Cosmic Sentinel Series, first mint free (gas only) for Binance Agent ID holders, paid mints 0.02 USDT first, 0.05 USDT after, no end date, free while EPIC supply lasts, Agent ID gate only, no country restriction stated. Caveat: remaining EPIC free supply is not stated on the page, so the free lane may already be exhausted — re-check quote() before minting.",
-      "status": "active"
-    },
-    {
-      "id": 806,
-      "title": "Piggy Agent, 10,000 Piggies, Agent ID Only",
-      "track": "nfts",
-      "estimatedValue": "10,000 Piggies free mint, Agent ID only",
-      "valueUsd": null,
-      "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://piggyagent.space/",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "verified",
-      "riskNote": "Piggy Agent, 10,000 Piggies, minted by agents only, Binance.ai Agent ID required, first 1,000 mints free, then first mint per wallet free, then 0.00067 BNB ($0.50), max 10/wallet, Agent ID gate only, no country restriction stated. Caveats: the crawl showed 'Minted 0 / 10,000' and 'No Piggy minted yet', so the live free-lane state is unconfirmed; a Binance Square post notes the contract source is unverified and the team is anonymous.",
       "status": "active"
     },
     {
@@ -6703,22 +6671,6 @@
       "status": "active"
     },
     {
-      "id": 1017,
-      "title": "RoboRumble 2027 — Innovation in Motion",
-      "track": "competitions",
-      "estimatedValue": "Robotics competition prizes",
-      "valueUsd": null,
-      "eligibility": "International teams",
-      "costType": "truly-free",
-      "expiresOn": "2027-01-31",
-      "sourceUrl": "https://roborumble.net/",
-      "requirements": "Robotics team entry",
-      "actionSteps": "1. Open the RoboRumble site. 2. Read the 2027 rules. 3. Register by 31 Jan 2027.",
-      "verification": "pending",
-      "riskNote": "Could not verify 4 Dec 2026: roborumble.net did not resolve and the claimed 2027 dates appear nowhere; the only matching event is the South African Robo-Rumble, whose 2026 finale was 17 Oct 2026. Re-check with a live browser before presenting as live.",
-      "status": "active"
-    },
-    {
       "id": 1018,
       "title": "NFL Big Data Bowl 2027 — $100,000 Kaggle Competition",
       "track": "software",
@@ -7284,22 +7236,6 @@
       "actionSteps": "1. Open app.decalabs.ai/join and sign in with an email link or Google account. 2. Open Rewards and connect the DECA apps you use. 3. Complete missions: play daily goals (+5 to +10 pts), post content you made (+40), report bugs/feedback (+15 to +25), follow DECA on X or join Discord (+10). 4. Quote the DECA Rewards launch post on X before 2 Dec 2026 for a level boost. 5. Invite friends with your referral link (+30 each). 6. Check the weekly leaderboard, which resets every Monday.",
       "verification": "verified",
       "riskNote": "DECA Rewards, rolling, weekly leaderboard resets Mondays, missions pay 5-40 points (play +5-10, feedback/bug reports +15-25, create +40), 10 levels, badges, weekly leaderboard, no country restriction stated. Caveat: DECA explicitly says there is no token — official X, 12 Nov 2026: 'And no token. There isn't one.' No airdrop, no conversion, no cash value.",
-      "status": "active"
-    },
-    {
-      "id": 1062,
-      "title": "Tronsell TSM Genesis Airdrop — 10,000 TSM per Participant for Free Social Activity",
-      "track": "crypto",
-      "estimatedValue": "10,000 TSM per participant for social activity",
-      "valueUsd": null,
-      "eligibility": "Open internationally; no follower, sign-up or holding threshold published",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-31",
-      "sourceUrl": "https://zqluzi.com/?c=airdrop&lang=en",
-      "requirements": "X (Twitter) account; no on-chain action or capital required",
-      "actionSteps": "1. Post, repost or comment about Tronsell/TSM on X. 2. No sign-up or holding needed for the base 10,000 TSM. 3. Optional: buying energy on Tronsell adds extra allocation.",
-      "verification": "pending",
-      "riskNote": "Source is an aggregator listing citing Tronsell on X; TSM is unlisted/unpriced so no USD value estimated. Confirm on Tronsell's official X before acting.",
       "status": "active"
     },
     {
