@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 748 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-12T19:39:04.000Z): same ids, titles, tracks, estimated values,
+ * The 749 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-12T22:57:51.450Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -12127,6 +12127,22 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the official AWF application portal. 2. Choose the Leadership & Management or Policy Fellowship track. 3. Complete the online application in English before 20 January 2027, 11:59 PM EAT.",
     verification: "verified",
     riskNote: "Deadline per AWF's official LinkedIn post is 20 Jan 2027; one secondary summary says 15 Jan 2027, so apply by 15 Jan to be safe. Application portal is JS-driven. No general living stipend stated.",
+    status: "active",
+  },
+  {
+    id: 1439,
+    title: "SusHi Tech Challenge 2027 — Tokyo Startup Pitch Contest, JPY 10 Million Grand Prize",
+    track: "scholarships",
+    estimatedValue: "JPY 10 million grand prize for the winning startup; 20 semifinalists pitch to VCs and corporates, JPY 300,000 booth fee waived, possible corporate special awards",
+    valueUsd: 65000,
+    eligibility: "Startups worldwide with an existing product/service aligned with sustainable cities through high technology; official page states no country restriction, Nigeria not excluded",
+    costType: "truly-free",
+    expiresOn: "2026-12-18",
+    sourceUrl: "https://www.sushitech-startup.metro.tokyo.lg.jp/en/recruiting-pitch/",
+    requirements: "Existing product or service, new technology or business model with growth potential, sustainable-city alignment, able to pitch in person in Tokyo 20-21 May 2027 and exhibit all three event days, English materials and pitch.",
+    actionSteps: "1. Open the official SusHi Tech Challenge 2027 page and read the application guidelines. 2. Apply through the application form and attach your pitch deck by 5:00 p.m. JST on 18 December 2026. 3. If shortlisted, submit a pitch video for semifinal selection in March 2027.",
+    verification: "verified",
+    riskNote: "Semifinalists must pitch and exhibit in person in Tokyo; travel and accommodation funding is not stated on the official page. Only the grand prize winner receives the JPY 10 million. valueUsd is an approximate conversion.",
     status: "active",
   },
 ];
