@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T00:00:34.314Z",
-  "count": 748,
+  "generatedAt": "2026-12-13T22:58:02.639Z",
+  "count": 750,
   "deals": [
     {
       "id": 25,
@@ -12179,6 +12179,40 @@
       "actionSteps": "1. Open the official SusHi Tech Challenge 2027 page and read the application guidelines. 2. Apply through the application form and attach your pitch deck by 5:00 p.m. JST on 18 December 2026. 3. If shortlisted, submit a pitch video for semifinal selection in March 2027.",
       "verification": "verified",
       "riskNote": "Semifinalists must pitch and exhibit in person in Tokyo; travel and accommodation funding is not stated on the official page. Only the grand prize winner receives the JPY 10 million. valueUsd is an approximate conversion.",
+      "status": "active",
+      "postedOn": null
+    },
+    {
+      "id": 1440,
+      "title": "Jacobs CIFAR Research Fellowship 2028-2030 — CHF 150,000 Early-Career Research Fellowship",
+      "track": "scholarships",
+      "estimatedValue": "CHF 150,000 unrestricted research grant over 3 years, plus up to 10% overhead (CHF 165,000 total), paid to host institution",
+      "valueUsd": 170000,
+      "eligibility": "Official portal: fellowship is international and open to researchers from any country; fellows may be based at research institutions worldwide. Nigeria not excluded.",
+      "costType": "truly-free",
+      "expiresOn": "2027-01-13",
+      "sourceUrl": "https://cifarportal.smapply.io/prog/2026_jacobs_cifar_research_fellowship_program/?utm_source=facebook&utm_medium=paid&utm_campaign=JCRF&utm_term=English&utm_content=AdA",
+      "requirements": "PhD or equivalent obtained in or after November 2016 (adjusted for reduced productivity), completed by end of August 2027; full-time position at a university or research institution (tenure-track or equivalent); postdoctoral fellows and non-profit/for-profit posts not eligible; research aligned with early education and learning variability / child and youth development.",
+      "actionSteps": "1. Open the official CIFAR portal page and read the Program Guide. 2. Submit the initial-round application (short research description, no CV or recommendation letter) by 13 January 2027, 12 noon EST. 3. Take part in distributed peer review of 5-7 applications, required for your application to proceed.",
+      "verification": "verified",
+      "riskNote": "valueUsd is an approximate conversion of CHF 150,000. Grant is paid to the host institution, not the individual. Fellowship begins 1 January 2028. Peer-review participation is mandatory.",
+      "status": "active",
+      "postedOn": null
+    },
+    {
+      "id": 1441,
+      "title": "LEA-WH Fellowship Cohort II 2027 — 12-Month African Women's Health Leadership Fellowship (KEMRI / U.S. National Academy of Medicine)",
+      "track": "scholarships",
+      "estimatedValue": "12-month fellowship: mentorship, leadership development, travel grants and convenings; no stipend amount stated on official page",
+      "valueUsd": null,
+      "eligibility": "Official site: researchers and innovators in women's health across Africa; implemented by KEMRI with U.S. National Academy of Medicine; open to all genders working in women's health. Eligible-country list not published on pages read; Nigeria not excluded.",
+      "costType": "truly-free",
+      "expiresOn": "2027-01-22",
+      "sourceUrl": "https://lea-whafrica.com/",
+      "requirements": "Mid-career African researcher or innovator working in women's health, currently working in Africa; two tracks (Reproductive Health Researchers; Product Developers/Innovators); project to develop during the fellowship; English fluency.",
+      "actionSteps": "1. Open the official LEA-WH site and read the fellowship tracks and eligibility. 2. Apply for Cohort II through the application portal linked from the site. 3. Submit by 22 January 2027; information webinars 14 December 2026 and 7 January 2027.",
+      "verification": "verified",
+      "riskNote": "Eligible-country list is not published on the official pages read, so confirm Nigeria eligibility on the application portal before applying. No stipend amount stated. Track experience requirements differ between site and portal summaries.",
       "status": "active",
       "postedOn": null
     }
