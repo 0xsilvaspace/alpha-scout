@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 749 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-12T22:57:51.450Z): same ids, titles, tracks, estimated values,
+ * The 748 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-13T00:00:34.314Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -5258,22 +5258,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
     verification: "verified",
     riskNote: "DeepSeek Chat, rolling, web chat and mobile apps completely free, no paid consumer tier, no card, no country restriction stated. Caveat: direct open of chat.deepseek.com returned 403, so confirmation rests on unanimous secondary sources; API is separately paid — do not conflate.",
-    status: "active",
-  },
-  {
-    id: 879,
-    title: "Base Stocks Maxxing Season — $100,000+ Builder Competition for Tokenized Stocks",
-    track: "crypto",
-    estimatedValue: "Share of $100,000+ in prizes (USDC on Base)",
-    valueUsd: 100000,
-    eligibility: "Open worldwide; entrants 18+, not resident in OFAC-sanctioned regions (Nigeria not sanctioned)",
-    costType: "truly-free",
-    expiresOn: "2026-12-12",
-    sourceUrl: "https://mempoolbrief.com/articles/base-offers-100-000-in-prizes-for-tokenized-stock-builders",
-    requirements: "Build/ship a tokenized-stock product or feature on Base; solo or teams up to 5",
-    actionSteps: "1. Build a tokenized-stock product on Base in one of 3 tracks. 2. Post a public video demo on X tagging @buildonbase. 3. Submit the entry form before the deadline.",
-    verification: "verified",
-    riskNote: "Base Stocks Maxxing Season, Nov 5-Dec 12 2026, $100,000+ rewards, 18+, Nigeria not excluded. Note secondary sources say submissions due 5 Dec, official page says 12 Dec.",
     status: "active",
   },
   {
