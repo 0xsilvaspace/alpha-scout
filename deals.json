@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-14T00:01:53.791Z",
-  "count": 746,
+  "generatedAt": "2026-12-14T22:59:30.518Z",
+  "count": 748,
   "deals": [
     {
       "id": 25,
@@ -12147,6 +12147,40 @@
       "actionSteps": "1. Open the official LEA-WH site and read the fellowship tracks and eligibility. 2. Apply for Cohort II through the application portal linked from the site. 3. Submit by 22 January 2027; information webinars 14 December 2026 and 7 January 2027.",
       "verification": "verified",
       "riskNote": "Eligible-country list is not published on the official pages read, so confirm Nigeria eligibility on the application portal before applying. No stipend amount stated. Track experience requirements differ between site and portal summaries.",
+      "status": "active",
+      "postedOn": null
+    },
+    {
+      "id": 1442,
+      "title": "Ebonyi State Basic Education Public Policy Research Grant 2027 — ₦200,000 Grant plus ₦400,000 Publication Waiver",
+      "track": "scholarships",
+      "estimatedValue": "₦200,000 research grant plus full publication waiver worth ₦400,000 in Dialogic Society Journal",
+      "valueUsd": 400,
+      "eligibility": "Doctoral researchers or early-career researchers from any higher education institution in Ebonyi State, Nigeria. No application fee stated; expression of interest by email.",
+      "costType": "truly-free",
+      "expiresOn": "2027-03-30",
+      "sourceUrl": "https://www.dapresses.com/news-announcements/grant-for-public-policy-research-on-basic-education-sector-in-ebonyi-state",
+      "requirements": "PhD student or early-career lecturer with a PhD in any field; affiliated with an Ebonyi State university, college or polytechnic; one first-author article in a journal with impact factor; SDG engagement; MS Teams interview if shortlisted.",
+      "actionSteps": "1. Open the official DAPresses grant page and read the scope and eligibility. 2. Read the OEF report linked from the page. 3. Send one PDF with a research proposal (max 5 pages), motivation letter and CV with publications to editorial@dapresses.com, copying onichaedufoundation@gmail.com, by 30 March 2027.",
+      "verification": "verified",
+      "riskNote": "Grant filed under scholarships anchor (Space has no grants track). Narrow eligibility: Ebonyi State HEI affiliation required. ValueUsd 400 approximates ₦600,000 total (grant plus waiver).",
+      "status": "active",
+      "postedOn": null
+    },
+    {
+      "id": 1443,
+      "title": "#MyLittleBigThing Challenge 2026/2027 — Free Sustainability Venture Challenge for Africans Aged 18-35",
+      "track": "scholarships",
+      "estimatedValue": "Free venture-building pathway: self-paced course, virtual masterclasses, incubation and prototyping training, investor Demo Day at Strathmore University; no cash prize stated on official page",
+      "valueUsd": null,
+      "eligibility": "Anyone aged 18 to 35 living anywhere in Africa, including Nigeria, with an idea, prototype or early venture on a sustainability challenge; no registration or funding needed. Applying and course are free.",
+      "costType": "truly-free",
+      "expiresOn": "2026-12-31",
+      "sourceUrl": "https://mylittlebigthing.com/2026-2027",
+      "requirements": "Age 18-35, living in Africa; sustainability idea, prototype or early venture; project name and track, 200-word essay, 2-3 minute intro video link; complete the free self-paced course to reach Phase 1 Review.",
+      "actionSteps": "1. Open the official #MyLittleBigThing 2026/2027 challenge page. 2. Start the application form linked from the page and submit by 31 December 2026. 3. Complete the free Self-Paced Certification Course so your application goes to Phase 1 Review. 4. Skip the optional $20 verified certificate unless you want it.",
+      "verification": "verified",
+      "riskNote": "Challenge filed under scholarships anchor. Optional $20 verified certificate is not required. Kenya bootcamp travel and accommodation are covered by participants, per official page. No cash prize stated.",
       "status": "active",
       "postedOn": null
     }
