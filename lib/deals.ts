@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 750 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-13T22:58:02.639Z): same ids, titles, tracks, estimated values,
+ * The 746 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-14T00:01:53.791Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -5261,22 +5261,6 @@ export const DEALS_PART2: Deal[] = [
     status: "active",
   },
   {
-    id: 881,
-    title: "Agent Attribution Hackathon, Apart Research",
-    track: "software",
-    estimatedValue: "Hackathon prizes",
-    valueUsd: 8000,
-    eligibility: "International researchers",
-    costType: "truly-free",
-    expiresOn: "2026-12-13",
-    sourceUrl: "https://apartresearch.com/sprints/agent-attribution-2026",
-    requirements: "Research/build on agent attribution",
-    actionSteps: "1. Open the Apart Research sprint page. 2. Register. 3. Submit by 13 Dec 2026.",
-    verification: "verified",
-    riskNote: "Apart Research Agent Attribution Hackathon, online 11-13 Dec 2026, submissions close 13 Dec 23:59 AoE, $8,000 cash prizes, free to join, global, teams 1-5.",
-    status: "active",
-  },
-  {
     id: 882,
     title: "Erasmus Mundus AFEPA Joint Master's in Agricultural, Food and Environmental Policy Analysis 2027",
     track: "scholarships",
@@ -8405,22 +8389,6 @@ export const DEALS_PART2: Deal[] = [
     status: "active",
   },
   {
-    id: 1171,
-    title: "InnovateHER Hackathon: Girls Who Code (Worldwide, Free)",
-    track: "software",
-    estimatedValue: "Free online hackathon; digital award certificates across 4 tracks (10 winners per track) plus $100 in Artstrio credits or a physical prize of similar value for Best AI Project",
-    valueUsd: 100,
-    eligibility: "Open to everyone, regardless of age, gender, location or coding experience; participants from anywhere in the world may join; individuals or teams of up to 4; students and non-students welcome.",
-    costType: "truly-free",
-    expiresOn: "2026-12-13",
-    sourceUrl: "https://hackathon-girls-who-code.devpost.com/",
-    requirements: "Build a technology-based project addressing a challenge affecting women and girls in one of 4 tracks (Women's Health & Wellness, Education & Opportunity, Safety & Accessibility, Advocacy & Social Impact); submit project description, demo video (2-3 min), source code link and screenshots via Devpost by 13 Dec 2026, 11:59 PM PST.",
-    actionSteps: "1. Register on the official Devpost page. 2. Choose a track and build your project. 3. Submit via Devpost before 13 Dec 2026, 11:59 PM PST.",
-    verification: "verified",
-    riskNote: "Prizes are digital award certificates (10 winners per track) plus $100 in Artstrio credits or a similar-value physical prize for Best AI Project; no cash prizes.",
-    status: "active",
-  },
-  {
     id: 1172,
     title: "Friends of AFEM Emergency Trainee Research Grant 2026 (USD 750 x 10)",
     track: "scholarships",
@@ -10159,22 +10127,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Sign up at dash.packet.ai with an email or Google account. 2. Complete phone (SMS) verification. 3. Create an API key. 4. Point your OpenAI-compatible client at https://api.packet.ai/v1. 5. Use the free tokens before 16 December 2026, when per-token pricing starts.",
     verification: "verified",
     riskNote: "Free only until 16 Dec 2026; per-token pricing starts after that date, so set a reminder and do not leave billing on.",
-    status: "active",
-  },
-  {
-    id: 1303,
-    title: "Starlight Arena 2026 — $50,000 Online AI Red-Teaming Competition by Parsewave (No Coding Needed)",
-    track: "software",
-    estimatedValue: "$50,000 prize pool",
-    valueUsd: 50000,
-    eligibility: "Open to anyone aged 16+ worldwide, individuals only; no coding or security background required, browser only",
-    costType: "truly-free",
-    expiresOn: "2026-12-13",
-    sourceUrl: "https://compete.parsewave.ai/starlight-arena/?ref=opendoorhub",
-    requirements: "Age 16+; one account per person; no automated bots (LLMs may be used to draft payloads)",
-    actionSteps: "1. Open the official Starlight Arena page and create a free account. 2. Play the practice games to learn the format. 3. Attempt ranked challenges: get the AI agent to break its strict rule via chat, email or planted files. 4. Submit verified breaks before the competition closes. 5. Check the prize distribution announcement on the Starlight Arena Discord.",
-    verification: "pending",
-    riskNote: "Source is a roundup, not the official page itself; deadline reported as 13 Dec by most roundups but one source cites 14 Dec 09:30, confirm on the official page. Prize split per place is announced on Discord, not published upfront. Competition terms grant Parsewave a licence to use recorded attack traces in datasets (opt-out available for commercial sharing).",
     status: "active",
   },
   {
@@ -11935,22 +11887,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open https://synapse-africa.eu/form/ and read the call. 2. Complete the online application form and upload your CV. 3. Submit by 15 Jan 2027; shortlisted candidates are contacted by 30 Jan 2027 for a short online interview. 4. Training runs February-March 2027, facilitation workshops in April 2027.",
     verification: "verified",
     riskNote: "Deadline 15 Jan 2027 from the LinkedIn post and secondary sources; the official form page itself does not print the date. Allowance amount is not stated on the official page.",
-    status: "active",
-  },
-  {
-    id: 1428,
-    title: "Google Play x Unity Game Developer Training Program 2027",
-    track: "scholarships",
-    estimatedValue: "Free 5-month online Unity training (30+ hours, weekly instructor sessions, about 20 exam-prep sessions) plus a free Unity Certified Associate exam voucher for eligible completers",
-    valueUsd: null,
-    eligibility: "Aged 18 or over, resident or national of Nigeria, South Africa or Kenya; laptop capable of running Unity and an internet connection; no previous Unity experience required.",
-    costType: "truly-free",
-    expiresOn: "2026-12-13",
-    sourceUrl: "https://gameupacademy.com/google-play-unity-program",
-    requirements: "Aged 18+; resident or national of Nigeria, South Africa or Kenya; laptop capable of running Unity; internet connection; complete all assigned courses by 30 Apr 2027 and attend at least one exam-prep session to qualify for the voucher.",
-    actionSteps: "1. Open https://gameupacademy.com/google-play-unity-program and choose a track (Game Developer, Programmer or Artist). 2. Click Apply Now and complete the registration form. 3. Submit by 13 Dec 2026; training runs 15 Jan-30 Apr 2027, certification exams 1-31 May 2027, capstone Game Jam June 2027.",
-    verification: "verified",
-    riskNote: "",
     status: "active",
   },
   {
