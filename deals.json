@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-14T22:59:30.518Z",
-  "count": 748,
+  "generatedAt": "2026-12-15T00:00:04.560Z",
+  "count": 744,
   "deals": [
     {
       "id": 25,
@@ -2611,22 +2611,6 @@
       "status": "active"
     },
     {
-      "id": 537,
-      "title": "Mastercard Foundation Scholars Program at Sciences Po",
-      "track": "scholarships",
-      "estimatedValue": "Mastercard Foundation Scholars Program at Sciences Po",
-      "valueUsd": 60000,
-      "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-14",
-      "sourceUrl": "https://www.sciencespo.fr/students/en/fees-funding/bursaries-financial-aid/mastercard-foundation-scholarships/graduate-study/",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "verified",
-      "riskNote": "Mastercard Foundation Scholars Program at Sciences Po, final round deadline 14 Dec 2026 (round 1 closed 23 Nov), full financial needs for a two-year Master's + application fee waiver, citizens of an African country (dual citizenship incl. a non-African country not eligible). $60,000 is an estimate, no cash figure published. Caveat: deadline rests on unanimous sources quoting the official admissions pages; not in the fetched page text.",
-      "status": "active"
-    },
-    {
       "id": 538,
       "title": "Borel Global Fellows Program, Iowa State University",
       "track": "scholarships",
@@ -5019,24 +5003,6 @@
       "verification": "verified",
       "riskNote": "Erasmus Mundus GLOBAL COOP, closing 27 Jan 2027 13:00 Paris, all applicants wherever they come from. EUR 1,400/mo + tuition + insurance is the standard EMJM rate via guides quoting official admission instructions.",
       "status": "active"
-    },
-    {
-      "id": 859,
-      "title": "LPI Summer Intern Program 2027 - 10-Week Paid Planetary Science Research Internship, Houston (USD 8,056)",
-      "track": "internships",
-      "estimatedValue": "$8,056 to cover stipend, housing, living and travel, 7 Jun-13 Aug 2027, Houston",
-      "valueUsd": 8056,
-      "eligibility": "Undergraduate students of all nationalities, evaluated on merit",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-14",
-      "sourceUrl": "https://www.lpi.usra.edu/lpiintern/",
-      "requirements": "Undergraduate; official transcript + recommendations (must arrive by deadline)",
-      "actionSteps": "1. Open lpi.usra.edu/lpiintern. 2. Complete the online application. 3. Ensure transcripts/recommendations arrive before 14 Dec 2026, 11:59 PM CST.",
-      "verification": "verified",
-      "riskNote": "Deadline 14 Dec 2026 confirmed on LPI's official page; one guide claims at least $13,639 total support — LPI's own figure is $8,056.",
-      "status": "active",
-      "placement": "international",
-      "industry": "other"
     },
     {
       "id": 862,
@@ -10723,23 +10689,6 @@
       "postedOn": null
     },
     {
-      "id": 1346,
-      "title": "Humboldt Residency Programme 2027: Oceanic Horizons",
-      "track": "scholarships",
-      "estimatedValue": "Funded six-week residency in Brandenburg and Berlin: monthly allowance, travel allowance, accommodation and a budget for public events or outputs",
-      "valueUsd": null,
-      "eligibility": "Open internationally, not based in Germany: 5 Humboldt alumni with academic positions, 3 early-career researchers (PhD students or PhD completed less than 4 years ago, academic position), 4 civil society practitioners/creatives with a clear link to the ocean theme",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-14",
-      "sourceUrl": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/humboldt-residency-programme/humboldt-residency-programme-call-for-applications",
-      "requirements": "CV of max 3 pages (PDF) and a 60-second introduction video (landscape, mp4/mov/avi/mpeg) uploaded to Smash; full in-person participation 2 Aug-10 Sep 2027 is mandatory; applications reviewed on a rolling basis",
-      "actionSteps": "1. Read the official call on the Humboldt Foundation site. 2. Prepare a CV (max 3 pages, PDF) and record a 60-second introduction video, upload it to Smash and copy the link. 3. Complete the online application on the Humboldt Foundation site and submit before 14 Dec 2026.",
-      "verification": "verified",
-      "riskNote": "Only 12 places: 5 Humboldt alumni, 3 early-career researchers, 4 civil society practitioners. Monthly allowance amount is not published. Full in-person participation 2 Aug-10 Sep 2027 is mandatory; applicants must not be based in Germany. Applications reviewed on a rolling basis, so apply early.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
       "id": 1347,
       "title": "Gratitude Network Fellowship 2027",
       "track": "scholarships",
@@ -10821,23 +10770,6 @@
       "actionSteps": "1. Read the DAAD In-Country/In-Region call for JKUAT. 2. Apply for the JKUAT programme. 3. Complete the DAAD scholarship application. 4. Submit before 21 Dec 2026.",
       "verification": "pending",
       "riskNote": "NEW find from the scholarship calendar sweep. Source is a calendar roundup; confirm the call and deadline on DAAD's official page.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
-      "id": 1353,
-      "title": "PSL PhD Tracks Scholarships 2027",
-      "track": "scholarships",
-      "estimatedValue": "Fully funded 5-year PhD programme at PSL University, Paris",
-      "valueUsd": null,
-      "eligibility": "International PhD applicants worldwide",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-14",
-      "sourceUrl": "https://www.makeoverarena.com/blog/scholarships-closing-between-11-and-15-december-2026/",
-      "requirements": "Outstanding master's-level record; apply for a PSL PhD Track",
-      "actionSteps": "1. Read the PSL PhD Tracks call via the source. 2. Choose a PSL doctoral programme. 3. Prepare transcripts, CV and references. 4. Submit before 14 Dec 2026.",
-      "verification": "pending",
-      "riskNote": "NEW find from the December scholarship sweep. Source is a roundup blog; confirm on PSL University's official page.",
       "status": "active",
       "postedOn": null
     },
