@@ -4,49 +4,100 @@
  */
 import { todayLagos } from "./config";
 import { db, selectAll, type OpportunityRow } from "./db";
-import { fingerprint, normalizeUrl, sameProgramme, titleKeys } from "./normalize";
+import { compatibleNearMatch, sameOpportunity, siteKeys, type Listing } from "./dedupe";
+import { normalizeUrl, sameProgramme, titleKeys } from "./normalize";
 
 export const storeStats = {
   added: [] as { id: number; title: string; track: string; status: string }[],
   merged: 0,
 };
 
-// In-memory dedupe index, loaded once.
+// In-memory dedupe index, loaded once. Matching follows the site's rule
+// (pipeline/dedupe.ts, same as lib/classify.ts since 16 Dec 2026): a
+// shared link or title key is only a candidate; it merges when the titles
+// name the same opportunity and no language, level, audience, direction
+// or brand alias tells them apart.
 // Lead URLs are kept apart from listing URLs: one board page or roundup
 // post (the lead) can carry many different listings, so two listings that
 // share a lead are NOT the same listing. A lead only ever matches a
 // listing's own link.
-export const byFingerprint = new Map<string, number>();
-export const byUrl = new Map<string, number>(); // listing links (source_url)
-export const byLead = new Map<string, number>(); // lead pages (lead_url)
+export const byFingerprint = new Map<string, number>(); // pipeline fingerprints (near-match candidates)
+export const byUrl = new Map<string, number[]>(); // listing links (source_url), query kept
+export const byLead = new Map<string, number[]>(); // lead pages (lead_url)
+export const bySiteKey = new Map<string, number[]>(); // site keys: url / alias / title (lib/classify)
+export const listings = new Map<number, Listing>(); // id → title and link, for the compatibility check
 export const sourcePages = new Set<string>(); // board/feed pages we harvest: never a listing link
+
+function push(m: Map<string, number[]>, k: string, id: number) {
+  const ids = m.get(k);
+  if (!ids) m.set(k, [id]);
+  else if (!ids.includes(id)) ids.push(id);
+}
+
+/** Add one listing to the index (also used by tests and the feed check). */
+export function indexListing(id: number, title: string, sourceUrl: string, leadUrl: string | null = null) {
+  const l = { title, sourceUrl };
+  listings.set(id, l);
+  for (const fp of titleKeys(title)) if (!byFingerprint.has(fp)) byFingerprint.set(fp, id);
+  push(byUrl, normalizeUrl(sourceUrl), id);
+  if (leadUrl) push(byLead, normalizeUrl(leadUrl), id);
+  for (const k of siteKeys(l)) push(bySiteKey, k.key, id);
+}
+
+export function resetIndex() {
+  for (const m of [byFingerprint, byUrl, byLead, bySiteKey, listings]) m.clear();
+}
 
 export async function loadIndex() {
   const rows = await selectAll<Pick<OpportunityRow, "id" | "title" | "source_url" | "lead_url">>(
     "opportunities",
     "id,title,source_url,lead_url",
   );
-  for (const r of rows) {
-    // Recomputed from the title, so rows added by SQL or by hand dedupe
-    // exactly like rows added by the pipeline.
-    // Whole title and the name before a ":" or dash (live-feed titles often
-    // add the value and audience after it).
-    for (const fp of titleKeys(r.title)) if (!byFingerprint.has(fp)) byFingerprint.set(fp, r.id);
-    byUrl.set(normalizeUrl(r.source_url), r.id);
-    if (r.lead_url) byLead.set(normalizeUrl(r.lead_url), r.id);
-  }
+  // Recomputed from the title, so rows added by SQL or by hand dedupe
+  // exactly like rows added by the pipeline.
+  for (const r of rows) indexListing(r.id, r.title, r.source_url, r.lead_url);
 }
 
-export function findDuplicate(row: Omit<OpportunityRow, "id">): number | undefined {
+export function findDuplicate(row: Pick<OpportunityRow, "title" | "source_url" | "lead_url" | "fingerprint">): number | undefined {
+  const me: Listing = { title: row.title, sourceUrl: row.source_url };
   const link = normalizeUrl(row.source_url);
   const lead = row.lead_url ? normalizeUrl(row.lead_url) : null;
+  const linkIsBoard = sourcePages.has(link);
+  const tried = new Set<number>();
+  const first = (ids: Iterable<number>, ok: (other: Listing) => boolean): number | undefined => {
+    for (const id of ids) {
+      if (tried.has(id)) continue;
+      tried.add(id);
+      const other = listings.get(id);
+      if (other && ok(other)) return id;
+    }
+    return undefined;
+  };
+  // 1. The site's own keys: brand alias, link (host + path), title key.
+  for (const k of siteKeys(me)) {
+    if (k.kind === "url" && linkIsBoard) continue;
+    const hit = first(bySiteKey.get(k.key) ?? [], (o) => sameOpportunity(me, o).same);
+    if (hit !== undefined) return hit;
+  }
+  // 2. This find's link is another listing's lead page, or its lead is
+  //    another listing's link, and the titles agree.
+  const viaLead = [
+    ...(linkIsBoard ? [] : (byLead.get(link) ?? [])),
+    ...(lead && !sourcePages.has(lead) ? (byUrl.get(lead) ?? []) : []),
+  ];
+  const leadHit = first(viaLead, (o) => compatibleNearMatch(me, o));
+  if (leadHit !== undefined) return leadHit;
+  // 3. Near-identical titles by the pipeline's fingerprint (exact, then
+  //    worded slightly differently), checked by the same rule.
   const keys = [row.fingerprint, ...titleKeys(row.title)].filter(Boolean);
-  const exact =
-    keys.map((k) => byFingerprint.get(k)).find((id) => id !== undefined) ??
-    (sourcePages.has(link) ? undefined : (byUrl.get(link) ?? byLead.get(link))) ??
-    (lead && !sourcePages.has(lead) ? byUrl.get(lead) : undefined);
-  if (exact !== undefined) return exact;
-  for (const [fp, id] of byFingerprint) if (keys.some((k) => sameProgramme(fp, k))) return id;
+  const exactFp = keys.map((k) => byFingerprint.get(k)).filter((id): id is number => id !== undefined);
+  const fpHit = first(exactFp, (o) => compatibleNearMatch(me, o));
+  if (fpHit !== undefined) return fpHit;
+  for (const [fp, id] of byFingerprint) {
+    if (!keys.some((k) => sameProgramme(fp, k))) continue;
+    const hit = first([id], (o) => compatibleNearMatch(me, o));
+    if (hit !== undefined) return hit;
+  }
   return undefined;
 }
 
@@ -110,9 +161,8 @@ async function insert(row: Omit<OpportunityRow, "id">): Promise<{ id: number; is
   const { data, error } = await db().from("opportunities").insert(row).select("id").single();
   if (error) throw new Error(`insert: ${error.message}`);
   const id = data.id as number;
-  for (const fp of [row.fingerprint, ...titleKeys(row.title)]) if (fp && !byFingerprint.has(fp)) byFingerprint.set(fp, id);
-  byUrl.set(normalizeUrl(row.source_url), id);
-  if (row.lead_url) byLead.set(normalizeUrl(row.lead_url), id);
+  indexListing(id, row.title, row.source_url, row.lead_url ?? null);
+  if (row.fingerprint && !byFingerprint.has(row.fingerprint)) byFingerprint.set(row.fingerprint, id);
   storeStats.added.push({ id, title: row.title, track: row.track, status: row.status });
   return { id, isNew: true };
 }

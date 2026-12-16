@@ -1,0 +1,468 @@
+{
+  "version": 1,
+  "updated": "2026-12-16",
+  "about": "Shared dedupe fixture for the app (lib/classify.ts dedupeDeals), the sync (sync-feed.py) and the pipeline (pipeline/dedupe.ts, store, Guardian). Each case lists rows and the expected partition: every inner list is one opportunity, shown exactly once; a list of one id must stay visible on its own. Which row of a group is kept is not asserted (it depends on today's date via expiry). Add a case whenever a dedupe bug is fixed.",
+  "cases": [
+    {
+      "name": "Welo Hausa, Igbo and Yoruba all visible (language)",
+      "rows": [
+        {
+          "id": 962,
+          "title": "Welo Data — AI Trainers Network, Hausa (Nigeria)",
+          "sourceUrl": "https://jobs.lever.co/weloglobal/8c05c2f5-4df1-4310-99f5-11dc8531d73c"
+        },
+        {
+          "id": 1044,
+          "title": "Welo Data — AI Trainers Network, Igbo (Nigeria)",
+          "sourceUrl": "https://jobs.lever.co/weloglobal?location=Nigeria"
+        },
+        {
+          "id": 1054,
+          "title": "Welo Data — AI Trainers Network, Yoruba (Nigeria)",
+          "sourceUrl": "https://jobs.lever.co/weloglobal/05ee9513-d7fe-4b20-b179-9ae8b3dc08cb"
+        }
+      ],
+      "partition": [
+        [
+          962
+        ],
+        [
+          1044
+        ],
+        [
+          1054
+        ]
+      ]
+    },
+    {
+      "name": "Aradel graduate and undergraduate both visible (level, shared URL)",
+      "rows": [
+        {
+          "id": 1251,
+          "title": "Graduate Internship at Aradel Holdings Plc",
+          "sourceUrl": "https://careers.aradel.com/content/2027-internship-program",
+          "verification": "pending"
+        },
+        {
+          "id": 1252,
+          "title": "Undergraduate Internship (SIWES/IT) at Aradel Holdings Plc 2027",
+          "sourceUrl": "https://careers.aradel.com/content/2027-internship-program"
+        }
+      ],
+      "partition": [
+        [
+          1251
+        ],
+        [
+          1252
+        ]
+      ]
+    },
+    {
+      "name": "IBM and Google Speech-to-Text separate from Text-to-Speech (direction)",
+      "rows": [
+        {
+          "id": 1196,
+          "title": "IBM Watson Speech-to-Text Lite — 500 Min/Month",
+          "sourceUrl": "https://lanmao.ai/zh/o/ibm-watson-speech-to-text-lite-500-min/",
+          "verification": "pending"
+        },
+        {
+          "id": 1197,
+          "title": "IBM Watson Text-to-Speech Lite — 10,000 Chars/Month",
+          "sourceUrl": "https://www.ibm.com/cloud/watson-text-to-speech"
+        },
+        {
+          "id": 1238,
+          "title": "Google Cloud Text-to-Speech — Free Monthly Tier",
+          "sourceUrl": "https://cloud.google.com/text-to-speech/pricing"
+        },
+        {
+          "id": 1240,
+          "title": "Google Cloud Speech-to-Text — Free Monthly Tier, 60 Min",
+          "sourceUrl": "https://cloud.google.com/speech-to-text/pricing",
+          "verification": "pending"
+        }
+      ],
+      "partition": [
+        [
+          1196
+        ],
+        [
+          1197
+        ],
+        [
+          1238
+        ],
+        [
+          1240
+        ]
+      ]
+    },
+    {
+      "name": "Distinct Mercor roles separate (shared generic board URL, job id in query)",
+      "rows": [
+        {
+          "id": 45,
+          "title": "Mercor – Software Developers (Must Own MacBook), $50–$60/hr (remote)",
+          "sourceUrl": "https://work.mercor.com/explore",
+          "verification": "pending"
+        },
+        {
+          "id": 441,
+          "title": "Mercor - Systems and Integration Engineering Experts, $100-120/hr Remote",
+          "sourceUrl": "https://work.mercor.com/explore"
+        },
+        {
+          "id": 457,
+          "title": "Mercor — Chip Design Expert (RTL Design & Verification), $100/hr Remote",
+          "sourceUrl": "https://work.mercor.com/explore"
+        },
+        {
+          "id": 671,
+          "title": "Mercor – Remote AI Expert Contracts ($30-$175/hr)",
+          "sourceUrl": "https://work.mercor.com/explore"
+        },
+        {
+          "id": 1080,
+          "title": "Mercor — LLM Red Team Specialist (Failure Modes & Edge Cases), $60–$90/hr, Remote",
+          "sourceUrl": "https://www.talent.com/view?id=631822006113607449"
+        },
+        {
+          "id": 1081,
+          "title": "Mercor — Senior Software Engineering Experts, $120–$180/hr, Remote",
+          "sourceUrl": "https://www.talent.com/view?id=643707474828861415",
+          "verification": "pending"
+        }
+      ],
+      "partition": [
+        [
+          45
+        ],
+        [
+          441
+        ],
+        [
+          457
+        ],
+        [
+          671
+        ],
+        [
+          1080
+        ],
+        [
+          1081
+        ]
+      ]
+    },
+    {
+      "name": "ASCOMP products sharing the giveaway page all visible",
+      "rows": [
+        {
+          "id": 385,
+          "title": "ASCOMP Secure-PDF Professional, Free Lifetime Licence Giveaway",
+          "sourceUrl": "https://www.ascompsoftware.com/fullversion/?ref=a39&l=QS3NG"
+        },
+        {
+          "id": 470,
+          "title": "ASCOMP PDF Imager Pro — Free Lifetime Licence (Normally $13.90)",
+          "sourceUrl": "https://www.ascompsoftware.com/fullversion/?ref=a143&l=9BV4H"
+        },
+        {
+          "id": 509,
+          "title": "ASCOMP Cleaning Suite Professional, Free Lifetime Licence, Normally $19.90",
+          "sourceUrl": "https://www.ascompsoftware.com/fullversion/?l=AM67N"
+        },
+        {
+          "id": 905,
+          "title": "ASCOMP Screencapt Professional - Free lifetime licence (normally $24.90)",
+          "sourceUrl": "https://www.ascompsoftware.com/fullversion/"
+        },
+        {
+          "id": 1150,
+          "title": "ASCOMP BackUp Maker Professional",
+          "sourceUrl": "https://www.ascompsoftware.com/fullversion/?ref=a143&l=TDLEB"
+        },
+        {
+          "id": 1153,
+          "title": "ASCOMP Synchredible Professional",
+          "sourceUrl": "https://www.ascompsoftware.com/fullversion/?ref=a39&l=R5EK8"
+        },
+        {
+          "id": 1154,
+          "title": "ASCOMP F-Rename Professional",
+          "sourceUrl": "https://www.ascompsoftware.com/fullversion/?ref=a39&l=S117Z"
+        }
+      ],
+      "partition": [
+        [
+          385
+        ],
+        [
+          470
+        ],
+        [
+          509
+        ],
+        [
+          905
+        ],
+        [
+          1150
+        ],
+        [
+          1153
+        ],
+        [
+          1154
+        ]
+      ]
+    },
+    {
+      "name": "Tavily plans, Databricks products and OpenTrain roles separate (audience, shared pricing page, brand-only cut)",
+      "rows": [
+        {
+          "id": 378,
+          "title": "Tavily Student Plan — 4 Months of Project Plan Free (4,000 Credits/Month)",
+          "sourceUrl": "https://tavily.com/pricing"
+        },
+        {
+          "id": 529,
+          "title": "Tavily — Researcher Plan (1,000 free credits/month)",
+          "sourceUrl": "https://www.tavily.com/pricing"
+        },
+        {
+          "id": 1232,
+          "title": "Databricks Trial — Up to $400 Usage, 14 Days, No Card",
+          "sourceUrl": "https://docs.databricks.com/aws/en/getting-started/free-trial-vs-free-edition"
+        },
+        {
+          "id": 1315,
+          "title": "Databricks Free Edition — Forever-Free Serverless Workspace",
+          "sourceUrl": "https://docs.databricks.com/aws/en/getting-started/free-trial-vs-free-edition"
+        },
+        {
+          "id": 1029,
+          "title": "OpenTrain AI — Remote AI/Data Jobs in Nigeria (labelling, transcription, evaluation)",
+          "sourceUrl": "https://www.opentrain.ai/jobs/country/nigeria"
+        },
+        {
+          "id": 1188,
+          "title": "OpenTrain AI — Audio Annotation Language Expert (Nigeria), $15-$45/hr",
+          "sourceUrl": "https://www.opentrain.ai/jobs/category/audio-speech"
+        }
+      ],
+      "partition": [
+        [
+          378
+        ],
+        [
+          529
+        ],
+        [
+          1232
+        ],
+        [
+          1315
+        ],
+        [
+          1029
+        ],
+        [
+          1188
+        ]
+      ]
+    },
+    {
+      "name": "Speechmatics once",
+      "rows": [
+        {
+          "id": 31,
+          "title": "Speechmatics: $100 free transcription credit, no card required",
+          "sourceUrl": "https://www.speechmatics.com/pricing"
+        },
+        {
+          "id": 617,
+          "title": "Speechmatics — $100 free speech-to-text credit, no card required",
+          "sourceUrl": "https://www.speechmatics.com/pricing"
+        },
+        {
+          "id": 1393,
+          "title": "Speechmatics — $100 free speech-to-text credit, no card required",
+          "sourceUrl": "https://www.speechmatics.com/pricing",
+          "verification": "pending"
+        }
+      ],
+      "partition": [
+        [
+          31,
+          617,
+          1393
+        ]
+      ]
+    },
+    {
+      "name": "FLOP once across testnet and airdrop URLs",
+      "rows": [
+        {
+          "id": 379,
+          "title": "FLOP Network Genesis Airdrop — 4.4B $FLOP Proposed for Testnet Miners, Validators and Agents",
+          "sourceUrl": "https://flop.finance/testnet/"
+        },
+        {
+          "id": 444,
+          "title": "FLOP Network Public Testnet + Airdrop — Starts 24 Nov 2026",
+          "sourceUrl": "https://flop.finance/testnet"
+        },
+        {
+          "id": 626,
+          "title": "FLOP Network public testnet: genesis airdrop farming from 24 Nov 2026",
+          "sourceUrl": "https://flop.finance/airdrop"
+        },
+        {
+          "id": 662,
+          "title": "Flop Labs Testnet and Airdrop (starts 24 Nov 2026)",
+          "sourceUrl": "https://flop.finance/testnet"
+        },
+        {
+          "id": 1001,
+          "title": "FLOP Network Launches Testnet with 4.4B Token Airdrop Cap",
+          "sourceUrl": "https://flop.finance/airdrop"
+        }
+      ],
+      "partition": [
+        [
+          379,
+          444,
+          626,
+          662,
+          1001
+        ]
+      ]
+    },
+    {
+      "name": "Gemini API free tier once",
+      "rows": [
+        {
+          "id": 75,
+          "title": "Google Gemini API Free Tier — free input and output tokens on Flash models",
+          "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        {
+          "id": 732,
+          "title": "Gemini API Free Tier (Google AI Studio)",
+          "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
+        }
+      ],
+      "partition": [
+        [
+          75,
+          732
+        ]
+      ]
+    },
+    {
+      "name": "Figma Starter once",
+      "rows": [
+        {
+          "id": 592,
+          "title": "Figma Starter, Free Design Plan",
+          "sourceUrl": "https://www.figma.com/pricing"
+        },
+        {
+          "id": 1225,
+          "title": "Figma Starter — 500 AI Credits/Month",
+          "sourceUrl": "https://www.figma.com/pricing/"
+        }
+      ],
+      "partition": [
+        [
+          592,
+          1225
+        ]
+      ]
+    },
+    {
+      "name": "Turing C++ and Java roles separate (detail after the dash)",
+      "rows": [
+        {
+          "id": 388,
+          "title": "Turing SWE Bench Engineer - C++ ($25 per approved task, Nigeria listed)",
+          "sourceUrl": "https://work.turing.com/r/oGv-Ntq6f8"
+        },
+        {
+          "id": 200,
+          "title": "Turing SWE Bench Engineer - Java ($25 per approved task)",
+          "sourceUrl": "https://work.turing.com/r/n3HQZJuTPC"
+        }
+      ],
+      "partition": [
+        [
+          388
+        ],
+        [
+          200
+        ]
+      ]
+    },
+    {
+      "name": "Combined Mercor and micro1 listing does not chain micro1 into Mercor roles",
+      "rows": [
+        {
+          "id": 127,
+          "title": "micro1 — Remote AI Trainer / Domain Expert Opportunities",
+          "sourceUrl": "https://jobs.micro1.ai"
+        },
+        {
+          "id": 240,
+          "title": "micro1 AI Training Roles - Open Roles, $6-400/hr",
+          "sourceUrl": "https://jobs.micro1.ai"
+        },
+        {
+          "id": 296,
+          "title": "Mercor and micro1 AI training roles open to Nigeria (no application fee)",
+          "sourceUrl": "https://work.mercor.com/explore"
+        },
+        {
+          "id": 671,
+          "title": "Mercor – Remote AI Expert Contracts ($30-$175/hr)",
+          "sourceUrl": "https://work.mercor.com/explore"
+        }
+      ],
+      "partition": [
+        [
+          127,
+          240
+        ],
+        [
+          296,
+          671
+        ]
+      ]
+    },
+    {
+      "name": "UNDP timbuktoo sector grants separate",
+      "rows": [
+        {
+          "id": 251,
+          "title": "UNDP timbuktoo Launchpad Grant - GreenTech Startups",
+          "sourceUrl": "https://www.undp.org/kenya/news/call-applications-join-timbuktoo-launchpad-greentech-startups"
+        },
+        {
+          "id": 252,
+          "title": "UNDP timbuktoo Launchpad Grant - AgriTech Startups",
+          "sourceUrl": "https://www.undp.org/ghana/press-releases/call-applications-join-pan-african-incubation-programme-agritech-startups"
+        }
+      ],
+      "partition": [
+        [
+          251
+        ],
+        [
+          252
+        ]
+      ]
+    }
+  ]
+}

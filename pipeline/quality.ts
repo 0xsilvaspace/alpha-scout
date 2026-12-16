@@ -7,7 +7,8 @@
  *   §9  metrics for the morning report and the 9 Dec review.
  */
 import type { Deal } from "../lib/deals";
-import { normalizeUrl as siteUrlKey, resolveDeal, titleKey } from "../lib/classify";
+import { resolveDeal } from "../lib/classify";
+import { compatibleNearMatch, sameOpportunity, siteKeys } from "./dedupe";
 import { EXTRACT_TRACKS } from "./extract";
 import { AGGREGATOR_HOST, hostOf, isSiteRoot, sameProgramme, titleKeys } from "./normalize";
 
@@ -29,42 +30,39 @@ export function categoryFixes(deals: Deal[]): CategoryFix[] {
   return out;
 }
 
-/** A7: groups of listings in the feed that share a link or a title key. */
+/**
+ * A7: duplicate groups in the feed, by the site's rule (pipeline/dedupe.ts
+ * = lib/classify.ts since 16 Dec 2026).
+ *   key "site": rows the site groups and shows once (the best one kept).
+ *   key "near-match": two rows the site shows separately that the
+ *     pipeline's wider near-title check thinks may be one opportunity,
+ *     for review only.
+ */
 export function duplicateGroups(deals: Deal[]): { key: string; ids: number[]; titles: string[] }[] {
-  const groups = new Map<string, Deal[]>();
-  for (const d of deals) {
-    const keys = [
-      `url:${siteUrlKey(d.sourceUrl)}`,
-      ...(titleKey(d.title) ? [`title:${titleKey(d.title)}`] : []),
-      // The name before ":" or a dash, when it is at least four words.
-      ...titleKeys(d.title).slice(1).map((k) => `name:${k}`),
-    ];
-    for (const k of keys) (groups.get(k) ?? groups.set(k, []).get(k)!).push(d);
-  }
-  const seen = new Set<string>();
+  const parent = deals.map((_, i) => i);
+  const find = (x: number): number => (parent[x] === x ? x : (parent[x] = find(parent[x])));
+  const members = new Map<string, number[]>();
+  deals.forEach((d, i) => {
+    for (const k of siteKeys(d)) {
+      for (const j of members.get(k.key) ?? []) {
+        if (sameOpportunity(d, deals[j]).same) parent[find(i)] = find(j);
+      }
+      members.set(k.key, [...(members.get(k.key) ?? []), i]);
+    }
+  });
+  const groups = new Map<number, number[]>();
+  deals.forEach((_, i) => groups.set(find(i), [...(groups.get(find(i)) ?? []), i]));
   const out: { key: string; ids: number[]; titles: string[] }[] = [];
-  for (const [key, ds] of groups) {
-    if (ds.length < 2 || isSiteRoot(ds[0].sourceUrl) && key.startsWith("url:")) continue;
-    const ids = [...new Set(ds.map((d) => d.id))].sort((a, b) => a - b);
-    if (ids.length < 2) continue;
-    const sig = ids.join(",");
-    if (seen.has(sig)) continue;
-    seen.add(sig);
-    out.push({ key, ids, titles: ds.map((d) => d.title.slice(0, 70)) });
+  for (const g of groups.values()) {
+    if (g.length < 2) continue;
+    out.push({ key: "site", ids: g.map((i) => deals[i].id).sort((a, b) => a - b), titles: g.map((i) => deals[i].title.slice(0, 70)) });
   }
-  // Same programme worded differently (the pipeline's own dedupe rule):
-  // "GSMA Innovation Fund Grant for AI-Enabled Financial Health" vs
-  // "GSMA Innovation Fund for AI-Enabled Financial Health: £100,000 to …".
-  const keyed = deals.map((d) => ({ d, keys: titleKeys(d.title) }));
-  for (let i = 0; i < keyed.length; i++) {
-    for (let j = i + 1; j < keyed.length; j++) {
-      const a = keyed[i], b = keyed[j];
-      if (a.d.id === b.d.id || !a.keys.some((x) => b.keys.some((y) => sameProgramme(x, y)))) continue;
-      const ids = [a.d.id, b.d.id].sort((x, y) => x - y);
-      const sig = ids.join(",");
-      if (seen.has(sig)) continue;
-      seen.add(sig);
-      out.push({ key: "similar-title", ids, titles: [a.d.title.slice(0, 70), b.d.title.slice(0, 70)] });
+  const keyed = deals.map((d) => titleKeys(d.title));
+  for (let i = 0; i < deals.length; i++) {
+    for (let j = i + 1; j < deals.length; j++) {
+      if (find(i) === find(j) || !keyed[i].some((x) => keyed[j].some((y) => sameProgramme(x, y)))) continue;
+      if (!compatibleNearMatch(deals[i], deals[j])) continue;
+      out.push({ key: "near-match", ids: [deals[i].id, deals[j].id].sort((a, b) => a - b), titles: [deals[i].title.slice(0, 70), deals[j].title.slice(0, 70)] });
     }
   }
   return out;
@@ -116,7 +114,7 @@ export function metrics(
     pendingMedianAgeDays: pendingAges.length ? pendingAges[Math.floor(pendingAges.length / 2)] : null,
     pendingOldestDays: pendingAges.length ? pendingAges[pendingAges.length - 1] : null,
     miscategorised: categoryFixes(deals).length,
-    duplicateGroups: duplicateGroups(deals).length,
+    duplicateGroups: duplicateGroups(deals).filter((g) => g.key === "site").length,
     deadLinkRate: checked ? Math.round((1000 * dead) / checked) / 10 : null,
   };
 }
