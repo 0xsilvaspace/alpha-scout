@@ -31,9 +31,15 @@
  * Hackathons.
  *
  * Dedupe: each opportunity appears exactly once. Deals are grouped when
- * they share a normalised source URL, or when their normalised title key
- * matches (bag of significant title words after stripping descriptors,
- * parentheticals, years, amounts and filler words). Within a group the
+ * they share a brand alias, or when they share a normalised source URL
+ * or title key AND their titles are compatible. A shared generic page
+ * (pricing, job board, giveaway, registration form) is weak evidence:
+ * distinct products and roles link to the same page, so a shared URL
+ * alone never merges listings whose identity tokens differ. Title keys
+ * keep distinguishing detail: language variant, programme level,
+ * audience and service direction (Speech-to-Text is not
+ * Text-to-Speech), and listings whose distinguishing categories
+ * conflict never merge, whatever key they share. Within a group the
  * single best entry is kept: verified first, then most complete, then
  * latest expiry, then newest.
  *
@@ -587,10 +593,17 @@ const FILLER = new Set([
  * Keyed by the brand token at the start of the title.
  */
 const BRAND_ALIASES: [RegExp, string][] = [
-  [/^azure for students/i, "azure-students"],
+  [/azure for students/i, "azure-students"],
   [/^oracle cloud/i, "oracle-cloud"],
   [/^google cloud free/i, "google-cloud-free"],
   [/^google gemini/i, "gemini-free"],
+  [/^gemini api\b/i, "gemini-free"],
+  [/nvidia.*\bnim\b|\bnim\b.*nvidia/i, "nvidia-nim"],
+  [/z\.ai.*glm/i, "zai-glm"],
+  [/aws.*student rewards|student rewards.*aws/i, "aws-student-rewards"],
+  [/^flop\b.*(airdrop|testnet)/i, "flop-airdrop"],
+  [/speechmatics.*credit/i, "speechmatics-credit"],
+  [/figma starter/i, "figma-starter"],
   [/^groqcloud/i, "groq-free"],
   [/^groq\b/i, "groq-free"],
   [/^openrouter/i, "openrouter-free"],
@@ -638,23 +651,174 @@ function tokensOf(fragment: string): string[] {
 }
 
 /**
+ * Distinguishing title categories. Listings that differ only by one of
+ * these tokens are different opportunities: a language variant (Welo
+ * Hausa, Igbo and Yoruba), a programme level (Aradel graduate and
+ * undergraduate), an audience (Tavily student and researcher plans)
+ * or a service direction (Speech-to-Text and Text-to-Speech). Two
+ * listings whose category sets both exist and differ never merge,
+ * whatever URL, title key or alias they share.
+ */
+const LANGUAGES = new Set([
+  "hausa", "igbo", "yoruba", "english", "french", "spanish",
+  "portuguese", "arabic", "swahili", "amharic", "pidgin", "german",
+  "italian", "dutch", "mandarin", "hindi", "urdu", "bengali", "tamil",
+  "telugu", "marathi", "punjabi", "malay", "indonesian", "vietnamese",
+  "thai", "korean", "japanese", "chinese", "russian", "ukrainian",
+  "polish", "turkish", "persian", "pashto", "somali", "oromo",
+  "tigrinya", "wolof", "bambara", "ewe", "twi", "efik", "ibibio",
+  "tiv", "fulfulde", "kanuri", "shona", "zulu", "xhosa", "sesotho",
+  "lingala", "kinyarwanda", "kirundi", "malagasy",
+]);
+const LEVELS = new Set([
+  "graduate", "undergraduate", "postgraduate", "doctoral",
+  "postdoctoral", "bachelor", "phd", "diploma",
+]);
+const AUDIENCES = new Set([
+  "student", "researcher", "developer", "startup", "founder",
+  "teacher", "educator", "journalist", "artist", "farmer", "youth",
+]);
+
+/**
+ * Generic offer vocabulary: words that describe any offer, not which
+ * opportunity it is. Identity tokens are the significant title tokens
+ * left after removing these and the audience tokens, so two listings
+ * can be compared on brand, product, programme and role alone.
+ */
+const GENERIC_OFFER = new Set([
+  "ai", "data", "cloud", "credit", "card", "required", "tier",
+  "plan", "expert", "role", "training", "open", "contract",
+  "opportunity", "month", "signup", "professional", "pro", "premium",
+  "network", "platform", "speech", "text", "transcription",
+  "language", "specialist", "generalist", "talent", "pool", "domain",
+  "trainer", "job", "career", "normally", "must", "own", "hosted",
+  "model", "input", "output", "token", "usage", "day", "forever",
+  "based", "public", "good", "rolling", "builder", "skill",
+  "learning", "benefit", "centre", "center", "pdf", "application",
+  "fee",
+]);
+
+/** Every word of a title, lowercased and singular, digits dropped. */
+function rawTokens(title: string): string[] {
+  return title
+    .toLowerCase()
+    .replace(/programme/g, "program")
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
+    .filter((t) => !/^\d+$/.test(t))
+    .map(singularise);
+}
+
+/** Ordered direction phrases: speech-to-text is not text-to-speech. */
+function directionTokens(title: string): Set<string> {
+  const out = new Set<string>();
+  for (const m of title.toLowerCase().matchAll(/([a-z]+)[-\s]to[-\s]([a-z]+)/g)) {
+    out.add(`${m[1]}2${m[2]}`);
+  }
+  return out;
+}
+
+function distinguishingSets(title: string): Set<string>[] {
+  const toks = new Set(rawTokens(title));
+  const pick = (set: Set<string>) =>
+    new Set([...toks].filter((t) => set.has(t)));
+  return [
+    pick(LANGUAGES),
+    pick(LEVELS),
+    pick(AUDIENCES),
+    directionTokens(title),
+  ];
+}
+
+/** True when two titles name different variants of one programme. */
+function hasDistinguishingConflict(a: string, b: string): boolean {
+  const setsA = distinguishingSets(a);
+  const setsB = distinguishingSets(b);
+  return setsA.some((setA, i) => {
+    const setB = setsB[i];
+    return (
+      setA.size > 0 &&
+      setB.size > 0 &&
+      (setA.size !== setB.size || [...setA].some((t) => !setB.has(t)))
+    );
+  });
+}
+
+/** Brand, product, programme and role tokens of a title. */
+function identityTokens(title: string): Set<string> {
+  return new Set(
+    tokensOf(title).filter(
+      (t) => !GENERIC_OFFER.has(t) && !AUDIENCES.has(t),
+    ),
+  );
+}
+
+/**
+ * Whether two listings that share a URL or title key are plausibly the
+ * same opportunity. Identity sets must be equal, one must contain the
+ * other, or they must overlap at Jaccard 0.5 or more. A general board
+ * listing whose identity is only its brand never absorbs a specific
+ * role or product: Mercor Software Developers is not the Mercor
+ * general board, and an ASCOMP product is not the ASCOMP giveaway
+ * page. A combined general listing (Mercor and micro1 roles) still
+ * merges into the general board it duplicates.
+ */
+function titlesCompatible(a: string, b: string): boolean {
+  if (hasDistinguishingConflict(a, b)) return false;
+  const ia = identityTokens(a);
+  const ib = identityTokens(b);
+  if (ia.size === 0 || ib.size === 0) return false;
+  const shared = [...ia].filter((t) => ib.has(t)).length;
+  if (shared === ia.size && shared === ib.size) return true;
+  if (shared === ia.size || shared === ib.size) {
+    const smaller = Math.min(ia.size, ib.size);
+    const larger = Math.max(ia.size, ib.size);
+    if (smaller === 1 && larger - smaller > 1) return false;
+    return true;
+  }
+  return shared / (ia.size + ib.size - shared) >= 0.5;
+}
+
+/**
  * Canonical dedupe key for a deal title, or null when no key applies.
  * Uses the part before a colon, dash, plus or "via" descriptor, but
- * only when that part still names the opportunity (2+ significant tokens);
- * otherwise the whole title is used, so short brand-first titles
- * ("Mercor: ...") never collapse unrelated listings from the same brand.
+ * only when that part still names the opportunity (2+ significant
+ * tokens); otherwise the whole title is used, so short brand-first
+ * titles ("Mercor: ...") never collapse unrelated listings from the
+ * same brand. A cut that is only a brand plus generic words ("Welo
+ * Data", "OpenTrain AI") also falls back to the whole title, because
+ * the distinguishing detail sits after the dash. Distinguishing
+ * category tokens from the whole title always join the key, and
+ * direction phrases keep their word order.
  * A plain hyphen is NOT a descriptor cut: titles like "DAAD … - MSc
  * Electrical Power Systems, University of Rwanda" carry the distinguishing
  * detail after the hyphen.
  */
 export function titleKey(title: string): string | null {
-  const noParens = title.replace(/\([^)]*\)/g, " ");
+  const directed = title
+    .toLowerCase()
+    .replace(/([a-z]+)[-\s]to[-\s]([a-z]+)/g, "$1_2_$2");
+  const noParens = directed.replace(/\([^)]*\)/g, " ");
   const cut = noParens.split(/\s+(?:\u2014|\u2013|:)\s+|\s*\+\s+|\s+via\s+/i)[0] ?? "";
   const cutTokens = tokensOf(cut);
-  const source = cutTokens.length >= 2 ? cut : noParens;
-  const tokens = [...new Set(tokensOf(source))].sort();
-  if (tokens.length === 0) return null;
-  return tokens.join(" ");
+  const genericCut = new Set([
+    "ai", "data", "cloud", "network", "platform", "hub", "lab",
+    "group", "global",
+  ]);
+  const brandOnlyCut =
+    cutTokens.length >= 2 &&
+    cutTokens.slice(1).every((t) => genericCut.has(t));
+  const source =
+    cutTokens.length >= 2 && !brandOnlyCut ? cut : noParens;
+  const tokens = new Set(tokensOf(source));
+  for (const set of distinguishingSets(title)) {
+    for (const t of set) tokens.add(t);
+  }
+  for (const t of directed.split(/[^a-z0-9_]+/)) {
+    if (t.includes("_2_")) tokens.add(t);
+  }
+  if (tokens.size === 0) return null;
+  return [...tokens].sort().join(" ");
 }
 
 /** Host/programme-specific aliases that a plain title key cannot catch. */
@@ -695,16 +859,6 @@ export function normalizeUrl(url: string): string {
   }
 }
 
-/** All grouping keys for a deal: URL key, alias key, title key. */
-function groupKeys(deal: Deal): string[] {
-  const keys: string[] = [`url:${normalizeUrl(deal.sourceUrl)}`];
-  const alias = aliasKey(deal.title);
-  if (alias) keys.push(`alias:${alias}`);
-  const tk = titleKey(deal.title);
-  if (tk) keys.push(`title:${tk}`);
-  return keys;
-}
-
 function completeness(deal: Deal): number {
   return (
     deal.requirements.length +
@@ -736,7 +890,13 @@ function bestOf(group: Deal[]): Deal {
  * title still lands in the same group. Two deals with different brand
  * alias keys never merge, even on a shared title or URL key, and any group
  * that still holds conflicting aliases (merged through a deal with no
- * alias) is split by alias before the best entry is picked.
+ * alias) is split by alias before the best entry is picked. A shared
+ * URL or title key merges only when the titles are compatible, and
+ * listings with conflicting distinguishing categories (language,
+ * level, audience, direction) never merge at all. Every pair sharing
+ * a key is tested, not just the first owner: a compatible pair must
+ * still merge when an incompatible listing claimed the key first
+ * (the combined Mercor and micro1 listing behind the Mercor roles).
  */
 export function dedupeDeals(deals: Deal[]): Deal[] {
   const aliases = deals.map((d) => aliasKey(d.title));
@@ -750,23 +910,40 @@ export function dedupeDeals(deals: Deal[]): Deal[] {
     }
     return p;
   };
-  const union = (a: number, b: number) => {
+  const union = (a: number, b: number, kind: string) => {
     // Conflicting aliases are different opportunities: never merge them.
     const aa = aliases[a];
     const ab = aliases[b];
     if (aa && ab && aa !== ab) return;
+    // Different variants of one programme never merge either.
+    if (hasDistinguishingConflict(deals[a].title, deals[b].title)) return;
+    // A shared generic page or title key is not enough on its own:
+    // the titles must also name the same opportunity. A shared brand
+    // alias is the exception, because aliases name single offers.
+    if (kind !== "alias" && !titlesCompatible(deals[a].title, deals[b].title)) {
+      return;
+    }
     const ra = find(a);
     const rb = find(b);
     if (ra !== rb) parent.set(ra, rb);
   };
 
-  const keyOwner = new Map<string, number>();
+  const keyMembers = new Map<string, number[]>();
   deals.forEach((deal, i) => {
     parent.set(i, i);
-    for (const key of groupKeys(deal)) {
-      const owner = keyOwner.get(key);
-      if (owner === undefined) keyOwner.set(key, i);
-      else union(owner, i);
+    const keys: [string, string][] = [
+      ["url", normalizeUrl(deal.sourceUrl)],
+    ];
+    const alias = aliasKey(deal.title);
+    if (alias) keys.push(["alias", alias]);
+    const tk = titleKey(deal.title);
+    if (tk) keys.push(["title", tk]);
+    for (const [kind, value] of keys) {
+      const key = `${kind}:${value}`;
+      for (const prev of keyMembers.get(key) ?? []) {
+        union(prev, i, kind);
+      }
+      keyMembers.set(key, [...(keyMembers.get(key) ?? []), i]);
     }
   });
 
