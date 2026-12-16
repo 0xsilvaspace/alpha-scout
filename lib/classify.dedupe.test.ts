@@ -15,6 +15,8 @@
  * Run: npx tsx --test lib/classify.dedupe.test.ts
  */
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 import { dedupeDeals } from "./classify";
 import type { Deal } from "./deals";
@@ -182,4 +184,58 @@ test("Gemini free tier and Figma Starter each show once", () => {
     deal(1225, "Figma Starter — 500 AI Credits/Month", "https://www.figma.com/pricing/"),
   ]);
   assert.equal(figma.size, 1);
+});
+
+
+// Shared dedupe fixture (fixtures/dedupe/): the site, the sync and the
+// pipeline all test against the same cases, so a dedupe change on any
+// side that drifts fails here instead of reaching the site. Add a case
+// to cases.json with every dedupe fix, whichever side finds it.
+const fixtureDir =
+  [join(process.cwd(), "fixtures/dedupe"), join(process.cwd(), "../fixtures/dedupe")].find(
+    (dir) => existsSync(join(dir, "cases.json")),
+  ) ?? join(process.cwd(), "fixtures/dedupe");
+
+type FixtureRow = {
+  id: number;
+  title: string;
+  sourceUrl: string;
+  verification?: Deal["verification"];
+};
+
+function fixtureDeal(row: FixtureRow): Deal {
+  return deal(row.id, row.title, row.sourceUrl, null, row.verification ?? "verified");
+}
+
+function assertGrouping(rows: FixtureRow[], groups: number[][], label: string) {
+  const kept = keptIds(rows.map(fixtureDeal));
+  const grouped = new Set(groups.flat());
+  for (const group of groups) {
+    assert.equal(
+      group.filter((id) => kept.has(id)).length,
+      1,
+      `${label}: group ${group.join(",")} must show exactly once`,
+    );
+  }
+  for (const row of rows) {
+    assert.ok(
+      grouped.has(row.id) || kept.has(row.id),
+      `${label}: row ${row.id} must stay visible`,
+    );
+  }
+  return kept;
+}
+
+test("shared fixture cases group as expected", () => {
+  const fixture = JSON.parse(readFileSync(join(fixtureDir, "cases.json"), "utf8"));
+  for (const fixtureCase of fixture.cases) {
+    const groups = fixtureCase.partition.filter((g: number[]) => g.length > 1);
+    assertGrouping(fixtureCase.rows, groups, fixtureCase.name);
+  }
+});
+
+test("shared fixture frozen feed shows 713 with the expected groups", () => {
+  const feed = JSON.parse(readFileSync(join(fixtureDir, "feed-2026-12-16.json"), "utf8"));
+  const kept = assertGrouping(feed.rows, feed.expect.groups, "frozen feed 2026-12-16");
+  assert.equal(kept.size, feed.expect.visible);
 });
