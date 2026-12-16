@@ -16,6 +16,7 @@ import path from "node:path";
 import type { Deal } from "../lib/deals";
 import { requireEnv, todayLagos } from "./config";
 import { db, selectAll } from "./db";
+import { compatibleNearMatch, sameOpportunity } from "./dedupe";
 import { dealToRow, fingerprint, normalizeUrl, sameProgramme } from "./normalize";
 
 requireEnv("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY");
@@ -45,15 +46,21 @@ async function main() {
   const museOnly: { museId: number; title: string }[] = [];
   if (!firstImport) {
     for (const r of toInsert) {
+      // Same rule as the site and the store (pipeline/dedupe.ts): a shared
+      // link or title key needs compatible titles; a near-identical title
+      // needs one title's words inside the other's; languages, levels,
+      // audiences, directions and brand aliases always keep rows apart.
       const fp = fingerprint(r.title);
-      const urls = new Set([normalizeUrl(r.source_url)]);
-      const hit = pipelineRows.find(
-        (p) =>
-          p.status !== "removed" &&
-          (urls.has(normalizeUrl(p.source_url)) ||
-            (p.lead_url && urls.has(normalizeUrl(p.lead_url))) ||
-            sameProgramme(fingerprint(p.title), fp)),
-      );
+      const muse = { title: r.title, sourceUrl: r.source_url };
+      const hit = pipelineRows.find((p) => {
+        if (p.status === "removed") return false;
+        const mine = { title: p.title, sourceUrl: p.source_url };
+        if (sameOpportunity(muse, mine).same) return true;
+        const near =
+          (p.lead_url && normalizeUrl(p.lead_url) === normalizeUrl(r.source_url)) ||
+          sameProgramme(fingerprint(p.title), fp);
+        return Boolean(near) && compatibleNearMatch(muse, mine);
+      });
       if (hit) alreadyFound.push({ museId: r.id, pipelineId: hit.id, title: r.title });
       else museOnly.push({ museId: r.id, title: r.title });
     }

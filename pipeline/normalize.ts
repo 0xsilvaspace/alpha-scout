@@ -36,13 +36,14 @@ export function fingerprint(title: string): string {
  * Health: £100,000 to £250,000 for AI Fintech Enterprises" against
  * "GSMA Innovation Fund Grant for AI-Enabled Financial Health".
  */
-const VALUE_SUFFIX = /[£$€₦]|\b(usd|eur|gbp|ngn|up to|million|per (month|year|hr|hour)|fully[- ]funded|\d[\d,.]*\s*k)\b/i;
+const VALUE_SUFFIX = /^\s*(up to\s+)?([£$€₦]|(usd|eur|gbp|ngn)\b|fully[- ]funded\b|\d)/i;
 export function titleKeys(title: string): string[] {
   const keys = [fingerprint(title)];
   const m = title.match(/^(.*?)(?:\s*:\s+|\s+[–—|-]\s+)(.*)$/);
   const head = m?.[1];
-  // Only when what follows is a value or amount: "… – EdTech Startups" or
-  // "… – Physics" name a different listing and must stay distinct.
+  // Only when what follows STARTS with a value or amount: "… – EdTech
+  // Startups", "… – Physics" or "… – C++ ($25 per task)" name a different
+  // listing and must stay distinct.
   if (head && m && VALUE_SUFFIX.test(m[2])) {
     const h = fingerprint(head);
     if (h.split(" ").filter(Boolean).length >= 4 && !keys.includes(h)) keys.push(h);

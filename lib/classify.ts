@@ -731,7 +731,7 @@ function distinguishingSets(title: string): Set<string>[] {
 }
 
 /** True when two titles name different variants of one programme. */
-function hasDistinguishingConflict(a: string, b: string): boolean {
+export function hasDistinguishingConflict(a: string, b: string): boolean {
   const setsA = distinguishingSets(a);
   const setsB = distinguishingSets(b);
   return setsA.some((setA, i) => {
@@ -763,7 +763,7 @@ function identityTokens(title: string): Set<string> {
  * page. A combined general listing (Mercor and micro1 roles) still
  * merges into the general board it duplicates.
  */
-function titlesCompatible(a: string, b: string): boolean {
+export function titlesCompatible(a: string, b: string): boolean {
   if (hasDistinguishingConflict(a, b)) return false;
   const ia = identityTokens(a);
   const ib = identityTokens(b);
@@ -822,7 +822,7 @@ export function titleKey(title: string): string | null {
 }
 
 /** Host/programme-specific aliases that a plain title key cannot catch. */
-function aliasKey(title: string): string | null {
+export function aliasKey(title: string): string | null {
   const lower = title.toLowerCase();
   if (lower.includes("mastercard foundation")) {
     if (lower.includes("sciences po")) return "mc-sciences-po";
@@ -868,7 +868,7 @@ function completeness(deal: Deal): number {
 }
 
 /** Best entry of a duplicate group: verified, most complete, latest expiry. */
-function bestOf(group: Deal[]): Deal {
+export function bestOf(group: Deal[]): Deal {
   const score = (d: Deal) => {
     const dLeft = daysLeft(d);
     const expiryScore =

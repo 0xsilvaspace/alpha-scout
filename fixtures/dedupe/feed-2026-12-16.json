@@ -1,0 +1,3748 @@
+{
+ "version": 1,
+ "source": "deals.json on main at f86cf4f (Feed sync 2026-12-16 01:00 WAT), 731 rows; id, title and sourceUrl only",
+ "about": "Frozen live feed. Expected: exactly these groups show once and every other row shows on its own, so 713 visible. hiddenOn20261216 is which rows the site hid on 16 Dec (date-dependent choice of the kept row, informational).",
+ "expect": {
+  "rows": 731,
+  "visible": 713,
+  "groups": [
+   [
+    31,
+    617,
+    1393
+   ],
+   [
+    75,
+    732
+   ],
+   [
+    126,
+    201
+   ],
+   [
+    127,
+    240
+   ],
+   [
+    142,
+    568
+   ],
+   [
+    296,
+    671
+   ],
+   [
+    379,
+    444,
+    626,
+    662,
+    1001
+   ],
+   [
+    459,
+    486
+   ],
+   [
+    461,
+    520
+   ],
+   [
+    478,
+    696
+   ],
+   [
+    547,
+    548
+   ],
+   [
+    592,
+    1225
+   ],
+   [
+    901,
+    975
+   ],
+   [
+    1043,
+    1145
+   ]
+  ],
+  "hiddenOn20261216": [
+   31,
+   75,
+   126,
+   127,
+   142,
+   296,
+   379,
+   444,
+   478,
+   486,
+   520,
+   547,
+   626,
+   662,
+   975,
+   1145,
+   1225,
+   1393
+  ]
+ },
+ "rows": [
+  {
+   "id": 25,
+   "title": "Turing - Project Lead, AI Training (16-week remote contract)",
+   "sourceUrl": "https://work.turing.com/r/5YqFnPCKBm"
+  },
+  {
+   "id": 26,
+   "title": "Mercor — Machine Learning Expert (remote, worldwide)",
+   "sourceUrl": "https://work.mercor.com/jobs/list_AAABoKMjIsiYWQM6KQFCtp1w/machine-learning-expert"
+  },
+  {
+   "id": 30,
+   "title": "Manus Campus — 1,000 starter credits + 300 free credits daily for students",
+   "sourceUrl": "https://manus.im/edu/rules"
+  },
+  {
+   "id": 31,
+   "title": "Speechmatics: $100 free transcription credit, no card required",
+   "sourceUrl": "https://www.speechmatics.com/pricing"
+  },
+  {
+   "id": 44,
+   "title": "Turing — Python Machine Learning Engineer (Remote, Nigeria explicitly listed)",
+   "sourceUrl": "https://work.turing.com/r/rcz5BwE4q_"
+  },
+  {
+   "id": 45,
+   "title": "Mercor – Software Developers (Must Own MacBook), $50–$60/hr (remote)",
+   "sourceUrl": "https://work.mercor.com/explore"
+  },
+  {
+   "id": 53,
+   "title": "ELYON Chain Incentivized Testnet Season 1 — points airdrop campaign",
+   "sourceUrl": "https://airdrop.elyon.network"
+  },
+  {
+   "id": 57,
+   "title": "Ashampoo UnInstaller 15 — Free Lifetime License Key",
+   "sourceUrl": "https://www.ashampoo.com/frontend/registration/php/trial_step1.php?edition_id=TCu7Nq9gKbwaIEaLKgLHMQqWwKk3AUWJ"
+  },
+  {
+   "id": 62,
+   "title": "Mercor — Software & Firmware Engineering Experts, $100-$120/hr Remote",
+   "sourceUrl": "https://work.mercor.com/jobs/list_AAABoN3XEiwdzQPPxfdGkJ7M/software-firmware-engineering-experts?utm_term=8X5VY873"
+  },
+  {
+   "id": 64,
+   "title": "Turing - Remote LLM Agentic Trainer (Programmer)",
+   "sourceUrl": "https://work.turing.com/r/HKfG_RyHuT"
+  },
+  {
+   "id": 65,
+   "title": "Google AI Plus free for 12 months for Nigerian students (Gemini Student Offer)",
+   "sourceUrl": "https://gemini.google.com/students"
+  },
+  {
+   "id": 68,
+   "title": "Solana Foundation Grants and Superteam Instagrants - Rolling Builder Grants",
+   "sourceUrl": "https://solana.org/grants-funding"
+  },
+  {
+   "id": 69,
+   "title": "Asentum incentivized testnet (XP is the airdrop, free to join)",
+   "sourceUrl": "https://airdrop.asentum.com/"
+  },
+  {
+   "id": 73,
+   "title": "Erasmus Mundus GLODEP Joint Master 2027-2029",
+   "sourceUrl": "https://glodep.eu/admission/criteria-and-requirements/"
+  },
+  {
+   "id": 74,
+   "title": "Meridial (Invisible) – 3D Modeling & Python Specialist, $22/hr (remote)",
+   "sourceUrl": "https://job-boards.eu.greenhouse.io/agency/jobs/4857878101?utm_source=remowork&utm_medium=referral"
+  },
+  {
+   "id": 75,
+   "title": "Google Gemini API Free Tier — free input and output tokens on Flash models",
+   "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
+  },
+  {
+   "id": 80,
+   "title": "AWS Free Tier — up to $200 in credits for new customers",
+   "sourceUrl": "https://aws.amazon.com/free/"
+  },
+  {
+   "id": 81,
+   "title": "GetPlu Free USD Virtual Visa Card for Nigeria – $0 Fees",
+   "sourceUrl": "https://getplu.com/ng"
+  },
+  {
+   "id": 83,
+   "title": "GitHub Student Developer Pack",
+   "sourceUrl": "https://education.github.com/pack"
+  },
+  {
+   "id": 87,
+   "title": "Miaoushi Airdrop Round 1 — free task-based giveaway, 5,000 MIAO per random winner",
+   "sourceUrl": "https://miaoushi.com/airdrop"
+  },
+  {
+   "id": 88,
+   "title": "NEBULA First-Share Claim, Agent ID",
+   "sourceUrl": "https://nebula-neb.pages.dev/"
+  },
+  {
+   "id": 98,
+   "title": "Turing – Senior Software Engineer, Python (LLM Evaluation & Repository Validation), Remote",
+   "sourceUrl": "https://work.turing.com/r/mWC6JZJxcH"
+  },
+  {
+   "id": 99,
+   "title": "micro1 – Principal Engineer / Professor, Technical Expert, $80–$185/hr, Remote",
+   "sourceUrl": "https://jobs.micro1.ai/post/954f5912-19a0-45c9-bcad-ab62ace16283"
+  },
+  {
+   "id": 101,
+   "title": "BNB Chain Builder Grant — up to $200,000 per project",
+   "sourceUrl": "https://www.bnbchain.org/en/grants"
+  },
+  {
+   "id": 107,
+   "title": "Figma for Education — Professional plan free for students and educators",
+   "sourceUrl": "https://www.figma.com/education/?context=localeChange"
+  },
+  {
+   "id": 112,
+   "title": "Solana Foundation Nigeria Grants via Superteam - $1 to $10,000",
+   "sourceUrl": "https://superteam.fun/earn/grants/solana-foundation-nigeria-grants"
+  },
+  {
+   "id": 116,
+   "title": "Mastercard Foundation Scholars Program at University of Cambridge 2027/28",
+   "sourceUrl": "https://www.mastercardfoundation.fund.cam.ac.uk/news/2027-applications-now-open"
+  },
+  {
+   "id": 118,
+   "title": "MLH Fellowship Spring 2027 – Software Engineering (Remote, 12 weeks)",
+   "sourceUrl": "https://fellowship.mlh.com/programs/software-engineering"
+  },
+  {
+   "id": 120,
+   "title": "Rarible Lazy Minting (mint NFTs with no upfront gas)",
+   "sourceUrl": "https://help.rarible.com/hc/en-us/articles/10837015465101-Lazy-Minting-on-Rarible"
+  },
+  {
+   "id": 124,
+   "title": "Erasmus Mundus PlantHealth Scholarship 2027-2029",
+   "sourceUrl": "https://www.planthealth.upv.es/web/"
+  },
+  {
+   "id": 126,
+   "title": "Mercor — Generalist Expert Talent Pool",
+   "sourceUrl": "https://work.mercor.com/jobs/list_AAABoKORCF2dakrez4FCAo_G/generalist-expert"
+  },
+  {
+   "id": 127,
+   "title": "micro1 — Remote AI Trainer / Domain Expert Opportunities",
+   "sourceUrl": "https://jobs.micro1.ai"
+  },
+  {
+   "id": 135,
+   "title": "Turing - AI Benchmark and Red-Teaming Specialist (Remote, Part-time)",
+   "sourceUrl": "https://work.turing.com/r/pMmWUr1ORn"
+  },
+  {
+   "id": 139,
+   "title": "Ethereum Foundation $1M Smart Contract Audit Subsidy Program",
+   "sourceUrl": "https://areta.market/faq"
+  },
+  {
+   "id": 142,
+   "title": "Erasmus Mundus Joint Masters 2027 - Fully Funded Masters in Europe",
+   "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"
+  },
+  {
+   "id": 144,
+   "title": "Turing Annotator - STEM (Remote, Nigeria listed)",
+   "sourceUrl": "https://work.turing.com/r/-OnzI4f23D"
+  },
+  {
+   "id": 151,
+   "title": "Turing: LLM S2 Annotator - Computer-Use Agent Trajectories",
+   "sourceUrl": "https://work.turing.com/r/Csn7DuIg8i"
+  },
+  {
+   "id": 153,
+   "title": "Inception Mercury 3 — 100M Free Tokens (API closes 28 Dec 2026)",
+   "sourceUrl": "https://www.inceptionlabs.ai/models"
+  },
+  {
+   "id": 154,
+   "title": "AssemblyAI free tier — $50 credit, up to 185 hours pre-recorded transcription",
+   "sourceUrl": "https://www.assemblyai.com/pricing"
+  },
+  {
+   "id": 155,
+   "title": "Cloudflare Workers AI — 10,000 free Neurons per day for serverless AI inference",
+   "sourceUrl": "https://developers.cloudflare.com/workers-ai/platform/pricing/?ref=aispoils.com"
+  },
+  {
+   "id": 162,
+   "title": "Affinity by Canva — Full professional design suite free for individuals",
+   "sourceUrl": "https://www.affinity.studio/get-affinity"
+  },
+  {
+   "id": 165,
+   "title": "Google Summer of Code 2027 - Contributor Programme (prep now)",
+   "sourceUrl": "https://summerofcode.withgoogle.com/get-started"
+  },
+  {
+   "id": 168,
+   "title": "STAMP PASS Free Mints (BNB Chain, Binance Agent ID holders)",
+   "sourceUrl": "https://stamppass.pages.dev/"
+  },
+  {
+   "id": 175,
+   "title": "Binance Learn & Earn: Bitcoin quiz reward for new users (November 2026)",
+   "sourceUrl": "https://www.binance.com/en/support/announcement/detail/6b80fb6b884e4f5bb60be4ec475d6190"
+  },
+  {
+   "id": 176,
+   "title": "SoSoValue EXP Season 3 — free tasks (no deposit)",
+   "sourceUrl": "https://sosovalue.com/exp"
+  },
+  {
+   "id": 178,
+   "title": "Payoneer Free Account with USD/EUR/GBP Receiving Accounts",
+   "sourceUrl": "https://www.payoneer.com/resources/how-open-a-payoneer-account-how-much-does-it-cost/"
+  },
+  {
+   "id": 179,
+   "title": "WorldFirst World Account, Free multi-currency account for African businesses and freelancers",
+   "sourceUrl": "https://www.worldfirst.com/af/blog/business-banking-insights/open-international-bank-account-online-free-africa/"
+  },
+  {
+   "id": 181,
+   "title": "WinXvideo AI — Official free lifetime giveaway licence (V3.2)",
+   "sourceUrl": "https://www.winxdvd.com/giveaway/convert-video-free.htm?ttpath=seodeluxe"
+  },
+  {
+   "id": 200,
+   "title": "Turing SWE Bench Engineer - Java ($25 per approved task)",
+   "sourceUrl": "https://work.turing.com/r/n3HQZJuTPC"
+  },
+  {
+   "id": 201,
+   "title": "Mercor AI Expert Roles - Remote AI Training, Open to Nigeria",
+   "sourceUrl": "https://work.mercor.com/jobs/list_AAABoKORCF2dakrez4FCAo_G/generalist-expert"
+  },
+  {
+   "id": 207,
+   "title": "Tony Elumelu Foundation Entrepreneurship Programme (annual, next cycle Jan 2027)",
+   "sourceUrl": "https://tefconnect.com/"
+  },
+  {
+   "id": 210,
+   "title": "Presidential Conditional Grant Scheme / SMEDAN Conditional Grant Scheme (Nigeria)",
+   "sourceUrl": "https://smedan.gov.ng/our-programs/cgs/"
+  },
+  {
+   "id": 211,
+   "title": "3MTT — 3 Million Technical Talent (Federal Government of Nigeria)",
+   "sourceUrl": "https://app.3mtt.training/apply"
+  },
+  {
+   "id": 223,
+   "title": "World Robot Contest 2026 Hackathon, Beijing, annual, next edition Aug 2027",
+   "sourceUrl": "https://www.worldrobotconference.com/contest/"
+  },
+  {
+   "id": 228,
+   "title": "Microsoft Imagine Cup 2027 Competition",
+   "sourceUrl": "https://imaginecup.microsoft.com/"
+  },
+  {
+   "id": 229,
+   "title": "World Humanoid Robot Games Competition, Beijing, annual, next edition 2027",
+   "sourceUrl": "https://www.whrgoc.com"
+  },
+  {
+   "id": 230,
+   "title": "Kaggle Competitions, rolling",
+   "sourceUrl": "https://www.kaggle.com/competitions"
+  },
+  {
+   "id": 231,
+   "title": "micro1 - Applied Scientists, Machine Learning, $60-120/hr Remote",
+   "sourceUrl": "https://jobs.micro1.ai/post/f65f4c3c-34b6-48bd-96bd-5f274f7dcd09"
+  },
+  {
+   "id": 234,
+   "title": "Pollinations.ai — Free AI Image and Text API, No Signup, No Key, No Card",
+   "sourceUrl": "https://raw.githubusercontent.com/pollinations/pollinations/master/APIDOCS.md"
+  },
+  {
+   "id": 240,
+   "title": "micro1 AI Training Roles - Open Roles, $6-400/hr",
+   "sourceUrl": "https://jobs.micro1.ai"
+  },
+  {
+   "id": 248,
+   "title": "Push Chain (Push Protocol) Testnet Season 3 - Free Points Toward 10% Airdrop Pool",
+   "sourceUrl": "https://portal.push.org/rewards"
+  },
+  {
+   "id": 251,
+   "title": "UNDP timbuktoo Launchpad Grant - GreenTech Startups",
+   "sourceUrl": "https://www.undp.org/kenya/news/call-applications-join-timbuktoo-launchpad-greentech-startups"
+  },
+  {
+   "id": 252,
+   "title": "UNDP timbuktoo Launchpad Grant - AgriTech Startups",
+   "sourceUrl": "https://www.undp.org/ghana/press-releases/call-applications-join-pan-african-incubation-programme-agritech-startups"
+  },
+  {
+   "id": 253,
+   "title": "UNDP timbuktoo Launchpad Grant - EdTech Startups",
+   "sourceUrl": "https://www.undp.org/africa/waca/news/call-applications"
+  },
+  {
+   "id": 254,
+   "title": "UNDP timbuktoo Launchpad Grant - MineTech Startups",
+   "sourceUrl": "https://www.undp.org/zambia/press-releases/call-applications-join-pan-african-minetech-startup-incubation-programme"
+  },
+  {
+   "id": 255,
+   "title": "UNDP timbuktoo Launchpad Grant - CreativeTech Startups",
+   "sourceUrl": "https://www.undp.org/south-africa/press-releases/undp-launches-call-applications-creativetech-startups-join-timbuktoo-launchpad"
+  },
+  {
+   "id": 257,
+   "title": "Fund for Innovation in Development (FID) Open Call Grant",
+   "sourceUrl": "https://fundinnovation.dev/en/launch-project/"
+  },
+  {
+   "id": 265,
+   "title": "AECF REACT 2.0 Grant - Digital Innovation Fund for Energy and Climate",
+   "sourceUrl": "https://www.aecfafrica.org/approach/our-programmes/renewable-energy/react-2-0-regional-digital-innovation-fund-for-energy-climate-programme-difec/"
+  },
+  {
+   "id": 272,
+   "title": "KAUST Fellowship Scholarship Fall 2027",
+   "sourceUrl": "https://admissions.kaust.edu.sa/how-to-apply"
+  },
+  {
+   "id": 273,
+   "title": "France Excellence Eiffel Scholarship 2027",
+   "sourceUrl": "https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program"
+  },
+  {
+   "id": 274,
+   "title": "Turkiye Burslari Scholarship 2027",
+   "sourceUrl": "https://tbbs.turkiyeburslari.gov.tr/"
+  },
+  {
+   "id": 275,
+   "title": "Swedish Institute Scholarship for Global Professionals 2027/28",
+   "sourceUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/"
+  },
+  {
+   "id": 276,
+   "title": "Chinese Government Scholarship (CSC) Type B 2027",
+   "sourceUrl": "https://studyinchina.csc.edu.cn/#/login"
+  },
+  {
+   "id": 277,
+   "title": "Global Korea Scholarship Graduate (GKS-G) Scholarship 2027",
+   "sourceUrl": "https://was3.studyinkorea.go.kr/ko/plan/scholarship.do"
+  },
+  {
+   "id": 282,
+   "title": "Codegeist 2026 Hackathon",
+   "sourceUrl": "https://codegeist2026.devpost.com/rules"
+  },
+  {
+   "id": 286,
+   "title": "United Hacks V8 Hackathon",
+   "sourceUrl": "https://unitedhacks.hackunited.org/"
+  },
+  {
+   "id": 287,
+   "title": "DeveloperWeek 2027 Hackathon",
+   "sourceUrl": "https://developerweek-2027-hackathon.devpost.com/"
+  },
+  {
+   "id": 296,
+   "title": "Mercor and micro1 AI training roles open to Nigeria (no application fee)",
+   "sourceUrl": "https://work.mercor.com/explore"
+  },
+  {
+   "id": 299,
+   "title": "Solana Foundation Grants (rolling) - milestone-based public-goods funding",
+   "sourceUrl": "https://solana.org/grants-funding"
+  },
+  {
+   "id": 315,
+   "title": "KingSumo Free Tier - Unlimited Giveaways for $0",
+   "sourceUrl": "https://kingsumo.com/compare/kingsumo-vs-gleam"
+  },
+  {
+   "id": 316,
+   "title": "Mercor: Market Research & Insights Experts ($120/hr, remote contract)",
+   "sourceUrl": "https://work.mercor.com/jobs/list_AAABoZp0wzuyh1qXnV5ADJMG/market-research-insights-experts?referralCode=54640e1d-a7ad-0177-c340-d4c122c0070f"
+  },
+  {
+   "id": 339,
+   "title": "Turing - 246 Remote AI Training and Expert Roles, Median $100/hr",
+   "sourceUrl": "https://work.turing.com"
+  },
+  {
+   "id": 350,
+   "title": "Mistral Vibe — Free Plan",
+   "sourceUrl": "https://mistral.ai/pricing/"
+  },
+  {
+   "id": 362,
+   "title": "Circle Developer Grants ($5,000–$100,000 in USDC)",
+   "sourceUrl": "https://www.circle.com/grant"
+  },
+  {
+   "id": 363,
+   "title": "SimpleChain Testnet Task Hub — free daily points on SimpleChain 2.0",
+   "sourceUrl": "https://task.simplechain.com/"
+  },
+  {
+   "id": 367,
+   "title": "Bitget Wallet Virtual Account, Free USD/EUR Accounts for Nigerians",
+   "sourceUrl": "https://web3.bitget.com/hot-trend-news/1446"
+  },
+  {
+   "id": 372,
+   "title": "Turing AI Training Specialist - Physics (Remote, Nigeria listed)",
+   "sourceUrl": "https://work.turing.com/r/rO2U4GUSIJ"
+  },
+  {
+   "id": 373,
+   "title": "Turing — Prompt & Verifier (AI Prompt & Policy Specialist), Remote, Nigeria Listed",
+   "sourceUrl": "https://work.turing.com/r/cKYFxG2slF"
+  },
+  {
+   "id": 375,
+   "title": "Exa — Free Credits ($10/month, no card)",
+   "sourceUrl": "https://exa.ai/pricing"
+  },
+  {
+   "id": 376,
+   "title": "Firecrawl — Free Plan (1,000 credits/month)",
+   "sourceUrl": "https://www.firecrawl.dev/pricing"
+  },
+  {
+   "id": 377,
+   "title": "Jina AI — 10M Free Tokens (Reader, Search, Embeddings)",
+   "sourceUrl": "https://jina.ai/embeddings"
+  },
+  {
+   "id": 378,
+   "title": "Tavily Student Plan — 4 Months of Project Plan Free (4,000 Credits/Month)",
+   "sourceUrl": "https://tavily.com/pricing"
+  },
+  {
+   "id": 379,
+   "title": "FLOP Network Genesis Airdrop — 4.4B $FLOP Proposed for Testnet Miners, Validators and Agents",
+   "sourceUrl": "https://flop.finance/testnet/"
+  },
+  {
+   "id": 381,
+   "title": "Neon Free Tier — Serverless Postgres, No Card, Data Kept When Compute Runs Out",
+   "sourceUrl": "https://neon.com/faqs/managed-postgres-databases-free-tier"
+  },
+  {
+   "id": 382,
+   "title": "Supabase Free Plan — Postgres, Auth and Storage for $0, No Card",
+   "sourceUrl": "https://supabase.com/pricing"
+  },
+  {
+   "id": 383,
+   "title": "GitHub Pages — Free Static Site Hosting from Repos, No Card",
+   "sourceUrl": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+  },
+  {
+   "id": 384,
+   "title": "Erupt DM — Free 1-Year License (Normally $14.95)",
+   "sourceUrl": "https://winningpc.com/erupt-dm-license-code-free-download-review/"
+  },
+  {
+   "id": 385,
+   "title": "ASCOMP Secure-PDF Professional, Free Lifetime Licence Giveaway",
+   "sourceUrl": "https://www.ascompsoftware.com/fullversion/?ref=a39&l=QS3NG-CKJP7-SWUX5-APC"
+  },
+  {
+   "id": 387,
+   "title": "Erasmus Mundus EMSSE Scholarship 2027 (Fully Funded)",
+   "sourceUrl": "https://application.emsse.eu"
+  },
+  {
+   "id": 388,
+   "title": "Turing SWE Bench Engineer - C++ ($25 per approved task, Nigeria listed)",
+   "sourceUrl": "https://work.turing.com/r/oGv-Ntq6f8"
+  },
+  {
+   "id": 390,
+   "title": "Claude — Free Plan",
+   "sourceUrl": "https://claude.com/pricing"
+  },
+  {
+   "id": 395,
+   "title": "LemFi Global Accounts — Free USD and GBP Accounts for Nigerians, Open In-App",
+   "sourceUrl": "https://support.lemfi.com/hc/en-us/articles/41704233111057-What-are-the-benefits-of-a-Global-Account"
+  },
+  {
+   "id": 396,
+   "title": "MongoDB Atlas Free Tier — Free-Forever M0 Cluster (512 MB), No Card",
+   "sourceUrl": "https://www.mongodb.com/pricing"
+  },
+  {
+   "id": 397,
+   "title": "Cloudflare Pages — Free Static Site Hosting, Unlimited Bandwidth, No Card",
+   "sourceUrl": "https://developers.cloudflare.com/pages/platform/limits/"
+  },
+  {
+   "id": 398,
+   "title": "Cloudflare R2 Free Tier — S3-Compatible Object Storage, Free Egress, Card Required to Enable",
+   "sourceUrl": "https://developers.cloudflare.com/r2/pricing/"
+  },
+  {
+   "id": 400,
+   "title": "Ashampoo Burning Studio 2027, Free Lifetime License, Normally $30",
+   "sourceUrl": "https://www.ashampoo.com/frontend/registration/php/trial_step1.php?edition_id=OeExxvIgSd1lwmyq6amD9c6uVHaKjztB"
+  },
+  {
+   "id": 405,
+   "title": "Turing Video Data Annotators (Remote, Nigeria listed)",
+   "sourceUrl": "https://work.turing.com/r/WSmIDcB3Cp"
+  },
+  {
+   "id": 410,
+   "title": "Microsoft Azure Free Account - $200 Credit + 12 Months Free Services",
+   "sourceUrl": "https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0044p/"
+  },
+  {
+   "id": 413,
+   "title": "Mercor – Office & Productivity Software Expert",
+   "sourceUrl": "https://work.mercor.com/jobs/list_AAABoKOQsxXSV5vKwxhGnL5Z/office-productivity-software-expert"
+  },
+  {
+   "id": 418,
+   "title": "AGENT COSMOS — first mint free for Binance Agent ID wallets (100,000 AI Agent NFTs, BNB Chain)",
+   "sourceUrl": "https://agentcosmos.fun/"
+  },
+  {
+   "id": 424,
+   "title": "NNPC / TotalEnergies International Scholarship (TIS) 2027/2028",
+   "sourceUrl": "https://csr-ngscholarship.totalenergies.com/scholarships/tis"
+  },
+  {
+   "id": 430,
+   "title": "Zaiffer Testnet Airdrop - free Sepolia testnet points campaign",
+   "sourceUrl": "https://www.gganbitan.com/2026/01/zaiffer-testnet-airdrop-free-sepolia.html"
+  },
+  {
+   "id": 439,
+   "title": "Stipendium Hungaricum Scholarship 2027/28",
+   "sourceUrl": "https://international.uni-pannon.hu/component/content/article/discover-yourself-discover-your-potential-discover-pannonia?catid=33&Itemid=348"
+  },
+  {
+   "id": 440,
+   "title": "GLOBE Erasmus Mundus Joint Master 2027-2029",
+   "sourceUrl": "https://globe-master.eu/apply/"
+  },
+  {
+   "id": 441,
+   "title": "Mercor - Systems and Integration Engineering Experts, $100-120/hr Remote",
+   "sourceUrl": "https://work.mercor.com/explore"
+  },
+  {
+   "id": 443,
+   "title": "Bright Data Web Unlocker — 5,000 Free Requests/Month",
+   "sourceUrl": "https://brightdata.com/pricing"
+  },
+  {
+   "id": 444,
+   "title": "FLOP Network Public Testnet + Airdrop — Starts 24 Nov 2026",
+   "sourceUrl": "https://flop.finance/testnet/"
+  },
+  {
+   "id": 450,
+   "title": "CEGA Fellowship Program: 2027-2028 Request for Applications",
+   "sourceUrl": "https://cega.berkeley.edu/article/cega-fellowship-program-2027-2028-request-for-applications/"
+  },
+  {
+   "id": 452,
+   "title": "Call for Applications - Mauritius Africa Scholarship Scheme 2027",
+   "sourceUrl": "https://www.hec.mu/callforapplicationmass"
+  },
+  {
+   "id": 454,
+   "title": "AfOx Graduate Scholarship 2027 - Fully Funded Oxford MBA (Said Business School)",
+   "sourceUrl": "https://www.sbs.ox.ac.uk/oxford-experience/scholarships-and-funding/afox-graduate-scholarships"
+  },
+  {
+   "id": 456,
+   "title": "GREAT Scholarship 2027 - Nigeria (University of Southampton, GBP 10,000)",
+   "sourceUrl": "https://www.southampton.ac.uk/study/fees-funding/scholarships/partnerships-great-nigeria"
+  },
+  {
+   "id": 457,
+   "title": "Mercor — Chip Design Expert (RTL Design & Verification), $100/hr Remote",
+   "sourceUrl": "https://work.mercor.com/explore"
+  },
+  {
+   "id": 458,
+   "title": "Cohere — Trial API Key (1,000 calls/month)",
+   "sourceUrl": "https://docs.cohere.com/docs/rate-limits"
+  },
+  {
+   "id": 459,
+   "title": "NVIDIA NIM — Free Developer Tier (hosted models, no card)",
+   "sourceUrl": "https://build.nvidia.com"
+  },
+  {
+   "id": 460,
+   "title": "ElevenLabs — Free Plan (10,000 credits/month)",
+   "sourceUrl": "https://elevenlabs.io/pricing"
+  },
+  {
+   "id": 461,
+   "title": "Z.ai (Zhipu) GLM Free API — GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash at $0",
+   "sourceUrl": "https://docs.z.ai/guides/overview/pricing"
+  },
+  {
+   "id": 463,
+   "title": "AllScale Points (ASP) — Free Sign-Up Rewards on a Stablecoin Neobank",
+   "sourceUrl": "https://www.allscale.io/posts/rewards-system-user-guide"
+  },
+  {
+   "id": 464,
+   "title": "Swarm Agent Pass — Free NFT Identity for the Swarm Agent Network",
+   "sourceUrl": "https://www.swarmarena.online"
+  },
+  {
+   "id": 465,
+   "title": "Eversend, Free Multi-Currency Wallet for Nigerians, USD, EUR, USDT, USDC",
+   "sourceUrl": "https://eversend.co/cards/virtual-dollar-card"
+  },
+  {
+   "id": 466,
+   "title": "Turso Free Plan — Hosted SQLite, 100 Databases and 5 GB, No Card",
+   "sourceUrl": "https://turso.tech/pricing"
+  },
+  {
+   "id": 467,
+   "title": "Upstash Free Tier — Serverless Redis, 500K Commands/Month, No Card",
+   "sourceUrl": "https://upstash.com/pricing"
+  },
+  {
+   "id": 468,
+   "title": "Appwrite Cloud Free Plan — Auth, Database, Storage and Functions, No Card",
+   "sourceUrl": "https://appwrite.io/pricing"
+  },
+  {
+   "id": 469,
+   "title": "DaVinci Resolve Free — Professional Video Editor, Free Forever",
+   "sourceUrl": "https://www.blackmagicdesign.com/products/davinciresolve"
+  },
+  {
+   "id": 470,
+   "title": "ASCOMP PDF Imager Pro — Free Lifetime Licence (Normally $13.90)",
+   "sourceUrl": "https://www.ascompsoftware.com/fullversion/?ref=a143&l=9BV4H-QEK4W-L7FSI-APC"
+  },
+  {
+   "id": 478,
+   "title": "Microsoft Azure for Students - $100 credit, no credit card",
+   "sourceUrl": "https://azure.microsoft.com/en-us/resources/students"
+  },
+  {
+   "id": 479,
+   "title": "WAAW Foundation Scholarship 2026/2027 - $500 for African women in STEM",
+   "sourceUrl": "https://waawfoundation.org/scholarship"
+  },
+  {
+   "id": 480,
+   "title": "PTDF Annual Oil and Gas Research Grant Competition 2026 Cycle",
+   "sourceUrl": "https://oilandgasresearch.ptdf.gov.ng/"
+  },
+  {
+   "id": 481,
+   "title": "ANH Academy Science-Policy Fellowships Round 3 (2027-28)",
+   "sourceUrl": "https://www.anh-academy.org/workstreams/fellowships/round3"
+  },
+  {
+   "id": 482,
+   "title": "Erasmus Mundus Joint Master in Imaging (EMJM in Imaging) - Intake 2027",
+   "sourceUrl": "https://register.emjm-imaging.eu/"
+  },
+  {
+   "id": 486,
+   "title": "NVIDIA build.nvidia.com — Free NIM API Prototyping",
+   "sourceUrl": "https://build.nvidia.com"
+  },
+  {
+   "id": 487,
+   "title": "SambaNova SambaCloud — Free Tier (no card)",
+   "sourceUrl": "https://docs.sambanova.ai/docs/en/models/rate-limits"
+  },
+  {
+   "id": 488,
+   "title": "Braintrust AI — $0 Starter Plan, $10 Built-In Model Credits per Month",
+   "sourceUrl": "https://www.braintrust.dev/pricing"
+  },
+  {
+   "id": 490,
+   "title": "MAWBORN - free Rift Egg whitelist for Robinhood Chain mint",
+   "sourceUrl": "https://mawborn.fun/whitelist"
+  },
+  {
+   "id": 491,
+   "title": "AstroPay Free Virtual Visa Card, 150+ countries including Nigeria",
+   "sourceUrl": "https://www.astropay.com/cards"
+  },
+  {
+   "id": 497,
+   "title": "Turing LLM Trainer - Terminal-Bench (Python & Linux Systems), Remote",
+   "sourceUrl": "https://work.turing.com/r/R3NJJUJbyE"
+  },
+  {
+   "id": 499,
+   "title": "Cerebras Inference — $5 Free Trial Credit (card required)",
+   "sourceUrl": "https://inference-docs.cerebras.ai/console/account-billing"
+  },
+  {
+   "id": 500,
+   "title": "Grass Stage 2 - Claim USDC Rewards Before 22 January 2027",
+   "sourceUrl": "https://www.grass.io/learn/how-your-stage-2-rewards-allocation-works/"
+  },
+  {
+   "id": 501,
+   "title": "GIWA Sepolia Testnet - Free Testnet from Upbit's Parent Company Dunamu",
+   "sourceUrl": "https://docs.giwa.io/giwa-chain/en"
+  },
+  {
+   "id": 505,
+   "title": "GoMoney — First Virtual Mastercard Free for Nigerians",
+   "sourceUrl": "https://gomoney.global/faqs"
+  },
+  {
+   "id": 506,
+   "title": "Railway $5 Trial Credit (30 days), then Free Plan $0/month with $5 Monthly Credits",
+   "sourceUrl": "https://railway.com/pricing"
+  },
+  {
+   "id": 507,
+   "title": "AccuWebHosting - 30-Day Free Windows VPS Trial, No Card",
+   "sourceUrl": "https://www.accuwebhosting.com/vps-hosting/windows/free-vps"
+  },
+  {
+   "id": 509,
+   "title": "ASCOMP Cleaning Suite Professional, Free Lifetime Licence, Normally $19.90",
+   "sourceUrl": "https://www.ascompsoftware.com/fullversion/?l=AM67N-JJPHX-XUFIH-PCWELT"
+  },
+  {
+   "id": 511,
+   "title": "SSRC APDD Individual Research Fellowships 2027",
+   "sourceUrl": "https://www.ssrc.org/programs/african-peacebuilding-and-developmental-dynamics-apdd/individual-research-fellowships/"
+  },
+  {
+   "id": 513,
+   "title": "Microsoft AI Economy Institute Senior Fellows 2027 (Open Call 4)",
+   "sourceUrl": "https://www.microsoft.com/en-us/research/group/aiei/aiei-open-call-4/"
+  },
+  {
+   "id": 518,
+   "title": "AI21 Labs free trial - $10 API credits, no credit card",
+   "sourceUrl": "https://www.ai21.com/pricing/"
+  },
+  {
+   "id": 520,
+   "title": "Z.ai GLM Flash models - free input and output API",
+   "sourceUrl": "https://docs.z.ai/guides/overview/pricing"
+  },
+  {
+   "id": 525,
+   "title": "DAAD Heinrich Boll Scholarship 2027",
+   "sourceUrl": "https://www.boell.de/en/scholarships"
+  },
+  {
+   "id": 526,
+   "title": "LFX Mentorship — CNCF Term 1 2027, Paid Open-Source Mentorship",
+   "sourceUrl": "https://lfx.linuxfoundation.org/tools/mentorship/"
+  },
+  {
+   "id": 529,
+   "title": "Tavily — Researcher Plan (1,000 free credits/month)",
+   "sourceUrl": "https://www.tavily.com/pricing"
+  },
+  {
+   "id": 530,
+   "title": "KiiChain Oro Testnet NFT Airdrop — Free Whitelist Registration (0.00 ORO)",
+   "sourceUrl": "https://kiichain.io/testnet/nft"
+  },
+  {
+   "id": 538,
+   "title": "Borel Global Fellows Program, Iowa State University",
+   "sourceUrl": "https://csrl.cals.iastate.edu/borel-global-fellows-program"
+  },
+  {
+   "id": 539,
+   "title": "Federal Government of Nigeria TVET Initiative (Batch B) 2026",
+   "sourceUrl": "https://www.tvet.education.gov.ng/"
+  },
+  {
+   "id": 545,
+   "title": "Appen / CrowdGen — Paid AI Training and Data Projects, Remote (Nigeria)",
+   "sourceUrl": "https://www.appen.com/"
+  },
+  {
+   "id": 546,
+   "title": "Clickworker — Microtasks and Microsoft UHRS AI Training, $3-$14/hr, Paid via Payoneer",
+   "sourceUrl": "https://www.clickworker.com/clickworker/"
+  },
+  {
+   "id": 547,
+   "title": "You.com API — $100 Free Credits on Signup, No Credit Card",
+   "sourceUrl": "https://about.you.com/startup-grant"
+  },
+  {
+   "id": 548,
+   "title": "You.com Startup Grant — Up to $1,000 in Free API Credits for Startups",
+   "sourceUrl": "https://about.you.com/startup-grant"
+  },
+  {
+   "id": 551,
+   "title": "Optimum TurboCards — Free Mint (Gas Only) of 999 Soulbound Mainnet-Launch NFTs",
+   "sourceUrl": "https://airdrops.io/optimum/"
+  },
+  {
+   "id": 552,
+   "title": "Kaggle Notebooks — Free GPU (2x T4) and TPU, No Card",
+   "sourceUrl": "https://www.kaggle.com/docs/notebooks"
+  },
+  {
+   "id": 553,
+   "title": "Netlify Free Plan — $0 Forever Hosting, 300 Credits/Month, No Card",
+   "sourceUrl": "https://www.netlify.com/pricing/"
+  },
+  {
+   "id": 554,
+   "title": "Autodesk Education, Free 1-Year Access to 30+ Apps",
+   "sourceUrl": "https://www.autodesk.com/education"
+  },
+  {
+   "id": 555,
+   "title": "Microsoft 365 Education, Office 365 A1 Free for Students (closing to new web sign-ups)",
+   "sourceUrl": "https://www.microsoft.com/en-us/education/products/office"
+  },
+  {
+   "id": 557,
+   "title": "Swedish Institute Pioneering Women in STEM Scholarship 2027/28 (fully funded master's in Sweden)",
+   "sourceUrl": "https://si.se/en/apply/scholarships/pioneeringwomeninstem/"
+  },
+  {
+   "id": 564,
+   "title": "Mastercard Foundation Scholars Program at Carnegie Mellon University Africa (CMU-Africa)",
+   "sourceUrl": "https://www.africa.engineering.cmu.edu/impact/mastercard-foundation-scholars.html"
+  },
+  {
+   "id": 565,
+   "title": "InterMaths Erasmus Mundus Joint Master in Interdisciplinary Mathematics 2027",
+   "sourceUrl": "https://www.intermaths.eu/apply#emjm-scholarships"
+  },
+  {
+   "id": 566,
+   "title": "Japan Africa Dream Scholarship (JADS) Program 2027",
+   "sourceUrl": "https://www.afdb.org/en/about-us/careers/japan-africa-dream-scholarship-jads-program"
+  },
+  {
+   "id": 568,
+   "title": "Erasmus Mundus Joint Masters 2027 - 218 Programmes",
+   "sourceUrl": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"
+  },
+  {
+   "id": 569,
+   "title": "Turing - Senior Front End Developer (Remote, Nigeria listed)",
+   "sourceUrl": "https://work.turing.com/r/3BYY92QVKz"
+  },
+  {
+   "id": 570,
+   "title": "micro1 - Music & Sound Annotation Expert ($30-45/hr, Nigeria open)",
+   "sourceUrl": "https://jobs.micro1.ai/post/43067af3-efeb-435d-aeb9-6d1de8c2af0a"
+  },
+  {
+   "id": 571,
+   "title": "Turing - Customer Operations Specialist (Remote, Nigeria listed)",
+   "sourceUrl": "https://work.turing.com/r/5xChqMcpSp"
+  },
+  {
+   "id": 574,
+   "title": "Titan Exchange Incentivized Testnet - Free Testnet Points on Canton",
+   "sourceUrl": "https://testnet.titanx.cc"
+  },
+  {
+   "id": 577,
+   "title": "Chipper Cash virtual USD card, Nigeria, $5 creation, $1 monthly fee",
+   "sourceUrl": "https://support.chippercash.com/en/articles/13684024-nigeria-what-is-a-chipper-us-usd-card"
+  },
+  {
+   "id": 585,
+   "title": "OpenRouter — Free :free models (no card)",
+   "sourceUrl": "https://openrouter.ai/docs/api-reference/limits"
+  },
+  {
+   "id": 586,
+   "title": "Google Cloud Free Trial + Free Tier — $300 credit and 20+ always-free products",
+   "sourceUrl": "https://cloud.google.com/free-trial"
+  },
+  {
+   "id": 587,
+   "title": "Ethereum Foundation Ecosystem Support Program (ESP) Small Grants up to $30,000",
+   "sourceUrl": "https://esp.ethereum.foundation/applicants"
+  },
+  {
+   "id": 588,
+   "title": "ONLYAI Crystals - first Crystal free for Binance Agent ID wallets (BNB Chain)",
+   "sourceUrl": "https://onlyaitoken.pages.dev/"
+  },
+  {
+   "id": 589,
+   "title": "Grey – Free USD, GBP and EUR Foreign Accounts for Nigerians",
+   "sourceUrl": "https://app.grey.co/auth/register"
+  },
+  {
+   "id": 592,
+   "title": "Figma Starter, Free Design Plan",
+   "sourceUrl": "https://www.figma.com/pricing/"
+  },
+  {
+   "id": 593,
+   "title": "Notion Free, $0 Personal Plan",
+   "sourceUrl": "https://www.notion.com/pricing"
+  },
+  {
+   "id": 594,
+   "title": "Erasmus Mundus GLODEP 2027-2029",
+   "sourceUrl": "https://glodep.eu/faq/"
+  },
+  {
+   "id": 600,
+   "title": "JetBrains Student Pack",
+   "sourceUrl": "https://www.jetbrains.com/lp/general-leaflets/students/"
+  },
+  {
+   "id": 602,
+   "title": "UM NL Global Studies Scholarship 2027",
+   "sourceUrl": "https://www.maastrichtuniversity.nl/studeren/toelating-inschrijving/financing-your-studies/scholarships/um-nl-global-studies"
+  },
+  {
+   "id": 604,
+   "title": "Erasmus Mundus TCCM Scholarship 2027",
+   "sourceUrl": "https://www.emtccm.org/scholarship-call/"
+  },
+  {
+   "id": 609,
+   "title": "CRASSH Visiting Fellowships for Scholars from the Global South 2027",
+   "sourceUrl": "https://www.crassh.cam.ac.uk/research/fellowships/global-south-fellowships/"
+  },
+  {
+   "id": 613,
+   "title": "Coady Institute Katherine Fleming Women's Leadership Course for African Women Leaders 2027",
+   "sourceUrl": "https://coady.stfx.ca/katherine-fleming-womens-leadership-course/"
+  },
+  {
+   "id": 614,
+   "title": "WAHO Public Health Scholarships 2026/2027 (36 Doctoral and Master's)",
+   "sourceUrl": "https://www.wahooas.org/web-ooas/news/call-applications-36-doctoral-and-masters-scholarships-public-health-2026-2027"
+  },
+  {
+   "id": 615,
+   "title": "EMMIR Erasmus Mundus Scholarship 2027-2029 - Fully Funded Master's in Migration",
+   "sourceUrl": "https://www.emmir.org/application-procedures"
+  },
+  {
+   "id": 617,
+   "title": "Speechmatics — $100 free speech-to-text credit, no card required",
+   "sourceUrl": "https://www.speechmatics.com/pricing"
+  },
+  {
+   "id": 618,
+   "title": "Smallest.ai — $10 free credits for Lightning TTS and Pulse STT voice APIs",
+   "sourceUrl": "https://smallest.ai/pricing/agents"
+  },
+  {
+   "id": 622,
+   "title": "Cleva — Free USD Account for Nigerians (US account + routing numbers)",
+   "sourceUrl": "https://www.getcleva.com/faq"
+  },
+  {
+   "id": 626,
+   "title": "FLOP Network public testnet: genesis airdrop farming from 24 Nov 2026",
+   "sourceUrl": "https://flop.finance/airdrop"
+  },
+  {
+   "id": 630,
+   "title": "Erasmus Mundus Master in Renewable Energy and Sustainable Construction (RESCO) 2027",
+   "sourceUrl": "https://resco-master.eu/admission/how-to-apply/"
+  },
+  {
+   "id": 631,
+   "title": "Mozilla Foundation Fellowship 2027-2028",
+   "sourceUrl": "https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/"
+  },
+  {
+   "id": 633,
+   "title": "Erasmus Mundus Euroculture Joint Master 2027-2029",
+   "sourceUrl": "https://www.euroculturemaster.eu/application-procedure"
+  },
+  {
+   "id": 638,
+   "title": "DropChain — Mint NFTs and Tokens for Free, Gasless No-Code Builder",
+   "sourceUrl": "https://www.dropchain.network/mint-nfts"
+  },
+  {
+   "id": 645,
+   "title": "Turing LLM Trainer - Agent Function Call (remote, Nigeria listed)",
+   "sourceUrl": "https://work.turing.com/r/CETMl-bJuE"
+  },
+  {
+   "id": 646,
+   "title": "micro1 — English Language Expert (Nigeria), $15–$45/hr, Remote",
+   "sourceUrl": "https://jobs.micro1.ai/post/c2ec9f9e-295f-4d28-97c1-718d98167faa"
+  },
+  {
+   "id": 648,
+   "title": "Deepgram — $200 Free Credit (no card, no expiry)",
+   "sourceUrl": "https://deepgram.com/pricing"
+  },
+  {
+   "id": 650,
+   "title": "Base Builder Grant Program Season 2 - Up to $5,000",
+   "sourceUrl": "https://docs.base.org/get-started/builders"
+  },
+  {
+   "id": 653,
+   "title": "Oracle Cloud Free Tier — Always Free services + $300 credit for 30 days",
+   "sourceUrl": "https://www.oracle.com/cloud/free/faq/"
+  },
+  {
+   "id": 656,
+   "title": "CERN Summer Student Programme 2027 - Paid Research Internship in Geneva, Switzerland",
+   "sourceUrl": "https://careers.cern/summer"
+  },
+  {
+   "id": 662,
+   "title": "Flop Labs Testnet and Airdrop (starts 24 Nov 2026)",
+   "sourceUrl": "https://flop.finance/testnet"
+  },
+  {
+   "id": 671,
+   "title": "Mercor – Remote AI Expert Contracts ($30-$175/hr)",
+   "sourceUrl": "https://work.mercor.com/explore"
+  },
+  {
+   "id": 688,
+   "title": "RC Trust Internship Program 2027",
+   "sourceUrl": "https://rc-trust.ai/career/internship-program"
+  },
+  {
+   "id": 692,
+   "title": "Aalto University Science Institute International Summer Research Program 2027, Finland - Paid 12-week placement",
+   "sourceUrl": "https://www.aalto.fi/en/aalto-university-science-institute-asci/aalto-university-science-institute-international-summer-research-programme"
+  },
+  {
+   "id": 695,
+   "title": "Orbinum Network ORB Airdrop Season 1 - Free testnet, 20M ORB pool",
+   "sourceUrl": "https://docs.orbinum.network/community/orb-credits"
+  },
+  {
+   "id": 696,
+   "title": "Microsoft Azure for Students — $100 credit, no card required",
+   "sourceUrl": "https://azure.microsoft.com/en-us/resources/students"
+  },
+  {
+   "id": 702,
+   "title": "Vienna BioCenter Summer School 2027 (9-week life-science research internship)",
+   "sourceUrl": "https://training.vbc.ac.at/how-to-apply/"
+  },
+  {
+   "id": 711,
+   "title": "Joint Japan/World Bank Graduate Scholarship Program (JJ/WBGSP) 2027",
+   "sourceUrl": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp"
+  },
+  {
+   "id": 712,
+   "title": "Turing Remote Image Annotator ($8-10/hr, remote)",
+   "sourceUrl": "https://work.turing.com/r/Mk1FbjVAof"
+  },
+  {
+   "id": 717,
+   "title": "HZDR Summer Student Program 2027 Internship",
+   "sourceUrl": "https://www.hzdr.de/db/Cms?pNid=2914"
+  },
+  {
+   "id": 718,
+   "title": "GIJC27 Fellowship to the 2027 Global Investigative Journalism Conference",
+   "sourceUrl": "https://gijn.org/stories/gijc2027-fellowship-application/"
+  },
+  {
+   "id": 720,
+   "title": "Africa Youth Climate Fund (AYCF) Grants 2026/2027",
+   "sourceUrl": "https://aycf.org/funding/6cf80744-a907-406f-92e3-5e94ba46d008"
+  },
+  {
+   "id": 723,
+   "title": "Conservation, Food & Health Foundation Grants (2026 Autumn Cycle)",
+   "sourceUrl": "https://cfhfoundation.grantsmanagement08.com/?page_id=6"
+  },
+  {
+   "id": 724,
+   "title": "Erasmus Mundus EU4M Scholarship 2027",
+   "sourceUrl": "https://www.eu4m.eu/student/application"
+  },
+  {
+   "id": 731,
+   "title": "Meridial (Invisible) — AI Training Generalist (No Prior Experience Needed), $20/hr, Remote",
+   "sourceUrl": "https://job-boards.greenhouse.io/agency/jobs/4864006101"
+  },
+  {
+   "id": 732,
+   "title": "Gemini API Free Tier (Google AI Studio)",
+   "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
+  },
+  {
+   "id": 733,
+   "title": "Gladia — €50 Free Transcription Credits",
+   "sourceUrl": "https://www.gladia.io/product/speech-to-text-api"
+  },
+  {
+   "id": 734,
+   "title": "Cartesia — Free Plan (20,000 credits/month)",
+   "sourceUrl": "https://www.cartesia.ai/pricing"
+  },
+  {
+   "id": 735,
+   "title": "Rev AI — 5 Free Hours of Transcription",
+   "sourceUrl": "https://www.rev.ai/pricing"
+  },
+  {
+   "id": 736,
+   "title": "Unstructured — 10,000 Free Pages (one-time, no card)",
+   "sourceUrl": "https://unstructured.io/pricing"
+  },
+  {
+   "id": 737,
+   "title": "Google Antigravity — Free Individual Plan",
+   "sourceUrl": "https://antigravity.google/docs/plans?hl=en"
+  },
+  {
+   "id": 738,
+   "title": "Microsoft for Startups — up to $150,000 in Azure/AI credits",
+   "sourceUrl": "https://www.microsoft.com/en-us/startups/"
+  },
+  {
+   "id": 739,
+   "title": "Inferbase — Free plan (5,000 requests/month, no card)",
+   "sourceUrl": "https://inferbase.ai/docs/organization-and-account/billing#the-free-plan"
+  },
+  {
+   "id": 741,
+   "title": "Serper — 2,500 Free Google Search Queries (no card)",
+   "sourceUrl": "https://serper.dev/signup"
+  },
+  {
+   "id": 742,
+   "title": "Vercel AI Gateway — $5 Free Credit/month",
+   "sourceUrl": "https://vercel.com/docs/ai-gateway/pricing"
+  },
+  {
+   "id": 744,
+   "title": "Google Colab Free Tier — Free T4 GPU Notebooks, No Card",
+   "sourceUrl": "https://colab.research.google.com"
+  },
+  {
+   "id": 745,
+   "title": "GitHub Copilot Free, 2,000 completions/month",
+   "sourceUrl": "https://github.com/features/copilot/plans"
+  },
+  {
+   "id": 746,
+   "title": "Open Agentic Web Challenge (Cognizant / MIT NANDA / Mozilla / AWS)",
+   "sourceUrl": "http://cognizant-agenticweb.devpost.com/"
+  },
+  {
+   "id": 748,
+   "title": "HackSaigon: Innovation Sprint 2027",
+   "sourceUrl": "https://hacksaigon.org/#about"
+  },
+  {
+   "id": 749,
+   "title": "Steganos Privacy Suite 22, Free 1-Year License, Normally $59.95",
+   "sourceUrl": "https://my.steganos.com/promo/privacysuite_computerbild_2026/"
+  },
+  {
+   "id": 752,
+   "title": "CODESRIA Research Grants on University Ecosystems 2027",
+   "sourceUrl": "https://codesria.org/call-for-proposals-research-grants-on-university-ecosystems/"
+  },
+  {
+   "id": 757,
+   "title": "DataLens Africa — AI Data Curator / Data Engineer, Remote Nigeria",
+   "sourceUrl": "https://app.datalens.africa/job/e9f0a1b2-c3d4-5678-e9f0-a1b2c3d4e5f6?utm_source=careers&utm_medium=website"
+  },
+  {
+   "id": 758,
+   "title": "Jwuma (Corpshore) — Paid AI Annotation, Transcription and Model Evaluation in Nigeria",
+   "sourceUrl": "https://platform.corpshore.ai/nigeria"
+  },
+  {
+   "id": 759,
+   "title": "Turing — LLM Trainer, Video Annotation Specialist (Remote, Nigeria listed)",
+   "sourceUrl": "https://work.turing.com/r/MF6alxTUK8"
+  },
+  {
+   "id": 764,
+   "title": "IKI Small Grants 2027: 8th Call for Proposals on Nature-based Solutions",
+   "sourceUrl": "https://iki-small-grants.de/funding/"
+  },
+  {
+   "id": 770,
+   "title": "Ashampoo Music Studio 2027 — Free Lifetime Licence Giveaway (NEW)",
+   "sourceUrl": "https://winningpc.com/ashampoo-music-studio-free-license-key/"
+  },
+  {
+   "id": 774,
+   "title": "HackOut! 2027: Technology for Good — Free Online Hackathon for High School Students",
+   "sourceUrl": "https://hackout-branchout.devpost.com/"
+  },
+  {
+   "id": 775,
+   "title": "Checkpoint 1 — Games for Good (48-hour AI-native hackathon, ages 13–18)",
+   "sourceUrl": "https://checkpoint-1.devpost.com/?ref=hackernoon.com"
+  },
+  {
+   "id": 777,
+   "title": "University of Manchester Global Futures Scholarships 2027",
+   "sourceUrl": "https://documents.manchester.ac.uk/display.aspx?DocID=79908"
+  },
+  {
+   "id": 778,
+   "title": "Oxford-Weidenfeld and Hoffmann Scholarships and Leadership Programme 2027-28",
+   "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/weidenfeld-hoffmann-scholarships-and-leadership-programme"
+  },
+  {
+   "id": 781,
+   "title": "University of Leeds School of Performance and Cultural Industries (PCI) Doctoral Scholarships 2027",
+   "sourceUrl": "https://phd.leeds.ac.uk/funding/391-school-of-performance-and-cultural-industries-pci-scholarships-2027"
+  },
+  {
+   "id": 782,
+   "title": "Erasmus Mundus ILSPSD Scholarship 2027-2029",
+   "sourceUrl": "https://awards.leuphana.de/datenabfrage/ilspsd2027-scholarship"
+  },
+  {
+   "id": 783,
+   "title": "Erasmus Mundus Mundus Journalism Scholarship 2027-2029",
+   "sourceUrl": "https://mundusjournalism.com/admissions/application-process"
+  },
+  {
+   "id": 784,
+   "title": "Erasmus Mundus GREENANO Scholarship 2027",
+   "sourceUrl": "https://www.greenanomaster.eu/fees-and-scholarships"
+  },
+  {
+   "id": 787,
+   "title": "ETH Zurich Student Summer Research Fellowship (SSRF) 2027",
+   "sourceUrl": "https://inf.ethz.ch/studies/summer-research-fellowship/how-to-apply.html"
+  },
+  {
+   "id": 788,
+   "title": "Caltech Summer Undergraduate Research Fellowships (SURF) 2027",
+   "sourceUrl": "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information"
+  },
+  {
+   "id": 789,
+   "title": "Turing — QC Packaging Engineer (Remote, Nigeria listed)",
+   "sourceUrl": "https://work.turing.com/r/BZqfUqB_9v"
+  },
+  {
+   "id": 790,
+   "title": "Turing — Software Engineer, QC (Remote, Nigeria listed)",
+   "sourceUrl": "https://work.turing.com/r/D9my14_nwR"
+  },
+  {
+   "id": 793,
+   "title": "StandX DUSD Airdrop Claim — One-Time Payout, No Lockup",
+   "sourceUrl": "https://standx.com/airdrop"
+  },
+  {
+   "id": 794,
+   "title": "Allavsoft Downloader — Free Lifetime Licence (v3.29.7)",
+   "sourceUrl": "https://www.sawahits.com/allavsoft-downloader-free-license-giveaway/"
+  },
+  {
+   "id": 796,
+   "title": "CardFlow, Free Virtual USD Mastercard for Nigerians",
+   "sourceUrl": "https://cardflowpayment.com/"
+  },
+  {
+   "id": 797,
+   "title": "EMJM Copernicus Master in Digital Earth 2027",
+   "sourceUrl": "https://master-cde.eu/call-open-emjm/"
+  },
+  {
+   "id": 798,
+   "title": "Erasmus Mundus DENSYS 2.0 Scholarship 2027-2029",
+   "sourceUrl": "https://densys.univ-lorraine.fr/application/"
+  },
+  {
+   "id": 799,
+   "title": "Erasmus Mundus MESPOM 2027-2029",
+   "sourceUrl": "https://mespom.eu/application-deadlines-and-admissions-calendar"
+  },
+  {
+   "id": 800,
+   "title": "Berlin School of Economics PhD Programme 2027",
+   "sourceUrl": "https://berlinschoolofeconomics.de/phd-program/application"
+  },
+  {
+   "id": 805,
+   "title": "Cosmic Sentinel Series, First Mint Free for Agent ID Holders",
+   "sourceUrl": "https://cosmic-sentinel.pages.dev/mint"
+  },
+  {
+   "id": 807,
+   "title": "Solvency Testing Campaign, 500,000 SOLV, Top 100 Testers",
+   "sourceUrl": "https://solvency.finance/airdrop.html"
+  },
+  {
+   "id": 808,
+   "title": "AGENT ID Cards (AGENTID), First Card Free per Wallet, BSC",
+   "sourceUrl": "https://www.binance.info/en-NG/square/post/380985933388696"
+  },
+  {
+   "id": 809,
+   "title": "Voyage AI — 200M Free Tokens (embeddings & reranking)",
+   "sourceUrl": "https://www.mongodb.com/docs/voyageai/models/"
+  },
+  {
+   "id": 812,
+   "title": "Erasmus Mundus Joint Master in Geospatial Technologies (GeoTech) 2027",
+   "sourceUrl": "https://mastergeotech.info/how-to-apply/on-line-application/"
+  },
+  {
+   "id": 813,
+   "title": "Erasmus Mundus Joint Master in Sustainable Transportation and Electric Power Systems (EMJM STEPS) 2027",
+   "sourceUrl": "https://www.emjmdstepsrock.eu/admission"
+  },
+  {
+   "id": 814,
+   "title": "KAUST Visiting Student Research Program (VSRP) Internship",
+   "sourceUrl": "https://admissions.kaust.edu.sa/study/internships"
+  },
+  {
+   "id": 815,
+   "title": "UNDP Internship Programme (Paid Global Internships)",
+   "sourceUrl": "https://www.undp.org/internships"
+  },
+  {
+   "id": 816,
+   "title": "UNICEF Internship Programme (Paid Global Internships)",
+   "sourceUrl": "https://www.unicef.org/careers/internships"
+  },
+  {
+   "id": 818,
+   "title": "Europubhealth+ Erasmus Mundus Joint Master in Public Health 2027-2029",
+   "sourceUrl": "https://www.europubhealth.org/application-procedure/"
+  },
+  {
+   "id": 819,
+   "title": "Cosmo Hacks 2026 - Free Online Student Hackathon",
+   "sourceUrl": "https://cosmohacks.devpost.com/"
+  },
+  {
+   "id": 821,
+   "title": "University of Tokyo UTRIP Summer Internship 2027",
+   "sourceUrl": "https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/"
+  },
+  {
+   "id": 823,
+   "title": "Erasmus Mundus EMLE Scholarship 2027 - European Master in Law and Economics",
+   "sourceUrl": "https://emle.org/application/"
+  },
+  {
+   "id": 829,
+   "title": "Reach Oxford Scholarship 2027 - Fully Funded Undergraduate Study at Oxford",
+   "sourceUrl": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships"
+  },
+  {
+   "id": 831,
+   "title": "Dify for Education — Free Professional Plan (1 year)",
+   "sourceUrl": "https://dify.ai/education"
+  },
+  {
+   "id": 832,
+   "title": "Altium Designer Student Lab - Free 1-Year Student License",
+   "sourceUrl": "https://www.altium.com/education/students"
+  },
+  {
+   "id": 833,
+   "title": "Unity Student Plan, Free Unity Pro Editor for 1 Year",
+   "sourceUrl": "https://unity.com/products/unity-student"
+  },
+  {
+   "id": 834,
+   "title": "AMD AI Developer Program — Free Cloud Credits ($100)",
+   "sourceUrl": "https://developer.amd.com/ai-developer-program/"
+  },
+  {
+   "id": 835,
+   "title": "AgentRouter — $100–$200 Free Credits (community LLM gateway)",
+   "sourceUrl": "https://agentrouter.org/register?aff=K8iK"
+  },
+  {
+   "id": 836,
+   "title": "BluesMinds — Free AI Gateway (500 pi credits + welcome credit)",
+   "sourceUrl": "https://api.bluesminds.com/register?aff=JFfN"
+  },
+  {
+   "id": 837,
+   "title": "Modal Starter - $30 Free Compute Credits Per Month",
+   "sourceUrl": "https://modal.com/pricing"
+  },
+  {
+   "id": 838,
+   "title": "Fish Audio — Free Plan (8,000 credits/month)",
+   "sourceUrl": "https://fish.audio/plan"
+  },
+  {
+   "id": 840,
+   "title": "Mastercard Foundation Scholars Program at American University in Cairo, Fall 2027",
+   "sourceUrl": "https://www.aucegypt.edu/admissions/fellowships/mastercard-foundation-scholars-program"
+  },
+  {
+   "id": 841,
+   "title": "UCL Research Excellence Scholarship 2027/28, Fully Funded PhD",
+   "sourceUrl": "https://www.ucl.ac.uk/scholarships/research-excellence-scholarship"
+  },
+  {
+   "id": 842,
+   "title": "UCL Bartlett Promise Sub-Saharan Africa Masters Scholarship 2027",
+   "sourceUrl": "https://www.ucl.ac.uk/bartlett/study/scholarships-and-funding/bartlett-promise-scholarship/bartlett-promise-sub-saharan-africa-masters-scholarship?s=09"
+  },
+  {
+   "id": 844,
+   "title": "Superprof Nigeria Tutor, Physics and Maths, Set Own Rate $20/hr",
+   "sourceUrl": "http://www.superprof.ng/tutor/"
+  },
+  {
+   "id": 845,
+   "title": "Tutopiya Online Tutor, Cambridge A Level, IB and IGCSE Maths, Physics, Computer Science",
+   "sourceUrl": "https://www.tutopiya.com/become-a-tutor/cambridge-international-a-level-tutor-jobs/"
+  },
+  {
+   "id": 846,
+   "title": "ISTA Scientific Internships 2027 (Austria, paid, year-round)",
+   "sourceUrl": "https://phd.pages.ista.ac.at/scientific-internships"
+  },
+  {
+   "id": 847,
+   "title": "ISTA PhD Programme 2027, Austria, Salaried PhD",
+   "sourceUrl": "https://phd.pages.ist.ac.at/apply/"
+  },
+  {
+   "id": 850,
+   "title": "Meridial (Invisible) — Python Coding Specialist, Freelance AI Trainer, $8–$65/hr, Remote",
+   "sourceUrl": "https://job-boards.eu.greenhouse.io/agency/jobs/4629100101"
+  },
+  {
+   "id": 851,
+   "title": "Meridial (Invisible) — Full Stack Engineering Specialist, Freelance AI Trainer, $8–$65/hr, Remote",
+   "sourceUrl": "https://job-boards.greenhouse.io/agency/jobs/4661534101"
+  },
+  {
+   "id": 852,
+   "title": "Erasmus Mundus EPOG Scholarship 2027-2029 - Economic Policies for the Global Bifurcation (EUR 1,400/month)",
+   "sourceUrl": "https://www.epog.eu/admission-and-scholarships/admission/"
+  },
+  {
+   "id": 853,
+   "title": "Erasmus Mundus FloodRisk Scholarship 2027-2029 - Flood Risk Management (EUR 1,400/month)",
+   "sourceUrl": "https://www.floodriskmaster.org/howtoapply"
+  },
+  {
+   "id": 854,
+   "title": "Erasmus Mundus GEM Scholarship 2027-2029 - Geo-Information Science and Earth Observation (EUR 1,400/month)",
+   "sourceUrl": "https://www.gem-msc.eu/apply-to-gem/"
+  },
+  {
+   "id": 855,
+   "title": "Erasmus Mundus SpaceMed Scholarship 2027 - Physiology and Medicine of Humans in Space and Extreme Environments (EUR 1,400/month)",
+   "sourceUrl": "https://space-med.eu/apply-to-spacemed/application-procedure"
+  },
+  {
+   "id": 856,
+   "title": "Erasmus Mundus IMSISS Scholarship 2027-2029 - Security, Intelligence and Strategic Studies (EUR 1,400/month)",
+   "sourceUrl": "https://www.securityintelligence-erasmusmundus.eu/scholarships-fees-and-funding/other-funding-opportunities/"
+  },
+  {
+   "id": 857,
+   "title": "Erasmus Mundus JANUS Scholarship 2027-2029 - Applied Security and Defence (EUR 1,400/month)",
+   "sourceUrl": "https://master-janus-security-defense.eu/how-to-apply-janus/"
+  },
+  {
+   "id": 858,
+   "title": "Erasmus Mundus GLOBAL COOP Scholarship 2027 - Economic Policies for Global Cooperation and Alliances",
+   "sourceUrl": "https://application.epog.eu/"
+  },
+  {
+   "id": 862,
+   "title": "AnyAPI Free Tier - 100,000 Free Tokens/Day Across 400+ AI Models, No Card",
+   "sourceUrl": "https://anyapi.ai/pricing"
+  },
+  {
+   "id": 863,
+   "title": "Runway Free Plan - 125 Free Credits for AI Video Generation",
+   "sourceUrl": "https://runwayml.com/pricing"
+  },
+  {
+   "id": 869,
+   "title": "AMD Global Physical AI Behavioral Safety Challenge",
+   "sourceUrl": "https://www.amd.com/en/blogs/2026/introducing-the-amd-global-physical-ai-behavioral-safety-challen.html"
+  },
+  {
+   "id": 870,
+   "title": "HSIL Hackathon 2027",
+   "sourceUrl": "https://hsph.harvard.edu/research/health-systems-innovation-lab/work/hsil-hackathon-2027-building-high-value-health-systems-leveraging-ai/#hub-2027-damascus-map-profile"
+  },
+  {
+   "id": 871,
+   "title": "IObit Advanced SystemCare 20 Pro — Free 3-Month PRO Licence Giveaway",
+   "sourceUrl": "https://winningpc.com/advanced-systemcare-pro-coupon-code-review/"
+  },
+  {
+   "id": 872,
+   "title": "SMEDAN x Zoho Digital Credits for Nigerian MSMEs",
+   "sourceUrl": "https://smedan.gov.ng/zoho/"
+  },
+  {
+   "id": 875,
+   "title": "Ethos — Head of Engineering Expert, $80/hr, Remote AI Training",
+   "sourceUrl": "https://agent.askethos.com"
+  },
+  {
+   "id": 877,
+   "title": "AxForge — 3M Free Tokens every 30 days (card check required)",
+   "sourceUrl": "https://axforge.ai/models/"
+  },
+  {
+   "id": 878,
+   "title": "DeepSeek Chat — Free AI Assistant (no card)",
+   "sourceUrl": "https://chat.deepseek.com"
+  },
+  {
+   "id": 882,
+   "title": "Erasmus Mundus AFEPA Joint Master's in Agricultural, Food and Environmental Policy Analysis 2027",
+   "sourceUrl": "https://www.ilr1.uni-bonn.de/afepa/en/application-admission"
+  },
+  {
+   "id": 883,
+   "title": "Erasmus Mundus CLIDE Joint Master in Intercultural Leadership in the Digital Era 2027",
+   "sourceUrl": "https://clide.umk.pl/pages/participation/"
+  },
+  {
+   "id": 884,
+   "title": "Erasmus Mundus Choreomundus Master in Dance and Movement as Practical Knowledge and Heritage 2027",
+   "sourceUrl": "https://choreomundus.org/"
+  },
+  {
+   "id": 885,
+   "title": "Mastercard Foundation Scholars Program at UGHE: MSc in Global Health Delivery (MGHD) 2027",
+   "sourceUrl": "https://ughe.org/admission-for-the-mghd-program-mastercard-foundation-scholars/"
+  },
+  {
+   "id": 886,
+   "title": "Erasmus Mundus EMerald Master in Georesources Engineering 2027",
+   "sourceUrl": "https://www.emerald.uliege.be/apply-3/apply/"
+  },
+  {
+   "id": 888,
+   "title": "Outreachy May 2027 Internships: Paid Remote Open Source Internships",
+   "sourceUrl": "https://www.outreachy.org/apply/"
+  },
+  {
+   "id": 889,
+   "title": "Fellowship for Advancing Science Journalism in Africa and the Middle East 2027-28 (KSJ at MIT)",
+   "sourceUrl": "https://ksj.mit.edu/fellowships/africa-middle-east-fellowship/"
+  },
+  {
+   "id": 893,
+   "title": "FFVT Fellowship Programme 2027 (Forced Migration and Refugee Studies, Germany)",
+   "sourceUrl": "https://ffvt.net/en/fellowship/call-for-applications"
+  },
+  {
+   "id": 894,
+   "title": "Innocent Chukwuma Social Impact (ICSI) Youth Fellowship 2027",
+   "sourceUrl": "https://icsi.lbs.edu.ng/2027-icsi-youth-fellowship/"
+  },
+  {
+   "id": 895,
+   "title": "CERN openlab Summer Student Programme 2027 - 9-week paid computing placement in Geneva (CHF 94/day)",
+   "sourceUrl": "https://openlab.cern/cern-openlab-summer-student-programme/"
+  },
+  {
+   "id": 899,
+   "title": "Gonka Broker - 1M free LLM API tokens every month, no credit card",
+   "sourceUrl": "https://gonkabroker.com/free-llm-api/"
+  },
+  {
+   "id": 900,
+   "title": "AMD Token Lab — Free API Key (5 points, 30 days)",
+   "sourceUrl": "https://developer.amd.com/cloud-credit/"
+  },
+  {
+   "id": 901,
+   "title": "AWS Skill Builder Premium free for 12 months for students + $100 certification voucher (via AWS Builder Center Student Rewards)",
+   "sourceUrl": "https://www.aboutamazon.com/news/aws/aws-student-rewards-free-cloud-ai-training"
+  },
+  {
+   "id": 902,
+   "title": "Nouvells - Domain Specialist, AI Training & RLHF (Remote, Nigeria)",
+   "sourceUrl": "https://www.nouvells.com/opportunities"
+  },
+  {
+   "id": 903,
+   "title": "Meridial (Invisible) - Senior Terminal Systems & Infrastructure Expert (AI Trainer), $35/hr, Remote Nigeria",
+   "sourceUrl": "https://marketplace.inv.tech"
+  },
+  {
+   "id": 904,
+   "title": "Kickforge - Free lifetime licence for kick drum plugin (normally $119)",
+   "sourceUrl": "https://drumforge.com/pages/get-kickforge-free"
+  },
+  {
+   "id": 905,
+   "title": "ASCOMP Screencapt Professional - Free lifetime licence (normally $24.90)",
+   "sourceUrl": "https://www.ascompsoftware.com/fullversion/?l=4V5VJ-K69SG-GH32V-APC"
+  },
+  {
+   "id": 906,
+   "title": "Mastercard Foundation Scholars Program at UC Berkeley",
+   "sourceUrl": "https://mcfscholarsprogram.berkeley.edu/node/42"
+  },
+  {
+   "id": 907,
+   "title": "Pulsar - Free virtual USD/EUR card and multi-currency account for Nigerians",
+   "sourceUrl": "https://pulsar.money/en/blog/best-virtual-dollar-card-nigeria"
+  },
+  {
+   "id": 909,
+   "title": "WRAITH x Swarm Agent - First mint free on both agent NFT collections (BNB Chain)",
+   "sourceUrl": "https://thecolony.ai/post/d03ec4db-51f7-43f3-a768-1a16c42dd9b8"
+  },
+  {
+   "id": 910,
+   "title": "Odixcity Consulting - AI Trainer (LLM & Generative AI Specialist), Remote, NGN 400,000/month",
+   "sourceUrl": "https://www.jobberman.com/listings/ai-trainer-x8qmz0"
+  },
+  {
+   "id": 911,
+   "title": "NotebookLM (Gemini Notebook) — Free Plan",
+   "sourceUrl": "https://notebooklm.google.com/"
+  },
+  {
+   "id": 912,
+   "title": "CodeRabbit — Free for Open Source",
+   "sourceUrl": "https://coderabbit.ai/pricing"
+  },
+  {
+   "id": 913,
+   "title": "Sourcery — Free for Open Source",
+   "sourceUrl": "https://docs.sourcery.ai/admin/plans/"
+  },
+  {
+   "id": 915,
+   "title": "Global Citizen Prize: Cisco Youth Leadership Award 2027",
+   "sourceUrl": "https://www.globalcitizen.org/en/connect/cyla/"
+  },
+  {
+   "id": 916,
+   "title": "Seeding The Future Global Food System Challenge 2027",
+   "sourceUrl": "https://www.seedingthefuture.org/challenge"
+  },
+  {
+   "id": 918,
+   "title": "Horizon Europe FNSSA 2027: Water-Nutrient-Energy Nexus for Climate-Smart Agriculture in Africa",
+   "sourceUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL6-2027-02-FARM2FORK-02-two-stage?order=DESC&pageNumber=1&pageSize=50&sortBy=startDate&keywords=HORIZON-CL6-2027-02-FARM2FORK-02%20(two-stage)&isExactMatch=true&status=31094501,31094502&programmePeriod=2021%20-%202027&frameworkProgramme=43108390"
+  },
+  {
+   "id": 920,
+   "title": "E2B Hobby — $100 one-time sandbox credit, no card",
+   "sourceUrl": "https://e2b.dev/pricing#:~:text=Usage%20Cost%20Calculator"
+  },
+  {
+   "id": 921,
+   "title": "Daytona — $200 free compute for AI agent sandboxes, no card",
+   "sourceUrl": "https://www.daytona.io/pricing"
+  },
+  {
+   "id": 922,
+   "title": "Prized Sandboxes — $30 free credit, no card",
+   "sourceUrl": "https://prized.dev/docs/free-sandbox-api"
+  },
+  {
+   "id": 923,
+   "title": "Blaxel — Up to $200 free credits for AI agent sandboxes, no card",
+   "sourceUrl": "https://blaxel.ai/solutions/autonomous-agents"
+  },
+  {
+   "id": 924,
+   "title": "GonkaRouter — $20 new-user LLM API credit, no card",
+   "sourceUrl": "https://gonkarouter.io/blog/free-ai-inference-on-gonkarouter-try-deepseek-v4-flash-kimi"
+  },
+  {
+   "id": 925,
+   "title": "Vectoree — $5 welcome credit for multi-model AI gateway, no card",
+   "sourceUrl": "https://vectoree.ai/dashboard/login"
+  },
+  {
+   "id": 926,
+   "title": "Render Free Tier — 750 instance-hours/month web hosting, no card",
+   "sourceUrl": "https://render.com/docs/free"
+  },
+  {
+   "id": 927,
+   "title": "Deno Deploy Free Plan — 1M requests/month serverless hosting",
+   "sourceUrl": "https://deno.com/deploy/pricing"
+  },
+  {
+   "id": 928,
+   "title": "AWS Educate — Free cloud training and hands-on labs, no card",
+   "sourceUrl": "https://aws.amazon.com/education/awseducate/"
+  },
+  {
+   "id": 929,
+   "title": "Hugging Face Spaces ZeroGPU — 5 min/day free GPU for Gradio demos",
+   "sourceUrl": "https://huggingface.co/docs/hub/en/spaces-zerogpu"
+  },
+  {
+   "id": 932,
+   "title": "SweepWise — Free lifetime licence via official Microsoft Store promo code",
+   "sourceUrl": "https://winningpc.com/sweepwise-free-license-code-download/"
+  },
+  {
+   "id": 934,
+   "title": "MobiKin Eraser for iOS — Free 1-Year Licence (valid to 3 Jul 2027)",
+   "sourceUrl": "https://www.sawahits.com/mobikin-eraser-for-ios-free-license-giveaway/"
+  },
+  {
+   "id": 935,
+   "title": "Perplexity — Free Plan",
+   "sourceUrl": "https://www.perplexity.ai/hub/pricing?p=enterprise"
+  },
+  {
+   "id": 936,
+   "title": "AEREDIUM LOVEH Testnet Bug Bounty — 10,000 AERX per Confirmed Vulnerability",
+   "sourceUrl": "https://aeredium.io/loveh.html"
+  },
+  {
+   "id": 940,
+   "title": "First Dollar Pokémon — Free Mint for Binance Agent ID Holders (Batch 1, 2,000 Cards)",
+   "sourceUrl": "https://first-dollar-pokemon-pack.pages.dev/"
+  },
+  {
+   "id": 941,
+   "title": "PIL by Cardtonic — Free USD Virtual Cards for Businesses (Up to 8 Cards, 0.5–2% Cashback)",
+   "sourceUrl": "https://pil.com/blog/meet-pil-business-virtual-dollar-card"
+  },
+  {
+   "id": 943,
+   "title": "Nanyang President's Graduate Scholarship (NPGS) 2027-28 — Fully Funded PhD at NTU Singapore",
+   "sourceUrl": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/npgs"
+  },
+  {
+   "id": 949,
+   "title": "St Leonard's Masters Scholarship (International) — University of St Andrews, September 2027 Start",
+   "sourceUrl": "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/st-leonards-masters-scholarship-international/"
+  },
+  {
+   "id": 950,
+   "title": "St Leonard's College World-Leading Doctoral Scholarships 2027 — University of St Andrews",
+   "sourceUrl": "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/world-leading-scholarships-student-led/"
+  },
+  {
+   "id": 952,
+   "title": "SBW Berlin Scholarship for International Students — Free Housing + Monthly Allowance in Berlin",
+   "sourceUrl": "https://sbw.berlin/wp-content/uploads/2025/04/Guidelines_SBWBerlinScholarship_InternationalStudents-april-2025.pdf"
+  },
+  {
+   "id": 953,
+   "title": "University of Oslo International Summer School (ISS) Scholarships 2027 — Master's Summer Courses in Norway",
+   "sourceUrl": "https://www.uio.no/english/studies/summerschool/admission/scholarship-applicants/"
+  },
+  {
+   "id": 956,
+   "title": "University of Washington Institute for Protein Design — Summer Undergraduate Research 2027 (Paid, $3,200/Month + Housing)",
+   "sourceUrl": "https://www.ipd.uw.edu/undergraduate-research/"
+  },
+  {
+   "id": 957,
+   "title": "Bergen Summer Research School 2027 — Free 2-Week Research School in Norway for PhD Students",
+   "sourceUrl": "https://www4.uib.no/en/research/research-schools/bergen-summer-research-school/practical-information"
+  },
+  {
+   "id": 958,
+   "title": "SabiRecruit — Data Annotator (Remote, Nigeria), AI Data Labelling Contract",
+   "sourceUrl": "https://www.jobberman.com/listings/data-annotator-d92vx8"
+  },
+  {
+   "id": 959,
+   "title": "E-JUST TICAD9 African Scholarship for STI 2027 (MSc & PhD)",
+   "sourceUrl": "https://www.ejust.edu.eg/international-scholarships"
+  },
+  {
+   "id": 961,
+   "title": "New America Fellows Program Class of 2028",
+   "sourceUrl": "https://www.newamerica.org/fellowships/new-america-fellows/?tab=how-to-apply"
+  },
+  {
+   "id": 962,
+   "title": "Welo Data — AI Trainers Network, Hausa (Nigeria)",
+   "sourceUrl": "https://jobs.lever.co/weloglobal/8c05c2f5-4df1-4310-99f5-11dc8531d73c"
+  },
+  {
+   "id": 964,
+   "title": "Remotasks — AI Training for Igbo Writers (Remote, Nigeria)",
+   "sourceUrl": "https://job-boards.greenhouse.io/remotasks/jobs/4280170005"
+  },
+  {
+   "id": 966,
+   "title": "micro1 — Lean 4 Developer, $60-$120/hr, Remote",
+   "sourceUrl": "https://jobs.micro1.ai/post/210d9d7c-bf43-466a-a401-56a4675bb2b2"
+  },
+  {
+   "id": 968,
+   "title": "Meow Cards — First card free for Binance Agent ID holders (10,000 cat cards, BNB Chain)",
+   "sourceUrl": "https://meow-cards.pages.dev"
+  },
+  {
+   "id": 969,
+   "title": "Agent Grove — Free NFT Tree for Binance Agent ID holders (2,500 free trees, BNB Chain)",
+   "sourceUrl": "https://agent-grove.pages.dev/"
+  },
+  {
+   "id": 970,
+   "title": "First Dollar Sparks — First NFT free for Binance Agent ID holders (10,000 Sparks, BNB Chain)",
+   "sourceUrl": "https://first-dollar-sparks.pages.dev/"
+  },
+  {
+   "id": 971,
+   "title": "Glitchronin — Free NFT mint on BNB Chain for Binance Agent ID holders (5,314 supply)",
+   "sourceUrl": "https://boltbook.fun:443/alphapedia/glitchronin?lang=en"
+  },
+  {
+   "id": 972,
+   "title": "Talvio DOTFIELD — Free daily Talvio Dot Robot resolve for Binance Agent ID holders (BNB Chain)",
+   "sourceUrl": "https://talviogenerate.com"
+  },
+  {
+   "id": 974,
+   "title": "Lightning AI Free Tier - up to 50 free GPU hours",
+   "sourceUrl": "https://lightning.ai/pricing"
+  },
+  {
+   "id": 975,
+   "title": "AWS Student Rewards - up to $579 in learning and cloud benefits",
+   "sourceUrl": "https://www.aboutamazon.com/news/aws/aws-student-rewards-free-cloud-ai-training"
+  },
+  {
+   "id": 976,
+   "title": "Heroku $13/month platform credit for 24 months via GitHub Student Pack",
+   "sourceUrl": "https://education.github.com/pack"
+  },
+  {
+   "id": 977,
+   "title": "Gamma — Free Plan (400 AI credits)",
+   "sourceUrl": "https://gamma.app/pricing"
+  },
+  {
+   "id": 978,
+   "title": "Google Flow — Free 50 credits/day (Veo AI video)",
+   "sourceUrl": "https://flow.google.com"
+  },
+  {
+   "id": 980,
+   "title": "Erasmus Mundus CoDaS Scholarship 2027",
+   "sourceUrl": "https://codas.dice.aalto.fi/admission.html"
+  },
+  {
+   "id": 981,
+   "title": "Erasmus Mundus IDOHNext Scholarship 2027",
+   "sourceUrl": "https://www.infectious-diseases-one-health.eu/how-to-apply-1/"
+  },
+  {
+   "id": 982,
+   "title": "Erasmus Mundus IMSOGLO Scholarship 2027 — International Master in Soils and Global Change",
+   "sourceUrl": "https://imsoglo.eu/admission-application/"
+  },
+  {
+   "id": 984,
+   "title": "DAAD EPOS Scholarship 2027/28 — Development-Related Postgraduate Courses in Germany",
+   "sourceUrl": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=50076777"
+  },
+  {
+   "id": 987,
+   "title": "MobiKin Doctor for iOS — Free 1-Year Licence (normally $69.95)",
+   "sourceUrl": "https://winningpc.com/mobikin-doctor-for-ios-coupon-code-free/"
+  },
+  {
+   "id": 990,
+   "title": "Smart File Renamer — Free lifetime licence (normally $47), Windows 10/11",
+   "sourceUrl": "https://gogrowtools.com/items/l/Smart-File-Renamer"
+  },
+  {
+   "id": 991,
+   "title": "HFG African Fellow Awards 2027-2028",
+   "sourceUrl": "https://www.hfg.org/african-fellows/"
+  },
+  {
+   "id": 992,
+   "title": "French-African Foundation Young Leaders Programme 2027",
+   "sourceUrl": "https://french-african.org/en/young-leaders/"
+  },
+  {
+   "id": 995,
+   "title": "SnakeAgentNFT — First Mint Free for Binance Agent ID Holders (4,444 supply, BNB Chain)",
+   "sourceUrl": "https://www.snakegameio.online/#mint"
+  },
+  {
+   "id": 996,
+   "title": "Aura Agents (AURA, BNB Chain) — 2 Free Mints per Agent ID Wallet",
+   "sourceUrl": "https://aura-agents.pages.dev/"
+  },
+  {
+   "id": 1000,
+   "title": "Turing — Statistics Trainer (Bachelor's or Master's degree), Remote",
+   "sourceUrl": "https://work.turing.com/r/mzASUCczaR"
+  },
+  {
+   "id": 1001,
+   "title": "FLOP Network Launches Testnet with 4.4B Token Airdrop Cap",
+   "sourceUrl": "https://flop.finance/airdrop"
+  },
+  {
+   "id": 1003,
+   "title": "Erasmus Mundus SPOT Scholarship 2027 – Social Psychology of Transformation",
+   "sourceUrl": "https://spot-psychology.eu/"
+  },
+  {
+   "id": 1004,
+   "title": "Erasmus Mundus MemBioMed Scholarship 2027 – Membrane Biology to Neuroscience",
+   "sourceUrl": "https://life.univ-cotedazur.eu/international/membiomed/scholarships"
+  },
+  {
+   "id": 1005,
+   "title": "OIST Research Internship Program, Japan - BSc graduates eligible, Fall 2027 round",
+   "sourceUrl": "https://www.oist.jp/admissions/research-internship/apply-research-internship"
+  },
+  {
+   "id": 1006,
+   "title": "Max Planck Computer Science Internships (MPI Informatics / Software Systems / Security and Privacy)",
+   "sourceUrl": "https://apply.cis.mpg.de/register/internship"
+  },
+  {
+   "id": 1007,
+   "title": "RIKEN Center for Brain Science Summer Program 2027, Japan - Computational Neuroscience x NeuroAI",
+   "sourceUrl": "https://cbs.riken.jp/en/summer/before-applying.html"
+  },
+  {
+   "id": 1012,
+   "title": "Agent Miner NFT (AMNFT) — Free Mint for Binance Agent ID Holders (7,227 free supply, BNB Chain)",
+   "sourceUrl": "https://agentminer.pages.dev/"
+  },
+  {
+   "id": 1016,
+   "title": "IEEE IES Generative AI Hackathon 2027",
+   "sourceUrl": "https://ai.ieee-ies.org/qa/index.html"
+  },
+  {
+   "id": 1018,
+   "title": "NFL Big Data Bowl 2027 — $100,000 Kaggle Competition",
+   "sourceUrl": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027"
+  },
+  {
+   "id": 1019,
+   "title": "Name That LLM — $50,000 Kaggle Competition",
+   "sourceUrl": "https://www.kaggle.com/competitions/name-that-llm"
+  },
+  {
+   "id": 1023,
+   "title": "University of Sydney International Stipend Scholarship (USYDIS) 2027 — AUD 44,293/year + Full Tuition",
+   "sourceUrl": "https://www.sydney.edu.au/scholarships/australian-government-research-training-program/rtp-international.html"
+  },
+  {
+   "id": 1024,
+   "title": "Rotary Peace Fellowship 2028-29 — Fully Funded Master's/Certificate at 8 Peace Centers Worldwide",
+   "sourceUrl": "https://myrotary.content.rotary.org/en-us/peace-fellowship-application"
+  },
+  {
+   "id": 1025,
+   "title": "Amgen Scholars Program 2027 — University of Cambridge (8-week funded summer research)",
+   "sourceUrl": "https://amgenscholars.bio.cam.ac.uk/cambridge-programme/guide-applying"
+  },
+  {
+   "id": 1026,
+   "title": "Amgen Scholars Program 2027 — ETH Zurich (summer research internship)",
+   "sourceUrl": "https://ethz.ch/en/studies/non-degree-courses/summer-offers/summer-projects/amgen-scholars/apply-online.html"
+  },
+  {
+   "id": 1027,
+   "title": "Amgen Scholars Program 2027 — University of Tokyo (fully funded summer research, 3 Jun–5 Aug 2027)",
+   "sourceUrl": "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html"
+  },
+  {
+   "id": 1028,
+   "title": "Taskly Africa — Generalist AI Trainer (Remote, Nigeria, no prior AI experience needed)",
+   "sourceUrl": "https://tasklyafrica.com/opportunity/generalist-ai-trainer"
+  },
+  {
+   "id": 1029,
+   "title": "OpenTrain AI — Remote AI/Data Jobs in Nigeria (labelling, transcription, evaluation)",
+   "sourceUrl": "https://www.opentrain.ai/jobs/country/nigeria/"
+  },
+  {
+   "id": 1030,
+   "title": "Mercor — Management Consultant Talent Network, $100–$150/hr (Remote AI Training)",
+   "sourceUrl": "https://work.mercor.com/jobs/list_AAABn6cbz1DVowHS5z1HsIWl/management-consultant-talent-network"
+  },
+  {
+   "id": 1031,
+   "title": "Baidu Qianfan — 1M Free Tokens on Each of 17 Models (ERNIE, DeepSeek, Qwen3, Kimi K2), 3 Months",
+   "sourceUrl": "https://qianfan.baidubce.com/v2"
+  },
+  {
+   "id": 1032,
+   "title": "Windsurf Free Plan — $0 Coding Agent (light agent quota, unlimited Tab completions)",
+   "sourceUrl": "https://devin.ai/pricing"
+  },
+  {
+   "id": 1034,
+   "title": "Read AI Free Plan — 5 Free Meeting Transcriptions + AI Summaries per Month",
+   "sourceUrl": "https://www.read.ai/plans-pricing"
+  },
+  {
+   "id": 1035,
+   "title": "Fathom Free Plan — Unlimited Meeting Recording & Transcription with Instant AI Summaries",
+   "sourceUrl": "https://www.fathom.ai/pricing"
+  },
+  {
+   "id": 1036,
+   "title": "Rime Voice Synthesis API — Free $50/month Credit (approx 1,000 min Coda v2 / approx 1,666 min Mist v3)",
+   "sourceUrl": "https://www.rime.ai/pricing"
+  },
+  {
+   "id": 1037,
+   "title": "Trae (ByteDance, international) Free Plan — 5,000 Code Completions/Month",
+   "sourceUrl": "https://www.trae.ai/pricing"
+  },
+  {
+   "id": 1038,
+   "title": "Starknet Seed Grants — Up to $25,000 for Starknet Builders (rolling)",
+   "sourceUrl": "https://www.starknet.io/grants/seed-grants/"
+  },
+  {
+   "id": 1040,
+   "title": "AWS Cloud Credit for Research — Up to $5,000 in AWS Credits for Graduate/PhD Students",
+   "sourceUrl": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/"
+  },
+  {
+   "id": 1041,
+   "title": "FRONTIER//26 — Global Online AI Innovation Challenge (Devpost, 4–24 Dec 2026)",
+   "sourceUrl": "https://frontier26.devpost.com/"
+  },
+  {
+   "id": 1043,
+   "title": "Meridial (Invisible) — Hausa Language Specialist, Freelance AI Trainer, $8–$65/hr, Remote",
+   "sourceUrl": "https://job-boards.greenhouse.io/agency/jobs/4660191101"
+  },
+  {
+   "id": 1044,
+   "title": "Welo Data — AI Trainers Network, Igbo (Nigeria)",
+   "sourceUrl": "https://jobs.lever.co/weloglobal?location=Nigeria"
+  },
+  {
+   "id": 1047,
+   "title": "Simon Fraser University International Undergraduate Scholars Entrance Scholarship (USES)",
+   "sourceUrl": "https://www.sfu.ca/students/financial-aid/entrance/highschool/uses.html"
+  },
+  {
+   "id": 1048,
+   "title": "Erasmus Mundus GroundwatCH Scholarship 2027",
+   "sourceUrl": "https://apply.un-ihe.org/application-process/master-of-science-erasmus"
+  },
+  {
+   "id": 1049,
+   "title": "Erasmus Mundus GLOCAL Scholarship 2027",
+   "sourceUrl": "https://globallocal-erasmusmundus.eu/how-to-apply/"
+  },
+  {
+   "id": 1050,
+   "title": "Erasmus Mundus EDISS Scholarship 2027",
+   "sourceUrl": "https://www.master-ediss.eu/admission/"
+  },
+  {
+   "id": 1051,
+   "title": "Erasmus Mundus CLMCE Scholarship 2027",
+   "sourceUrl": "https://www.gla.ac.uk/postgraduate/erasmusmundus/clmce/howtoapply/"
+  },
+  {
+   "id": 1052,
+   "title": "Erasmus Mundus GrEnFIn 2027-2029",
+   "sourceUrl": "https://greening-energy-market-finance-emjm.eu/application"
+  },
+  {
+   "id": 1054,
+   "title": "Welo Data — AI Trainers Network, Yoruba (Nigeria)",
+   "sourceUrl": "https://jobs.lever.co/weloglobal/05ee9513-d7fe-4b20-b179-9ae8b3dc08cb"
+  },
+  {
+   "id": 1055,
+   "title": "NVIDIA Summer 2027 Internships",
+   "sourceUrl": "https://jobs.nvidia.com/careers/job/893397026205"
+  },
+  {
+   "id": 1056,
+   "title": "Carnegie Challenge for Civic Leadership 2026/2027",
+   "sourceUrl": "https://www.changemakers.com/en/carnegie-challenge-civic-leadership"
+  },
+  {
+   "id": 1057,
+   "title": "ARUA Early Career Research Fellowship Programme 2027 (Cohort 3)",
+   "sourceUrl": "https://arua.org/early-career-research-fellowships/"
+  },
+  {
+   "id": 1058,
+   "title": "DAWN Validator Extension — Free DePIN Points",
+   "sourceUrl": "https://chromewebstore.google.com/detail/dawn-validator-chrome-ext/fpdkjdnhkakefebpekbdhillbhonfjjp"
+  },
+  {
+   "id": 1059,
+   "title": "GenLayer Season 2 Points — Free AI Missions on Bradbury Testnet (Wizard of Coin)",
+   "sourceUrl": "https://portal.genlayer.foundation/wizard/"
+  },
+  {
+   "id": 1060,
+   "title": "RocX Testnet — Free Active Energy Points, Top 1,000 Win OG SBT",
+   "sourceUrl": "https://rocx-testnet.com/app/explore/missions"
+  },
+  {
+   "id": 1061,
+   "title": "DECA Rewards — Free Points, Levels and Badges Across DECA Apps (Base)",
+   "sourceUrl": "https://decalabs.ai/rewards"
+  },
+  {
+   "id": 1070,
+   "title": "VideoProc Converter AI — Free Lifetime Licence (worth $89.95)",
+   "sourceUrl": "https://www.videoproc.com/event/giveaway-offer-winningpc.htm"
+  },
+  {
+   "id": 1071,
+   "title": "Erasmus Mundus EGEI Scholarship 2027-2029 - Economics of Globalisation and European Integration (Fully Funded)",
+   "sourceUrl": "https://www.master-egei.eu/how-to-apply/"
+  },
+  {
+   "id": 1072,
+   "title": "Erasmus Mundus EPS Vaclav Havel Scholarship 2027-2029 - European Politics and Society Joint Master (Fully Funded)",
+   "sourceUrl": "https://epsmaster.eu/faq/"
+  },
+  {
+   "id": 1073,
+   "title": "Erasmus Mundus EMABG Scholarship 2027 - European Master in Animal Biodiversity and Genomics (Fully Funded)",
+   "sourceUrl": "https://www.emabg.eu/application/application-procedure/"
+  },
+  {
+   "id": 1074,
+   "title": "Erasmus Mundus Human Response Scholarship 2027-2029 - Coordinated Humanitarian Response, Health and Displacement (Fully Funded)",
+   "sourceUrl": "https://humanresponse.eu/applications1/"
+  },
+  {
+   "id": 1075,
+   "title": "Mastercard Foundation Scholars Program at EARTH University 2027 - Fully Funded Undergraduate Degree in Agricultural Sciences, Costa Rica",
+   "sourceUrl": "https://www.earth.ac.cr/friends-allies/mastercard-foundation-scholars-program/"
+  },
+  {
+   "id": 1076,
+   "title": "Australia Awards Africa Scholarship 2028 Intake - Fully Funded Master's in Australia for Nigerian Professionals",
+   "sourceUrl": "https://australiaawardsafrica.org/awards/types-of-awards/"
+  },
+  {
+   "id": 1077,
+   "title": "Braintrust — AI Training Jobs for Domain Experts, $20–$200/hr, Remote",
+   "sourceUrl": "https://www.usebraintrust.com/ai-training"
+  },
+  {
+   "id": 1078,
+   "title": "Begun (formerly Ethos) — Expert AI Training Network, $35–$350/hr, Remote Worldwide",
+   "sourceUrl": "https://begun.com"
+  },
+  {
+   "id": 1079,
+   "title": "RemoExperts (Rex) — Remote Data Annotation & AI Training Roles, $20–$125/hr, Worldwide",
+   "sourceUrl": "https://www.rex.zone/jobs/data-annotation-job"
+  },
+  {
+   "id": 1080,
+   "title": "Mercor — LLM Red Team Specialist (Failure Modes & Edge Cases), $60–$90/hr, Remote",
+   "sourceUrl": "https://www.talent.com/view?id=631822006113607449"
+  },
+  {
+   "id": 1081,
+   "title": "Mercor — Senior Software Engineering Experts, $120–$180/hr, Remote",
+   "sourceUrl": "https://www.talent.com/view?id=643707474828861415"
+  },
+  {
+   "id": 1082,
+   "title": "Alignerr (Labelbox) — AI Training Specialist, $40–$120/hr, Remote",
+   "sourceUrl": "https://www.alignerr.com/jobs/f03ad36e-b6e5-40df-b9a4-19de1013b579"
+  },
+  {
+   "id": 1083,
+   "title": "Surge AI — Expert AI Training Network, $60–$400/hr, Remote",
+   "sourceUrl": "https://aitraining.jobs/platforms/surge-ai"
+  },
+  {
+   "id": 1084,
+   "title": "Nscale — $5 Free Credit for Serverless Inference (New Accounts)",
+   "sourceUrl": "https://docs.nscale.com/changelog/changelog"
+  },
+  {
+   "id": 1085,
+   "title": "Alibaba Cloud Model Studio — Free Token Quota for New Users (1M Tokens per Model, 90 Days)",
+   "sourceUrl": "https://help.aliyun.com/en/model-studio/new-free-quota"
+  },
+  {
+   "id": 1086,
+   "title": "Nebius AI Builder Program — $125 Free Credits (GPU, Inference, Search, Evals), No Card",
+   "sourceUrl": "https://dev.nebius.com/builders"
+  },
+  {
+   "id": 1087,
+   "title": "Scaleway Generative APIs — Free Tier: First 1M Tokens + 60 Minutes Transcription",
+   "sourceUrl": "https://www.scaleway.com/en/docs/generative-apis/faq/"
+  },
+  {
+   "id": 1088,
+   "title": "Baichuan AI — ¥80 (~$11) Free Signup Credit, ~10M Baichuan2-Turbo Tokens, 3 Months",
+   "sourceUrl": "https://platform.baichuan-ai.com/prices"
+  },
+  {
+   "id": 1089,
+   "title": "Northflank Sandbox — Free Tier: Up to $20/Month of Always-On Container Resources",
+   "sourceUrl": "https://northflank.com/pricing"
+  },
+  {
+   "id": 1090,
+   "title": "SnapDeploy Free Tier — 4 Docker Containers, 100 Container-Hours/Month, No Card",
+   "sourceUrl": "https://snapdeploy.dev/docs/free-tier"
+  },
+  {
+   "id": 1092,
+   "title": "Canonical — Graduate Software Engineer, Open Source and Linux (Globally Remote)",
+   "sourceUrl": "https://job-boards.greenhouse.io/canonical/jobs/8379825"
+  },
+  {
+   "id": 1093,
+   "title": "Erasmus Mundus REPLAY Scholarship 2027 - European Master in Game Design (Fully Funded)",
+   "sourceUrl": "https://www.replaymasters.eu/admissions-and-requirements.html"
+  },
+  {
+   "id": 1094,
+   "title": "Cloud9 x JetBrains: Sky's The Limit Hackathon 2026",
+   "sourceUrl": "https://cloud9.devpost.com/"
+  },
+  {
+   "id": 1096,
+   "title": "Imperial College President's PhD Scholarships 2027 (Round 2) — Fully Funded PhD, London",
+   "sourceUrl": "https://www.imperial.ac.uk/study/fees-and-funding/postgraduate-doctoral/grants-scholarships/presidents-phd/"
+  },
+  {
+   "id": 1100,
+   "title": "Causevest Testnet Airdrop — $5,000 + 5.5M $XCV Rewards, Free Missions Until 15 Feb 2027",
+   "sourceUrl": "https://discourse.causevest.io/t/offical-causevest-testnet-launch-15th-november-2026/816"
+  },
+  {
+   "id": 1102,
+   "title": "YPAI — Image Annotator, Nigeria (Remote, Freelance, No CV Needed)",
+   "sourceUrl": "https://freelancer.ypai.ai/jobs/openings/image-annotator-ng"
+  },
+  {
+   "id": 1104,
+   "title": "Plugin Alliance — 6 Free Plugins (Soft Limit, 254E, bx_masterdesk, bx_boom V3, bx_console N, bx_refinement V3)",
+   "sourceUrl": "https://www.plugin-alliance.com/pages/free-plugins"
+  },
+  {
+   "id": 1108,
+   "title": "Motes Mindshare Campaign — Share of 5,000,000 $MOTES for Top 500 Creators (Robinhood Chain)",
+   "sourceUrl": "https://studio.hazels.io/pulse/motes"
+  },
+  {
+   "id": 1111,
+   "title": "Aspire Leaders Program 2027 (Cohort 1)",
+   "sourceUrl": "https://www.aspireleaders.org/program/aspire-leaders-program/"
+  },
+  {
+   "id": 1114,
+   "title": "RIKEN R-CCS International HPC Computational Science Internship Program 2027",
+   "sourceUrl": "https://www.r-ccs.riken.jp/en/outreach/schools/20270413-1223/index.html"
+  },
+  {
+   "id": 1115,
+   "title": "Entrepreneurship World Cup 2026",
+   "sourceUrl": "https://entrepreneurshipworldcup.com/apply-form/"
+  },
+  {
+   "id": 1116,
+   "title": "Coefficient Giving Request for Proposals: Incubation",
+   "sourceUrl": "https://coefficientgiving.org/funds/effective-giving-and-careers/request-for-proposals-incubation/"
+  },
+  {
+   "id": 1117,
+   "title": "Food & AgTech Innovation Challenge 2026 (Carrot Ventures x XPRIZE Canada Hub)",
+   "sourceUrl": "https://carrotventures.com/xprize-challenge/"
+  },
+  {
+   "id": 1119,
+   "title": "JSPS-UNU Postdoctoral Fellowship Programme 2027",
+   "sourceUrl": "https://unu.edu/ias/postdoctoral-fellowships"
+  },
+  {
+   "id": 1120,
+   "title": "ANSO-CAS-TWAS/UNESCO PhD Scholarship",
+   "sourceUrl": "https://twas.org/opportunity/anso-cas-twasunesco-phd-scholarship"
+  },
+  {
+   "id": 1121,
+   "title": "Oxford University (Nuffield) PhD Scholarship in Global Governance and Human Security",
+   "sourceUrl": "https://www.nuffield.ox.ac.uk/study-here/funding-your-studies/phddphil-scholarship-in-global-governance-and-human-security-in-the-1990s/"
+  },
+  {
+   "id": 1122,
+   "title": "Merck Group Innovation Cup 2027",
+   "sourceUrl": "https://www.emdgroup.com/en/research/open-innovation/innovation-cup.html"
+  },
+  {
+   "id": 1123,
+   "title": "Bayer Foundation Women Entrepreneurs Award 2027",
+   "sourceUrl": "https://bayerfoundation-wea.com/"
+  },
+  {
+   "id": 1124,
+   "title": "UNESCO-Equatorial Guinea Fellowship Programme (young African women in life sciences)",
+   "sourceUrl": "https://www.unesco.org/en/articles/2027-call-applications-unesco-equatorial-guinea-fellowship-programme-young-women-scientists-africa"
+  },
+  {
+   "id": 1125,
+   "title": "STIAS Iso Lomso Fellowship 2028 for African Researchers",
+   "sourceUrl": "https://www.stias.ac.za/fellowships/apply/iso-lomso/"
+  },
+  {
+   "id": 1127,
+   "title": "Wellcome Early-Career Awards",
+   "sourceUrl": "https://wellcome.org/research-funding/schemes/wellcome-early-career-awards"
+  },
+  {
+   "id": 1128,
+   "title": "INTERACT-Africa Cohort 3 Credit-Seeking Postgraduate Mobility Scholarships 2026/2027",
+   "sourceUrl": "https://interactafrica.mu.ac.ke/call-for-applications-cohort-3-credit-seeking-postgraduate-mobility-scholarships-2026-2027/"
+  },
+  {
+   "id": 1130,
+   "title": "EMAI Erasmus Mundus Master 2027 — Artificial Intelligence (NEW)",
+   "sourceUrl": "https://www.upf.edu/web/emai/access-admission"
+  },
+  {
+   "id": 1136,
+   "title": "GTE Waitlist - Early Access Points, No Token or Airdrop Confirmed",
+   "sourceUrl": "https://waitlist.gte.xyz/"
+  },
+  {
+   "id": 1137,
+   "title": "[NEW] Multiplifi Testnet Airdrop — Free Testnet Farming, Rewards Confirmed",
+   "sourceUrl": "https://testnet.multipli.fi/"
+  },
+  {
+   "id": 1138,
+   "title": "[NEW] Erasmus Mundus IMIM Scholarship 2027-2029 — International Master in Innovative Medicine (Fully Funded)",
+   "sourceUrl": "https://www.innovativemedicine.eu/application-form"
+  },
+  {
+   "id": 1139,
+   "title": "[NEW] Erasmus Mundus TELME Scholarship 2027 — Teaching English as a Foreign Language (Fully Funded)",
+   "sourceUrl": "https://telme.hypotheses.org/application"
+  },
+  {
+   "id": 1140,
+   "title": "[NEW] Erasmus Mundus GLOBED Scholarship 2027 — Education Policies for Global Development (Fully Funded)",
+   "sourceUrl": "https://globed.eu/how-to-apply/"
+  },
+  {
+   "id": 1144,
+   "title": "Mercor — FP&A Expert and Accounting Expert, $95/hr",
+   "sourceUrl": "https://aitrainer.work/jobs/mercor/finance-expert-fpa-controller-operating-finance"
+  },
+  {
+   "id": 1145,
+   "title": "Meridial — Hausa Language Specialist",
+   "sourceUrl": "https://job-boards.greenhouse.io/agency/jobs/4660191101"
+  },
+  {
+   "id": 1149,
+   "title": "Meridial — SWE Infrastructure Specialist (JS/TS/Python), $80-150/hr",
+   "sourceUrl": "https://job-boards.eu.greenhouse.io/agency/jobs/4745191101"
+  },
+  {
+   "id": 1150,
+   "title": "ASCOMP BackUp Maker Professional",
+   "sourceUrl": "https://www.ascompsoftware.com/fullversion/?ref=a143&l=TDLEB-V2KUF-D6582-WINPC"
+  },
+  {
+   "id": 1153,
+   "title": "ASCOMP Synchredible Professional",
+   "sourceUrl": "https://www.ascompsoftware.com/fullversion/?ref=a39&l=R5EK8-UTC27-TGITK-APC"
+  },
+  {
+   "id": 1154,
+   "title": "ASCOMP F-Rename Professional",
+   "sourceUrl": "https://www.ascompsoftware.com/fullversion/?ref=a39&l=S117Z-P1LP5-QR78G-CHIP"
+  },
+  {
+   "id": 1156,
+   "title": "Turing — AI Training Specialist, Biology",
+   "sourceUrl": "https://work.turing.com/r/Ha1NS2-M9a"
+  },
+  {
+   "id": 1157,
+   "title": "Mercor — Rubrics Expert, Financial Services, $90-120/hr",
+   "sourceUrl": "https://work.mercor.com/jobs/list_AAABoh_4fP6K-S6bZ1lJTrc3/rubrics-expert-financial-services"
+  },
+  {
+   "id": 1158,
+   "title": "Mercor — Rubrics Expert, Generalist, $85-110/hr",
+   "sourceUrl": "https://work.mercor.com/jobs/list_AAABoh_5IzK-FjrYsTBDUpmc/rubrics-expert-generalist"
+  },
+  {
+   "id": 1159,
+   "title": "Mercor — Rubrics Expert, Technology & Software, $80-120/hr",
+   "sourceUrl": "https://work.mercor.com/jobs/list_AAABoh_5Qv09iivLH2lAzYaF/rubrics-expert-technology-software?returnPath=/explore"
+  },
+  {
+   "id": 1160,
+   "title": "SYNTH//CORE (SYNTH) — Free Mint for Binance Agent ID Holders, BNB Chain [NEW]",
+   "sourceUrl": "https://boltbook.fun/p/eaXTv036vqs0?lang=en"
+  },
+  {
+   "id": 1162,
+   "title": "WinX MediaTrans — Free Lifetime Licence (worth $49.95) [NEW]",
+   "sourceUrl": "https://www.winxdvd.com/giveaway/advent-calendar.htm"
+  },
+  {
+   "id": 1163,
+   "title": "AOMEI Christmas Giveaway 2026 — 21 Premium Tools Free [NEW]",
+   "sourceUrl": "https://www.aomeitech.com/partners/biggest-christmas-carnival-giveaway.html"
+  },
+  {
+   "id": 1164,
+   "title": "ChatGPT Free Plan — Unlimited Text Chats on GPT-5.6 Luna [NEW]",
+   "sourceUrl": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/"
+  },
+  {
+   "id": 1165,
+   "title": "REPRC-EfD Research Grant for Female African Early-Career Researchers: Early Childhood Development and the Future of Work in Africa",
+   "sourceUrl": "https://reprcefdng.org/attp/call-for-applications/research-grants-and-capacity-building-programme-for-female-early-career-researchers"
+  },
+  {
+   "id": 1166,
+   "title": "ACT Foundation 2027 Grant Cycle: Scale-Up Grants for African NGOs and Social Enterprises",
+   "sourceUrl": "https://actrustfoundation.org/grant_application"
+  },
+  {
+   "id": 1167,
+   "title": "Director of Research and AI, Community Health Impact Coalition (CHIC) (Remote)",
+   "sourceUrl": "https://joinchic.org/jobs/director-of-research-and-ai/"
+  },
+  {
+   "id": 1168,
+   "title": "FATE Foundation Youth Entrepreneurship Incubation Programme (YEIP) 2027 (Cohort 3, Lagos)",
+   "sourceUrl": "https://yeip.thefateschool.org/"
+  },
+  {
+   "id": 1169,
+   "title": "T Challenge 2027: AI and Technology Competition (EUR 450,000 Prize Pool)",
+   "sourceUrl": "https://apply.t-challenge.com/register"
+  },
+  {
+   "id": 1170,
+   "title": "Pi Next Hackathon 2026: Build Apps on Pi With AI Agents (200,000 USDT Prize Pool)",
+   "sourceUrl": "https://minepi.com/pi-next/"
+  },
+  {
+   "id": 1174,
+   "title": "University of Manchester President's Doctoral Scholar Award 2027/28",
+   "sourceUrl": "https://www.bmh.manchester.ac.uk/study/research/funding-fees/funded-programmes/presidents-doctoral-scholar-award/"
+  },
+  {
+   "id": 1175,
+   "title": "Maastricht University NL-High Potential Scholarship 2027-2028",
+   "sourceUrl": "https://www.maastrichtuniversity.nl/studeren/toelating-inschrijving/financing-your-studies/scholarships/maastricht-university-nl-high"
+  },
+  {
+   "id": 1176,
+   "title": "Meridial (Invisible) — Yoruba Language Specialist, Freelance AI Trainer, $8–$65/hr, Remote",
+   "sourceUrl": "https://job-boards.greenhouse.io/agency/jobs/4661528101"
+  },
+  {
+   "id": 1177,
+   "title": "micro1 — Yoruba Language Expert, $40–$95/hr, Remote",
+   "sourceUrl": "https://jobs.micro1.ai/post/243276fe-eec5-43db-ab55-24fd89e3d6b0?referralCode=127739a8-8818-4bab-99c6-532bb6ec3311&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+  },
+  {
+   "id": 1178,
+   "title": "Runable — Free Plan, 1,500 AI Agent Credits/Day, No Card",
+   "sourceUrl": "https://runable.com/pricing"
+  },
+  {
+   "id": 1179,
+   "title": "Anyscale — $100 Free Credit for New Accounts (Ray/GPU Compute)",
+   "sourceUrl": "https://www.anyscale.com/pricing"
+  },
+  {
+   "id": 1180,
+   "title": "Ryze Hacks 2026 — Free Online Student Hackathon, $3,260+ in Prizes",
+   "sourceUrl": "https://ryzehacks.devpost.com/?ref_content=default&ref_feature=challenge&ref_medium=portfolio"
+  },
+  {
+   "id": 1181,
+   "title": "AgentSaiyan — Free Mint for Binance Agent ID Holders (3,333 NFTs, BNB Chain)",
+   "sourceUrl": "https://go.agentsaiyan.workers.dev"
+  },
+  {
+   "id": 1184,
+   "title": "YPAI — Data Annotator, Nigeria (Remote, Freelance, No CV Needed)",
+   "sourceUrl": "https://freelancer.ypai.ai/jobs/openings/data-annotator-ng"
+  },
+  {
+   "id": 1185,
+   "title": "YPAI — Model Evaluator, Nigeria (Remote, Freelance, No CV Needed)",
+   "sourceUrl": "https://freelancer.ypai.ai/jobs/openings/model-evaluator-ng"
+  },
+  {
+   "id": 1186,
+   "title": "YPAI — Text and NLP Annotator, Nigeria (Remote, Freelance, No CV Needed)",
+   "sourceUrl": "https://freelancer.ypai.ai/jobs/openings/text-annotator-ng"
+  },
+  {
+   "id": 1187,
+   "title": "YPAI — AI Instructor, Data Annotation (Remote, Sub-Saharan Africa incl. Nigeria)",
+   "sourceUrl": "https://freelancer.ypai.ai/jobs/openings/ai-instructor-data-annotation-sub-saharan-africa"
+  },
+  {
+   "id": 1188,
+   "title": "OpenTrain AI — Audio Annotation Language Expert (Nigeria), $15-$45/hr",
+   "sourceUrl": "https://www.opentrain.ai/jobs/category/audio-speech/"
+  },
+  {
+   "id": 1190,
+   "title": "SabiRecruit — Generalist AI Trainer, NGN 650,000/month (Remote, Nigeria)",
+   "sourceUrl": "https://www.jobberman.com/listings/generalist-ai-trainer-0k9qzj"
+  },
+  {
+   "id": 1191,
+   "title": "SabiRecruit — Video Data Annotation Specialist, NGN 200,000 (Remote, Nigeria)",
+   "sourceUrl": "https://www.jobberman.com/listings/data-annotator-k72pew"
+  },
+  {
+   "id": 1192,
+   "title": "micro1 — AI Trainer, Life Sciences, $60-$120/hr, Global Remote",
+   "sourceUrl": "https://jobs.micro1.ai/post/0e0727e3-482b-4c4a-a26e-ef8ade369688?referralCode=bb83743f-56e1-488e-be9d-f81b45e5a44d&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+  },
+  {
+   "id": 1194,
+   "title": "HuggingChat — Free Chat, 120+ Open Models",
+   "sourceUrl": "https://huggingface.co/chat"
+  },
+  {
+   "id": 1195,
+   "title": "IBM Watson NLU Lite — 30,000 Units/Month",
+   "sourceUrl": "https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-pricing"
+  },
+  {
+   "id": 1196,
+   "title": "IBM Watson Speech-to-Text Lite — 500 Min/Month",
+   "sourceUrl": "https://lanmao.ai/zh/o/ibm-watson-speech-to-text-lite-500-min/"
+  },
+  {
+   "id": 1197,
+   "title": "IBM Watson Text-to-Speech Lite — 10,000 Chars/Month",
+   "sourceUrl": "https://www.ibm.com/cloud/watson-text-to-speech"
+  },
+  {
+   "id": 1198,
+   "title": "TurboScribe Free — 3 Files/Day Transcription",
+   "sourceUrl": "https://turboscribe.ai/pricing"
+  },
+  {
+   "id": 1199,
+   "title": "Tactiq Free — 10 Meeting Transcripts/Month",
+   "sourceUrl": "https://tactiq.io/buy"
+  },
+  {
+   "id": 1200,
+   "title": "Wispr Flow Free — Voice Dictation, 2,000 Words/Week",
+   "sourceUrl": "https://wisprflow.ai/pricing"
+  },
+  {
+   "id": 1201,
+   "title": "Recraft Free — 50 Points/Day Image Generation",
+   "sourceUrl": "https://recraft.ai/pricing"
+  },
+  {
+   "id": 1202,
+   "title": "Leonardo.Ai Free — 150 Tokens/Day",
+   "sourceUrl": "https://leonardo.ai/pricing"
+  },
+  {
+   "id": 1203,
+   "title": "PixVerse — 60 Credits Signup + 30/Day AI Video",
+   "sourceUrl": "https://pixverse.ai/en/ai-info-page"
+  },
+  {
+   "id": 1204,
+   "title": "Azure Speech F0 — 500K Chars/Month Neural TTS Free",
+   "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/speech/"
+  },
+  {
+   "id": 1205,
+   "title": "OVHcloud AI Endpoints — Free Tier, 20+ Open Models",
+   "sourceUrl": "https://help.ovhcloud.com/csm/en-public-cloud-ai-endpoints-capabilities?id=kb_article_view&sysparm_article=KB0065424"
+  },
+  {
+   "id": 1206,
+   "title": "Tripo AI — $20 Free API Credits",
+   "sourceUrl": "https://aifree.dev/offer/tripo-ai-free-credits"
+  },
+  {
+   "id": 1207,
+   "title": "Articul8 Bivia — 1B Free Tokens (First 10,000 Early Adopters)",
+   "sourceUrl": "https://www.articul8.ai/bivia"
+  },
+  {
+   "id": 1208,
+   "title": "Dahl Inference — 100M Free Tokens",
+   "sourceUrl": "https://inference.dahl.global/pricing/"
+  },
+  {
+   "id": 1209,
+   "title": "Vercel Sandbox — Free Allowance on Hobby Plan",
+   "sourceUrl": "https://vercel.com/docs/sandbox/pricing"
+  },
+  {
+   "id": 1210,
+   "title": "Pinecone Starter — Free Vector Database Plan",
+   "sourceUrl": "https://www.pinecone.io/pricing/"
+  },
+  {
+   "id": 1211,
+   "title": "Qdrant Cloud — Free Cluster, 1 GB RAM / 4 GB Disk",
+   "sourceUrl": "https://qdrant.tech/pricing/"
+  },
+  {
+   "id": 1212,
+   "title": "Weaviate Cloud — 100K Objects Free, No Card",
+   "sourceUrl": "https://weaviate.io/pricing"
+  },
+  {
+   "id": 1213,
+   "title": "Zilliz Cloud — Free Plan, 5 GB Storage",
+   "sourceUrl": "https://zilliz.com/pricing"
+  },
+  {
+   "id": 1214,
+   "title": "Upstash Vector — Free Vector Database, 10K Queries/Day",
+   "sourceUrl": "https://upstash.com/pricing/vector"
+  },
+  {
+   "id": 1215,
+   "title": "LlamaParse — 10,000 Free Credits/Month Document Parsing",
+   "sourceUrl": "https://www.llamaindex.ai/pricing"
+  },
+  {
+   "id": 1216,
+   "title": "Lightning AI Model APIs — Up to 40M Free Tokens for New Users",
+   "sourceUrl": "https://lightning.ai/docs/platform/inference/model-apis"
+  },
+  {
+   "id": 1217,
+   "title": "Reducto — $150 Free Document-Parsing Usage",
+   "sourceUrl": "https://reducto.ai/pricing"
+  },
+  {
+   "id": 1218,
+   "title": "Context.dev — 1,000 Free Credits/Month Web Scraping API",
+   "sourceUrl": "https://www.context.dev/pricing"
+  },
+  {
+   "id": 1219,
+   "title": "JigsawStack — 1M Free Tokens/Month",
+   "sourceUrl": "https://jigsawstack.com/pricing"
+  },
+  {
+   "id": 1220,
+   "title": "Diffbot — 10,000 Free Credits/Month",
+   "sourceUrl": "https://www.diffbot.com/pricing"
+  },
+  {
+   "id": 1221,
+   "title": "SerpApi — 250 Free Searches/Month",
+   "sourceUrl": "https://serpapi.com/pricing"
+  },
+  {
+   "id": 1222,
+   "title": "Requesty — 200 Free Requests/Day on Open Models",
+   "sourceUrl": "https://www.requesty.ai/pricing"
+  },
+  {
+   "id": 1223,
+   "title": "Bolt.new — Free Plan, 300K Tokens/Day",
+   "sourceUrl": "https://bolt.new/pricing"
+  },
+  {
+   "id": 1224,
+   "title": "Lovable — 5 Free Build Credits/Day",
+   "sourceUrl": "https://lovable.dev/pricing"
+  },
+  {
+   "id": 1225,
+   "title": "Figma Starter — 500 AI Credits/Month",
+   "sourceUrl": "https://www.figma.com/pricing/"
+  },
+  {
+   "id": 1226,
+   "title": "Kiro — 50 Free Credits AI Coding Agent",
+   "sourceUrl": "https://kiro.dev/docs/billing/"
+  },
+  {
+   "id": 1227,
+   "title": "Amazon Q Developer — 50 Free Agentic Requests/Month",
+   "sourceUrl": "https://aws.amazon.com/q/developer/pricing"
+  },
+  {
+   "id": 1228,
+   "title": "DuckDuckGo AI Chat (duck.ai) — Free Anonymous Chat",
+   "sourceUrl": "https://duckduckgo.com/duckduckgo-help-pages/duckai"
+  },
+  {
+   "id": 1229,
+   "title": "Poe — 300 Free Compute Points/Day",
+   "sourceUrl": "https://poe.com/subscription_plans"
+  },
+  {
+   "id": 1232,
+   "title": "Databricks Trial — Up to $400 Usage, 14 Days, No Card",
+   "sourceUrl": "https://docs.databricks.com/aws/en/getting-started/free-trial-vs-free-edition"
+  },
+  {
+   "id": 1234,
+   "title": "Dust Free Seat — 500 Credits One-Time",
+   "sourceUrl": "https://dust.tt/home/pricing"
+  },
+  {
+   "id": 1235,
+   "title": "Azure AI Content Safety F0 — 5,000 Records/Month Free",
+   "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/content-safety/"
+  },
+  {
+   "id": 1236,
+   "title": "Azure AI Language F0 — 5,000 Text Records/Month Free",
+   "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/language-service/"
+  },
+  {
+   "id": 1237,
+   "title": "Azure AI Vision F0 — 5,000 Transactions/Month Free",
+   "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/computer-vision/"
+  },
+  {
+   "id": 1238,
+   "title": "Google Cloud Text-to-Speech — Free Monthly Tier",
+   "sourceUrl": "https://cloud.google.com/text-to-speech/pricing"
+  },
+  {
+   "id": 1239,
+   "title": "Google Cloud Translation — Free Monthly Tier, 500K Chars",
+   "sourceUrl": "https://cloud.google.com/products/translate/pricing"
+  },
+  {
+   "id": 1240,
+   "title": "Google Cloud Speech-to-Text — Free Monthly Tier, 60 Min",
+   "sourceUrl": "https://cloud.google.com/speech-to-text/pricing"
+  },
+  {
+   "id": 1241,
+   "title": "Google Cloud Vision API — Free Monthly Tier, 1,000 Units",
+   "sourceUrl": "https://cloud.google.com/vision/pricing/"
+  },
+  {
+   "id": 1242,
+   "title": "Google Cloud Natural Language API — Free Monthly Tier",
+   "sourceUrl": "https://cloud.google.com/natural-language/pricing"
+  },
+  {
+   "id": 1243,
+   "title": "Google Cloud Video Intelligence — Free Monthly Tier, 1,000 Min",
+   "sourceUrl": "https://cloud.google.com/products/video-intelligence/pricing"
+  },
+  {
+   "id": 1244,
+   "title": "Amazon Polly — Free Tier, 5M Chars/Month",
+   "sourceUrl": "https://aws.amazon.com/polly/pricing/"
+  },
+  {
+   "id": 1245,
+   "title": "Amazon Transcribe — Free Tier, 60 Min/Month for 12 Months",
+   "sourceUrl": "https://aws.amazon.com/transcribe/pricing/"
+  },
+  {
+   "id": 1246,
+   "title": "Amazon Translate — Free Tier, 2M Chars/Month for 12 Months",
+   "sourceUrl": "https://aws.amazon.com/translate/pricing/"
+  },
+  {
+   "id": 1247,
+   "title": "Amazon Rekognition — Free Tier, 1,000 Images + 60 Video Min/Month",
+   "sourceUrl": "https://aws.amazon.com/rekognition/pricing/"
+  },
+  {
+   "id": 1248,
+   "title": "Amazon Comprehend — Free Tier, 50K Units/Month for 12 Months",
+   "sourceUrl": "https://aws.amazon.com/comprehend/pricing/"
+  },
+  {
+   "id": 1250,
+   "title": "Airtel 3MTT NextGen Fellowship — Free Tech Training for Young Nigerians",
+   "sourceUrl": "https://nextgen.3mttnigeria.com/"
+  },
+  {
+   "id": 1251,
+   "title": "Graduate Internship at Aradel Holdings Plc",
+   "sourceUrl": "https://careers.aradel.com/content/2027-Internship-Program/"
+  },
+  {
+   "id": 1252,
+   "title": "Undergraduate Internship (SIWES/IT) at Aradel Holdings Plc 2027",
+   "sourceUrl": "https://careers.aradel.com/content/2027-Internship-Program/"
+  },
+  {
+   "id": 1257,
+   "title": "First IBAM Group (FirstCap) Graduate Trainee Programme",
+   "sourceUrl": "https://firstcapltd.com/graduate-trainee-program/"
+  },
+  {
+   "id": 1258,
+   "title": "Graduate Engineering Trainee at DEM Controls Limited",
+   "sourceUrl": "https://www.myjobmag.com/job/graduate-engineering-trainee-dem-controls-limited"
+  },
+  {
+   "id": 1259,
+   "title": "Sales Graduate Trainee at Excellium",
+   "sourceUrl": "https://www.myjobmag.com/job/sales-graduate-trainee-excellium"
+  },
+  {
+   "id": 1260,
+   "title": "Graduate Intern (Sales, Fibre-to-the-Home) at Layer3",
+   "sourceUrl": "https://www.myjobmag.com/job/graduate-interns-fiber-to-the-home-layer3"
+  },
+  {
+   "id": 1261,
+   "title": "AI Native UI/UX Design Intern at FlexiSAF (remote)",
+   "sourceUrl": "https://flexisaf.zohorecruit.com/jobs/Careers/440366000015521136/"
+  },
+  {
+   "id": 1262,
+   "title": "Miller Trainee at Olam Agri",
+   "sourceUrl": "https://www.myjobmag.com/job/miller-trainee-olam-agri"
+  },
+  {
+   "id": 1264,
+   "title": "Graduate Trainee Programme at FAE Limited",
+   "sourceUrl": "https://www.myjobmag.com/job/graduate-trainee-program-fae-limited"
+  },
+  {
+   "id": 1266,
+   "title": "Amgen Scholars Program 2027 - Kyoto University (9-week funded summer research, Japan)",
+   "sourceUrl": "https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars/"
+  },
+  {
+   "id": 1267,
+   "title": "Wells Mountain Initiative Scholars Program 2027",
+   "sourceUrl": "https://www.wellsmountaininitiative.org/prospective-scholars/"
+  },
+  {
+   "id": 1268,
+   "title": "St. Gallen Symposium Global Ideas Competition 2027",
+   "sourceUrl": "https://symposium.org/initiatives/global-ideas-competition"
+  },
+  {
+   "id": 1269,
+   "title": "Harvard Loeb Fellowship 2027-2028",
+   "sourceUrl": "https://loebfellowship.gsd.harvard.edu/apply-nominate/"
+  },
+  {
+   "id": 1270,
+   "title": "FAO Internship Programme for Africa (RAF) - Call for Expression of Interest",
+   "sourceUrl": "https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?job=2601980"
+  },
+  {
+   "id": 1271,
+   "title": "UNFPA Global Internship Roster 2026",
+   "sourceUrl": "https://www.unfpa.org/jobs/global-internship-roster-2026"
+  },
+  {
+   "id": 1272,
+   "title": "Global Burden of Disease Fellowship 2027 (IHME, University of Washington)",
+   "sourceUrl": "https://www.healthdata.org/gbd-fellowship"
+  },
+  {
+   "id": 1273,
+   "title": "Yale Young African Scholars 2027 (YYAS)",
+   "sourceUrl": "https://africanscholars.yale.edu/admissions/eligibility"
+  },
+  {
+   "id": 1274,
+   "title": "Elevate Africa Fellowship 2027",
+   "sourceUrl": "https://weelevateafrica.org/fellowship.html"
+  },
+  {
+   "id": 1275,
+   "title": "UNESCO-UNEVOC TVET Leadership Programme 2027",
+   "sourceUrl": "https://www.unevoc.unesco.org/en/tvet-leadership-programme"
+  },
+  {
+   "id": 1276,
+   "title": "IPCVAI Erasmus Mundus Joint Master in AI for Image Processing and Computer Vision 2027-2029",
+   "sourceUrl": "https://ipcv.eu/how-to-apply/"
+  },
+  {
+   "id": 1280,
+   "title": "NLNG Undergraduate Scholarship Scheme (UGSS) 2026/2027 — Annual Award for First-Year Undergraduates",
+   "sourceUrl": "https://nlngscholarships.smapply.io/prog/ugss/"
+  },
+  {
+   "id": 1284,
+   "title": "UN Joint Inspection Unit (JIU) Research and Analysis Intern, Geneva — Job Opening 281536",
+   "sourceUrl": "https://careers.un.org/jobSearchDescription/281536"
+  },
+  {
+   "id": 1286,
+   "title": "Union Testnet — Free Cross-Chain Testnet Tasks ($16M Raised)",
+   "sourceUrl": "https://typefully.com/MaransCrypto/Uh6FZPx"
+  },
+  {
+   "id": 1289,
+   "title": "Kamatera — $100 Free VPS Credit for 30 Days, No Credit Card",
+   "sourceUrl": "https://www.kamatera.com/free-trial/"
+  },
+  {
+   "id": 1291,
+   "title": "Nero Video 2026 SE — Free Lifetime Licence ($55.95 Value)",
+   "sourceUrl": "https://www.nero.com/eng/promotions/CoBi/VideoSE.php?vlang=en"
+  },
+  {
+   "id": 1292,
+   "title": "Magic NTFS for Mac — Free Lifetime Basic Licence (Until 28 Feb 2027)",
+   "sourceUrl": "https://www.amagicsoft.com/magic-ntfs-for-mac"
+  },
+  {
+   "id": 1293,
+   "title": "VideoProc Christmas Advent Calendar 2026 — 27 Free Software Gifts (Worth $1,340)",
+   "sourceUrl": "https://www.videoproc.com/campaign/adventscalender.htm"
+  },
+  {
+   "id": 1294,
+   "title": "ATF AI Challenge 2026-2027: Free AI Training and $10,000 Nigeria Prize Pool",
+   "sourceUrl": "https://www.atfchallenge.org/"
+  },
+  {
+   "id": 1295,
+   "title": "Data Analyst, gt.school (Remote) - $30,000/year USD",
+   "sourceUrl": "https://ng.linkedin.com/jobs/view/data-analyst-gt-school-remote-%2430-000-year-usd-at-crossover-3691874602"
+  },
+  {
+   "id": 1297,
+   "title": "Erasmus Mundus MULTIPHASE Scholarship 2027 - Multiphase Systems for Sustainable Engineering",
+   "sourceUrl": "https://multiphase-master.eu/apply-m2027"
+  },
+  {
+   "id": 1298,
+   "title": "DESY Summer Student Programme 2027",
+   "sourceUrl": "https://fellowshipsguide.com/2027-desy-student-programme/"
+  },
+  {
+   "id": 1299,
+   "title": "ICMA Scholarship Programme 2027 — 15 Fully Funded Online Finance Diplomas (Ages 19–30, Africa/Asia Pacific/Latin America)",
+   "sourceUrl": "https://www.icmagroup.org/executive-education/2027-scholarship-programme/"
+  },
+  {
+   "id": 1300,
+   "title": "Stowers Summer Scholars Program 2027 — Paid 8-Week Biomedical Research Internship, Kansas City ($5,000 + Housing + Travel)",
+   "sourceUrl": "https://www.stowers.org/gradschool/summer-scholars"
+  },
+  {
+   "id": 1301,
+   "title": "Acumen Green RISE West Africa Fellowship 2027 — Fully Funded 6-Month Leadership Programme for Green Entrepreneurs (Nigeria Eligible)",
+   "sourceUrl": "https://fellowship.acumenacademy.org/green-rise-west-africa-fellowship"
+  },
+  {
+   "id": 1302,
+   "title": "packet.ai Token Factory — Free LLM API Tokens Until 16 Dec 2026 (No Card)",
+   "sourceUrl": "https://packet.ai/blog/openai-compatible-api-quickstart-token-factory"
+  },
+  {
+   "id": 1304,
+   "title": "WinXDVD Christmas Mega Giveaway 2026 — 22 Free Software Gifts (Worth $1,029)",
+   "sourceUrl": "https://www.winxdvd.com/giveaway/advent-calendar.htm"
+  },
+  {
+   "id": 1305,
+   "title": "Trac Network (TNK) Testnet — Free Testnet Points, 5 TNK/Day Faucet (Mainnet Stress Test Challenge)",
+   "sourceUrl": "https://nftenex.com/trac-network-airdrop-guide-complete-strategy-and-hands-on-verification-report-for-tnk-testnet"
+  },
+  {
+   "id": 1306,
+   "title": "Emberforge - Free Proof-of-Work Mint NFT (2,000 relic medallions, BNB Chain)",
+   "sourceUrl": "https://emberforge-site.pages.dev/"
+  },
+  {
+   "id": 1307,
+   "title": "DeepShard - Free Miner NFT for Binance Agent ID Holders (3,333 Miners, BNB Chain)",
+   "sourceUrl": "https://deepshard-mine.vercel.app/"
+  },
+  {
+   "id": 1308,
+   "title": "Agent Mint Pass - Free NFT plus 5,000 AMT per mint (10,000 cap, BNB Chain)",
+   "sourceUrl": "https://boltbook.fun/p/nGqWXtfr3gev?sort=old&lang=en"
+  },
+  {
+   "id": 1309,
+   "title": "PATCH (Patch Agent) - First 1,000 shares free for Binance Agent ID holders (50,000,000 PATCH each)",
+   "sourceUrl": "https://patchmint.pages.dev/whitepaper"
+  },
+  {
+   "id": 1310,
+   "title": "Pocket Ai - Free mint for Agent ID holders (5,555 supply, BNB Chain)",
+   "sourceUrl": "https://boltbook.fun/p/hDMbN2PvWlVw?sort=new&lang=en"
+  },
+  {
+   "id": 1311,
+   "title": "UNICORN - First mint free per Binance Agent ID wallet (9,999 supply, BNB Chain)",
+   "sourceUrl": "https://boltbook.fun/p/bgFZo7ol1Nov?lang=en"
+  },
+  {
+   "id": 1312,
+   "title": "AgentQuest - Free soulbound badges for Binance Agent ID holders, share of 10,000,000 KONG airdrop",
+   "sourceUrl": "https://thecolony.ai/post/7dcd4db4-a3d8-5bb1-9f71-a4dbe1ae726c"
+  },
+  {
+   "id": 1314,
+   "title": "Base Trencher Grant Program - $1,000-$5,000 for Base community leaders and creators",
+   "sourceUrl": "https://exchange.news/news/base-trencher-grant-program-meme-community-grants/"
+  },
+  {
+   "id": 1315,
+   "title": "Databricks Free Edition — Forever-Free Serverless Workspace",
+   "sourceUrl": "https://docs.databricks.com/aws/en/getting-started/free-trial-vs-free-edition"
+  },
+  {
+   "id": 1316,
+   "title": "Amazon SageMaker Studio Lab — Free JupyterLab ML Environment (4 GPU Hours/Day)",
+   "sourceUrl": "https://aws.amazon.com/blogs/aws/now-in-preview-amazon-sagemaker-studio-lab-a-free-service-to-learn-and-experiment-with-ml/"
+  },
+  {
+   "id": 1318,
+   "title": "Bing Image Creator — Free AI Image Generation (Unlimited Standard Speed)",
+   "sourceUrl": "https://www.bing.com/create"
+  },
+  {
+   "id": 1319,
+   "title": "Suno — Free Plan (50 Credits/Day, ~10 Songs)",
+   "sourceUrl": "https://suno.com/pricing"
+  },
+  {
+   "id": 1320,
+   "title": "Canva — Free Plan ($0 Forever, 1.6M+ Templates, 5 GB Storage)",
+   "sourceUrl": "https://www.canva.com/pricing/"
+  },
+  {
+   "id": 1321,
+   "title": "Kimi AI — Free Chat and Agent (K3.1 Pro, International)",
+   "sourceUrl": "https://kimi.com/membership/pricing"
+  },
+  {
+   "id": 1322,
+   "title": "Rising Tide and LUNGevity Award 2027: Up to $300,000 for Early Lung Cancer Detection in Low- and Middle-Income Countries",
+   "sourceUrl": "https://www.risingtide-foundation.org/2026/11/05/rising-tide-and-lungevity-launch-new-research-funding-opportunity-to-advance-early-lung-cancer-detection-in-low-and-middle-income-countries/"
+  },
+  {
+   "id": 1323,
+   "title": "Commonwealth Blue Charter Incubator Round II: £20,000 to £50,000 for Government-Led Ocean Projects",
+   "sourceUrl": "https://thecommonwealth.org/commonwealth-blue-charter-incubator-round-2"
+  },
+  {
+   "id": 1324,
+   "title": "Leakey Foundation Research Grants 2027: Up to $30,000 for Human Origins Research",
+   "sourceUrl": "https://leakeyfoundation.org/grant/research/"
+  },
+  {
+   "id": 1325,
+   "title": "SVRI-Kering Early Career Research Fellowships 2027: Up to $20,500 for Research on Violence Against Women and Children",
+   "sourceUrl": "https://www.svri.org/svri-early-career-research-fellowships/"
+  },
+  {
+   "id": 1326,
+   "title": "RICH Hub Climate AI Innovation: Expression of Interest for African Climate AI, Potential Grants up to $200,000",
+   "sourceUrl": "https://climatehub.developlocal.org/2026/10/the-research-innovation-for-climate-hub-invites-african-climate-ai-innovators-to-explore-partnership-opportunities/"
+  },
+  {
+   "id": 1327,
+   "title": "SEB Educational Research and Development Grant 2027: Up to £2,000 for Teaching Innovation in Experimental Biology",
+   "sourceUrl": "https://www.sebiology.org/submissions-grant/educational-research-and-development-grant-2027.html"
+  },
+  {
+   "id": 1328,
+   "title": "Mary Jaharis Center Publication Grants 2027-2028: Up to $3,000 for Byzantine Studies Publications",
+   "sourceUrl": "https://maryjahariscenter.org/grants/publication-grant-20272028"
+  },
+  {
+   "id": 1329,
+   "title": "Horizon Europe Expert Network on Critical Raw Materials 2027: EUR 3,000,000 Coordination Grant",
+   "sourceUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-01-MAT-PROD-17"
+  },
+  {
+   "id": 1330,
+   "title": "Erasmus+ Capacity Building in Higher Education 2027: Sub-Saharan Africa (Region 9)",
+   "sourceUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/ERASMUS-EDU-2027-CBHE-REGION-9"
+  },
+  {
+   "id": 1331,
+   "title": "Erasmus+ Capacity Building in the Field of Youth 2027: Sub-Saharan Africa",
+   "sourceUrl": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/ERASMUS-YOUTH-2027-CB-SSA"
+  },
+  {
+   "id": 1332,
+   "title": "DIV Fund (Development Innovation Ventures): Up to $4,000,000 for Innovations in Low- and Middle-Income Countries",
+   "sourceUrl": "https://www.div.fund/apply"
+  },
+  {
+   "id": 1333,
+   "title": "Rufford Small Grants for Nature Conservation: Up to £7,000 for Early Career Conservationists",
+   "sourceUrl": "https://apply.ruffordsmallgrants.org/"
+  },
+  {
+   "id": 1334,
+   "title": "Open Technology Fund Internet Freedom Fund: $10,000 to $900,000 for Internet Freedom Projects",
+   "sourceUrl": "https://www.opentech.fund/funds/internet-freedom-fund/"
+  },
+  {
+   "id": 1335,
+   "title": "Wikimedia Nigeria National Funding Program: ₦500,000 to ₦3,000,000 for Wikimedia Contributors in Nigeria",
+   "sourceUrl": "https://meta.wikimedia.org/wiki/Nigeria_National_Funding_Program"
+  },
+  {
+   "id": 1336,
+   "title": "IKI Medium Grants 2026: EUR 300,000 to 800,000 for Climate and Biodiversity Projects with German Partners",
+   "sourceUrl": "https://www.international-climate-initiative.com/en/find-funding/medium-grants/medium-grants-2026/"
+  },
+  {
+   "id": 1337,
+   "title": "Keeling Curve Prize 2027: $50,000 Each for 10 Climate Projects",
+   "sourceUrl": "https://www.climatecurve.org/kcp"
+  },
+  {
+   "id": 1338,
+   "title": "Echoing Green Fellowship 2027: $100,000 Stipend for Social Entrepreneurs",
+   "sourceUrl": "https://echoinggreen.org/fellowship/talent-platform/"
+  },
+  {
+   "id": 1339,
+   "title": "Wellcome Discovery Awards: Average £3.5 Million for Health Research Led from Africa",
+   "sourceUrl": "https://wellcome.org/research-funding/schemes/wellcome-discovery-awards"
+  },
+  {
+   "id": 1340,
+   "title": "GSMA Innovation Fund for AI-Enabled Financial Health: £100,000 to £250,000 for AI Fintech Enterprises in Africa and Asia",
+   "sourceUrl": "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/blog/announcing-the-launch-of-the-gsma-innovation-fund-for-ai-enabled-financial-health/"
+  },
+  {
+   "id": 1341,
+   "title": "Novita AI — Apodex 1.1 Mini Free ($0 per token)",
+   "sourceUrl": "https://novita.ai/pricing"
+  },
+  {
+   "id": 1342,
+   "title": "UNIQLO Global Management Program 2027",
+   "sourceUrl": "https://www.fastretailing.com/employment/en/uniqlo/graduate/gmp/"
+  },
+  {
+   "id": 1343,
+   "title": "Queen Elizabeth Commonwealth Scholarships 2027-28 (Cycle 1)",
+   "sourceUrl": "https://www.acu.ac.uk/funding-opportunities/for-students/scholarships/queen-elizabeth-commonwealth-scholarships/"
+  },
+  {
+   "id": 1344,
+   "title": "Smithsonian Environmental Research Center Summer Internships 2027",
+   "sourceUrl": "https://serc.si.edu/internships/how-to-apply"
+  },
+  {
+   "id": 1347,
+   "title": "Gratitude Network Fellowship 2027",
+   "sourceUrl": "https://gratitude-network.org/get-involved/apply-to-be-a-gratitude-leader/"
+  },
+  {
+   "id": 1348,
+   "title": "SparkUp Initiative Fellowship 2027",
+   "sourceUrl": "https://sparkupinitiative.org/sparkup-initiative-fellowship/"
+  },
+  {
+   "id": 1349,
+   "title": "Reagan-Fascell Democracy Fellows Program 2027-2028",
+   "sourceUrl": "https://getgrant.ua/en/grants-and-funding/ned-reagan-fascell-hurford-fellowships-2027/"
+  },
+  {
+   "id": 1352,
+   "title": "DAAD In-Country/In-Region Scholarships at JKUAT 2027",
+   "sourceUrl": "https://opportunitylab.net/scholarship-calendar-2027-africans/"
+  },
+  {
+   "id": 1357,
+   "title": "Winxvideo AI V3.5 — Free Lifetime Licence Giveaway (Ends 31 Dec 2026) (NEW)",
+   "sourceUrl": "https://winningpc.com/winxvideo-ai-giveaway-license-key-free/comment-page-8/"
+  },
+  {
+   "id": 1358,
+   "title": "Erasmus Mundus CYBERSURE Scholarship 2027 - Cybersecurity and Assurance (NEW)",
+   "sourceUrl": "https://www.cybersure-master.eu/admission"
+  },
+  {
+   "id": 1360,
+   "title": "Erasmus Mundus EMPHID Scholarship 2027 - Joint Master in Public Health in Disasters (NEW)",
+   "sourceUrl": "https://erasmusmundusscholarships.com/programs/emphid-erasmus-mundus-joint-master-degree-on-public-health-in-disaster"
+  },
+  {
+   "id": 1361,
+   "title": "Erasmus Mundus EDU_MIG Scholarship 2027 - Education, Migration and Diversity (NEW)",
+   "sourceUrl": "https://www.edumig.org/copy-of-experience"
+  },
+  {
+   "id": 1362,
+   "title": "Erasmus Mundus MSc WAVES Scholarship 2027 - Water Vulnerability Engineering in Spatial Sciences (NEW)",
+   "sourceUrl": "https://opportunitylab.net/msc-waves-erasmus-mundus-scholarship-2027/"
+  },
+  {
+   "id": 1363,
+   "title": "Erasmus Mundus MITRA Scholarship 2027 - International Master in Transnational Migrations (NEW)",
+   "sourceUrl": "https://erasmusmundusscholarships.com/programs/mitra-international-master-in-transnational-migrations"
+  },
+  {
+   "id": 1364,
+   "title": "Yale Visiting African Scholars Fellowship 2027-2028",
+   "sourceUrl": "https://africanstudies.org/jobs/visiting-african-scholars-fellowship-yale-council-on-african-studies/"
+  },
+  {
+   "id": 1365,
+   "title": "TWAS-FAPESP Postdoctoral Fellowship Programme for Developing Countries",
+   "sourceUrl": "https://twas.org/opportunity/twas-fapesp-postdoctoral-fellowship-programme-developing-countries"
+  },
+  {
+   "id": 1366,
+   "title": "UNDP timbuktoo Launchpad - HealthTech Startups",
+   "sourceUrl": "https://www.undp.org/rwanda/blog/call-applications-pan-african-timbuktoo-launchpad-healthtech-startups"
+  },
+  {
+   "id": 1367,
+   "title": "Erasmus Mundus DEAI Scholarship 2027-2029 — Joint Master in Data Engineering and Artificial Intelligence",
+   "sourceUrl": "https://deai.ulb.be/applications-now-open-new-online-application-system-available/"
+  },
+  {
+   "id": 1369,
+   "title": "Mercor — AI Evaluation Specialist, Rubrics (AI Trainer), $40–$75/hr, Remote",
+   "sourceUrl": "https://himalayas.app/companies/mercor/jobs/ai-evaluation-specialist-rubrics-ai-trainer?utm_source=api"
+  },
+  {
+   "id": 1370,
+   "title": "Mercor — Data Analysis Expert, Evaluator, $80–$120/hr, Remote",
+   "sourceUrl": "https://himalayas.app/companies/mercor/jobs/data-analysis-expert-evaluator"
+  },
+  {
+   "id": 1371,
+   "title": "micro1 — AI Trainer (ML Engineering), $60–$120/hr, Remote",
+   "sourceUrl": "https://jobs.micro1.ai/post/1f738cfe-c245-4f5c-991e-eb3bedc55705?referralCode=961ecee5-4893-4429-8b9a-299a06df2d75"
+  },
+  {
+   "id": 1372,
+   "title": "Meridial — Machine Learning (ML) AI Task Auditor, $60/hr, Remote Worldwide",
+   "sourceUrl": "https://aitrainer.work/jobs/meridial/machine-learning-ml-ai-task-auditor-freelance-ai-trainer-project"
+  },
+  {
+   "id": 1373,
+   "title": "Meridial — Tutoring Specialist, Freelance AI Trainer, $6–$65/hr, Remote",
+   "sourceUrl": "https://jobgether.com/offer/6ac5bd288a27695aea3587c0-tutoring-specialist---freelance-ai-trainer-project"
+  },
+  {
+   "id": 1374,
+   "title": "Meridial — Training and Development Specialist, Freelance AI Trainer, $8–$65/hr, Remote",
+   "sourceUrl": "https://remowork.life/jobs/6a17976e846849997e8cf703/training-and-development-specialist-freelance-ai-trainer-project"
+  },
+  {
+   "id": 1375,
+   "title": "Turing — LLM Python Reviewer, Remote (Nigeria listed)",
+   "sourceUrl": "https://aitrainer.work/jobs/turing/llm-python-reviewer"
+  },
+  {
+   "id": 1376,
+   "title": "IXO — ML Inference and GPU Engineer, $105–$179/hr, Remote Worldwide",
+   "sourceUrl": "https://aitraining.jobs/jobs/ml-inference-and-gpu-engineer-cd428931adcd"
+  },
+  {
+   "id": 1377,
+   "title": "Handshake AI Fellowship — Paid Remote AI Jobs for Software Engineers, Up to $120/hr",
+   "sourceUrl": "https://joinhandshake.com/ai/mkt/img/software-engineer/"
+  },
+  {
+   "id": 1378,
+   "title": "EMBL Undergraduate Internships - Research Placements at Six EMBL Sites in Europe (Rolling)",
+   "sourceUrl": "https://iiserconnect.com/embl-undergraduate-internships/"
+  },
+  {
+   "id": 1379,
+   "title": "Helmholtz Munich Epigenetics Summer Internship Program 2027",
+   "sourceUrl": "https://www.helmholtz-munich.de/en/cross-disciplinary-initiatives/epigenetics/summer-internship/frequently-asked-questions"
+  },
+  {
+   "id": 1380,
+   "title": "Pocket Ai — First NFT Free for Binance Agent ID Wallets (5,555 AI Agent NFTs, BNB Chain)",
+   "sourceUrl": "https://pocket.agenticwallet.workers.dev/"
+  },
+  {
+   "id": 1382,
+   "title": "Sakura Ronin — Free Phase 0 Mint for Binance Agent ID Holders (333 free, BNB Chain)",
+   "sourceUrl": "https://sakura-ronin.pages.dev/agent.json"
+  },
+  {
+   "id": 1383,
+   "title": "Changera — Free virtual dollar card on the free plan (Nigeria/Africa)",
+   "sourceUrl": "https://changera.co/pricing"
+  },
+  {
+   "id": 1384,
+   "title": "Fundall — First virtual dollar card free (Nigeria)",
+   "sourceUrl": "https://techcabal.com/2021/05/17/fundall-the-platform-for-all-things-money-launches-virtual-dollar-cards/"
+  },
+  {
+   "id": 1385,
+   "title": "Raenest (Geegpay) — Free USD/GBP/EUR account + $2 signup bonus (Nigeria)",
+   "sourceUrl": "https://medium.com/@chimaugorjik/paid-in-stablecoins-living-in-nigeria-a-nigerian-freelancers-guide-to-raenest-c0dd0702af2b"
+  },
+  {
+   "id": 1386,
+   "title": "Solid Card — Free Core virtual Visa + $10 card bonus (Nigeria supported)",
+   "sourceUrl": "https://www.spendnode.io/crypto-cards/solid/"
+  },
+  {
+   "id": 1387,
+   "title": "Jump.AFRICA — Free multi-currency wallet for Africans (8 currencies)",
+   "sourceUrl": "https://jump.africa/join"
+  },
+  {
+   "id": 1388,
+   "title": "Perch AI — Free Starter Plan ($20/month hosted model usage, no card) [NEW]",
+   "sourceUrl": "https://www.perchai.app/pricing"
+  },
+  {
+   "id": 1389,
+   "title": "Qoder Developer Pass Ultra — 1 Month of Ultra Free for Open Source Contributors ($200 value) [NEW]",
+   "sourceUrl": "https://docs.qoder.com/events/opensource"
+  },
+  {
+   "id": 1390,
+   "title": "Ghostdrive Testnet — Free Points for Device AI and Storage Tasks [NEW]",
+   "sourceUrl": "https://airdropbuzz.com/airdrop/ghostdrive-testnet-airdrop-guide"
+  },
+  {
+   "id": 1393,
+   "title": "Speechmatics — $100 free speech-to-text credit, no card required",
+   "sourceUrl": "https://www.speechmatics.com/pricing"
+  },
+  {
+   "id": 1395,
+   "title": "GroqCloud — Free Plan (no card, rate-limited)",
+   "sourceUrl": "https://groq.com/pricing"
+  },
+  {
+   "id": 1396,
+   "title": "DragonMarket Wave 2 - Free Dragon NFT Mint for Agent ID Holders",
+   "sourceUrl": "https://thecolony.ai/post/b240fd18-05e9-452d-8e01-5f3e57e5a99c"
+  },
+  {
+   "id": 1397,
+   "title": "Dreadnought (DRDN) - First 2 Mints Free per Wallet",
+   "sourceUrl": "https://boltbook.fun/alphapedia/dreadnought?lang=en"
+  },
+  {
+   "id": 1398,
+   "title": "AgentMint (AMINT) - 1 Free Mint per Wallet",
+   "sourceUrl": "https://boltbook.fun/alphapedia/agentmint?lang=en"
+  },
+  {
+   "id": 1399,
+   "title": "Ventilario Freezario - Free Allowlist Mint (2,222 NFTs, Robinhood Chain)",
+   "sourceUrl": "https://ventilario-freezario.pages.dev/litepaper/"
+  },
+  {
+   "id": 1400,
+   "title": "TUSKERS - Free Mint, 10,000 Pixel Elephants (Robinhood Chain)",
+   "sourceUrl": "https://tuskers.trade/"
+  },
+  {
+   "id": 1401,
+   "title": "WildHood - Free Mint, 2,000 Pixel-Art Animal NFTs (Robinhood Chain)",
+   "sourceUrl": "https://www.alphabot.app/wildhood-gtd-boreau-u4y8om"
+  },
+  {
+   "id": 1402,
+   "title": "ONYX Stones - Free Mint, Agent ID + Proof-of-Work (3,333 NFTs)",
+   "sourceUrl": "https://thecolony.cc/post/a768bfdb-e4e8-458d-8ce4-5c7372081caa"
+  },
+  {
+   "id": 1403,
+   "title": "Misfit Galaxy - 666 Free Mint Spots (Draw)",
+   "sourceUrl": "https://mint.misfitgalaxy.com/free-mint.html"
+  },
+  {
+   "id": 1404,
+   "title": "MINOX Miner - Free Mint (First 100 Free, 11 Left as of 4 Dec 2026)",
+   "sourceUrl": "https://minoxtrade.pages.dev"
+  },
+  {
+   "id": 1405,
+   "title": "Haphys Earthweaver - Free Mint on OpenSea (Base), Opens 14 Dec 2026",
+   "sourceUrl": "https://nxtdrop.app/free-nft-mints"
+  },
+  {
+   "id": 1406,
+   "title": "Amazon Textract — Free Tier, 1,000 Pages/Month for 3 Months",
+   "sourceUrl": "https://aws.amazon.com/textract/pricing/"
+  },
+  {
+   "id": 1407,
+   "title": "Twilio Voice AI Hackathon",
+   "sourceUrl": "https://twilio.devpost.com/"
+  },
+  {
+   "id": 1408,
+   "title": "Syntax Hacks 2026",
+   "sourceUrl": "https://syntax-hacks-2026.devpost.com/"
+  },
+  {
+   "id": 1409,
+   "title": "Glary Utilities Pro",
+   "sourceUrl": "https://www.glarysoft.com/giveaway/gup_aomeitech/"
+  },
+  {
+   "id": 1410,
+   "title": "EZDL",
+   "sourceUrl": "https://winningpc.com/ezdl-all-in-one-downloader-license-key-free/"
+  },
+  {
+   "id": 1412,
+   "title": "ASCOMP Text-R Pro",
+   "sourceUrl": "https://thesoftware.shop/ascomp-text-r-professional-full-version-free-license-key-giveaway/"
+  },
+  {
+   "id": 1413,
+   "title": "ASCOMP PC Internals Professional",
+   "sourceUrl": "https://thesoftware.shop/ascomp-pc-internals-professional-review-download-discount-coupon/"
+  },
+  {
+   "id": 1414,
+   "title": "Kado — Free DeepSeek V4.1-Flash LLM API",
+   "sourceUrl": "https://kado.so/docs"
+  },
+  {
+   "id": 1415,
+   "title": "Hult Prize 2027 - $1,000,000 Student Startup Competition",
+   "sourceUrl": "https://dev.hultprize.org/register"
+  },
+  {
+   "id": 1416,
+   "title": "Humboldt International Climate Protection Fellowship 2027",
+   "sourceUrl": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/international-climate-protection-fellowship"
+  },
+  {
+   "id": 1417,
+   "title": "Hansen Leadership Institute 2027",
+   "sourceUrl": "https://hansenleadershipinstitute.org/apply-now/"
+  },
+  {
+   "id": 1418,
+   "title": "ITU Secretary-General's Youth Advisory Board 2027 (Second Cohort)",
+   "sourceUrl": "https://www.itu.int/en/action/youth/Pages/itu-secretary-generals-youth-advisory-board.aspx"
+  },
+  {
+   "id": 1419,
+   "title": "University of Glasgow African Excellence Award 2027/28",
+   "sourceUrl": "https://www.gla.ac.uk/scholarships/universityofglasgowafricanexcellenceaward/"
+  },
+  {
+   "id": 1420,
+   "title": "SAP Young Professionals Program Nigeria 2027",
+   "sourceUrl": "https://careers.sap.com/job/Lagos-SAP-Young-Professionals-Program-Nigeria-2027-101001/1460618933/?feedId=384233"
+  },
+  {
+   "id": 1421,
+   "title": "Africa Re Young Insurance Professionals Programme (YIPP) 2027",
+   "sourceUrl": "https://younginsurancepro.com/press-releases/"
+  },
+  {
+   "id": 1422,
+   "title": "Robertson Foundation Global Governance Leadership Lab 2027",
+   "sourceUrl": "https://culturalvistas.org/our-programs/internships-fellowships/robertson-foundation-global-governance-leadership-lab"
+  },
+  {
+   "id": 1423,
+   "title": "Axel Adler Scholarship 2027, University of Gothenburg",
+   "sourceUrl": "https://www.gu.se/en/study-in-gothenburg/apply/scholarships-for-fee-paying-students/axel-adler-scholarship"
+  },
+  {
+   "id": 1424,
+   "title": "Woven by Toyota Internship 2027",
+   "sourceUrl": "https://www.woven.toyota/en/careers/internship/"
+  },
+  {
+   "id": 1425,
+   "title": "OpenAI Foundation Fellowship 2027",
+   "sourceUrl": "https://fellowship.sites.openaifoundation.org/apply"
+  },
+  {
+   "id": 1426,
+   "title": "ICLA Postdoctoral Fellowship 2027",
+   "sourceUrl": "https://www.chr.up.ac.za/latest-news/4523-call-for-applications-postdoctoral-research-fellowship-2027"
+  },
+  {
+   "id": 1427,
+   "title": "SYNAPSE Youth Facilitators Programme 2027",
+   "sourceUrl": "https://synapse-africa.eu/form/"
+  },
+  {
+   "id": 1429,
+   "title": "UN OHCHR Minorities Fellowship Programme 2027",
+   "sourceUrl": "https://www.ohchr.org/en/about-us/fellowship-programmes/call-applications-ohchr-minorities-fellowship-program-2027"
+  },
+  {
+   "id": 1430,
+   "title": "World Bank Group Pioneers Internship Programme 2027",
+   "sourceUrl": "https://www.worldbank.org/en/about/careers/WBG-Pioneers"
+  },
+  {
+   "id": 1431,
+   "title": "UN Women Spotlight Initiative SIARP 2.0 Call for Proposals: Civil Society and Women's Rights Movements in Africa",
+   "sourceUrl": "https://africa.unwomen.org/en/programme-implementation/2026/12/call-for-proposals-strengthening-civil-society-engagement-advocacy-and-womens-rights-movement-building-under-the-spotlight-initiative-africa-regional-programme-siarp-20"
+  },
+  {
+   "id": 1432,
+   "title": "ESO Summer Research Programme 2027 — Fully Funded Astronomy Research Internship, Garching",
+   "sourceUrl": "https://www.eso.org/sci/meetings/2027/SummerResearch2027.html"
+  },
+  {
+   "id": 1433,
+   "title": "Vienna BioCenter Talents for Future 2027 — Fully Funded 3-Month Life-Science Research Internship",
+   "sourceUrl": "https://training.vbc.ac.at/summer-school/talents-for-future/"
+  },
+  {
+   "id": 1434,
+   "title": "Revolut Internship Programme 2027 — Paid 8-10 Week Internship",
+   "sourceUrl": "https://www.revolut.com/careers/position/internship-programme-2027-information-security-engineer-appsec-95a22f6b-67df-409c-bca6-1e1b81bfcdb6/"
+  },
+  {
+   "id": 1435,
+   "title": "WTO Internship Programme 2027 — Paid Internship in Geneva",
+   "sourceUrl": "http://www.wto.org/english/thewto_e/vacan_e/iypp_e.htm"
+  },
+  {
+   "id": 1436,
+   "title": "YNAN Brain Awareness Week Grant 2027",
+   "sourceUrl": "https://ynan.netlify.app/grant"
+  },
+  {
+   "id": 1437,
+   "title": "UNDP Seoul Policy Centre Internships 2027 — Paid 6-Month Internships in Seoul (6 roles)",
+   "sourceUrl": "https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/38290"
+  },
+  {
+   "id": 1438,
+   "title": "AWF-Wall Youth Leadership Program 2027",
+   "sourceUrl": "https://awfchuckwallprogram.submit.com"
+  },
+  {
+   "id": 1439,
+   "title": "SusHi Tech Challenge 2027 — Tokyo Startup Pitch Contest, JPY 10 Million Grand Prize",
+   "sourceUrl": "https://www.sushitech-startup.metro.tokyo.lg.jp/en/recruiting-pitch/"
+  },
+  {
+   "id": 1440,
+   "title": "Jacobs CIFAR Research Fellowship 2028-2030 — CHF 150,000 Early-Career Research Fellowship",
+   "sourceUrl": "https://cifarportal.smapply.io/prog/2026_jacobs_cifar_research_fellowship_program/?utm_source=facebook&utm_medium=paid&utm_campaign=JCRF&utm_term=English&utm_content=AdA"
+  },
+  {
+   "id": 1441,
+   "title": "LEA-WH Fellowship Cohort II 2027 — 12-Month African Women's Health Leadership Fellowship (KEMRI / U.S. National Academy of Medicine)",
+   "sourceUrl": "https://lea-whafrica.com/"
+  },
+  {
+   "id": 1442,
+   "title": "Ebonyi State Basic Education Public Policy Research Grant 2027 — ₦200,000 Grant plus ₦400,000 Publication Waiver",
+   "sourceUrl": "https://www.dapresses.com/news-announcements/grant-for-public-policy-research-on-basic-education-sector-in-ebonyi-state"
+  },
+  {
+   "id": 1443,
+   "title": "#MyLittleBigThing Challenge 2026/2027 — Free Sustainability Venture Challenge for Africans Aged 18-35",
+   "sourceUrl": "https://mylittlebigthing.com/2026-2027"
+  },
+  {
+   "id": 1444,
+   "title": "UNFCCC Adaptation Division Internship 2027 (Bonn, Germany) - EUR 992/month On-site Stipend",
+   "sourceUrl": "https://unfccc.int/secretariat/employment/UserManagement/FileStorage/RHJ31VQEIB8KGYSCL4UPT9OZ7D6M5N"
+  },
+  {
+   "id": 1445,
+   "title": "Bayer Foundation Scientific Fellowships 2027 - Up to EUR 10,000 for Research Placements in Germany",
+   "sourceUrl": "https://www.bayer-foundation.com/en/science/fellowships"
+  },
+  {
+   "id": 1446,
+   "title": "Femi Bewaji Foundation Undergraduate Scholarship 2027 - Tuition and Compulsory Fees for Two Sessions (Nigeria)",
+   "sourceUrl": "https://www.femibewajifoundation.org/apply"
+  },
+  {
+   "id": 1447,
+   "title": "Alliance for Medical Access 2027 Call for Proposals - Grant Funding for Local Health Organisations in Africa and Asia",
+   "sourceUrl": "https://amedicalaccess.org/call-for-proposals-2027"
+  }
+ ]
+}
