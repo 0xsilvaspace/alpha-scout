@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 711 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-18T00:00:37.526Z): same ids, titles, tracks, estimated values,
+ * The 713 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-18T22:59:00.010Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -11529,6 +11529,38 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the official Interfolio application page. 2. Choose one CCB group/project. 3. Submit CV, transcript and cover letter by 15 January 2027; rolling review, apply early.",
     verification: "verified",
     riskNote: "Enrolment gate: enrolled undergraduate/master student. US visa/work authorisation sponsorship not stated on official page; confirm before accepting.",
+    status: "active",
+  },
+  {
+    id: 1453,
+    title: "Qualcomm Make in Africa Startup Mentorship Program 2027 Grant - $5,000 Stipend plus Patent Support",
+    track: "scholarships",
+    estimatedValue: "USD $5,000 stipend on completion, plus up to USD $5,000 patent filing reimbursement; one startup also gets a Social Impact Fund grant",
+    valueUsd: 10000,
+    eligibility: "Official Qualcomm page: equity-free mentorship for early-stage African startups, up to 10 selected for 2027, including Nigerian startups. No application fee stated; register via the official form.",
+    costType: "truly-free",
+    expiresOn: "2027-01-24",
+    sourceUrl: "https://www.qualcomm.com/company/locations/africa/qualcomm-make-in-africa",
+    requirements: "Early-stage startup in Africa applying advanced connectivity and processing technologies to end-to-end systems solutions including hardware; AI, IoT, edge compute focus; complete programme requirements April to October 2027 to receive the stipend.",
+    actionSteps: "1. Open the official Qualcomm Make in Africa page and read the programme benefits and timeline. 2. Click Register Now to open the official application form. 3. Submit by 24 January 2027. 4. If selected, complete the April to October 2027 mentorship to qualify for the $5,000 stipend.",
+    verification: "verified",
+    riskNote: "Stipend paid only on successful completion. Grant filed under scholarships anchor (saveDeals has no grants track); title carries Grant so the site routes it to Grants.",
+    status: "active",
+  },
+  {
+    id: 1454,
+    title: "Kingsgate Young Scholars Academy Cohort III 2027 - Fully Funded Virtual Policy Programme for Africans 18-35",
+    track: "scholarships",
+    estimatedValue: "Full scholarship covering 100% of tuition fees for the 4-month virtual programme; no tuition or instructional fees at any stage",
+    valueUsd: null,
+    eligibility: "Official Kingsgate page, read in live browser: young Africans aged 18-35 regardless of country of residence, including Nigerians. Fully funded, no programme fees and no application fee stated.",
+    costType: "truly-free",
+    expiresOn: "2027-01-31",
+    sourceUrl: "https://kingsgateinstitute.org/ysa-application/",
+    requirements: "Age 18-35, African, interest in economic and public policy in fragile and conflict-affected contexts; English fluency; laptop, reliable internet and stable power; personal statement, CV, original writing sample, reference letter on official letterhead.",
+    actionSteps: "1. Open the official Kingsgate Young Scholars Academy call page and download the application guide. 2. Prepare your personal statement, CV, original writing sample and reference letter. 3. Click APPLY HERE on the official page and submit by 31 January 2027.",
+    verification: "verified",
+    riskNote: "Not degree-awarding; certificate of completion. Official page blocked text fetch (firewall), verified in live browser 18 Dec 2026.",
     status: "active",
   },
 ];
