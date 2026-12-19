@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-19T00:00:46.339Z",
-  "count": 706,
+  "generatedAt": "2026-12-19T22:58:52.449Z",
+  "count": 708,
   "deals": [
     {
       "id": 25,
@@ -11505,6 +11505,40 @@
       "actionSteps": "1. Open the official Kingsgate Young Scholars Academy call page and download the application guide. 2. Prepare your personal statement, CV, original writing sample and reference letter. 3. Click APPLY HERE on the official page and submit by 31 January 2027.",
       "verification": "verified",
       "riskNote": "Not degree-awarding; certificate of completion. Official page blocked text fetch (firewall), verified in live browser 18 Dec 2026.",
+      "status": "active",
+      "postedOn": null
+    },
+    {
+      "id": 1455,
+      "title": "IIASA Young Scientists Summer Program 2027 - Tuition-Free 3-Month PhD Research Stay in Austria, Grants About EUR 1,700/Month",
+      "track": "scholarships",
+      "estimatedValue": "Tuition-free 3-month mentored research stay; grants generally about EUR 1,700/month for 3 months plus return travel to Vienna, funding not guaranteed",
+      "valueUsd": null,
+      "eligibility": "Official IIASA page: applications welcome from PhD students around the world, including Nigerians; enrolled in a PhD, ideally within 1-2 years of completing.",
+      "costType": "truly-free",
+      "expiresOn": "2027-01-10",
+      "sourceUrl": "https://iiasa.ac.at/early-career/yssp",
+      "requirements": "Enrolled PhD student; research proposal connecting with IIASA research areas; English proficiency; available full-time in person 1 June to 28 August 2027 in Laxenburg, Austria; CV, motivation letter and publications as one PDF via Onlyfy.",
+      "actionSteps": "1. Open the official IIASA YSSP page and Application Information page. 2. Check research group fit and contact a potential mentor if needed. 3. Prepare CV, motivation letter and publication list as one PDF. 4. Submit via the Onlyfy portal linked from the official page by 10 January 2027, 23:00 CET. 5. Eligible applicants are automatically considered for grants, no separate funding application.",
+      "verification": "verified",
+      "riskNote": "Funding not guaranteed: most grants go through IIASA Member Organizations with nationality/residence criteria, a smaller number of private fellowships may cover others; self-funding is an option. Nigeria is not confirmed as a Member Organization country. Fellowship filed under scholarships anchor.",
+      "status": "active",
+      "postedOn": null
+    },
+    {
+      "id": 1456,
+      "title": "AI Video Evaluator for Robotics - Remote Part-Time Contract, $12-$15/hr, Nigeria Eligible",
+      "track": "jobs",
+      "estimatedValue": "$12-$15 USD/hr part-time contract",
+      "valueUsd": 13.5,
+      "eligibility": "OpenTrain official job page lists Nigeria among the 52 remote countries; LinkedIn posting is the Nigeria listing at $12-$15/hr. Free OpenTrain account to apply.",
+      "costType": "truly-free",
+      "expiresOn": null,
+      "sourceUrl": "https://www.opentrain.ai/jobs/ai-video-evaluator--cmx9a39x6000008ldqt6tgyq7/?apply=1",
+      "requirements": "At least 1 year data annotation, rubric-based evaluation, AI rating or preference ranking experience; professional English; reliable internet and computer for smooth video playback; frame-by-frame review and concise written justifications.",
+      "actionSteps": "1. Open the official OpenTrain job page. 2. Press Apply now and create a free OpenTrain account with your resume. 3. Finish the application on the hiring company form (resume, LinkedIn profile, phone, location, 4 screening questions). 4. Take the short AI interview.",
+      "verification": "verified",
+      "riskNote": "Posted 4 Dec 2026, no closing date stated, open until filled. Hiring company not named on OpenTrain page; application finishes on the company form plus a short AI interview. Distinct from OpenTrain board listing 1029 and audio role 1188.",
       "status": "active",
       "postedOn": null
     }
