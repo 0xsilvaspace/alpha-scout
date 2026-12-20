@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 708 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-20T00:02:35.929Z): same ids, titles, tracks, estimated values,
+ * The 709 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-20T22:58:00.020Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -11481,6 +11481,22 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the official OpenTrain job page. 2. Press Apply now and create a free OpenTrain account with your resume. 3. Finish the application on the hiring company form (resume, LinkedIn profile, phone, location, 4 screening questions). 4. Take the short AI interview.",
     verification: "verified",
     riskNote: "Posted 4 Dec 2026, no closing date stated, open until filled. Hiring company not named on OpenTrain page; application finishes on the company form plus a short AI interview. Distinct from OpenTrain board listing 1029 and audio role 1188.",
+    status: "active",
+  },
+  {
+    id: 1457,
+    title: "MPIDR Population and Social Data Science Summer Incubator Program 2027 Internship",
+    track: "internships",
+    estimatedValue: "3-month funded summer research visit in Rostock, Germany (1 Jun-20 Aug 2027): travel reimbursement plus maintenance grant covering living expenses",
+    valueUsd: null,
+    eligibility: "Master's or doctoral students enrolled at the time of the visit; no nationality restriction on official MPIDR page, Nigerians not excluded.",
+    costType: "truly-free",
+    expiresOn: "2027-01-04",
+    sourceUrl: "https://www.demogr.mpg.de/en/career_6122/jobs_fellowships_1910/population_and_social_data_science_summer_incubator_program_15806",
+    requirements: "Enrolled master's or doctoral student at time of visit; supervisor/administrator approval; CV, cover letter (max 2 pages), transcripts, 2 referee contacts, one PDF in English.",
+    actionSteps: "1. Open the official MPIDR page. 2. Prepare one PDF with CV, cover letter, transcripts and 2 referee contacts. 3. Submit online via incubator.demogr.mpg.de by 4 Jan 2027, 23:59 CET.",
+    verification: "verified",
+    riskNote: "Enrolment gate: must remain enrolled in a master's or doctoral programme during the visit. Guest apartment subject to availability.",
     status: "active",
   },
 ];
