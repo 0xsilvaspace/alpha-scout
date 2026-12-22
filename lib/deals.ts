@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 713 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-21T22:58:45.362Z): same ids, titles, tracks, estimated values,
+ * The 710 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-22T00:00:03.648Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -9052,22 +9052,6 @@ export const DEALS_PART2: Deal[] = [
     industry: "other",
   },
   {
-    id: 1272,
-    title: "Global Burden of Disease Fellowship 2027 (IHME, University of Washington)",
-    track: "fellowships",
-    estimatedValue: "Year 1 US$105,000, Year 2 US$108,156, plus benefits; 2-year postdoctoral fellowship in Seattle, in person",
-    valueUsd: 105000,
-    eligibility: "PhD, MD, DPhil or foreign equivalent, or current doctoral student who will complete before Sep 2027, with strong quantitative methods and R or Python. International applicants welcome, visa sponsored.",
-    costType: "truly-free",
-    expiresOn: "2026-12-21",
-    sourceUrl: "https://www.healthdata.org/gbd-fellowship",
-    requirements: "Not for applicants more than 5 years past most recent degree, or with more than 3 years prior postdoctoral experience, and not for anyone enrolled in another programme or holding another position. Needs CV, 4 short essays, and 3 references (names and contact only).",
-    actionSteps: "1. Open the IHME GBD Fellowship page. 2. Prepare CV, essays and 3 references. 3. Apply via Interfolio by 21 Dec 2026, 11:59 PM ET.",
-    verification: "verified",
-    riskNote: "Verified 2026-12-03 on official IHME page: $105,000 Year 1, deadline 21 Dec 2026 11:59 PM ET, in person Seattle only.",
-    status: "active",
-  },
-  {
     id: 1273,
     title: "Yale Young African Scholars 2027 (YYAS)",
     track: "scholarships",
@@ -9628,22 +9612,6 @@ export const DEALS_PART2: Deal[] = [
     status: "active",
   },
   {
-    id: 1323,
-    title: "Commonwealth Blue Charter Incubator Round II: £20,000 to £50,000 for Government-Led Ocean Projects",
-    track: "grants",
-    estimatedValue: "£20,000 to £50,000 per project (about USD 67,000 at the top)",
-    valueUsd: 67000,
-    eligibility: "Lead applicant must be a national or sub-national government entity in one of the 56 Commonwealth countries, including Nigeria",
-    costType: "truly-free",
-    expiresOn: "2026-12-21",
-    sourceUrl: "https://thecommonwealth.org/commonwealth-blue-charter-incubator-round-2",
-    requirements: "Not for: individuals, businesses, or NGOs applying as lead. You need: a legally established government entity (ministry, department, agency or public body) as lead applicant; a country-led ocean project addressing marine pollution, ecosystem restoration, blue economy, fisheries or the ocean-climate nexus; a project lasting 6 to 18 months; an application submitted through the SurveyMonkey form by 21 December 2026, 23:59 GMT.",
-    actionSteps: "1. Read the Round II guidance and FAQs on the Commonwealth page. 2. Confirm your government entity is the lead and line up NGO, research or private-sector partners. 3. Draft the proposal offline using the Commonwealth's draft form. 4. Submit through the SurveyMonkey grant application form before 21 December 2026, 23:59 GMT.",
-    verification: "verified",
-    riskNote: "Deadline was extended from 11 December to 21 December 2026. Each country may submit at most 2 applications. A Nigerian project was selected in Round I.",
-    status: "active",
-  },
-  {
     id: 1324,
     title: "Leakey Foundation Research Grants 2027: Up to $30,000 for Human Origins Research",
     track: "grants",
@@ -9993,22 +9961,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Read the NED Reagan-Fascell call on ned.org. 2. Create an account on the NED application system. 3. Complete the application for the practitioner or scholarly track. 4. Submit before 5 Jan 2027.",
     verification: "pending",
     riskNote: "NEW find from the Hurford check. Source is a grants directory, not ned.org; confirm the deadline and tracks on NED's official fellowship page.",
-    status: "active",
-  },
-  {
-    id: 1352,
-    title: "DAAD In-Country/In-Region Scholarships at JKUAT 2027",
-    track: "scholarships",
-    estimatedValue: "Fully funded master's/PhD study at Jomo Kenyatta University of Agriculture and Technology (DAAD)",
-    valueUsd: null,
-    eligibility: "Students from Sub-Saharan Africa for study at JKUAT, Kenya",
-    costType: "truly-free",
-    expiresOn: "2026-12-21",
-    sourceUrl: "https://opportunitylab.net/scholarship-calendar-2027-africans/",
-    requirements: "Bachelor's (master's) or master's (PhD) degree; apply to JKUAT programme and DAAD scholarship",
-    actionSteps: "1. Read the DAAD In-Country/In-Region call for JKUAT. 2. Apply for the JKUAT programme. 3. Complete the DAAD scholarship application. 4. Submit before 21 Dec 2026.",
-    verification: "pending",
-    riskNote: "NEW find from the scholarship calendar sweep. Source is a calendar roundup; confirm the call and deadline on DAAD's official page.",
     status: "active",
   },
   {
