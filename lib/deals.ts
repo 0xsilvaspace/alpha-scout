@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 714 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-23T00:07:37.345Z): same ids, titles, tracks, estimated values,
+ * The 716 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-23T22:58:30.612Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -11577,6 +11577,38 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open official apply page. 2. Submit resume and screening answers. 3. Complete proficiency test and identity check if selected.",
     verification: "verified",
     riskNote: "Pay figure not published. Some projects pay via Upwork, declining does not disqualify from direct-contract projects. No deadline stated.",
+    status: "active",
+  },
+  {
+    id: 1473,
+    title: "Max Planck Institute for Astronomy (MPIA) Student Summer Internship 2027, Heidelberg - EUR 1,000/month",
+    track: "internships",
+    estimatedValue: "Fully funded: salary about EUR 1,000/month net with social benefits, travel supported, up to 3 months",
+    valueUsd: null,
+    eligibility: "Official MPIA page: fully-funded internships for bachelor and master students anywhere in the world; at least two awards for candidates from developing countries. No fee stated.",
+    costType: "truly-free",
+    expiresOn: "2027-01-14",
+    sourceUrl: "https://www.mpia.de/en/careers/internships/summer",
+    requirements: "Enrolled bachelor or master student (master obtained in 2025 or earlier and PhD students not eligible); non-EU bachelor students need 4+ completed semesters by May/June 2027 and must still be studying on final internship day; CV, research statement, transcript, attachment form, reference letter.",
+    actionSteps: "1. Review projects on official MPIA page. 2. Submit one combined PDF (CV, research statement, transcript, attachment form) via MPIA online application system, ranking top 3 projects. 3. Arrange one reference letter separately. All by 14 Jan 2027 11:59 CET.",
+    verification: "verified",
+    riskNote: "Enrolment gate: must remain enrolled through the internship (non-EU bachelor visa rule); accommodation assistance only, rent not stated as covered.",
+    status: "active",
+  },
+  {
+    id: 1474,
+    title: "ClickHouse Data for Good Work Hackathon 2027 - $5,000 Regional Grand Prize (Cash Alternative)",
+    track: "software",
+    estimatedValue: "4 regional grand prizes: AWS Summit trip for up to 4 or $5,000 cash instead; $2,500 2nd, $1,500 3rd, three $1,000 bonuses, AWS credits",
+    valueUsd: 5000,
+    eligibility: "Official page: anyone 18+ who is a current customer of ClickHouse, AWS or Langfuse (one is enough); EMEA includes Africa; excluded-country list does not include Nigeria. No entry fee stated.",
+    costType: "free-tier",
+    expiresOn: "2027-02-05",
+    sourceUrl: "https://globalhackathon.clickhouse.com/",
+    requirements: "Solo or team up to 4; project must use ClickHouse, AWS and Langfuse plus any LLM, solving a real problem for people outside tech; public GitHub repo, demo video and write-up due 5 Feb 2027.",
+    actionSteps: "1. Apply on official page (rolling approvals, up to 72 hours; late joiners welcome until 5 Feb). 2. Build 4 Jan to 5 Feb 2027 with ClickHouse, AWS and Langfuse. 3. Submit repo, demo video and write-up by 5 Feb 2027.",
+    verification: "verified",
+    riskNote: "Hackathon filed under software anchor. Requires being a current customer of ClickHouse, AWS or Langfuse; free-tier account may qualify, confirm at application.",
     status: "active",
   },
 ];
