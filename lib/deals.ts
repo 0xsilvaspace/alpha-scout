@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 717 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-22T23:00:20.343Z): same ids, titles, tracks, estimated values,
+ * The 714 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-23T00:07:37.345Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -1182,22 +1182,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "pending",
     riskNote: "2027 GKS-G guidelines not yet published; expected early February 2027, Embassy track Feb-Mar 2027 and University track Mar 2027. Fully funded graduate scholarship (tuition, flights, stipend) for international students including Nigerians; check the official Study in Korea page when the call opens.",
-    status: "active",
-  },
-  {
-    id: 282,
-    title: "Codegeist 2026 Hackathon",
-    track: "software",
-    estimatedValue: "Hackathon prizes",
-    valueUsd: 120000,
-    eligibility: "International developers",
-    costType: "truly-free",
-    expiresOn: "2026-12-22",
-    sourceUrl: "https://codegeist2026.devpost.com/rules",
-    requirements: "Build an Atlassian app; Devpost account",
-    actionSteps: "1. Open the Devpost rules page. 2. Register. 3. Submit by 22 Dec 2026.",
-    verification: "verified",
-    riskNote: "Codegeist 2026, to 22 Dec 2026, $120,000 total, no purchase necessary, Nigeria not excluded.",
     status: "active",
   },
   {
@@ -3368,22 +3352,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Read funding criteria on aycf.org. 2. Prepare proposal. 3. Submit by 15 Jan 2027.",
     verification: "verified",
     riskNote: "Africa Youth Climate Fund Grants, submit before 15 Jan 2027, $5,000 / $10,000 / $20,000 grants, youth-led climate organisations/groups based in Africa, free to apply. ORGANISATIONAL grant, not an individual scholarship.",
-    status: "active",
-  },
-  {
-    id: 723,
-    title: "Conservation, Food & Health Foundation Grants (2026 Autumn Cycle)",
-    track: "scholarships",
-    estimatedValue: "Foundation grant for conservation/food/health",
-    valueUsd: 25000,
-    eligibility: "International organisations",
-    costType: "truly-free",
-    expiresOn: "2026-12-22",
-    sourceUrl: "https://cfhfoundation.grantsmanagement08.com/?page_id=6",
-    requirements: "Organisation project proposal",
-    actionSteps: "1. Open the grants portal. 2. Read the cycle. 3. Apply by 22 Dec 2026.",
-    verification: "verified",
-    riskNote: "Conservation, Food & Health Foundation Grants, concept applications 15 Oct-22 Dec 2026, most grants $25,000-50,000/yr, Africa eligible. ORGANISATIONAL grant (NGOs/CSOs/universities), not an individual scholarship.",
     status: "active",
   },
   {
@@ -9321,22 +9289,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Read the official Stowers Summer Scholars page and FAQ. 2. Open the GradCAS application linked from the official page. 3. Write your lab-experience essay and statement of interest in Stowers labs. 4. Upload unofficial transcripts and request two recommendation letters via GradCAS. 5. Submit before the deadline; offers are made on a rolling basis, so apply early.",
     verification: "verified",
     riskNote: "Official key-dates panel says 16 Jan 2027 but several roundups cite 17 Jan 2027; submit by 16 Jan to be safe. Some eligibility text on the official page still shows stale 2026 dates, confirm cycle-specific details in the GradCAS portal.",
-    status: "active",
-  },
-  {
-    id: 1301,
-    title: "Acumen Green RISE West Africa Fellowship 2027 — Fully Funded 6-Month Leadership Programme for Green Entrepreneurs (Nigeria Eligible)",
-    track: "scholarships",
-    estimatedValue: "All programme-related costs covered (6-month hybrid leadership programme; no cash stipend)",
-    valueUsd: null,
-    eligibility: "Based and operating in Nigeria, Ghana, Liberia, Sierra Leone or The Gambia; lead a green enterprise with 5+ full-time employees, 12+ months traction and 5+ years professional experience (official Acumen FAQ)",
-    costType: "truly-free",
-    expiresOn: "2026-12-22",
-    sourceUrl: "https://fellowship.acumenacademy.org/green-rise-west-africa-fellowship",
-    requirements: "Lead a green-focused enterprise creating work for young rural women and youth under 35; minimum 5 full-time employees; demonstrable traction over the last 12 months; minimum 5 years professional experience; reliable internet; full availability for the programme; English proficiency; age 18+",
-    actionSteps: "1. Read the Applicant Toolkit on the official fellowship page. 2. Prepare evidence of your enterprise's climate impact, business performance and job creation over the last 12 months. 3. Complete the online application on the Acumen fellowship portal. 4. Submit before 22 December 2026. 5. Shortlisted applicants attend the virtual Selection Conference 17-20 February 2027; cohorts start April 2027 (Cohort 1) or June 2027 (Cohort 2).",
-    verification: "verified",
-    riskNote: "Leadership and enterprise-development fellowship, not a cash grant; no stipend. Graduates may later apply for project funding via Angels Green RISE Africa.",
     status: "active",
   },
   {
