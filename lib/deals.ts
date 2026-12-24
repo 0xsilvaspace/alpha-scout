@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 716 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-23T22:58:30.612Z): same ids, titles, tracks, estimated values,
+ * The 715 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-24T00:00:28.692Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -11017,22 +11017,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the official WTO Careers - Internships page and read the programme details. 2. Submit an application through the WTO external jobs platform. 3. Suitable applications stay on a roster for one year; watch the WTO e-Recruitment site for specific vacancy notices (including the China LDCs/Accessions programme at CHF 90/day with travel covered, for LDC and developing-country nationals).",
     verification: "verified",
     riskNote: "Travel to/from Geneva and Swiss health insurance are the intern's own cost. Intake is rolling via a roster; no fixed deadline. The China LDCs/Accessions programme (CHF 90/day, travel covered) is a separate application route for LDC and developing-country nationals.",
-    status: "active",
-  },
-  {
-    id: 1436,
-    title: "YNAN Brain Awareness Week Grant 2027",
-    track: "scholarships",
-    estimatedValue: "₦50,000 per successful YNAN chapter for a Brain Awareness Week outreach on neuroclimate and brain health",
-    valueUsd: 33,
-    eligibility: "Active YNAN chapters in Nigerian universities and communities with identifiable student leadership teams.",
-    costType: "truly-free",
-    expiresOn: "2026-12-23",
-    sourceUrl: "https://ynan.netlify.app/grant",
-    requirements: "Registered active YNAN chapter in Nigeria; brief outreach proposal covering the activity, objectives, target audience, expected beneficiaries, date, venue, budget and expected impact, on the theme 'Neuroclimate and Brain Health for the Youth'.",
-    actionSteps: "1. Open the official YNAN grant application page. 2. Enter your chapter information and chapter leadership details. 3. Complete the purpose, strategy, need, agenda and expected-outcomes sections with an itemised budget totalling no more than ₦50,000. 4. Submit by 23 December 2026 (deadline as stated in the YNAN call).",
-    verification: "verified",
-    riskNote: "For registered active YNAN chapters only, not individuals. Deadline 23 December 2026 is as stated in the YNAN call; the application form page itself does not print the date.",
     status: "active",
   },
   {
