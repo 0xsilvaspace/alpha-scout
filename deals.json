@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-25T00:00:18.611Z",
-  "count": 719,
+  "generatedAt": "2026-12-25T22:58:41.568Z",
+  "count": 721,
   "deals": [
     {
       "id": 25,
@@ -11733,6 +11733,40 @@
       "actionSteps": "1. Open the official Cohort 9 application form. 2. Complete and submit it before 31 December 2026.",
       "verification": "verified",
       "riskNote": "Training programme, no stipend stated; filed under scholarships anchor.",
+      "status": "active",
+      "postedOn": null
+    },
+    {
+      "id": 1480,
+      "title": "UNAOC Generation Dialogue 2027, Africa - Peacebuilding Training and Grants up to $7,000",
+      "track": "scholarships",
+      "estimatedValue": "Capacity-building, regional workshop and possible grant support up to $2,000 (individuals) or $7,000 (youth-led organisations); funding not guaranteed",
+      "valueUsd": 7000,
+      "eligibility": "Official form: individuals aged 18-35 in dialogue/peacebuilding, or non-profit youth-led organisations operating in Africa; selected African countries, Nigeria not excluded.",
+      "costType": "truly-free",
+      "expiresOn": "2027-01-15",
+      "sourceUrl": "https://apply.unaoc.org/gendialogue/",
+      "requirements": "Pathway A individual 18-35 engaged in or showing potential for dialogue/peacebuilding; Pathway B non-profit youth-led organisation in Africa, majority leadership 18-35, registered before 1 January 2025.",
+      "actionSteps": "1. Open official UNAOC submission form. 2. Choose one pathway only. 3. Submit one complete application by 15 January 2027.",
+      "verification": "verified",
+      "riskNote": "Grant filed under scholarships anchor. Grants are possible support, not guaranteed; confirm country eligibility on portal, official form says selected African countries.",
+      "status": "active",
+      "postedOn": null
+    },
+    {
+      "id": 1481,
+      "title": "Dr. Fola Aina Fellowship Cohort 3 (Triola Aina Foundation) - Seed Grant, Free Laptop or Tablet, Mentorship",
+      "track": "scholarships",
+      "estimatedValue": "Six-week leadership programme for 7 young Nigerians: mentorship, Abuja colloquium, seed grant support (amount not stated), free laptop or tablet",
+      "valueUsd": null,
+      "eligibility": "Official page: Nigerian citizen, aged 21-35, resident in Nigeria at least six months; exceptional 18-21 considered.",
+      "costType": "truly-free",
+      "expiresOn": "2026-12-31",
+      "sourceUrl": "https://triolafoundation.org/fellowship.html",
+      "requirements": "Nigerian citizen 21-35, resident in Nigeria 6+ months, at least 3 hours weekly, English proficient, not TAF employee/family or alumnus.",
+      "actionSteps": "1. Open official fellowship page. 2. Click Apply now to open foundation form. 3. Submit by 31 December 2026.",
+      "verification": "verified",
+      "riskNote": "Fellowship filed under scholarships anchor. Seed grant amount, stipend and travel cover not stated on official page.",
       "status": "active",
       "postedOn": null
     }
