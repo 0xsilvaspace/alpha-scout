@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 720 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-24T22:59:27.333Z): same ids, titles, tracks, estimated values,
+ * The 719 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-25T00:00:18.611Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -6376,22 +6376,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
     riskNote: "AWS Cloud Credit for Research, rolling, student awards up to $5,000 in AWS Promotional Credit, graduate/post-graduate/PhD students enrolled at an accredited research institution, researchers around the world (only exception greater China). Requires an institution-issued email and a payment-card-activated AWS account (Free Tier accounts excluded).",
-    status: "active",
-  },
-  {
-    id: 1041,
-    title: "FRONTIER//26 — Global Online AI Innovation Challenge (Devpost, 4–24 Dec 2026)",
-    track: "software",
-    estimatedValue: "Non-cash prizes: 500 n8n Cloud Pro licences, 350 free .xyz domains (1 year), letters of recognition",
-    valueUsd: null,
-    eligibility: "International online challenge, ages 13+, open worldwide including Nigeria",
-    costType: "truly-free",
-    expiresOn: "2026-12-24",
-    sourceUrl: "https://frontier26.devpost.com/",
-    requirements: "Register on Devpost; choose SPARK (ideathon) or SHIP (buildathon) track",
-    actionSteps: "1. Register for FRONTIER//26 on Devpost. 2. Choose SPARK or SHIP track. 3. Submit your project before 11 Dec 2026 AoE.",
-    verification: "verified",
-    riskNote: "Prizes are non-cash (500 n8n Cloud Pro licences, 350 free .xyz domains for 1 year, Mobbin Pro access, credits and recognition letters); event runs 4-11 Dec 2026, free entry (0 USD on Devpost).",
     status: "active",
   },
   {
