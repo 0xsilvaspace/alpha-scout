@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 721 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-25T22:58:41.568Z): same ids, titles, tracks, estimated values,
+ * The 719 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-26T00:00:29.115Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -350,22 +350,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open education.github.com/pack. 2. Start an application with school email/documents. 3. After approval, redeem each partner offer on the pack page.",
     verification: "verified",
     riskNote: "Pack live and confirmed Nov 2026, re-checked 4 Dec 2026: Copilot Student listed as available again on the pack page; DigitalOcean confirmed gone from the offer list. Azure $100 credit, no card required.",
-    status: "active",
-  },
-  {
-    id: 87,
-    title: "Miaoushi Airdrop Round 1 — free task-based giveaway, 5,000 MIAO per random winner",
-    track: "crypto",
-    estimatedValue: "5,000 MIAO per random winner",
-    valueUsd: 20,
-    eligibility: "Open worldwide",
-    costType: "truly-free",
-    expiresOn: "2026-12-25",
-    sourceUrl: "https://miaoushi.com/airdrop",
-    requirements: "Complete free tasks",
-    actionSteps: "1. Open the CoinGabbar page. 2. Complete the tasks. 3. Enter by 25 Dec 2026.",
-    verification: "verified",
-    riskNote: "Miaoushi Airdrop Round 1, to 25 Dec 2026 23:59 UTC, 5,000 MIAO to each of 3,000 random winners, 100% free, never asks for seed phrase/payment. $20 value is at a planned $0.004 launch price, not guaranteed; random draw.",
     status: "active",
   },
   {
@@ -4193,24 +4177,6 @@ export const DEALS_PART2: Deal[] = [
     verification: "verified",
     riskNote: "Cosmo Hacks 2026, building 19 Dec 2026-18 Jan 2027 4:00pm CST, $700 cash prize pool + $150,000+ sponsor benefits, free online hackathon for students 13+, no country exclusion stated.",
     status: "active",
-  },
-  {
-    id: 821,
-    title: "University of Tokyo UTRIP Summer Internship 2027",
-    track: "internships",
-    estimatedValue: "6-week research internship, 23 Jun-3 Aug 2027; GSS scholarship JPY 140,000-170,000 + free housing",
-    valueUsd: 1500,
-    eligibility: "Undergraduate science students from universities outside Japan; international applicants welcome",
-    costType: "truly-free",
-    expiresOn: "2026-12-25",
-    sourceUrl: "https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/",
-    requirements: "Undergraduate in natural science; online application + recommender form (no save function)",
-    actionSteps: "1. Open the official UTRIP Apply Now page (s.u-tokyo.ac.jp). 2. Complete the online form in one sitting. 3. Ensure recommender submits by 25 Dec 2026, 17:00 JST.",
-    verification: "verified",
-    riskNote: "UTokyo UTRIP, 12 Nov-25 Dec 2026, JPY 140,000-170,000 + free housing, 6 weeks. Requires current Bachelor enrolment outside Japan with return semester.",
-    status: "active",
-    placement: "international",
-    industry: "other",
   },
   {
     id: 823,
