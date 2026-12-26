@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-26T00:00:29.115Z",
-  "count": 719,
+  "generatedAt": "2026-12-26T22:58:51.243Z",
+  "count": 722,
   "deals": [
     {
       "id": 25,
@@ -11733,6 +11733,57 @@
       "actionSteps": "1. Open official fellowship page. 2. Click Apply now to open foundation form. 3. Submit by 31 December 2026.",
       "verification": "verified",
       "riskNote": "Fellowship filed under scholarships anchor. Seed grant amount, stipend and travel cover not stated on official page.",
+      "status": "active",
+      "postedOn": null
+    },
+    {
+      "id": 1482,
+      "title": "Institute for Law & AI Summer Fellowship (US) 2027 - $2,000/week Paid Fellowship",
+      "track": "scholarships",
+      "estimatedValue": "$2,000/week for 10 weeks, $10,000 relocation and housing stipend if relocating to Washington DC, Convening Week travel covered",
+      "valueUsd": 30000,
+      "eligibility": "Official page: law students, professionals and academics; no nationality restriction stated; visa sponsorship support attempted.",
+      "costType": "truly-free",
+      "expiresOn": "2027-01-29",
+      "sourceUrl": "https://law-ai.org/summer-fellowship-us/",
+      "requirements": "Strong understanding of legal principles for AI regulation in US law and policy via formal US legal study or comparable professional experience; full-time 14 June to 20 August 2027; attend Convening Week in Washington DC 21-25 June.",
+      "actionSteps": "1. Open official LawAI Summer Fellowship (US) page. 2. Submit application form by 11:59 pm ET 29 January 2027. 3. Complete asynchronous interview and project interview if shortlisted.",
+      "verification": "verified",
+      "riskNote": "Fellowship filed under scholarships anchor. In-person Washington DC strongly encouraged, remote case by case. Participation contingent on valid visa permissions.",
+      "status": "active",
+      "postedOn": null
+    },
+    {
+      "id": 1483,
+      "title": "Erasmus Mundus M3EP Scholarship 2027 - EUR 1,400/month Joint Master's in European Environmental Economics and Policy",
+      "track": "scholarships",
+      "estimatedValue": "EUR 1,400/month for up to 24 months (EUR 33,600 total) plus tuition waiver for scholarship holders",
+      "valueUsd": 33600,
+      "eligibility": "Official FAQ: citizens outside EU/EEA/Switzerland apply from 15 November, deadline 15 January 23:59 CET; Nigerians in this group.",
+      "costType": "truly-free",
+      "expiresOn": "2027-01-15",
+      "sourceUrl": "https://m3ep.eu/admission-scholarships/",
+      "requirements": "Relevant bachelor's degree (60 ECTS economics and/or political science for other degrees); English test IELTS 6.5 / TOEFL iBT 83 / Cambridge C1, medium of instruction not accepted; full-time.",
+      "actionSteps": "1. Open official M3EP admission page. 2. Create application in University of Copenhagen portal and upload documents including English test. 3. Submit by 15 January 2027 23:59 CET.",
+      "verification": "verified",
+      "riskNote": "No application fee on official page. Admission without scholarship means EUR 33,600 tuition for non-EU/EEA/Swiss students. Visa processing fee at applicant cost.",
+      "status": "active",
+      "postedOn": null
+    },
+    {
+      "id": 1484,
+      "title": "AESPP Business Innovation Programme Cohort 2 2027 - EUR 20,000 for African Earth Observation Businesses",
+      "track": "scholarships",
+      "estimatedValue": "EUR 20,000 milestone-based funding per selected business, 12-month mentoring and network support",
+      "valueUsd": 20000,
+      "eligibility": "Official portal: ten African-registered Earth Observation businesses, early-stage startups to established SMEs in Sub-Saharan Africa.",
+      "costType": "truly-free",
+      "expiresOn": "2027-01-04",
+      "sourceUrl": "https://aespp.awardsplatform.com/",
+      "requirements": "Registered downstream Earth Observation business operating in Sub-Saharan Africa; individuals without a business not covered.",
+      "actionSteps": "1. Open official AESPP application portal. 2. Register and submit Cohort 2 application form. 3. Submit by 4 January 2027, no closing time published.",
+      "verification": "verified",
+      "riskNote": "Grant filed under scholarships anchor, Space has no grants track. Official portal live-read 26 Dec 2026: no application fee mentioned, no country list on landing page.",
       "status": "active",
       "postedOn": null
     }
