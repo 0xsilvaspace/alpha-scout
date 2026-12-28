@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 725 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-27T22:59:24.401Z): same ids, titles, tracks, estimated values,
+ * The 724 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-28T00:00:25.405Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -9095,22 +9095,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the Amagicsoft Magic NTFS for Mac product page via the source article. 2. Enter your email to claim a free lifetime Basic activation code before 28 Feb 2027. 3. Install the app and activate with the code.",
     verification: "verified",
     riskNote: "Free lifetime Basic activation codes through 28 Feb 2027, claimed by email on the product page (per Amagicsoft's 3 Dec 2026 release); from 1 Mar 2027 Basic becomes paid ($10 per the release). Note: the product page headline reads 'Free for 1 Year' and lists a $14.95 one-time purchase tier, so confirm the lifetime Basic terms on the claim form.",
-    status: "active",
-  },
-  {
-    id: 1293,
-    title: "VideoProc Christmas Advent Calendar 2026 — 27 Free Software Gifts (Worth $1,340)",
-    track: "software",
-    estimatedValue: "27 free apps incl. VideoProc Converter AI giveaway build plus 26 partner apps (stated total worth $1,340)",
-    valueUsd: 1340,
-    eligibility: "Open worldwide; Windows and Mac; email only to receive codes and download links, no card.",
-    costType: "truly-free",
-    expiresOn: "2026-12-27",
-    sourceUrl: "https://www.videoproc.com/campaign/adventscalender.htm",
-    requirements: "Email address; Windows or Mac depending on the app.",
-    actionSteps: "1. Open the VideoProc Advent Calendar page via the source article. 2. Pick a gift and click Get It Now / Get Giveaway Version. 3. Enter your email to receive the code and download link. 4. Install and activate before the calendar ends around 27 Dec 2026.",
-    verification: "verified",
-    riskNote: "27 apps free, email only, no card; some gifts capped (AskSia 1,000, PopPop 1,500, TTSFree 1,500, Donemax 200 copies) and first come first served. VideoProc giveaway build has no free updates and newer AI models locked. Digiarty's own FAQ says version 7.6 while the roundup says 7.8; the installer version in the claim email is the one that counts. Ends about 27 Dec 2026.",
     status: "active",
   },
   {
