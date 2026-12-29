@@ -780,3 +780,77 @@ test("dedupe covers live-feed titles with a value suffix (GSMA 250 vs 1340, 5 De
   // A suffix that names a different listing keeps it distinct.
   assert.equal(titleKeys("UNDP timbuktoo Launchpad Grant - EdTech Startups").length, 1);
 });
+
+/* ---------------- Pre-share sprint, 29 Dec 2026 ---------------- */
+import { caps, platformIntake, platformOf, quotaState } from "../quotas";
+import { isBoardHome } from "../normalize";
+test("jobs balance: platform caps min(8, 10%) per platform and 30% overall", () => {
+  assert.equal(platformOf({ title: "Mercor – Remote AI Expert Contracts", sourceUrl: "https://work.mercor.com/explore" }), "Mercor");
+  assert.equal(platformOf({ title: "Welo Data — AI Trainers Network, Igbo", sourceUrl: "https://jobs.lever.co/weloglobal/x" }), "Welo Data");
+  assert.equal(platformOf({ title: "SabiRecruit — Data Annotator (Remote, Nigeria)", sourceUrl: "https://www.jobberman.com/listings/x" }), "annotation");
+  assert.equal(platformOf({ title: "Canonical — Graduate Software Engineer", sourceUrl: "https://job-boards.greenhouse.io/canonical/jobs/8379825" }), null);
+  assert.deepEqual(caps(101), { perPlatform: 8, total: 30 });
+  assert.deepEqual(caps(40), { perPlatform: 4, total: 12 });
+  const direct = (i: number) => ({ title: `Accountant ${i} at Acme`, sourceUrl: `https://acme.com/jobs/${i}` });
+  const merc = (i: number) => ({ title: `Mercor - Role ${i}`, sourceUrl: "https://work.mercor.com/explore" });
+  // 100 direct + 7 Mercor: an 8th Mercor fits (8 <= min(8, 10)), a 9th does not.
+  const live = [...Array.from({ length: 100 }, (_, i) => direct(i)), ...Array.from({ length: 7 }, (_, i) => merc(i))];
+  assert.equal(platformIntake(merc(7), live).allowed, true);
+  assert.match(platformIntake(merc(8), [...live, merc(7)]).reason ?? "", /Mercor would have 9/);
+  // Direct roles are never capped.
+  assert.equal(platformIntake(direct(999), [...live, merc(7), merc(8)]).allowed, true);
+  // 30% overall: 10 Jobs with 3 platform listings (different platforms) -> a 4th is held.
+  const small = [...Array.from({ length: 7 }, (_, i) => direct(i)), { title: "Turing SWE", sourceUrl: "https://turing.com/x" }, { title: "micro1 trainer", sourceUrl: "https://jobs.micro1.ai" }, { title: "Appen projects", sourceUrl: "https://appen.com" }];
+  assert.match(platformIntake({ title: "Outlier AI tasks", sourceUrl: "https://outlier.ai" }, small).reason ?? "", /30%|cap 1\b|would have/);
+  // The live feed of 29 Dec is over cap and says so.
+  const q = quotaState(JSON.parse(fs.readFileSync(path.join(ROOT, "deals.json"), "utf8")).deals.filter((d: any) => d.track === "jobs"));
+  assert.ok(q.overCap.some((o) => o.platform === "Turing"));
+});
+
+test("pre-share: board home pages are never a job link (Moniepoint, 26 Dec)", () => {
+  for (const u of ["https://moniepoint.com/careers", "https://jobs.lever.co/moniepoint", "https://jobs.ashbyhq.com/moniepoint/", "https://boards.greenhouse.io/moniepoint", "https://apply.workable.com/moniepoint/", "https://work.mercor.com/explore", "https://moniepoint.com/"])
+    assert.equal(isBoardHome(u), true, u);
+  for (const u of ["https://jobs.lever.co/moniepoint/4c2f-uuid", "https://jobs.ashbyhq.com/moniepoint/0b1e-uuid", "https://job-boards.greenhouse.io/canonical/jobs/8379825", "https://apply.workable.com/moniepoint/j/AB12CD34EF/", "https://moniepoint.com/careers/senior-accountant"])
+    assert.equal(isBoardHome(u), false, u);
+  const job = decide(ex({ track: "jobs", title: "Senior Product Designer at Moniepoint", officialUrl: "https://moniepoint.com/careers" }), { ...ctx, allowedLinks: ["https://moniepoint.com/careers"] });
+  assert.equal(job.keep, false);
+  assert.match(job.reason, /board or careers home page/);
+});
+
+test("pre-share: job-board postings with no date and no deadline are held; feed dates count", () => {
+  const board = { ...ctx, itemUrl: "https://www.jobberman.com/listings/graduate-trainee-x1" };
+  const undated = decide(ex({ track: "jobs", title: "Graduate Trainee Programme at Acme Nigeria", placement: "nigeria", officialUrl: "" } as any), board);
+  assert.equal(undated.keep, false);
+  assert.match(undated.reason, /no date and no deadline/);
+  const old = decide(ex({ track: "jobs", title: "Graduate Trainee Programme at Acme Nigeria", placement: "nigeria", postedOn: "2026-08-01" } as any), board);
+  assert.equal(old.keep, false, "months old");
+  const fresh = decide(ex({ track: "jobs", title: "Graduate Trainee Programme at Acme Nigeria", placement: "nigeria" } as any), { ...board, published: "2026-11-28T10:00:00Z" });
+  assert.equal(fresh.keep, true, "the feed's own date is used");
+});
+
+test("pre-share: not-yet-open goes to the calendar, never live; no verified without amount or deadline", () => {
+  const up = judge(vrow({ track: "grants" }), ok, reading({ state: "upcoming", valueOnPage: "$5,000" } as any), "h", [], T, NOW);
+  assert.equal(up.outcome, "not-open-yet");
+  assert.equal(up.patch.status, "quarantined");
+  assert.notEqual(up.patch.verification, "verified");
+  // AYFN Japan Spring Culture Camp (27 Dec): open, eligible, but no amount and no deadline on the page.
+  const ayfn = judge(vrow({ track: "scholarships", title: "AYFN Japan Spring Culture Camp 2027" }), ok, reading({ deadline: "", valueOnPage: "" } as any), "h", [], T, NOW);
+  assert.equal(ayfn.outcome, "value-and-deadline-not-on-page");
+  assert.notEqual(ayfn.patch.verification, "verified");
+  // With an amount on the page it verifies.
+  const withValue = judge(vrow({ track: "scholarships" }), ok, reading({ deadline: "", valueOnPage: "JPY 100,000 stipend" } as any), "h", [], T, NOW);
+  assert.equal(withValue.patch.verification, "verified");
+});
+
+test("pre-share: ready flags re-check umbrellas, expiry, staleness, duplicates and platform caps", () => {
+  const base = { ...live[0], track: "scholarships", verification: "verified", sourceUrl: "https://study-uk.britishcouncil.org/scholarships/great-scholarships", eligibility: "Open to students from Nigeria", estimatedValue: "£10,000", actionSteps: "1. Apply", expiresOn: "2027-03-01" } as any;
+  const row = { last_verified_at: "2026-12-28T23:00:00Z" } as any;
+  assert.match(readiness({ ...base, title: "GREAT Scholarships 2027 at 10 UK universities" }, row, { today: "2026-12-29" }).notReadyBecause.join(), /umbrella/);
+  assert.equal(readiness({ ...base, title: "GREAT Scholarship 2027, University of Bristol" }, row, { today: "2026-12-29" }).readyToAdd, true);
+  assert.match(readiness({ ...base, title: "Some Scholarship", expiresOn: "2026-12-20" }, row, { today: "2026-12-29" }).notReadyBecause.join(), /expired/);
+  assert.match(readiness({ ...base, title: "Some Scholarship" }, { last_verified_at: "2026-12-20T00:00:00Z" } as any, { today: "2026-12-29" }).notReadyBecause.join(), /re-check/);
+  const liveRow = { ...base, id: 77, title: "Some Scholarship 2027 for Nigerians" };
+  assert.match(readiness({ ...base, id: 5001, title: "Some Scholarship 2027 for Nigerians" }, row, { today: "2026-12-29", live: [liveRow] }).notReadyBecause.join(), /duplicate of live #77/);
+  const jobs = Array.from({ length: 20 }, (_, i) => ({ ...base, id: 900 + i, track: "jobs", title: `Turing role ${i}`, sourceUrl: "https://turing.com/x" }));
+  assert.match(readiness({ ...base, id: 5002, track: "jobs", title: "Turing - Python Engineer", sourceUrl: "https://work.turing.com/r/abc" }, row, { today: "2026-12-29", liveJobs: jobs }).notReadyBecause.join(), /platform cap/);
+});

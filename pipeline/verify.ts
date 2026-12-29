@@ -292,6 +292,7 @@ export function corrections(row: Row, reading: Reading, deadline: string | null)
 }
 
 /** Held back (not removed): the Verifier lets it through once the organiser's page confirms it open. */
+export const NOT_OPEN_YET = "not open yet (watched on the calendar)";
 const HOLD_UNTIL_OPEN = { status: "quarantined" as const, status_reason: "a third-party page says closed" };
 
 export function isFormUrl(url: string): boolean {
@@ -306,6 +307,8 @@ const MONEY_TRACKS = new Set(["grants", "scholarships", "fellowships", "competit
 
 export type Outcome =
   | "verified"
+  | "not-open-yet"
+  | "value-and-deadline-not-on-page"
   | "still-verified"
   | "closed"
   | "fee"
@@ -464,14 +467,32 @@ export function judge(
         patch: { ...schedule, status: "active", status_reason: null, status_changed_at: checkedAt, check_note: "the organiser's page shows it open; released", next_check_at: nextCheck(row, today, now) },
       };
     }
+    // Not open yet (29 Dec 2026): never live. Held and watched on the
+    // calendar; the calendar brings it back as a listing when it opens.
+    if (reading.isOfficialPage && reading.pageMatches && reading.state === "upcoming" && row.status !== "removed") {
+      return {
+        outcome: "not-open-yet", remove: false, reason: "the official page says applications are not open yet",
+        patch: { ...schedule, status: "quarantined", status_reason: NOT_OPEN_YET, status_changed_at: row.status === "quarantined" && row.status_reason === NOT_OPEN_YET ? row.status_changed_at : checkedAt, verification: "pending", check_note: reading.note || "not open yet", next_check_at: new Date(now + 7 * DAY - 3_600_000).toISOString() },
+      };
+    }
     if (
       reading.isOfficialPage &&
-      (reading.state === "open" || reading.state === "upcoming") &&
+      reading.state === "open" &&
       ((reading.openToNigerians === "yes" && hasEligibilityEvidence(reading.eligibilityEvidence)) ||
         (row.placement === "nigeria" && reading.openToNigerians !== "no"))
     ) {
       const expires = deadline && deadline >= today ? deadline : row.expires_on;
       const fix = corrections(row, reading, deadline);
+      // 29 Dec 2026 (AYFN Japan Spring Culture Camp): a funding listing is
+      // not verified while its official page states neither an amount nor
+      // a deadline. It stays pending with the gap named.
+      if (row.verification !== "verified" && MONEY_TRACKS.has(row.track) && !reading.valueOnPage && !deadline) {
+        return {
+          outcome: "value-and-deadline-not-on-page", remove: false, reason: "the official page states no amount and no deadline",
+          flags: [...fix.flags, "no-amount-or-deadline-on-page"],
+          patch: { ...schedule, check_note: "official page states no funding amount and no deadline; not verified", next_check_at: nextCheck(row, today, now) },
+        };
+      }
       // A9: a deadline the official page doesn't show keeps a new listing
       // pending ("not confirmed on the official page"); the date is kept.
       if (row.verification !== "verified" && fix.flags.includes("deadline-not-on-page")) {
@@ -577,6 +598,7 @@ interface Stats {
   funderFound: { id: number; title: string; url: string }[];
   funderSearchError?: string;
   eligFollowed: number;
+  notOpenYet: { id: number; title: string; url: string }[];
   eligSettled: { id: number; answer: string }[];
 }
 
@@ -590,7 +612,7 @@ async function main() {
     due: 0, checked: 0, aiRead: 0, aiCalls: 0, aiBudgetHit: false, outcomes: {},
     removed: [], newlyVerified: [], removalsDeferred: 0, expiredRemoved: 0,
     altTried: 0, viaFeed: 0, viaSitemap: 0, aiErrors: 0, staleRemoved: 0, reopened: [], flags: {}, costTypeFixed: [], hides: [],
-    funderSearched: 0, funderFound: [], eligFollowed: 0, eligSettled: [],
+    funderSearched: 0, funderFound: [], eligFollowed: 0, eligSettled: [], notOpenYet: [],
   };
 
   const rows = await selectAll<Row>("opportunities", "*", (q) => q.in("status", ["active", "quarantined"]));
@@ -872,6 +894,19 @@ async function main() {
     stats.outcomes[outcome] = (stats.outcomes[outcome] ?? 0) + 1;
     const { error } = await db().from("opportunities").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", f.row.id);
     if (error) throw new Error(`update ${f.row.id}: ${error.message}`);
+    if (outcome === "not-open-yet" && f.row.status_reason !== NOT_OPEN_YET) {
+      // Watch it on the calendar (weekly), from the official page.
+      const url = String(patch.source_url ?? f.row.source_url);
+      const { error: cErr } = await db().from("calendar").upsert(
+        {
+          url_key: normalizeUrl(url), official_url: url, programme: f.row.title, track: f.row.track, last_title: f.row.title,
+          last_deadline: f.row.expires_on ?? today, status: "watching", next_check_at: new Date(Date.now() + 7 * DAY).toISOString(),
+          added_by: "verifier", listing_id: f.row.id, notes: `Not open yet per the official page on ${today}; held from the live list until it opens.`,
+        },
+        { onConflict: "url_key", ignoreDuplicates: true },
+      );
+      if (!cErr) stats.notOpenYet.push({ id: f.row.id, title: f.row.title, url });
+    }
   }
 
   stats.aiCalls = aiCallsUsed();

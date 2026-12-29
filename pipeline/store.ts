@@ -5,11 +5,13 @@
 import { todayLagos } from "./config";
 import { db, selectAll, type OpportunityRow } from "./db";
 import { compatibleNearMatch, sameOpportunity, siteKeys, type Listing } from "./dedupe";
+import { platformIntake, type JobLike } from "./quotas";
 import { normalizeUrl, sameProgramme, titleKeys } from "./normalize";
 
 export const storeStats = {
   added: [] as { id: number; title: string; track: string; status: string }[],
   merged: 0,
+  platformCapped: [] as { title: string; reason: string }[],
 };
 
 // In-memory dedupe index, loaded once. Matching follows the site's rule
@@ -46,13 +48,18 @@ export function indexListing(id: number, title: string, sourceUrl: string, leadU
 
 export function resetIndex() {
   for (const m of [byFingerprint, byUrl, byLead, bySiteKey, listings]) m.clear();
+  liveJobs.length = 0;
 }
 
+/** Live Jobs listings (active), for the platform caps on intake. */
+export const liveJobs: JobLike[] = [];
+
 export async function loadIndex() {
-  const rows = await selectAll<Pick<OpportunityRow, "id" | "title" | "source_url" | "lead_url">>(
+  const rows = await selectAll<Pick<OpportunityRow, "id" | "title" | "source_url" | "lead_url" | "track" | "status">>(
     "opportunities",
-    "id,title,source_url,lead_url",
+    "id,title,source_url,lead_url,track,status",
   );
+  for (const r of rows) if (r.track === "jobs" && r.status === "active") liveJobs.push({ title: r.title, sourceUrl: r.source_url });
   // Recomputed from the title, so rows added by SQL or by hand dedupe
   // exactly like rows added by the pipeline.
   for (const r of rows) indexListing(r.id, r.title, r.source_url, r.lead_url);
@@ -157,7 +164,17 @@ export async function save(row: Omit<OpportunityRow, "id">): Promise<{ id: numbe
   return insert(row);
 }
 
-async function insert(row: Omit<OpportunityRow, "id">): Promise<{ id: number; isNew: boolean }> {
+async function insert(rowIn: Omit<OpportunityRow, "id">): Promise<{ id: number; isNew: boolean }> {
+  let row = rowIn;
+  // Jobs balance (29 Dec 2026): a platform listing that would break the
+  // caps (min(8, 10%) per platform, 30% for all platforms) is held, not live.
+  if (row.track === "jobs" && row.status === "active") {
+    const q = platformIntake({ title: row.title, sourceUrl: row.source_url }, liveJobs);
+    if (!q.allowed) {
+      row = { ...row, status: "quarantined", status_reason: q.reason ?? "platform cap" };
+      storeStats.platformCapped.push({ title: row.title, reason: row.status_reason ?? "" });
+    } else liveJobs.push({ title: row.title, sourceUrl: row.source_url });
+  }
   const { data, error } = await db().from("opportunities").insert(row).select("id").single();
   if (error) throw new Error(`insert: ${error.message}`);
   const id = data.id as number;

@@ -154,6 +154,7 @@ async function harvestRss(source: SourceRow, body: string): Promise<number> {
         today,
         citeAllowed: source.cite_allowed !== false,
         internshipsOnly: source.track_hint === "internships",
+        published: it.published,
       });
       if (!d.keep || !d.row) {
         stats.rejected++;

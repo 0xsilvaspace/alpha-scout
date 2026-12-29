@@ -118,7 +118,8 @@ track: pick the best fit. Use "grants" for non-repayable funding to people, orga
 
 For jobs and internships, the title must name the employer ("Graduate Intern (HR) at Starsight Energy"), not just the role; if the employer isn't named anywhere, say so in riskNote. Only state pay the posting gives for THIS role; a job board's salary filter, band or menu is not the role's pay (leave valueUsd 0 and say "Pay not stated").
 
-postedOn: the date the posting or announcement was published, as YYYY-MM-DD, if the text shows one ("Posted 27 Nov 2026", a post date); otherwise "". Not the deadline.
+postedOn: the date the posting or announcement was published, as YYYY-MM-DD, if the text shows one ("Posted 27 Nov 2026", a post date). Convert a relative age ("3 months ago", "2 weeks ago", "yesterday") using today's date. Otherwise "". Not the deadline.
+Umbrella pages: when one page covers several programmes that are applied for separately (for example GREAT Scholarships across 10 UK universities, or a careers page listing many roles), return one item per programme or role, each with its own title naming the university or role and its own link if the page gives one. Never return the umbrella itself as a single item.
 
 placement and industry (used for internships; fill them for every object anyway):
 - placement: for internships and scholarships, "nigeria" if it happens in Nigeria (an office or site in a Nigerian city, NYSC or SIWES/industrial training, remote work for a Nigerian employer, study at a Nigerian institution), else "international" (including programmes abroad open to Nigerians). For jobs, "nigeria" if the role is on site in Nigeria, "remote" if it can be done remotely from Nigeria, "international" if it is on site abroad.
