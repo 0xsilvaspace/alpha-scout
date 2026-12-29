@@ -17,6 +17,7 @@
  *   npx tsx pipeline/jobs-intake.ts
  */
 import fs from "node:fs";
+import { isBoardHome } from "./normalize";
 import { isPlatformJob } from "./quotas";
 
 type Ats = "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee";
@@ -128,26 +129,6 @@ const ELIGIBLE_SENTENCE =
   /[^.]*\b(work from anywhere|based anywhere|anywhere in the world|from any country|fully remote,? (worldwide|global)|remote[- ]first,? (worldwide|global)|hire (globally|worldwide|anywhere)|open to candidates (worldwide|globally|in africa|in nigeria)|across africa|in africa|in nigeria)\b[^.]*\./i;
 const DEADLINE_SENTENCE = /[^.]*\b(apply by|application deadline|deadline( for applications)?|closing date|applications close|close[sd]? on)\b[^.]*\d[^.]*\./i;
 const PAY = /([$€£₦]\s?\d[\d,.]*\s?[kK]?(\s?[-–to]+\s?[$€£₦]?\s?\d[\d,.]*\s?[kK]?)?(\s?(per|\/)\s?(year|yr|annum|month|mo|hour|hr))?)/;
-
-/** Board home pages and generic careers pages: never a role's own link. */
-export function isBoardHome(url: string): boolean {
-  let u: URL;
-  try {
-    u = new URL(url);
-  } catch {
-    return true;
-  }
-  const p = u.pathname.replace(/\/+$/, "");
-  const host = u.hostname.replace(/^www\./, "");
-  if (/(^|\.)greenhouse\.io$/.test(host)) return !/\/jobs\/\d+/.test(p) && !u.searchParams.get("gh_jid");
-  if (host === "jobs.lever.co") return p.split("/").filter(Boolean).length < 2;
-  if (host === "jobs.ashbyhq.com") return p.split("/").filter(Boolean).length < 2;
-  if (host === "apply.workable.com") return !/\/j\/[A-Z0-9]+/i.test(p);
-  if (host === "jobs.smartrecruiters.com") return p.split("/").filter(Boolean).length < 2;
-  if (/\.recruitee\.com$/.test(host)) return !/\/o\//.test(p);
-  if (u.searchParams.get("gh_jid")) return false;
-  return p === "" || /^\/?(careers?|jobs|join(-us)?|work-with-us|open-positions|vacancies|opportunities|hiring|explore)$/i.test(p);
-}
 
 function judge(b: Board, raw: { title: string; url: string; location: string; workplace?: string; description: string; team?: string; pay?: string | null; posted?: string | null }): IntakeJob | { reject: string } {
   const now = new Date().toISOString();
