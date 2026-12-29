@@ -26,9 +26,12 @@ import {
  * Matching limits, honestly: the engine reads the listing text
  * Alpha Scout already holds (title, eligibility, requirements)
  * plus classification (field, location scope, track). It cannot
- * know requirements that only appear on the official page, so it
- * ranks and explains, and never hard-hides a listing on weak
- * evidence. Possible misfits are flagged as notes, not verdicts.
+ * know requirements that only appear on the official page.
+ * For You is strict (Kenneth, 29 Dec 2026): an opportunity type
+ * the user picked is a preference, never a match by itself, and
+ * clear ineligibility leaves For You while staying in the full
+ * catalogue. Uncertain eligibility stays in with a check-fit
+ * note, ranked after likely-qualify matches.
  */
 
 export type ProfileStatus =
@@ -64,6 +67,11 @@ export interface UserProfile {
   opportunityTypes: DisplayTrack[];
   /** Free text skills or keywords, comma separated. */
   skills: string;
+  /**
+   * Optional free-text profile summary in the user's own words.
+   * Meaningful keywords are matched against listing text.
+   */
+  summary: string;
   interests: string[];
 }
 
@@ -78,6 +86,7 @@ export const EMPTY_PROFILE: UserProfile = {
   locationPreferences: [],
   opportunityTypes: [],
   skills: "",
+  summary: "",
   interests: [],
 };
 
@@ -235,7 +244,7 @@ export const PROFILE_INTERESTS: ProfileInterest[] = [
     explanation:
       "Labs, studies and academic programmes. Suits people who like questions, data and deep focus.",
     tracks: ["fellowships", "scholarships", "internships"],
-    keywords: ["research", "laboratory", "phd", "postdoctoral", "study"],
+    keywords: ["research", "laboratory", "postdoctoral", "researcher"],
   },
   {
     id: "remote-work",
@@ -279,6 +288,7 @@ export function profileCompleteness(profile: UserProfile): {
     profile.locationPreferences.length > 0,
     profile.opportunityTypes.length > 0,
     profile.skills.trim() !== "",
+    profile.summary.trim() !== "",
     profile.interests.length > 0,
   ];
   return { filled: groups.filter(Boolean).length, total: groups.length };
@@ -337,6 +347,9 @@ export function sanitizeProfile(raw: unknown): UserProfile {
         )
       : [],
     skills: text(r.skills, 300),
+    // Profiles saved before the summary field have no summary key;
+    // they load with an empty summary, nothing else changes.
+    summary: text(r.summary, 1000),
     interests: Array.isArray(r.interests)
       ? r.interests.filter(
           (id): id is string =>
@@ -459,6 +472,20 @@ export interface ProfileMatch {
   reasons: string[];
   /** A possible misfit worth checking, or null. */
   note: string | null;
+  /**
+   * Real alignments with the user's own answers: field, status,
+   * location, skill, summary keyword or interest. Opportunity
+   * type, Nigerian eligibility and verified status are never
+   * alignments on their own.
+   */
+  alignments: string[];
+  /** Likely-qualify matches rank before check-fit matches. */
+  tier: "likely" | "check-fit";
+  /** Clear ineligibility: leaves For You, stays in the catalogue. */
+  excluded: boolean;
+  exclusionReason: string | null;
+  /** Listing field is specific and differs from the profile field. */
+  fieldMismatch: boolean;
 }
 
 const EDUCATION_RANK: Record<string, number> = {
@@ -495,6 +522,55 @@ function locationOf(deal: ResolvedDeal): "remote" | "nigeria" | "international" 
   return null;
 }
 
+const SUMMARY_STOPWORDS = new Set([
+  "the", "and", "for", "with", "from", "that", "this", "have", "has",
+  "had", "was", "were", "are", "been", "being", "will", "would", "can",
+  "could", "should", "about", "into", "over", "under", "more", "most",
+  "very", "just", "also", "than", "then", "them", "they", "their",
+  "there", "where", "when", "what", "who", "how", "all", "any", "not",
+  "but", "you", "your", "our", "out", "who", "looking", "look", "seek",
+  "seeking", "interested", "interest", "opportunities", "opportunity",
+  "experience", "experienced", "years", "year", "background", "built",
+  "build", "building", "studied", "studying", "study", "degree",
+  "university", "graduate", "graduated", "student", "recent", "work",
+  "working", "worked", "field", "area", "areas", "want", "wants",
+  "help", "using", "used", "use", "skills", "skill", "nigeria",
+  "nigerian", "lagos", "based", "currently", "including", "include",
+  "includes", "such", "like", "well", "good", "strong", "passion",
+  "passionate", "myself", "summary", "profile", "person", "scholarship",
+  "scholarships", "role", "roles", "system", "systems", "applied",
+  "edge", "programme", "programmes", "program", "programs",
+  "fellowship", "fellowships", "grant", "grants", "internship",
+  "internships", "job", "jobs", "training", "development", "global",
+  "international", "africa", "african", "young", "youth", "future",
+]);
+
+/**
+ * Meaningful keywords from the free-text profile summary, in the
+ * order written, stopwords and generic profile words removed.
+ * Short technical tokens such as esp32 and ai are kept when they
+ * contain a digit or are known abbreviations, so a robotics
+ * summary matches robotics listings, not every listing that says
+ * "graduate".
+ */
+export function summaryKeywords(summary: string): string[] {
+  const tokens = summary.toLowerCase().match(/[a-z0-9][a-z0-9+#.-]*/g) ?? [];
+  const seen = new Set<string>();
+  const keywords: string[] = [];
+  for (const raw of tokens) {
+    const token = raw.replace(/^[.-]+|[.-]+$/g, "");
+    if (!token || seen.has(token)) continue;
+    const keepShort =
+      /\d/.test(token) || ["ai", "ml", "iot", "cv", "ui", "ux"].includes(token);
+    if (token.length < 3 && !keepShort) continue;
+    if (SUMMARY_STOPWORDS.has(token)) continue;
+    seen.add(token);
+    keywords.push(token);
+    if (keywords.length >= 24) break;
+  }
+  return keywords;
+}
+
 export function scoreDeal(
   deal: ResolvedDeal,
   profile: UserProfile,
@@ -502,8 +578,10 @@ export function scoreDeal(
 ): ProfileMatch {
   const text = dealText(deal);
   const reasons: string[] = [];
+  const alignments = new Set<string>();
   let note: string | null = null;
   let score = 0;
+  let openToAllFields = false;
 
   if (deal.verification === "verified") score += 6;
 
@@ -519,9 +597,11 @@ export function scoreDeal(
     }
   }
 
-  // Opportunity types the user asked for.
+  // Opportunity types the user asked for. A preference that lifts
+  // ranking inside For You, never a match by itself: picking
+  // Scholarships must not pull in all 165 scholarships.
   if (profile.opportunityTypes.includes(deal.track)) {
-    score += 18;
+    score += 8;
     const label = OPPORTUNITY_TYPE_OPTIONS.find(
       (o) => o.id === deal.track,
     )?.label;
@@ -532,11 +612,13 @@ export function scoreDeal(
   if (profile.field && profile.field !== "other" && deal.field) {
     if (deal.field === profile.field) {
       score += 30;
+      alignments.add("field");
       reasons.push(
         `Matches your field: ${FIELD_LABELS[profile.field as FieldKind]}`,
       );
     } else if (deal.field === "all-fields") {
       score += 8;
+      openToAllFields = true;
       reasons.push("Open to all fields");
     }
   }
@@ -547,6 +629,7 @@ export function scoreDeal(
     /\bstudents?\b|undergraduate|currently enrolled|penultimate/.test(text)
   ) {
     score += 20;
+    alignments.add("status");
     reasons.push("Open to students");
   }
   if (
@@ -556,6 +639,7 @@ export function scoreDeal(
     )
   ) {
     score += 20;
+    alignments.add("status");
     reasons.push("Open to recent graduates");
   }
   if (
@@ -564,30 +648,43 @@ export function scoreDeal(
     (deal.track === "fellowships" || deal.track === "jobs")
   ) {
     score += 12;
+    alignments.add("status");
     reasons.push("Suits working professionals");
   }
+  // Job seeker plus Jobs track is a type preference, not an
+  // alignment: it must not pull in every job.
   if (profile.status === "job-seeker" && deal.track === "jobs") {
-    score += 10;
+    score += 6;
     reasons.push("A job you can apply for now");
   }
 
   // Location preferences, multi-select: a listing matches if it
   // fits any selected preference, and the reason names the match.
+  // Location is a real alignment for jobs and internships, where
+  // place decides whether the user can take it. For scholarships
+  // and the like, international scope is the default, so location
+  // lifts ranking but never makes a match alone.
   const location = locationOf(deal);
   const locationPrefs = profile.locationPreferences;
   let locationFit = false;
   if (locationPrefs.includes("remote") && location === "remote") {
     score += 18;
+    if (deal.track === "jobs" || deal.track === "internships")
+      alignments.add("location");
     reasons.push("Remote");
     locationFit = true;
   }
   if (locationPrefs.includes("nigeria") && location === "nigeria") {
     score += 18;
+    if (deal.track === "jobs" || deal.track === "internships")
+      alignments.add("location");
     reasons.push("Based in Nigeria");
     locationFit = true;
   }
   if (locationPrefs.includes("relocate") && location === "international") {
     score += 14;
+    if (deal.track === "jobs" || deal.track === "internships")
+      alignments.add("location");
     reasons.push("Abroad, for relocation");
     locationFit = true;
   }
@@ -648,10 +745,31 @@ export function scoreDeal(
   for (const skill of skills) {
     if (text.includes(skill) && skillScore < 24) {
       skillScore += 8;
+      alignments.add("skill");
       reasons.push(`Matches your skill: ${skill}`);
     }
   }
   score += skillScore;
+
+  // Profile summary keywords: the user's own words, matched
+  // against listing text. Reasons name at most two keywords so
+  // cards stay readable.
+  let summaryScore = 0;
+  let summaryReasons = 0;
+  for (const keyword of summaryKeywords(profile.summary)) {
+    const hit = new RegExp(
+      `\\b${keyword.replace(/[+.]/g, "\\$&")}(s|es)?\\b`,
+    ).test(text);
+    if (hit && summaryScore < 24) {
+      summaryScore += 8;
+      alignments.add("summary");
+      if (summaryReasons < 2) {
+        reasons.push(`Matches your summary: ${keyword}`);
+        summaryReasons += 1;
+      }
+    }
+  }
+  score += summaryScore;
 
   // Interests, including beginner-friendly starting points.
   let interestScore = 0;
@@ -659,8 +777,20 @@ export function scoreDeal(
     const interest = INTEREST_BY_ID.get(id);
     if (!interest || interestScore >= 42) continue;
     let hit = false;
-    if (interest.field && deal.field === interest.field) hit = true;
-    if (interest.tracks?.includes(deal.track)) hit = true;
+    let alignment = "interest";
+    if (interest.field && deal.field === interest.field) {
+      hit = true;
+      alignment = "interest-field";
+    }
+    // Subject interests (Web3, AI tools) align by track: picking
+    // them is a real subject choice. Research and remote work do
+    // not align by track alone, or every scholarship and job
+    // would enter For You; they need keyword or location evidence.
+    if (
+      (id === "web3" || id === "ai-tools") &&
+      interest.tracks?.includes(deal.track)
+    )
+      hit = true;
     if (interest.keywords?.some((k) => text.includes(k))) hit = true;
     if (
       id === "remote-work" &&
@@ -670,22 +800,32 @@ export function scoreDeal(
       hit = true;
     if (
       id === "no-experience" &&
-      (deal.track === "ai-tools" ||
-        deal.web3Kind === "mints" ||
-        /no experience|beginner|entry.level|trainee/.test(text))
+      /no experience|beginner|entry.level|trainee|free (nft )?mint/.test(text)
     )
       hit = true;
     if (hit) {
       interestScore += 14;
+      alignments.add(alignment);
       reasons.push(`Matches your interest: ${interest.label}`);
     }
   }
   score += interestScore;
 
-  // Possible misfits: flag, penalise, never hide. Only clear
-  // "must hold" wording counts; a master's scholarship a bachelor's
-  // holder applies for is a fit, not a misfit.
+  // Clear ineligibility leaves For You (Kenneth, 29 Dec 2026:
+  // only what he will qualify for), while staying in the full
+  // catalogue. Uncertain eligibility stays in with a check-fit
+  // note, ranked after likely-qualify matches. Only clear
+  // wording counts; a master's scholarship a bachelor's holder
+  // applies for is a fit, not a misfit.
   const rank = EDUCATION_RANK[profile.education] ?? 0;
+  let exclusionReason: string | null = null;
+  const exclude = (reason: string) => {
+    if (!exclusionReason) exclusionReason = reason;
+  };
+  const educationLabel =
+    EDUCATION_OPTIONS.find((o) => o.id === profile.education)?.label.toLowerCase() ??
+    "your education level";
+
   if (rank > 0 && rank < 4) {
     if (
       /(must|required to|applicants? (must )?hold|holders? of|with) (a |an )?(master'?s|msc|m\.?sc)/.test(
@@ -693,10 +833,14 @@ export function scoreDeal(
       ) ||
       /master'?s degree (is )?required/.test(text)
     ) {
+      exclude(
+        `This asks applicants to hold a master's degree. Your profile says ${educationLabel}.`,
+      );
+    } else if (/master'?s (degree )?(preferred|an advantage|desirable)/.test(text)) {
       note =
         note ??
-        `This asks for a master's degree. Your profile says ${EDUCATION_OPTIONS.find((o) => o.id === profile.education)?.label.toLowerCase()}. Check the official page.`;
-      score -= 25;
+        "A master's degree is preferred here. Check the official page against your profile.";
+      score -= 10;
     }
   }
   if (rank > 0 && rank < 5) {
@@ -705,10 +849,7 @@ export function scoreDeal(
         text,
       )
     ) {
-      note =
-        note ??
-        "This asks for a PhD. Check the official page against your profile.";
-      score -= 25;
+      exclude("This asks applicants to hold a PhD.");
     }
   }
   if (rank > 0 && rank < 3) {
@@ -718,23 +859,200 @@ export function scoreDeal(
       ) ||
       /bachelor'?s degree (is )?required/.test(text)
     ) {
-      note =
-        note ??
-        "This asks for a bachelor's degree. Check the official page against your profile.";
-      score -= 20;
+      exclude("This asks applicants to hold a bachelor's degree.");
     }
   }
-  if (profile.experience === "none" || profile.experience === "0-1") {
-    const years = text.match(/(\d+)\+?\s*(years?|yrs?)\s*(of\s*)?experience/);
-    if (years && Number(years[1]) >= 3) {
-      note =
-        note ??
-        `This asks for ${years[1]} or more years of experience. Your profile says ${profile.experience === "none" ? "no experience yet" : "under 1 year"}. Check the official page.`;
-      score -= 20;
+  // Current enrolment conflicts: a graduate cannot be a current
+  // undergraduate, and a bachelor's holder is not a PhD candidate.
+  if (
+    (profile.status === "recent-graduate" ||
+      profile.status === "working" ||
+      profile.status === "job-seeker" ||
+      rank >= 3) &&
+    /currently enrolled (in )?(an? )?(undergraduate|bachelor)|undergraduate students? only|penultimate[- ]year (undergraduate )?students? only|must be (a )?current undergraduate/.test(
+      text,
+    )
+  ) {
+    exclude("This is for current undergraduate students.");
+  }
+  if (
+    (rank >= 3 ||
+      profile.status === "recent-graduate" ||
+      profile.status === "working") &&
+    /\bundergraduate (internship|scholarship|programme|program|students?)\b/.test(
+      text,
+    )
+  ) {
+    exclude("This is an undergraduate programme.");
+  }
+  if (
+    rank > 0 &&
+    rank < 4 &&
+    /currently enrolled in (a )?(phd|doctoral)|phd (students?|candidates?) only|must be (a )?(phd|doctoral) (student|candidate)|enrolled in a doctoral programme|enrolled in a doctoral program/.test(
+      text,
+    )
+  ) {
+    exclude("This is for current PhD candidates.");
+  }
+  if (
+    (profile.status === "recent-graduate" ||
+      profile.status === "working" ||
+      profile.status === "job-seeker") &&
+    /current students? only|must be currently enrolled(?! in a (phd|doctoral))/.test(
+      text,
+    )
+  ) {
+    exclude("This is for current students only.");
+  }
+  // Years since degree and graduation-year thresholds, where the
+  // listing states them and the profile gives a graduation year.
+  if (profile.graduationYear) {
+    const yearsSince = now.getFullYear() - profile.graduationYear;
+    const within = text.match(
+      /within (the (last|past) )?(\d+) years? of (graduat\w*|complet\w*|obtaining)/,
+    );
+    if (within && yearsSince > Number(within[3])) {
+      exclude(
+        `This is for people within ${within[3]} years of graduating. Your profile graduation year is ${profile.graduationYear}.`,
+      );
+    }
+    const sinceYear = text.match(
+      /graduated in (\d{4}) or (later|after)|degree (obtained|completed|awarded) in (\d{4}) or (later|after)/,
+    );
+    const threshold = sinceYear
+      ? Number(sinceYear[1] ?? sinceYear[4])
+      : null;
+    if (threshold && profile.graduationYear < threshold) {
+      exclude(
+        `This is for people who graduated in ${threshold} or later. Your profile graduation year is ${profile.graduationYear}.`,
+      );
+    }
+    const atLeastSince = text.match(
+      /at least (\d+) years? (since|after) (graduat\w*|complet\w*)/,
+    );
+    if (atLeastSince && yearsSince < Number(atLeastSince[1])) {
+      exclude(
+        `This asks for at least ${atLeastSince[1]} years since graduating.`,
+      );
+    }
+  }
+  // Residency and citizenship requirements clearly unmet.
+  if (
+    profile.residenceCountry &&
+    profile.residenceCountry !== "Nigeria" &&
+    /resident in nigeria|based in nigeria|living in nigeria|must reside in nigeria/.test(
+      text,
+    )
+  ) {
+    exclude(
+      `This requires living in Nigeria. Your profile says you live in ${profile.residenceCountry}.`,
+    );
+  }
+  if (profile.nationality && profile.nationality !== "Nigeria") {
+    if (/nigerian citizens? only|citizens? of nigeria only|must be a nigerian citizen/.test(text)) {
+      exclude("This is for Nigerian citizens only.");
+    }
+  }
+  // Senior titles against an early-career band are uncertain,
+  // not clear ineligibility: check-fit note, ranked later.
+  if (
+    (profile.experience === "none" ||
+      profile.experience === "0-1" ||
+      profile.experience === "1-3") &&
+    /\b(senior|head of|director|principal|lead)\b/.test(
+      deal.title.toLowerCase(),
+    )
+  ) {
+    note =
+      note ??
+      "This is a senior role. Check the experience asked for on the official page.";
+    score -= 12;
+  }
+  // Experience clearly beyond the profile band. Soft wording
+  // (preferred, ideally) stays in as a check-fit note.
+  const EXPERIENCE_MAX: Record<string, number> = {
+    none: 0,
+    "0-1": 1,
+    "1-3": 3,
+    "3-5": 5,
+    "5-plus": 99,
+  };
+  if (profile.experience) {
+    const years = text.match(
+      /(\d+)\+?\s*(years?|yrs?)\s*(of\s*)?(relevant\s*)?experience/,
+    );
+    if (years) {
+      const required = Number(years[1]);
+      const soft = /preferred|ideally|an advantage|desirable/.test(text);
+      if (required > EXPERIENCE_MAX[profile.experience] && required >= 2) {
+        if (soft) {
+          note =
+            note ??
+            `This prefers ${required} or more years of experience. Check the official page against your profile.`;
+          score -= 10;
+        } else {
+          exclude(
+            `This asks for ${required} or more years of experience, beyond your profile band.`,
+          );
+        }
+      }
     }
   }
 
-  return { deal, score, reasons: reasons.slice(0, 4), note };
+  // Open to all fields counts only with another real alignment:
+  // field openness alone is not personalisation.
+  if (openToAllFields && alignments.size > 0) {
+    alignments.add("all-fields");
+  }
+
+  const fieldMismatch = Boolean(
+    profile.field &&
+      profile.field !== "other" &&
+      deal.field &&
+      deal.field !== "all-fields" &&
+      deal.field !== profile.field,
+  );
+
+  // Reasons best first: personal alignments before preferences
+  // and general eligibility.
+  const reasonRank = (reason: string): number => {
+    if (reason.startsWith("Matches your field")) return 0;
+    if (reason.startsWith("Matches your summary")) return 1;
+    if (reason.startsWith("Matches your skill")) return 2;
+    if (reason.startsWith("Matches your interest")) return 3;
+    if (
+      reason.startsWith("Open to students") ||
+      reason.startsWith("Open to recent") ||
+      reason.startsWith("Suits working")
+    )
+      return 4;
+    if (
+      reason === "Remote" ||
+      reason === "Based in Nigeria" ||
+      reason.startsWith("Abroad")
+    )
+      return 5;
+    if (reason.startsWith("You asked for")) return 6;
+    return 7;
+  };
+  const orderedReasons = reasons
+    .map((reason, index) => ({ reason, index }))
+    .sort((a, b) => reasonRank(a.reason) - reasonRank(b.reason) || a.index - b.index)
+    .map((entry) => entry.reason);
+
+  const excluded = exclusionReason !== null;
+  return {
+    deal,
+    score: excluded ? score - 40 : score,
+    reasons: orderedReasons.slice(0, 4),
+    note: excluded ? (note ?? exclusionReason) : note,
+    alignments: [...alignments],
+    tier: note || excluded ? "check-fit" : "likely",
+    excluded,
+    exclusionReason,
+    fieldMismatch,
+  };
+
 }
 
 /**
@@ -752,6 +1070,10 @@ export function rankForProfile(
     .filter((d) => !d.expiresOn || d.expiresOn >= today)
     .map((d) => scoreDeal(d, profile, now))
     .sort((a, b) => {
+      // Likely-qualify first, check-fit after, then score.
+      const tier =
+        (a.tier === "likely" ? 0 : 1) - (b.tier === "likely" ? 0 : 1);
+      if (tier !== 0) return tier;
       if (b.score !== a.score) return b.score - a.score;
       const verified =
         (a.deal.verification === "verified" ? 0 : 1) -
@@ -764,26 +1086,27 @@ export function rankForProfile(
 }
 
 /**
- * Reasons that describe general eligibility rather than alignment
- * with this profile. A listing carrying only these (plus closing
- * soon) is not a profile match, so For You mode leaves it out
- * until the mode is turned off.
- */
-const WEAK_MATCH_REASONS = new Set([
-  "Closes soon",
-  "Open to all fields",
-  "Open to Nigerians",
-  "Source verified",
-]);
-
-/**
- * A profile match has at least one substantive reason tied to the
- * user's own answers: field, status, location, opportunity type,
- * skill or interest. Check-fit notes do not remove a match; they
- * travel with the card so the user can judge.
+ * A profile match needs at least one real alignment with the
+ * user's own answers: field, status, location, skill, summary
+ * keyword or interest. Opportunity type selected, Nigerian
+ * eligibility, verified status and closing soon are preferences
+ * or general eligibility, never a match alone. Field-specific
+ * listings outside the user's field enter only through a field
+ * interest or a skill or summary keyword, not through status,
+ * location or type. Clear ineligibility never enters For You.
  */
 export function isProfileMatch(match: ProfileMatch): boolean {
-  return match.reasons.some((reason) => !WEAK_MATCH_REASONS.has(reason));
+  if (match.excluded) return false;
+  if (match.alignments.length === 0) return false;
+  if (
+    match.fieldMismatch &&
+    !match.alignments.some(
+      (a) => a === "interest-field" || a === "skill" || a === "summary",
+    )
+  ) {
+    return false;
+  }
+  return true;
 }
 
 /**
@@ -861,5 +1184,10 @@ export function popularVerified(
       score: 0,
       reasons: ["Source verified"],
       note: null,
+      alignments: [],
+      tier: "check-fit" as const,
+      excluded: false,
+      exclusionReason: null,
+      fieldMismatch: false,
     }));
 }

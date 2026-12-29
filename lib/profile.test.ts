@@ -13,6 +13,7 @@ import {
   rankForProfile,
   sanitizeProfile,
   scoreDeal,
+  summaryKeywords,
   toggleLocationPreference,
   type UserProfile,
 } from "./profile";
@@ -136,7 +137,7 @@ test("empty profile is thin and popular verified fills the view", () => {
   );
 });
 
-test("possible misfit is noted and penalised, never hidden", () => {
+test("clear degree conflict is excluded from For You, kept in ranking", () => {
   const masters = deal("Research Fellowship, Nairobi", "fellowships", {
     requirements: "Applicants must hold a master's degree.",
   });
@@ -145,13 +146,23 @@ test("possible misfit is noted and penalised, never hidden", () => {
     profile({ education: "bachelor", status: "working" }),
     NOW,
   );
-  assert.ok(match.note?.includes("master's degree"));
+  assert.equal(match.excluded, true);
+  assert.ok(match.exclusionReason?.includes("master's degree"));
   const ranked = rankForProfile(
     [masters],
     profile({ education: "bachelor", status: "working" }),
     NOW,
   );
+  // Still in the full catalogue ranking, out of the For You pool.
   assert.equal(ranked.length, 1);
+  assert.equal(
+    matchedForProfile(
+      [masters],
+      profile({ education: "bachelor", status: "working", interests: ["research"] }),
+      NOW,
+    ).length,
+    0,
+  );
 });
 
 test("a master's scholarship is a fit for a bachelor's holder", () => {
@@ -173,7 +184,8 @@ test("experience misfit is noted for beginners", () => {
     requirements: "Minimum 5 years experience in operations.",
   });
   const match = scoreDeal(senior, profile({ experience: "none" }), NOW);
-  assert.ok(match.note?.includes("5 or more years"));
+  assert.equal(match.excluded, true);
+  assert.ok(match.exclusionReason?.includes("5 or more years"));
 });
 
 test("expired listings leave the ranking, weak matches sink", () => {
@@ -399,4 +411,128 @@ test("location matching: any selected preference matches, note only when none fi
     matched.map((m) => m.deal.id).sort(),
     [nigeria.id, remote.id].sort(),
   );
+});
+
+test("opportunity type alone is never a match", () => {
+  const scholarship = deal("General Scholarship Fund", "scholarships", {
+    eligibility: "Open to international applicants including Nigerians.",
+  });
+  const p = profile({
+    opportunityTypes: ["scholarships"],
+    nationality: "Nigeria",
+  });
+  const match = scoreDeal(scholarship, p, NOW);
+  assert.ok(match.reasons.some((r) => r.startsWith("You asked for")));
+  assert.equal(match.alignments.length, 0);
+  assert.equal(isProfileMatch(match), false);
+  assert.equal(matchedForProfile([scholarship], p, NOW).length, 0);
+});
+
+test("field mismatch scholarship stays out despite type and location", () => {
+  const nursing = deal("Nursing Scholarship, Lagos", "scholarships", {
+    eligibility: "For nursing and health students based in Nigeria.",
+    placement: "nigeria",
+  });
+  const robotics = deal("Robotics Scholarship, Lagos", "scholarships", {
+    eligibility: "For robotics and engineering graduates based in Nigeria.",
+    placement: "nigeria",
+  });
+  const p = profile({
+    field: "tech-engineering",
+    status: "recent-graduate",
+    opportunityTypes: ["scholarships"],
+    locationPreferences: ["nigeria"],
+  });
+  const matched = matchedForProfile([nursing, robotics], p, NOW);
+  assert.deepEqual(matched.map((m) => m.deal.id), [robotics.id]);
+  // A field interest in health brings the nursing scholarship in.
+  const withInterest = matchedForProfile(
+    [nursing],
+    profile({ ...p, interests: ["field:health-medicine"] }),
+    NOW,
+  );
+  assert.equal(withInterest.length, 1);
+});
+
+test("open to all fields needs another alignment", () => {
+  const general = deal("General Scholarship for all disciplines", "scholarships", {
+    eligibility: "Open to Nigerians from any field. For recent graduates.",
+  });
+  const fieldOnly = profile({ field: "tech-engineering" });
+  assert.equal(matchedForProfile([general], fieldOnly, NOW).length, 0);
+  const withStatus = profile({
+    field: "tech-engineering",
+    status: "recent-graduate",
+  });
+  const matched = matchedForProfile([general], withStatus, NOW);
+  assert.equal(matched.length, 1);
+  assert.ok(matched[0].alignments.includes("all-fields"));
+});
+
+test("profile summary keywords match and explain, stopwords dropped", () => {
+  const summary =
+    "Recent Applied Physics graduate looking for opportunities. I build robotics with ESP32 and computer vision.";
+  const keywords = summaryKeywords(summary);
+  assert.ok(keywords.includes("robotics"));
+  assert.ok(keywords.includes("esp32"));
+  assert.ok(!keywords.includes("looking"));
+  assert.ok(!keywords.includes("graduate"));
+  const listing = deal("Computer Vision Internship, remote", "internships", {
+    eligibility: "Work on robotics perception with ESP32 boards.",
+  });
+  const p = profile({ summary, status: "recent-graduate" });
+  const match = scoreDeal(listing, p, NOW);
+  assert.ok(match.alignments.includes("summary"));
+  assert.ok(
+    match.reasons.some((r) => r.startsWith("Matches your summary:")),
+  );
+  assert.equal(matchedForProfile([listing], p, NOW).length, 1);
+  // Summary counts toward completeness and survives sanitising.
+  assert.equal(profileCompleteness(p).filled, 2);
+  assert.equal(sanitizeProfile({ summary }).summary, summary);
+  // Old saved profiles without a summary load with an empty one.
+  assert.equal(sanitizeProfile({ status: "student" }).summary, "");
+});
+
+test("uncertain eligibility stays in as check-fit, after likely matches", () => {
+  const likely = deal("Robotics Engineer, Lagos", "jobs", {
+    eligibility: "Robotics role based in Nigeria.",
+    placement: "nigeria",
+  });
+  const uncertain = deal("Robotics Lead, Lagos", "jobs", {
+    eligibility: "Robotics role based in Nigeria.",
+    requirements: "A master's degree preferred. Robotics experience.",
+    placement: "nigeria",
+  });
+  const p = profile({
+    field: "tech-engineering",
+    education: "bachelor",
+    status: "working",
+  });
+  const matched = matchedForProfile([uncertain, likely], p, NOW);
+  assert.equal(matched.length, 2);
+  assert.equal(matched[0].deal.id, likely.id);
+  assert.equal(matched[0].tier, "likely");
+  assert.equal(matched[1].deal.id, uncertain.id);
+  assert.equal(matched[1].tier, "check-fit");
+  assert.ok(matched[1].note?.includes("preferred"));
+});
+
+test("enrolment and graduation-year conflicts are excluded", () => {
+  const undergrad = deal("Undergraduate Scholarship", "scholarships", {
+    eligibility: "For currently enrolled undergraduate students only.",
+  });
+  const p = profile({
+    status: "recent-graduate",
+    education: "bachelor",
+    field: "tech-engineering",
+    graduationYear: 2026,
+  });
+  assert.equal(scoreDeal(undergrad, p, NOW).excluded, true);
+  const recentOnly = deal("Young Researchers Grant", "grants", {
+    eligibility: "For researchers within 2 years of graduating.",
+  });
+  const older = profile({ ...p, graduationYear: 2020 });
+  assert.equal(scoreDeal(recentOnly, older, NOW).excluded, true);
+  assert.equal(scoreDeal(recentOnly, p, NOW).excluded, false);
 });

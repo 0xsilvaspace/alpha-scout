@@ -389,6 +389,31 @@ export default function ProfilePanel({
             </div>
           </fieldset>
 
+          <label className="block">
+            <span className="text-sm font-semibold text-stone-900">
+              Profile summary{" "}
+              <span className="font-normal text-stone-400">(optional)</span>
+            </span>
+            <span className="mt-1 block text-xs leading-relaxed text-stone-500">
+              Tell Alpha Scout about yourself in a few lines: your
+              background, what you have built or studied, what you
+              are looking for. Keywords from your summary help match
+              listings to you, so For You shows what fits your
+              story, not just your categories.
+            </span>
+            <textarea
+              value={profile.summary}
+              onChange={(e) => set({ summary: e.target.value })}
+              maxLength={1000}
+              rows={4}
+              placeholder="Recent Applied Physics graduate. I build robotics and embedded systems with ESP32, and I am looking for scholarships and roles in computer vision and edge AI."
+              className="mt-2 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm leading-relaxed text-stone-900"
+            />
+            <span className="mt-1 block text-right text-xs text-stone-400">
+              {profile.summary.length}/1000
+            </span>
+          </label>
+
           <fieldset>
             <legend className="text-sm font-semibold text-stone-900">
               Interests{" "}
@@ -433,7 +458,7 @@ export default function ProfilePanel({
           <div className="rounded-md border border-stone-200 bg-stone-50 px-3 py-2.5 text-xs leading-relaxed text-stone-600">
             <p className="font-semibold text-stone-900">Your privacy</p>
             <p className="mt-1">
-              Your answers are used only to rank listings for you.{" "}
+              Your answers, including your profile summary, are used only to match and rank listings for you.{" "}
               {signedIn
                 ? "They are saved to your account, visible only to you."
                 : "Without an account they stay in this browser on this device."}{" "}

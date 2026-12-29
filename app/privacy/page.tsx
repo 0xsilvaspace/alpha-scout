@@ -21,7 +21,7 @@ const SECTIONS: { heading: string; body: string[] }[] = [
       "Account: your email address and a securely hashed password, held by Supabase, our database and sign-in provider. We never see your password itself.",
       "Saved deals: the listings you save to your Archive, stored in Supabase when you are signed in, and in your browser storage on your device.",
       "Edit your choices: the categories and sub-options you pick for your dashboard, stored in Supabase and in your browser storage.",
-      "My Profile: the optional questionnaire answers behind your For You matches, such as your status, field, education and interests. This is stored in Supabase under your account, with a copy in your browser storage. It is used only to rank listings for you. It is never shown publicly, never added to listings, and never shared.",
+      "My Profile: the optional questionnaire answers behind your For You matches, such as your status, field, education, interests, and the optional profile summary you write in your own words. Keywords from that summary are matched against listing text to sharpen your For You results. This is stored in Supabase under your account, with a copy in your browser storage. It is used only to rank listings for you. It is never shown publicly, never added to listings, and never shared.",
       "Feedback: the message you send, its category, the listing it refers to if you reported one, and the page you sent it from. If you are signed in, it is attached to your account. If you are not, you may leave an optional contact email for a reply. To fight spam we also store a one-way hashed form of your IP address, which cannot be turned back into the address, and your browser type. Feedback is readable only by the Alpha Scout team in our database. It is never published.",
       "Ask Scout: how many questions you have asked today, so daily limits work fairly. Questions that need a judgement answer are sent to an AI model provider to generate the reply. Do not paste passwords or other secrets into Ask Scout.",
     ],
@@ -41,7 +41,7 @@ const SECTIONS: { heading: string; body: string[] }[] = [
   {
     heading: "Editing and deleting your information",
     body: [
-      "You can edit your choices and your profile at any time after signing in. Delete profile in My Profile removes your questionnaire answers from our database and from your device.",
+      "You can edit your choices and your profile at any time after signing in. Delete profile in My Profile removes your questionnaire answers and profile summary from our database and from your device.",
       "To delete your whole account and everything attached to it, send us a message through the Give feedback button from the email address on the account, saying you want your account deleted. We will confirm and remove it.",
     ],
   },
