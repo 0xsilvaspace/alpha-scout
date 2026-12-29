@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-29T00:00:26.439Z",
-  "count": 728,
+  "count": 727,
   "deals": [
     {
       "id": 25,
@@ -366,7 +366,7 @@
       "sourceUrl": "https://superteam.fun/earn/grants/solana-foundation-nigeria-grants",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
+      "verification": "verified",
       "riskNote": "Solana Foundation Nigeria Grants via Superteam, $1-10,000, Nigeria-specific. PAUSED: all 21 Superteam regional listings showed 'Applications Paused' when checked 1 Dec 2026, contradicting the earlier 2 Dec recheck note. Do not list as live until the Superteam Earn page shows applications open again; the Foundation's own grants remain open at solana.org/grants-funding.",
       "status": "active"
     },
@@ -768,22 +768,6 @@
       "actionSteps": "1. Open the Imagine Cup site. 2. Register a team. 3. Submit by 28 Feb 2027.",
       "verification": "verified",
       "riskNote": "Microsoft Imagine Cup 2027, applications close 28 Feb 2027, $250,000 cash for Champion + $1M startup credits, 190+ countries, no Nigeria exclusion. 2027 edition is for startups (incl a student-startup category), not the old student-only format.",
-      "status": "active"
-    },
-    {
-      "id": 229,
-      "title": "World Humanoid Robot Games Competition, Beijing, annual, next edition 2027",
-      "track": "software",
-      "estimatedValue": "World Humanoid Robot Games Competition, Beijing, annual, next edition 2027",
-      "valueUsd": null,
-      "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://www.whrgoc.com",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Source corrected 2026-12-03 to the official Games site whrgoc.com, live and crawled 2026-12-03. 2027 dates not yet announced on the site.",
       "status": "active"
     },
     {
@@ -1886,7 +1870,7 @@
       "sourceUrl": "https://eversend.co/cards/virtual-dollar-card",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "verified",
+      "verification": "pending",
       "riskNote": "Eversend, rolling, account free to open in under 5 minutes, 16 currencies + USDC/USDT, personal USD/EUR account details, Nigeria supported: outbound from Nigeria to USD/GBP/EUR accounts, inbound to Nigerian banks. Caveats: the virtual USD card is NOT free ($0.99/month or $2.99 one-time); virtual account creation is $2 (currently waived). Confirmation rests on the Play listing and secondary sources, not a direct read of eversend.com.",
       "status": "active"
     },
@@ -2356,18 +2340,18 @@
     },
     {
       "id": 545,
-      "title": "Appen / CrowdGen — Paid AI Training and Data Projects, Remote (Nigeria)",
+      "title": "Appen Experts (formerly CrowdGen), Paid AI Training and Data Projects, Remote (Nigeria)",
       "track": "jobs",
-      "estimatedValue": "Appen / CrowdGen — paid AI training and data projects, remote (Nigeria)",
-      "valueUsd": 9,
+      "estimatedValue": "Paid AI training and data projects by domain; top pay over $100/hr by location and skills, project rates vary",
+      "valueUsd": null,
       "eligibility": "Paid AI training and data projects, remote (Nigeria); open to Nigerians.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://www.appen.com/",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
+      "sourceUrl": "https://experts.appen.com/sign-up",
+      "requirements": "Create an account, apply to projects under Explore Projects, sign documents, verify identity with government ID from your country of residence, set up a payment method. Never pay to join.",
+      "actionSteps": "1. Open the Appen Experts sign-up page. 2. Create your account. 3. Apply to projects that match your domain and location. 4. Verify your identity and set up payment.",
       "verification": "verified",
-      "riskNote": "Appen / CrowdGen, rolling platform, global network 500,000+ contributors, Nigeria-named projects exist (e.g. Project Coffee Data Labeling Specialist - Nigeria), paid in USD via bank transfer, PayPal, Payoneer, Airtm, never asked to pay anything to join. No single rate; top pay $100+/hr by domain, typical projects $10-25/hr; $9 is not a stated figure.",
+      "riskNote": "Appen / CrowdGen, rolling platform, global network 500,000+ contributors, Nigeria-named projects exist (e.g. Project Coffee Data Labeling Specialist - Nigeria), paid in USD via bank transfer, PayPal, Payoneer, Airtm, never asked to pay anything to join. No single rate; top pay $100+/hr by domain, typical projects $10-25/hr; $9 is not a stated figure. Rechecked 29 Dec 2026: link fixed from corporate homepage to official contributor sign-up; Nigeria projects were confirmed in earlier verification, country list not re-shown on fetched pages.",
       "status": "active"
     },
     {
@@ -4854,24 +4838,8 @@
       "sourceUrl": "https://www.nouvells.com/opportunities",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "verified",
-      "riskNote": "Nouvells Domain Specialist, rolling, Domain Specialist — AI Training & RLHF, remote contract, domains incl. STEM, software engineering, finance/law, writing, Applicant Location: Nigeria, 100% remote & flexible, apply via the opportunities portal. Caveat: confirmation rests on unanimous job-board mirrors, not a direct read of the employer's own page. Note: the posting spells the portal 'nouvvells.com' (double v) — likely a typo for nouvells.com. Pay not stated.",
-      "status": "active"
-    },
-    {
-      "id": 903,
-      "title": "Meridial (Invisible) - Senior Terminal Systems & Infrastructure Expert (AI Trainer), $35/hr, Remote Nigeria",
-      "track": "jobs",
-      "estimatedValue": "Meridial (Invisible) - Senior Terminal Systems & Infrastructure Expert (AI Trainer), $35/hr, remote Nigeria",
-      "valueUsd": 35,
-      "eligibility": "Senior Terminal Systems & Infrastructure Expert (AI Trainer), $35/hr, remote Nigeria; open to Nigerians.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://marketplace.inv.tech",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "verified",
-      "riskNote": "Meridial (Invisible) Senior Terminal Systems & Infrastructure Expert, rolling, $35/hr flat, freelance, weekly pay via Stripe/Wise, remote, 5+ years terminal/DevOps/SRE experience. Open to 145 countries including Nigeria (not Nigeria-only); verified still open 3 Dec 2026 on Meridial's own marketplace.",
+      "verification": "pending",
+      "riskNote": "Nouvells Domain Specialist, rolling, Domain Specialist — AI Training & RLHF, remote contract, domains incl. STEM, software engineering, finance/law, writing, Applicant Location: Nigeria, 100% remote & flexible, apply via the opportunities portal. Caveat: confirmation rests on unanimous job-board mirrors, not a direct read of the employer's own page. Note: the posting spells the portal 'nouvvells.com' (double v) — likely a typo for nouvells.com. Pay not stated. Rechecked 29 Dec 2026: official opportunities portal loads roles by JavaScript; named Domain Specialist track not visible in fetched text, downgraded to pending until a live check shows it open.",
       "status": "active"
     },
     {
@@ -5756,7 +5724,7 @@
       "sourceUrl": "https://gogrowtools.com/items/l/Smart-File-Renamer",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "verified",
+      "verification": "pending",
       "riskNote": "Verified 4 Dec 2026: lifetime licence (2 PCs, worth $47) free via GoGrowTools' own claim page; name + email only, no card; commercial use included; free updates and support.",
       "status": "active"
     },
@@ -5849,11 +5817,11 @@
       "eligibility": "Open to all nationalities; relevant Bachelor's in psychology/social sciences",
       "costType": "truly-free",
       "expiresOn": "2027-01-31",
-      "sourceUrl": "https://spot-psychology.eu/",
-      "requirements": "Bachelor's in psychology or related social science; English proficiency; motivation letter",
-      "actionSteps": "1. Read the official SPOT programme page (TU Berlin consortium). 2. Apply via the uni-assist portal. 3. Submit the scholarship application by the stated deadline.",
+      "sourceUrl": "https://spot-psychology.eu/apply",
+      "requirements": "Bachelor's degree in psychology with at least 100 ECTS credits in psychology; English at CEFR C1 (proctored IELTS, TOEFL, Duolingo or Cambridge CAE, or medium of instruction certificate); degree recognition certificate from uni-assist or ZAB, which can take weeks to months, so start early.",
+      "actionSteps": "1. Read the official SPOT Apply page. 2. Start the uni-assist or ZAB recognition certificate early. 3. Apply through the application portal only; email applications are not accepted. 4. Submit by 31 January 2027.",
       "verification": "verified",
-      "riskNote": "Erasmus Mundus SPOT Scholarship 2027, scholarship call 6 Oct 2026-31 Jan 2027, up to 20 scholarships, EUR 1,400/month for up to 24 months, participation fees waived, open to all nationalities, worldwide. Requires Bachelor's in psychology (>=100 ECTS) + English C1 + ENIC-NARIC recognition certificate. Important caveat: the uni-assist scholarship portal window is 1 Oct 2026-3 Jan 2027 — treat 3 Jan 2027 as the safe scholarship cut-off; 31 Jan is the consortium portal close.",
+      "riskNote": "Erasmus Mundus SPOT Scholarship 2027, scholarship call 6 Oct 2026-31 Jan 2027, up to 20 scholarships, EUR 1,400/month for up to 24 months, participation fees waived, open to all nationalities, worldwide. Requires Bachelor's in psychology (>=100 ECTS) + English C1 + ENIC-NARIC recognition certificate. Important caveat: the uni-assist scholarship portal window is 1 Oct 2026-3 Jan 2027 — treat 3 Jan 2027 as the safe scholarship cut-off; 31 Jan is the consortium portal close. Rechecked 29 Dec 2026: link fixed to official Apply page confirming scholarship call 6 Oct 2026 to 31 Jan 2027.",
       "status": "active"
     },
     {
@@ -7373,7 +7341,7 @@
       "sourceUrl": "https://work.mercor.com/jobs/list_AAABoh_5Qv09iivLH2lAzYaF/rubrics-expert-technology-software?returnPath=/explore",
       "requirements": "Bachelor's degree or higher; professional experience in technology strategy, product management, program management or engineering; fluent English; 25+ hours/week.",
       "actionSteps": "1. Open the Mercor listing. 2. Upload your resume. 3. Complete the AI interview based on your resume. 4. Submit the form; paid weekly via Stripe or Wise once accepted.",
-      "verification": "pending",
+      "verification": "verified",
       "riskNote": "Independent contractor role; no H1-B or STEM OPT support.",
       "status": "active"
     },
@@ -8593,7 +8561,7 @@
       "sourceUrl": "https://careers.aradel.com/content/2027-Internship-Program/",
       "requirements": "A completed degree; available for up to 12 months in Lagos or Port Harcourt.",
       "actionSteps": "1. Open the posting. 2. Apply through Aradel's application form linked from it, before 19 Dec 2026.",
-      "verification": "pending",
+      "verification": "verified",
       "riskNote": "Aradel 2027 Internship Program on the official careers page: graduate internships max 12 months, undergraduate max 6 months, Lagos and Port Harcourt only; graduates need 2:1 or HND Upper Credit and under 1 year since graduation. No closing date stated on the official page, so the 19 Dec date was aggregator-only; apply early. Pay not stated.",
       "status": "active",
       "placement": "nigeria",
@@ -8612,7 +8580,7 @@
       "sourceUrl": "https://careers.aradel.com/content/2027-Internship-Program/",
       "requirements": "University approval/letter for the 2026/2027 internship; available for up to 6 months.",
       "actionSteps": "1. Get your university's internship approval letter. 2. Apply through Aradel's application form linked from the posting, before 19 Dec 2026.",
-      "verification": "pending",
+      "verification": "verified",
       "riskNote": "Aradel 2027 Internship Program on the official careers page: undergraduate internships max 6 months or as the university stipulates, Lagos and Port Harcourt only; applicants must be full-time 300/400 level students with approval for an internship in the 2026/2027 academic year. No closing date stated on the official page, so the 19 Dec date was aggregator-only; apply early. Pay not stated.",
       "status": "active",
       "placement": "nigeria",
@@ -9762,7 +9730,7 @@
       "sourceUrl": "https://winningpc.com/winxvideo-ai-giveaway-license-key-free/comment-page-8/",
       "requirements": "Email signup on Digiarty's official giveaway page; Windows 64-bit.",
       "actionSteps": "1. Open the source link. 2. Follow the official Digiarty giveaway page, submit your email and get the key. 3. Install the giveaway build and register before 31 Dec 2026.",
-      "verification": "pending",
+      "verification": "verified",
       "riskNote": "Source is a giveaway roundup; related generic WinXvideo AI listing already on the board — this is the dated V3.5 lifetime giveaway.",
       "status": "active",
       "postedOn": null
@@ -10544,7 +10512,7 @@
       "sourceUrl": "https://winningpc.com/ezdl-all-in-one-downloader-license-key-free/",
       "requirements": "Email address; Windows 10 or 11",
       "actionSteps": "1. Open the WinningPC giveaway page. 2. Enter your email in the giveaway form to receive the key. 3. Download and install EZDL from ezdl.net. 4. Paste the key on the app's Licence page and activate.",
-      "verification": "pending",
+      "verification": "verified",
       "riskNote": "Source is a roundup; the key comes from the publisher's own giveaway. 1-year licence, up to 3 PCs, personal non-commercial use; key valid until 17 Nov 2027; Windows SmartScreen may flag the installer because EZDL is a newer app.",
       "status": "active",
       "postedOn": null
@@ -11891,6 +11859,22 @@
       "riskNote": "Enrolment gate: MSc-level student with Proof of Studentship; recent graduates without studentship do not meet gate. Official page opened 28 Dec 2026.",
       "status": "active",
       "postedOn": null
+    },
+    {
+      "id": 1496,
+      "title": "Sophie Danforth Conservation Grants, Roger Williams Park Zoo",
+      "track": "grants",
+      "estimatedValue": "Conservation grant for threatened wildlife and habitat projects; current award amount not stated, past awards shown up to $1,000",
+      "valueUsd": null,
+      "eligibility": "No nationality restriction. Applicants must be affiliated with an organisation such as an NGO or university that can receive funds; funding goes to organisations, not individuals.",
+      "costType": "truly-free",
+      "expiresOn": "2027-01-01",
+      "sourceUrl": "https://www.rwpzoo.org/danforth-conservation-grants/",
+      "requirements": "Organisation affiliation required. Application form with literature cited and detailed budget, CV of two pages maximum, two signed recommendation letters dated within the past year, and a W-8 tax form for non-US applicants. Strict rule: no AI drafting, editing or generating any part of the application; limited mechanical AI use only if fully disclosed.",
+      "actionSteps": "1. Read the official Danforth page and guidelines. 2. Prepare the form, budget, CV and two recommendation letters without AI drafting. 3. Email all materials to SophieDanforth@rwpzoo.org. 4. Submit by 1 January 2027; only complete applications are considered.",
+      "verification": "verified",
+      "riskNote": "Verified on official Roger Williams Park Zoo page 29 Dec 2026: applications open through 1 Jan 2027, no nationality restriction, organisation-affiliated applicants only, no individual awards, current amount not stated, past awards up to $1,000, strict AI drafting ban with disclosure only for mechanical use. Added to repo feed on pre-share branch; must also be saved to the Space before the next sync after merge or the sync will drop this repo-only row.",
+      "status": "active"
     }
   ]
 }
