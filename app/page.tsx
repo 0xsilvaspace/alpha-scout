@@ -1260,16 +1260,43 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-stone-50">
       <header className="sticky top-0 z-10 border-b border-stone-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-2 gap-y-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
-          <a href="#top" className="flex items-center gap-2">
-            <span className="block h-9 w-9 shrink-0" aria-hidden="true">
-              <Hero3D compact />
-            </span>
-            <span className="whitespace-nowrap text-base font-semibold tracking-tight text-stone-900 sm:text-lg">
-              Alpha Scout
-            </span>
-          </a>
-          <div className="flex w-full min-w-0 flex-nowrap items-center justify-between gap-1 text-xs text-stone-500 sm:ml-auto sm:w-auto sm:justify-end sm:gap-2">
+        <div
+          className={
+            "mx-auto flex w-full max-w-7xl flex-col gap-y-2 px-3 py-2.5 sm:gap-y-2.5 sm:px-4 sm:py-3" +
+            (userEmail ? "" : " sm:flex-row sm:items-center sm:gap-x-3")
+          }
+        >
+          <div
+            className={
+              "flex min-w-0 items-center justify-between gap-3" +
+              (userEmail ? " w-full" : " w-full sm:w-auto")
+            }
+          >
+            <a href="#top" className="flex shrink-0 items-center gap-2">
+              <span className="block h-9 w-9 shrink-0" aria-hidden="true">
+                <Hero3D compact />
+              </span>
+              <span className="whitespace-nowrap text-base font-semibold tracking-tight text-stone-900 sm:text-lg">
+                Alpha Scout
+              </span>
+            </a>
+            {userEmail ? (
+              <button
+                type="button"
+                onClick={() => setAuthOpen(true)}
+                title={userEmail}
+                className="min-w-0 truncate text-right text-[11px] font-medium text-stone-500 hover:text-stone-900 sm:text-xs"
+              >
+                {userEmail}
+              </button>
+            ) : null}
+          </div>
+          <div
+            className={
+              "flex w-full min-w-0 flex-nowrap items-center justify-between gap-1 text-xs text-stone-500 sm:justify-end sm:gap-2" +
+              (userEmail ? "" : " sm:ml-auto sm:w-auto")
+            }
+          >
             {signedIn ? (
               <button
                 type="button"
@@ -1303,14 +1330,6 @@ export default function Home() {
                     <span className="hidden sm:inline">Edit my choices</span>
                   </button>
                 ) : null}
-                <button
-                  type="button"
-                  onClick={() => setAuthOpen(true)}
-                  title={userEmail}
-                  className="hidden max-w-44 truncate font-medium text-stone-700 hover:text-stone-900 md:block"
-                >
-                  {userEmail}
-                </button>
                 <button
                   type="button"
                   onClick={async () => {
