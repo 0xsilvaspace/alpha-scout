@@ -64,7 +64,7 @@ export default function StatsBar({
           Last updated: {lastSync}
         </div>
         <div className="mt-1 text-xs text-stone-500">
-          {verifiedCount} of {activeCount} sources vetted
+          {verifiedCount} of {activeCount} sources verified
         </div>
       </div>
     </div>

@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Alpha Scout: Free Opportunities, Checked Against Official Sources",
   description:
-    "Free scholarships, grants, hackathons, remote jobs, AI tools, cloud and software, open to Nigerians. Most listings vetted against official sources, updated every 24 hours, with every card showing its vetting status.",
+    "Free scholarships, grants, hackathons, remote jobs, AI tools, cloud and software, open to Nigerians. Most listings verified against official sources, updated every 24 hours, with every card showing its verification status.",
 };
 
 export default function RootLayout({

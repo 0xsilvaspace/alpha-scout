@@ -40,7 +40,7 @@ const TOGGLES: { key: keyof Filters; label: string; icon: typeof Globe }[] = [
   { key: "worldwide", label: "Worldwide", icon: Globe },
   { key: "freeNoCard", label: "Free, no card", icon: ShieldCheck },
   { key: "expiringSoon", label: "Closing soon", icon: Clock },
-  { key: "vettedOnly", label: "Vetted only", icon: CheckCircle2 },
+  { key: "vettedOnly", label: "Verified only", icon: CheckCircle2 },
 ];
 
 export default function FilterBar({

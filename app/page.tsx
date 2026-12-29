@@ -64,7 +64,9 @@ import InterestPicker from "@/components/InterestPicker";
 import StatsBar from "@/components/StatsBar";
 import FilterBar, { EMPTY_FILTERS, type Filters } from "@/components/FilterBar";
 import DealCard from "@/components/DealCard";
-import FeedbackSection from "@/components/FeedbackSection";
+import FeedbackPanel, {
+  type FeedbackPrefill,
+} from "@/components/FeedbackSection";
 import Pagination from "@/components/Pagination";
 
 // The 3D globe renders only in the browser, after the page loads.
@@ -176,7 +178,7 @@ const HOW_IT_WORKS: { title: string; text: string }[] = [
   },
   {
     title: "2. Checked",
-    text: "Listings marked Source vetted were checked for eligibility, cost and deadline on the official page. Listings marked Not yet vetted are still being checked, so confirm the details on the official source. A small number of free trials ask for a card, and those cards say so.",
+    text: "Listings marked Source verified were checked for eligibility, cost and deadline on the official page. Listings marked Not yet verified are still being checked, so confirm the details on the official source. A small number of free trials ask for a card, and those cards say so.",
   },
   {
     title: "3. Updated",
@@ -365,6 +367,13 @@ export default function Home() {
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [feedbackPrefill, setFeedbackPrefill] =
+    useState<FeedbackPrefill | null>(null);
+  const openFeedback = (prefill: FeedbackPrefill | null = null) => {
+    setFeedbackPrefill(prefill);
+    setFeedbackOpen(true);
+  };
   const [cloudReady, setCloudReady] = useState(false);
   useEffect(() => {
     const supabase = getBrowserSupabase();
@@ -912,12 +921,13 @@ export default function Home() {
             </span>
           </a>
           <div className="ml-auto flex items-center gap-2 text-xs text-stone-500">
-            <a
-              href="#feedback"
+            <button
+              type="button"
+              onClick={() => openFeedback()}
               className="rounded-md border border-green-800/40 bg-green-50 px-2.5 py-1.5 text-xs font-medium text-green-800 hover:border-green-800"
             >
               Give feedback
-            </a>
+            </button>
             {userEmail ? (
               <>
                 {interests !== null ? (
@@ -997,8 +1007,8 @@ export default function Home() {
               Scholarships, grants, internships, hackathons,
               competitions, remote jobs and free tools, open to
               Nigerians and updated every 24 hours. Most listings are
-              vetted against the official source, and every card shows
-              whether it is vetted or not yet vetted.
+              verified against the official source, and every card shows
+              whether it is verified or not yet verified.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
@@ -1030,10 +1040,6 @@ export default function Home() {
             <Hero3D />
           </div>
         </section>
-
-        <div className="pb-8">
-          <FeedbackSection userEmail={userEmail} />
-        </div>
 
         {/* The opportunities are public: anyone visiting sees the
             general list. Signing in only adds the personal
@@ -1485,6 +1491,13 @@ export default function Home() {
                                 deal={deal}
                                 saved={savedIds.includes(deal.id)}
                                 onToggleSave={() => toggleSave(deal)}
+                                onReport={() =>
+                                  openFeedback({
+                                    category: "broken-link",
+                                    dealId: deal.id,
+                                    dealTitle: deal.title,
+                                  })
+                                }
                               />
                             ))}
                           </div>
@@ -1533,6 +1546,13 @@ export default function Home() {
                                 deal={deal}
                                 saved={savedIds.includes(deal.id)}
                                 onToggleSave={() => toggleSave(deal)}
+                                onReport={() =>
+                                  openFeedback({
+                                    category: "broken-link",
+                                    dealId: deal.id,
+                                    dealTitle: deal.title,
+                                  })
+                                }
                               />
                             ))}
                           </div>
@@ -1566,6 +1586,13 @@ export default function Home() {
                         deal={deal}
                         saved={savedIds.includes(deal.id)}
                         onToggleSave={() => toggleSave(deal)}
+                        onReport={() =>
+                          openFeedback({
+                            category: "broken-link",
+                            dealId: deal.id,
+                            dealTitle: deal.title,
+                          })
+                        }
                       />
                     ))}
                   </div>
@@ -1596,6 +1623,13 @@ export default function Home() {
                         deal={deal}
                         saved
                         onToggleSave={() => toggleSave(deal)}
+                        onReport={() =>
+                          openFeedback({
+                            category: "broken-link",
+                            dealId: deal.id,
+                            dealTitle: deal.title,
+                          })
+                        }
                       />
                     ))}
                   </div>
@@ -1606,6 +1640,13 @@ export default function Home() {
         </section>
           </>
         )}
+
+        <FeedbackPanel
+          open={feedbackOpen}
+          onClose={() => setFeedbackOpen(false)}
+          userEmail={userEmail}
+          prefill={feedbackPrefill}
+        />
 
         {/* How it works */}
         <section id="how-it-works" className="scroll-mt-20 border-t border-stone-200 py-10">

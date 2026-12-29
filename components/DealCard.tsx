@@ -36,6 +36,8 @@ interface DealCardProps {
   saved?: boolean;
   /** Toggles the saved state for this deal. */
   onToggleSave?: () => void;
+  /** Opens the feedback panel prefilled for this listing. */
+  onReport?: () => void;
 }
 
 /** "2026-11-27" -> "27 Nov 2026". */
@@ -49,36 +51,8 @@ function formatDate(iso: string): string {
   });
 }
 
-export default function DealCard({ deal, saved = false, onToggleSave }: DealCardProps) {
+export default function DealCard({ deal, saved = false, onToggleSave, onReport }: DealCardProps) {
   const [open, setOpen] = useState(false);
-  const [reportState, setReportState] = useState<
-    "idle" | "sending" | "sent" | "error"
-  >("idle");
-
-  // Report expired / suspicious: sends a real broken-link feedback
-  // record with this listing attached (app/api/feedback). If
-  // feedback storage is not set up yet, the card says so plainly
-  // instead of pretending the report was received.
-  const reportListing = async () => {
-    if (reportState === "sending" || reportState === "sent") return;
-    setReportState("sending");
-    try {
-      const res = await fetch("/api/feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          category: "broken-link",
-          message: `Report from listing card: expired, suspicious or broken link. Listing: ${deal.title}`,
-          dealId: deal.id,
-          dealTitle: deal.title,
-          pagePath: window.location.pathname,
-        }),
-      });
-      setReportState(res.ok ? "sent" : "error");
-    } catch {
-      setReportState("error");
-    }
-  };
   // Feed text can contain em dashes; render them as commas instead.
   const clean = (text: string) =>
     text.replace(/\s*\u2014\s*/g, ", ").replace(/^, /, "");
@@ -206,7 +180,7 @@ export default function DealCard({ deal, saved = false, onToggleSave }: DealCard
         >
           {deal.verification === "verified" ? (
             <>
-              <CheckCircle2 className="h-3 w-3" /> Source vetted
+              <CheckCircle2 className="h-3 w-3" /> Source verified
             </>
           ) : deal.unconfirmed ? (
             <>
@@ -214,7 +188,7 @@ export default function DealCard({ deal, saved = false, onToggleSave }: DealCard
             </>
           ) : (
             <>
-              <Clock className="h-3 w-3" /> Not yet vetted
+              <Clock className="h-3 w-3" /> Not yet verified
             </>
           )}
         </span>
@@ -338,33 +312,13 @@ export default function DealCard({ deal, saved = false, onToggleSave }: DealCard
         </a>
         <button
           type="button"
-          onClick={reportListing}
-          disabled={reportState === "sending" || reportState === "sent"}
-          className={
-            "inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs " +
-            (reportState === "sent"
-              ? "border-green-800/40 bg-green-50 text-green-800"
-              : "border-stone-300 text-stone-600 hover:border-stone-400")
-          }
+          onClick={onReport}
+          className="inline-flex items-center gap-1.5 rounded-md border border-stone-300 px-3 py-2 text-xs text-stone-600 hover:border-stone-400"
         >
           <Flag className="h-3.5 w-3.5" />
-          {reportState === "sent"
-            ? "Report sent, thanks"
-            : reportState === "sending"
-              ? "Sending report..."
-              : "Report expired / suspicious"}
+          Report expired / suspicious
         </button>
       </div>
-      {reportState === "sent" ? (
-        <p className="mt-2 text-[11px] text-stone-500">
-          Report received with this listing attached. Thank you.
-        </p>
-      ) : reportState === "error" ? (
-        <p className="mt-2 text-[11px] font-medium text-red-800">
-          The report could not be sent. Please use the feedback section
-          at the top of the page instead.
-        </p>
-      ) : null}
     </article>
   );
 }
