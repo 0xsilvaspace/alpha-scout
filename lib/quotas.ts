@@ -8,10 +8,14 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 // Deterministic answers (list lookups, fit shortlists, show-more) use
 // no model call and are never counted. Listen: 3 plays a day per user.
 // Mic transcription: 5 a day per user. Days run on Africa/Lagos time.
-// Counts live in public.ask_scout_usage (one row per user per day),
-// enforced here server-side; RLS lets a user touch only their own rows.
-// If the table is missing or Supabase errors, the check fails OPEN
-// (allows the request) so Ask Scout never breaks on a quota outage.
+// Counts live in public.ask_scout_usage (one row per user per day).
+// After supabase/security_lockdown.sql runs, users cannot write
+// their own rows at all: the consume_* security-definer functions
+// increment by one and enforce the limits in the database, so a
+// signed-in user cannot reset their own count through the API.
+// Until that SQL runs, this falls back to the old read/write path
+// so Ask Scout keeps working. Any other database error fails
+// CLOSED for the paid paths (model and voice), never open.
 
 export const MODEL_QUESTIONS_PER_DAY = 5;
 export const MODEL_QUESTION_MIN_SECONDS = 60;
@@ -73,6 +77,33 @@ async function writeUsage(
   }
 }
 
+type RpcResult = { allowed: boolean; reason: string | null };
+
+/** Null means the lockdown SQL has not run yet: use the legacy path. */
+async function consumeViaRpc(
+  supabase: SupabaseClient,
+  fn: string,
+  args: Record<string, unknown>,
+): Promise<RpcResult | "error" | null> {
+  const { data, error } = await supabase.rpc(fn, args);
+  if (error) {
+    if (/function|schema cache/i.test(error.message)) return null;
+    console.error(
+      "[ask-scout] quota rpc failed",
+      JSON.stringify({ error: error.message }),
+    );
+    return "error";
+  }
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row || typeof row.allowed !== "boolean") return "error";
+  return row as RpcResult;
+}
+
+const QUOTA_UNAVAILABLE: QuotaDecision = {
+  allowed: false,
+  error: "Ask Scout is resting for a moment. Please try again shortly.",
+};
+
 export type QuotaDecision = { allowed: true } | { allowed: false; error: string };
 
 /** Check and consume one model question. Call only on the model path. */
@@ -80,11 +111,25 @@ export async function checkModelQuota(
   supabase: SupabaseClient,
   userId: string,
 ): Promise<QuotaDecision> {
+  const rpc = await consumeViaRpc(supabase, "consume_model_question", {
+    p_limit: MODEL_QUESTIONS_PER_DAY,
+    p_min_seconds: MODEL_QUESTION_MIN_SECONDS,
+  });
+  if (rpc === "error") return QUOTA_UNAVAILABLE;
+  if (rpc) {
+    if (rpc.allowed) return { allowed: true };
+    return {
+      allowed: false,
+      error:
+        rpc.reason === "too_soon"
+          ? "Give Scout a minute between questions."
+          : `Ask Scout has used up your ${MODEL_QUESTIONS_PER_DAY} questions for today. It rests until midnight WAT, then your ${MODEL_QUESTIONS_PER_DAY} questions refresh.`,
+    };
+  }
   const today = todayInLagos();
   const row = await readUsage(supabase, userId, today);
   if (row === null) {
-    // No row yet, or the read failed: allow, and record the question
-    // when the write succeeds. A failed read fails open by design.
+    // Legacy path only, until the lockdown SQL runs.
     await writeUsage(supabase, userId, today, {
       questions: 1,
       last_question_at: new Date().toISOString(),
@@ -117,6 +162,21 @@ export async function checkVoiceQuota(
 ): Promise<QuotaDecision> {
   const today = todayInLagos();
   const limit = kind === "listens" ? LISTENS_PER_DAY : TRANSCRIPTIONS_PER_DAY;
+  const rpc = await consumeViaRpc(supabase, "consume_voice_use", {
+    p_kind: kind,
+    p_limit: limit,
+  });
+  if (rpc === "error") return QUOTA_UNAVAILABLE;
+  if (rpc) {
+    if (rpc.allowed) return { allowed: true };
+    return {
+      allowed: false,
+      error:
+        kind === "listens"
+          ? "You have used your 3 Listen plays for today. They refresh at midnight WAT."
+          : "You have used your 5 voice questions for today. They refresh at midnight WAT.",
+    };
+  }
   const row = await readUsage(supabase, userId, today);
   if (row === null) {
     await writeUsage(supabase, userId, today, { [kind]: 1 });

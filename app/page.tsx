@@ -18,6 +18,7 @@ import {
   HandCoins,
   LayoutGrid,
   Medal,
+  Sparkles,
   Timer,
   Trophy,
 } from "lucide-react";
@@ -32,36 +33,60 @@ import {
 import {
   COMPETITION_KIND_LABELS,
   DISPLAY_LABELS,
+  FIELD_LABELS,
+  FIELD_TRACKS,
   GRANT_KIND_LABELS,
   HACKATHON_KIND_LABELS,
   INTERNSHIP_INDUSTRY_LABELS,
   INTERNSHIP_SCOPE_LABELS,
+  JOB_KIND_LABELS,
   JOB_SCOPE_LABELS,
   SCHOLARSHIP_SCOPE_LABELS,
+  WEB3_KIND_LABELS,
   prepareDeals,
   type CompetitionKind,
   type DisplayTrack,
+  type FieldKind,
   type GrantKind,
   type HackathonKind,
   type InternshipIndustry,
   type InternshipScope,
+  type JobKind,
   type JobScope,
   type ResolvedDeal,
   type ScholarshipScope,
+  type Web3Kind,
 } from "@/lib/classify";
 import { fetchLiveFeed } from "@/lib/feed";
 import {
   ALL_INTEREST_IDS,
   loadInterests,
+  matchesSubChoices,
   saveInterests,
+  type SubChoices,
 } from "@/lib/preferences";
 import { getBrowserSupabase } from "@/lib/supabase/client";
+import {
+  clearLocalProfile,
+  deleteProfile,
+  isThinProfile,
+  loadProfile,
+  matchedForProfile,
+  resolveForYouMode,
+  saveProfile,
+  type UserProfile,
+} from "@/lib/profile";
 import AuthPanel from "@/components/AuthPanel";
 import Chatbot from "@/components/Chatbot";
 import InterestPicker from "@/components/InterestPicker";
+import ProfilePanel from "@/components/ProfilePanel";
 import StatsBar from "@/components/StatsBar";
 import FilterBar, { EMPTY_FILTERS, type Filters } from "@/components/FilterBar";
 import DealCard from "@/components/DealCard";
+import FeedbackPanel, {
+  type FeedbackPrefill,
+} from "@/components/FeedbackSection";
+import Pagination from "@/components/Pagination";
 
 // The 3D globe renders only in the browser, after the page loads.
 const Hero3D = dynamic(() => import("@/components/Hero3D"), { ssr: false });
@@ -70,24 +95,49 @@ type Tab = "all" | DisplayTrack | "expiring" | "archive";
 type GrantFilter = "all" | GrantKind;
 type HackathonFilter = "all" | HackathonKind;
 type CompetitionFilter = "all" | CompetitionKind;
+type FieldFilter = "all" | FieldKind;
+type Web3Filter = "all" | Web3Kind;
 
+// Tab order (Kenneth, 29 Dec 2026): the existing order stands,
+// Jobs stays after Competitions, and AI Tools moves to sit
+// immediately after Jobs: Competitions, Jobs, AI Tools.
 const TABS: { id: Tab; label: string; icon: typeof LayoutGrid }[] = [
   { id: "all", label: "All", icon: LayoutGrid },
   { id: "scholarships", label: "Scholarships", icon: GraduationCap },
   { id: "fellowships", label: "Fellowships", icon: Award },
   { id: "grants", label: "Grants", icon: HandCoins },
   { id: "internships", label: "Internships", icon: Globe },
-  { id: "ai-tools", label: "AI Tools", icon: Bot },
   { id: "hackathons", label: "Hackathons", icon: Trophy },
   { id: "competitions", label: "Competitions", icon: Medal },
   { id: "jobs", label: "Jobs", icon: Briefcase },
+  { id: "ai-tools", label: "AI Tools", icon: Bot },
   { id: "cloud", label: "Cloud", icon: Cloud },
   { id: "software", label: "Software", icon: AppWindow },
   { id: "banking", label: "Banking", icon: Banknote },
-  { id: "crypto", label: "Crypto", icon: Coins },
+  { id: "crypto", label: "Crypto & Web3", icon: Coins },
   { id: "expiring", label: "Expiring soon", icon: CalendarClock },
   { id: "archive", label: "Archive", icon: Archive },
 ];
+
+/**
+ * Sections on the All tab: Scholarships leads the page (Kenneth,
+ * 29 Dec 2026), then the remaining categories in tab order.
+ */
+const ALL_SECTION_ORDER: DisplayTrack[] = [
+  "scholarships",
+  "fellowships",
+  "grants",
+  "internships",
+  "hackathons",
+  "competitions",
+  "jobs",
+  "ai-tools",
+  "cloud",
+  "software",
+  "banking",
+  "crypto",
+];
+const ALL_SECTION_CARDS = 6;
 
 /** Subsection pills for one tab. Labels come from classify.ts, so the
  * filter names and the card badges can never drift apart. */
@@ -104,6 +154,25 @@ const HACKATHON_FILTERS: { id: HackathonFilter; label: string }[] = [
   ...(Object.keys(HACKATHON_KIND_LABELS) as HackathonKind[]).map((kind) => ({
     id: kind as HackathonFilter,
     label: HACKATHON_KIND_LABELS[kind],
+  })),
+];
+
+const FIELD_FILTERS: { id: FieldFilter; label: string }[] = [
+  { id: "all", label: "All fields" },
+  ...(Object.keys(FIELD_LABELS) as FieldKind[])
+    .filter((kind) => kind !== "all-fields")
+    .map((kind) => ({
+      id: kind as FieldFilter,
+      label: FIELD_LABELS[kind],
+    })),
+  { id: "all-fields", label: "Open to all fields" },
+];
+
+const WEB3_FILTERS: { id: Web3Filter; label: string }[] = [
+  { id: "all", label: "All Crypto & Web3" },
+  ...(Object.keys(WEB3_KIND_LABELS) as Web3Kind[]).map((kind) => ({
+    id: kind as Web3Filter,
+    label: WEB3_KIND_LABELS[kind],
   })),
 ];
 
@@ -168,20 +237,21 @@ function SubFilters<T extends string>({
 const HOW_IT_WORKS: { title: string; text: string }[] = [
   {
     title: "1. Sourced",
-    text: "We scan official sources for free scholarships, grants, internships, hackathons, competitions, jobs and tools that are open to Nigerians.",
+    text: "Free opportunities open to Nigerians, from official sources.",
   },
   {
     title: "2. Checked",
-    text: "Each listing is checked for eligibility, cost and deadline before it appears here. Nothing listed requires payment to take part.",
+    text: "Source verified means checked on the official page. Not yet verified means still being checked. Card-required trials say so.",
   },
   {
     title: "3. Updated",
-    text: "The list refreshes every 24 hours. Save an opportunity to your archive to keep it for later.",
+    text: "Updated every 24 hours. Save listings to your archive.",
   },
 ];
 
-// Infinite scroll page size: only this many cards render at first;
-// more load as the sentinel at the bottom scrolls into view (like X).
+// Proper pagination (Kenneth, 29 Dec 2026): this many cards per
+// page, with Previous / Next and numbered page controls, instead
+// of loading everything as the user scrolls.
 const PAGE_SIZE = 24;
 
 export default function Home() {
@@ -198,6 +268,9 @@ export default function Home() {
   // interests yet (show onboarding). An empty list is a real choice:
   // show the empty state, not onboarding again.
   const [interests, setInterests] = useState<DisplayTrack[] | null>(null);
+  // Sub-choices inside selected tabs (field, kind, location...).
+  // Empty for a tab means everything in that tab.
+  const [subChoices, setSubChoices] = useState<SubChoices>({});
   const [prefsLoaded, setPrefsLoaded] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [justSignedUp, setJustSignedUp] = useState(false);
@@ -218,16 +291,32 @@ export default function Home() {
   // Nigeria vs International. Both follow the Internships pattern:
   // the Nigeria subsection stays hidden until it has items.
   const [jobScope, setJobScope] = useState<"all" | JobScope>("all");
+  // Jobs tab: direct employer roles, AI training platforms and
+  // marketplace gigs. Direct roles always sort first; this filter
+  // separates the three sections fully.
+  const [jobKind, setJobKind] = useState<"all" | JobKind>("all");
   const [scholarshipScope, setScholarshipScope] =
     useState<"all" | ScholarshipScope>("all");
-  // Deals start as the baked-in snapshot; the GitHub live feed replaces
-  // them in place when it loads. Any feed failure keeps the snapshot.
+  // Field sub-headings inside Jobs, Scholarships, Internships and
+  // Fellowships, and Crypto & Web3 sub-filters (Kenneth, 29 Dec 2026).
+  const [fieldFilter, setFieldFilter] = useState<FieldFilter>("all");
+  const [web3Filter, setWeb3Filter] = useState<Web3Filter>("all");
+  // Deals start as the baked-in snapshot; this deployment's GitHub feed
+  // replaces them in place when it loads (production: main branch,
+  // preview: the previewed commit, see lib/feed.ts). Any feed failure,
+  // or a deployment with no feed to fetch, keeps the snapshot.
   const [deals, setDeals] = useState<Deal[]>(ALL_DEALS);
-  // Infinite scroll: only the first PAGE_SIZE cards render; more load
-  // as the sentinel at the bottom scrolls into view. The count resets
-  // whenever the filtered list changes (tab, search, filters, new feed).
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  // Pagination: current page of the filtered list. Resets to page 1
+  // whenever the tab, search or filters change, and is mirrored in
+  // the URL (?page=N) so a page can be shared or refreshed.
+  const [page, setPage] = useState(1);
+  // Jobs tab only: the AI training subsection paginates on its own,
+  // below the direct employer roles section.
+  const [aiPage, setAiPage] = useState(1);
+  const [marketplacePage, setMarketplacePage] = useState(1);
+  const opportunitiesRef = useRef<HTMLElement | null>(null);
+  const aiTrainingRef = useRef<HTMLElement | null>(null);
+  const marketplaceRef = useRef<HTMLElement | null>(null);
   // "checking" until the live fetch settles, so the first render (and
   // search engines) never show "Offline snapshot" while the feed is fine.
   const [feedSource, setFeedSource] = useState<"live" | "snapshot" | "checking">(
@@ -353,6 +442,40 @@ export default function Home() {
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
+  // Returning from a password reset email: open the auth panel
+  // straight into set-a-new-password, or the expired-link notice.
+  const [authReset, setAuthReset] = useState<"none" | "set" | "expired">(
+    "none",
+  );
+  useEffect(() => {
+    const marker = new URLSearchParams(window.location.search).get(
+      "reset-password",
+    );
+    if (marker === "1" || marker === "expired") {
+      setAuthReset(marker === "1" ? "set" : "expired");
+      setAuthOpen(true);
+      const url = new URL(window.location.href);
+      url.searchParams.delete("reset-password");
+      window.history.replaceState(null, "", url);
+    }
+  }, []);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [feedbackPrefill, setFeedbackPrefill] =
+    useState<FeedbackPrefill | null>(null);
+  const openFeedback = (prefill: FeedbackPrefill | null = null) => {
+    setFeedbackPrefill(prefill);
+    setFeedbackOpen(true);
+  };
+  // My Profile (Kenneth, 29 Dec 2026): optional questionnaire,
+  // separate from Edit your choices, powering the For You ranking.
+  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [profileLoaded, setProfileLoaded] = useState(false);
+  // For You is a standalone mode, not a tab (Kenneth, 29 Dec 2026):
+  // a switch outside the tab row that turns the whole catalogue
+  // into the profile-matched version, same tabs, matched counts.
+  const [forYouRequested, setForYouRequested] = useState(false);
+  const [forYouPrompt, setForYouPrompt] = useState(false);
   const [cloudReady, setCloudReady] = useState(false);
   useEffect(() => {
     const supabase = getBrowserSupabase();
@@ -363,7 +486,11 @@ export default function Home() {
       setUserId(u?.id ?? null);
     });
     const { data: sub } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
+      (event, session) => {
+        if (event === "PASSWORD_RECOVERY") {
+          setAuthReset("set");
+          setAuthOpen(true);
+        }
         const u = session?.user ?? null;
         setUserEmail(u?.email ?? null);
         setUserId(u?.id ?? null);
@@ -372,6 +499,87 @@ export default function Home() {
     );
     return () => sub.subscription.unsubscribe();
   }, []);
+
+  // Load the profile for the signed-in account, or the guest copy
+  // on this device. Runs again on sign-in and sign-out.
+  useEffect(() => {
+    let cancelled = false;
+    setProfileLoaded(false);
+    loadProfile(getBrowserSupabase(), userId).then((loaded) => {
+      if (!cancelled) {
+        setProfile(loaded);
+        setProfileLoaded(true);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
+  // For You mode choice persists per account on this device.
+  // Default off, so a new user's first impression is the full
+  // catalogue. Signed out, the mode never shows.
+  useEffect(() => {
+    if (!userId) {
+      setForYouRequested(false);
+      return;
+    }
+    try {
+      setForYouRequested(
+        window.localStorage.getItem(`alpha-scout-for-you-mode:${userId}`) ===
+          "1",
+      );
+    } catch {
+      setForYouRequested(false);
+    }
+  }, [userId]);
+
+  const persistForYouMode = (on: boolean) => {
+    if (!userId) return;
+    try {
+      window.localStorage.setItem(
+        `alpha-scout-for-you-mode:${userId}`,
+        on ? "1" : "0",
+      );
+    } catch {
+      // Storage unavailable: the mode still works for this visit.
+    }
+  };
+
+  const setForYouMode = (on: boolean) => {
+    setForYouRequested(on);
+    persistForYouMode(on);
+    if (on) setForYouPrompt(false);
+  };
+
+  const handleSaveProfile = (next: UserProfile) => {
+    setProfile(next);
+    setProfileOpen(false);
+    void saveProfile(getBrowserSupabase(), userId, next);
+    if (!isThinProfile(next)) {
+      // Saving a usable profile turns For You mode on and shows
+      // the matched tabs, starting from All.
+      setForYouMode(true);
+      setTab("all");
+    } else {
+      setForYouMode(false);
+      setForYouPrompt(true);
+    }
+  };
+
+  const handleDeleteProfile = () => {
+    setProfile(null);
+    setProfileOpen(false);
+    setForYouMode(false);
+    setForYouPrompt(false);
+    void deleteProfile(getBrowserSupabase(), userId).then((result) => {
+      if (!result.deletedFromAccount) {
+        window.alert(
+          "Your profile was removed from this device, but the account copy could not be deleted. Sign in and delete it again, or message us through Give feedback.",
+        );
+      }
+    });
+  };
 
   // Personal dashboard interests: load once the account is known.
   // Signed out: nothing to load. A brand-new account has no row
@@ -388,7 +596,8 @@ export default function Home() {
     setPrefsLoaded(false);
     loadInterests(getBrowserSupabase(), userId).then((loaded) => {
       if (cancelled) return;
-      setInterests(loaded);
+      setInterests(loaded ? loaded.interests : null);
+      setSubChoices(loaded ? loaded.subChoices : {});
       if (loaded === null) {
         let isNewAccount = justSignedUp;
         try {
@@ -414,8 +623,12 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
-  const handleSaveInterests = (selected: DisplayTrack[]) => {
+  const handleSaveInterests = (
+    selected: DisplayTrack[],
+    selectedSubChoices: SubChoices = {},
+  ) => {
     setInterests(selected);
+    setSubChoices(selectedSubChoices);
     setPickerOpen(false);
     setJustSignedUp(false);
     // Do not leave the user on a tab they just unselected.
@@ -428,7 +641,12 @@ export default function Home() {
       setTab("all");
     }
     if (userId) {
-      void saveInterests(getBrowserSupabase(), userId, selected);
+      void saveInterests(
+        getBrowserSupabase(),
+        userId,
+        selected,
+        selectedSubChoices,
+      );
     }
   };
 
@@ -547,8 +765,41 @@ export default function Home() {
         ? activeDeals
         : interests === null
           ? []
-          : activeDeals.filter((d) => interests.includes(d.track)),
-    [activeDeals, interests, signedIn],
+          : activeDeals.filter(
+              (d) =>
+                interests.includes(d.track) &&
+                matchesSubChoices(d, subChoices),
+            ),
+    [activeDeals, interests, subChoices, signedIn],
+  );
+  // For You mode: Edit your choices applies first (categories and
+  // sub-options the user picked), then profile matching filters
+  // and ranks within that pool. Every tab, count and section in
+  // the mode draws from the matched pool. Search in the mode
+  // searches matches, with a Search everything path that turns
+  // the mode off, so nobody is trapped.
+  const profileThin = isThinProfile(profile);
+  const forYouModeState = resolveForYouMode({
+    signedIn,
+    profile,
+    requested: forYouRequested,
+  });
+  const forYouActive = forYouModeState === "on";
+  const matchedMatches = useMemo(
+    () =>
+      forYouActive && profile
+        ? matchedForProfile(filteredActive, profile)
+        : [],
+    [forYouActive, filteredActive, profile],
+  );
+  const matchedDeals = useMemo(
+    () => matchedMatches.map((m) => m.deal),
+    [matchedMatches],
+  );
+  const displayActive = forYouActive ? matchedDeals : filteredActive;
+  const matchById = useMemo(
+    () => new Map(matchedMatches.map((m) => [m.deal.id, m])),
+    [matchedMatches],
   );
   // The Archive is the user's saved list, not expired deals. Expired
   // deals simply leave the active list; saved ones stay here even after
@@ -584,34 +835,41 @@ export default function Home() {
     );
   }, [tab, search, archivedDeals]);
   const expiringCount = useMemo(
-    () => filteredActive.filter(isExpiringSoon).length,
-    [filteredActive],
+    () => displayActive.filter(isExpiringSoon).length,
+    [displayActive],
   );
   const verifiedCount = useMemo(
-    () => filteredActive.filter((d) => d.verification === "verified").length,
-    [filteredActive],
+    () => displayActive.filter((d) => d.verification === "verified").length,
+    [displayActive],
   );
 
   const counts = useMemo(() => {
     const map = new Map<Tab, number>();
-    map.set("all", filteredActive.length);
+    map.set("all", displayActive.length);
     map.set("expiring", expiringCount);
     map.set("archive", savedDeals.length + archivedDeals.length);
     (Object.keys(DISPLAY_LABELS) as DisplayTrack[]).forEach((t) => {
-      map.set(t, filteredActive.filter((d) => d.track === t).length);
+      map.set(t, displayActive.filter((d) => d.track === t).length);
     });
     return map;
-  }, [filteredActive, savedDeals, archivedDeals, expiringCount]);
+  }, [displayActive, savedDeals, archivedDeals, expiringCount]);
 
   // Tabs the user actually sees. Signed out: every category.
   // Signed in: only their selected categories, plus All, Expiring
-  // soon and Archive. In both cases a tab with no deals in it is
-  // not shown at all until something is added there.
+  // soon and Archive. For You is not a tab; it is the mode switch
+  // above this row, signed-in only. In both cases a tab with no
+  // deals in it is not shown at all until something is added
+  // there, so in For You mode a tab with no matches disappears
+  // until the mode is turned off.
   const visibleTabs = useMemo(
     () =>
       TABS.filter((t) => {
         if ((counts.get(t.id) ?? 0) === 0) return false;
-        if (t.id === "all" || t.id === "expiring" || t.id === "archive")
+        if (
+          t.id === "all" ||
+          t.id === "expiring" ||
+          t.id === "archive"
+        )
           return true;
         if (!signedIn) return true;
         return interests !== null && interests.includes(t.id as DisplayTrack);
@@ -627,7 +885,7 @@ export default function Home() {
   }, [visibleTabs, tab]);
 
   const internshipCounts = useMemo(() => {
-    const list = filteredActive.filter((d) => d.track === "internships");
+    const list = displayActive.filter((d) => d.track === "internships");
     const countScope = (scope: InternshipScope) =>
       list.filter((d) => d.internshipScope === scope).length;
     const countIndustry = (
@@ -655,22 +913,27 @@ export default function Home() {
       international: countScope("international"),
       industries,
     };
-  }, [filteredActive]);
+  }, [displayActive]);
 
   const jobCounts = useMemo(() => {
-    const list = filteredActive.filter((d) => d.track === "jobs");
+    const list = displayActive.filter((d) => d.track === "jobs");
     const countScope = (scope: JobScope) =>
       list.filter((d) => d.jobScope === scope).length;
+    const countKind = (kind: JobKind) =>
+      list.filter((d) => d.jobKind === kind).length;
     return {
       all: list.length,
       remote: countScope("remote"),
       nigerian: countScope("nigerian"),
       international: countScope("international"),
+      direct: countKind("direct"),
+      aiTraining: countKind("ai-training"),
+      marketplace: countKind("marketplace"),
     };
-  }, [filteredActive]);
+  }, [displayActive]);
 
   const scholarshipCounts = useMemo(() => {
-    const list = filteredActive.filter((d) => d.track === "scholarships");
+    const list = displayActive.filter((d) => d.track === "scholarships");
     const countScope = (scope: ScholarshipScope) =>
       list.filter((d) => d.scholarshipScope === scope).length;
     return {
@@ -678,10 +941,10 @@ export default function Home() {
       nigerian: countScope("nigerian"),
       international: countScope("international"),
     };
-  }, [filteredActive]);
+  }, [displayActive]);
 
   const grantCounts = useMemo(() => {
-    const grants = filteredActive.filter((d) => d.track === "grants");
+    const grants = displayActive.filter((d) => d.track === "grants");
     const count = (kind: GrantKind) =>
       grants.filter((d) => d.grantKind === kind).length;
     return {
@@ -695,10 +958,10 @@ export default function Home() {
       development: count("development"),
       other: count("other"),
     };
-  }, [filteredActive]);
+  }, [displayActive]);
 
   const hackathonCounts = useMemo(() => {
-    const hackathons = filteredActive.filter((d) => d.track === "hackathons");
+    const hackathons = displayActive.filter((d) => d.track === "hackathons");
     const count = (kind: HackathonKind) =>
       hackathons.filter((d) => d.hackathonKind === kind).length;
     return {
@@ -710,10 +973,10 @@ export default function Home() {
       software: count("software"),
       other: count("other"),
     };
-  }, [filteredActive]);
+  }, [displayActive]);
 
   const competitionCounts = useMemo(() => {
-    const competitions = filteredActive.filter(
+    const competitions = displayActive.filter(
       (d) => d.track === "competitions",
     );
     const count = (kind: CompetitionKind) =>
@@ -726,17 +989,55 @@ export default function Home() {
       research: count("research"),
       other: count("other"),
     };
-  }, [filteredActive]);
+  }, [displayActive]);
+
+  const fieldCounts = useMemo(() => {
+    const counts = { all: 0 } as Record<FieldFilter, number>;
+    (Object.keys(FIELD_LABELS) as FieldKind[]).forEach((k) => {
+      counts[k] = 0;
+    });
+    if (FIELD_TRACKS.includes(tab as DisplayTrack)) {
+      for (const d of displayActive.filter((x) => x.track === tab)) {
+        counts.all += 1;
+        if (d.field) counts[d.field] += 1;
+      }
+    }
+    return counts;
+  }, [displayActive, tab]);
+
+  const web3Counts = useMemo(() => {
+    const counts = { all: 0 } as Record<Web3Filter, number>;
+    (Object.keys(WEB3_KIND_LABELS) as Web3Kind[]).forEach((k) => {
+      counts[k] = 0;
+    });
+    for (const d of displayActive.filter((x) => x.track === "crypto")) {
+      counts.all += 1;
+      if (d.web3Kind) counts[d.web3Kind] += 1;
+    }
+    return counts;
+  }, [displayActive]);
 
   const visible = useMemo(() => {
+    // Searching reaches everything, even categories and
+    // sub-options the user did not select, so choices never trap
+    // anyone. In For You mode search stays inside the matched
+    // pool, and the Search everything button turns the mode off
+    // to reach the full catalogue. Browsing respects the
+    // dashboard selection and, in the mode, the profile match.
+    const searching = search.trim() !== "";
+    const pool = searching
+      ? forYouActive
+        ? matchedDeals
+        : activeDeals
+      : displayActive;
     let base =
       tab === "all"
-        ? filteredActive
+        ? pool
         : tab === "expiring"
-          ? filteredActive.filter(isExpiringSoon)
+          ? pool.filter(isExpiringSoon)
           : tab === "archive"
             ? savedDeals
-            : filteredActive.filter((d) => d.track === tab);
+            : pool.filter((d) => d.track === tab);
 
     if (tab === "grants" && grantFilter !== "all") {
       base = base.filter((d) => d.grantKind === grantFilter);
@@ -761,8 +1062,17 @@ export default function Home() {
     if (tab === "jobs" && jobScope !== "all") {
       base = base.filter((d) => d.jobScope === jobScope);
     }
+    // Jobs tab: jobKind does not filter here. Direct employer roles,
+    // AI training platform listings and marketplace gigs render as
+    // separate sections below, and jobKind only chooses which show.
     if (tab === "scholarships" && scholarshipScope !== "all") {
       base = base.filter((d) => d.scholarshipScope === scholarshipScope);
+    }
+    if (FIELD_TRACKS.includes(tab as DisplayTrack) && fieldFilter !== "all") {
+      base = base.filter((d) => d.field === fieldFilter);
+    }
+    if (tab === "crypto" && web3Filter !== "all") {
+      base = base.filter((d) => d.web3Kind === web3Filter);
     }
 
     const q = search.trim().toLowerCase();
@@ -779,79 +1089,332 @@ export default function Home() {
     if (filters.freeNoCard) base = base.filter((d) => d.costType === "truly-free");
     if (filters.expiringSoon) base = base.filter(isExpiringSoon);
     if (filters.vettedOnly) base = base.filter((d) => d.verification === "verified");
-    return base;
-  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, scholarshipScope, search, filters, filteredActive, savedDeals]);
+    // Direct employer roles first, AI training platform listings
+    // next, marketplace gigs last, on the Jobs tab and in the
+    // general list alike. Everything else keeps its order.
+    const rank = (d: ResolvedDeal) =>
+      (tab === "all" || tab === "jobs") && d.track === "jobs"
+        ? d.jobKind === "marketplace"
+          ? 2
+          : d.jobKind === "ai-training"
+            ? 1
+            : 0
+        : 0;
+    if (forYouActive) {
+      // Best profile fit first in every tab. Direct employer roles
+      // still lead platform and marketplace listings in Jobs and All.
+      // Archive keeps every saved deal, matched ones ranked
+      // first, so nothing the user saved is hidden by the mode.
+      return [...base].sort((a, b) => {
+        if (rank(a) !== rank(b)) return rank(a) - rank(b);
+        return (
+          (matchById.get(b.id)?.score ?? -1) -
+          (matchById.get(a.id)?.score ?? -1)
+        );
+      });
+    }
+    return [...base].sort((a, b) => rank(a) - rank(b));
+  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, fieldFilter, web3Filter, search, filters, displayActive, matchedDeals, forYouActive, activeDeals, savedDeals, matchById]);
 
-  const shown = visible.slice(0, visibleCount);
+  const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const rangeStart = visible.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
+  const rangeEnd = Math.min(currentPage * PAGE_SIZE, visible.length);
+  const shown = visible.slice(rangeStart === 0 ? 0 : rangeStart - 1, rangeEnd);
 
+  // Jobs tab sections. Search, location pills and filters have
+  // already applied to `visible`, so both sections honour them.
+  const jobsDirect =
+    tab === "jobs" ? visible.filter((d) => d.jobKind === "direct") : [];
+  const jobsAiTraining =
+    tab === "jobs"
+      ? visible.filter((d) => d.jobKind === "ai-training")
+      : [];
+  const jobsMarketplace =
+    tab === "jobs"
+      ? visible.filter((d) => d.jobKind === "marketplace")
+      : [];
+  const showDirectSection =
+    tab === "jobs" && (jobKind === "all" || jobKind === "direct");
+  const showAiSection =
+    tab === "jobs" && (jobKind === "all" || jobKind === "ai-training");
+  const showMarketplaceSection =
+    tab === "jobs" && (jobKind === "all" || jobKind === "marketplace");
+  const jobsShownTotal =
+    (showDirectSection ? jobsDirect.length : 0) +
+    (showAiSection ? jobsAiTraining.length : 0) +
+    (showMarketplaceSection ? jobsMarketplace.length : 0);
+  const jobsSectionCount =
+    (showDirectSection ? 1 : 0) +
+    (showAiSection ? 1 : 0) +
+    (showMarketplaceSection ? 1 : 0);
+  const directPageCount = Math.max(
+    1,
+    Math.ceil(jobsDirect.length / PAGE_SIZE),
+  );
+  const directPage = Math.min(page, directPageCount);
+  const directRangeStart =
+    jobsDirect.length === 0 ? 0 : (directPage - 1) * PAGE_SIZE + 1;
+  const directRangeEnd = Math.min(
+    directPage * PAGE_SIZE,
+    jobsDirect.length,
+  );
+  const shownDirect = jobsDirect.slice(
+    directRangeStart === 0 ? 0 : directRangeStart - 1,
+    directRangeEnd,
+  );
+  const aiPageCount = Math.max(
+    1,
+    Math.ceil(jobsAiTraining.length / PAGE_SIZE),
+  );
+  const aiCurrentPage = Math.min(aiPage, aiPageCount);
+  const aiRangeStart =
+    jobsAiTraining.length === 0 ? 0 : (aiCurrentPage - 1) * PAGE_SIZE + 1;
+  const aiRangeEnd = Math.min(
+    aiCurrentPage * PAGE_SIZE,
+    jobsAiTraining.length,
+  );
+  const shownAiTraining = jobsAiTraining.slice(
+    aiRangeStart === 0 ? 0 : aiRangeStart - 1,
+    aiRangeEnd,
+  );
+  const marketplacePageCount = Math.max(
+    1,
+    Math.ceil(jobsMarketplace.length / PAGE_SIZE),
+  );
+  const marketplaceCurrentPage = Math.min(
+    marketplacePage,
+    marketplacePageCount,
+  );
+  const marketplaceRangeStart =
+    jobsMarketplace.length === 0
+      ? 0
+      : (marketplaceCurrentPage - 1) * PAGE_SIZE + 1;
+  const marketplaceRangeEnd = Math.min(
+    marketplaceCurrentPage * PAGE_SIZE,
+    jobsMarketplace.length,
+  );
+  const shownMarketplace = jobsMarketplace.slice(
+    marketplaceRangeStart === 0 ? 0 : marketplaceRangeStart - 1,
+    marketplaceRangeEnd,
+  );
+
+  // All tab as a sectioned landing (Kenneth, 29 Dec 2026): each
+  // category its own headed section, Scholarships first, a small
+  // set of cards closing soonest first, and a View all control into
+  // that tab. Searching or filtering from All shows flat results.
+  const filtersActive =
+    filters.nigeria ||
+    filters.worldwide ||
+    filters.freeNoCard ||
+    filters.expiringSoon ||
+    filters.vettedOnly;
+  const showAllSections =
+    tab === "all" && search.trim() === "" && !filtersActive;
+  const allSections = useMemo(() => {
+    if (!showAllSections) return [];
+    const byClosing = (a: ResolvedDeal, b: ResolvedDeal) => {
+      const rank = (d: ResolvedDeal) =>
+        d.track === "jobs" && d.jobKind === "marketplace"
+          ? 2
+          : d.track === "jobs" && d.jobKind === "ai-training"
+            ? 1
+            : 0;
+      if (rank(a) !== rank(b)) return rank(a) - rank(b);
+      const verified = (d: ResolvedDeal) =>
+        d.verification === "verified" ? 0 : 1;
+      const ax = a.expiresOn ?? "9999-12-31";
+      const bx = b.expiresOn ?? "9999-12-31";
+      if (ax !== bx) return ax < bx ? -1 : 1;
+      return verified(a) - verified(b);
+    };
+    return ALL_SECTION_ORDER.map((track) => {
+      const list = displayActive
+        .filter((d) => d.track === track)
+        .sort(
+          forYouActive
+            ? (a, b) => {
+                const rank = (d: ResolvedDeal) =>
+                  d.track === "jobs" && d.jobKind === "marketplace"
+                    ? 2
+                    : d.track === "jobs" && d.jobKind === "ai-training"
+                      ? 1
+                      : 0;
+                if (rank(a) !== rank(b)) return rank(a) - rank(b);
+                return (
+                  (matchById.get(b.id)?.score ?? -1) -
+                  (matchById.get(a.id)?.score ?? -1)
+                );
+              }
+            : byClosing,
+        );
+      return { track, total: list.length, cards: list.slice(0, ALL_SECTION_CARDS) };
+    }).filter((section) => section.total > 0);
+  }, [showAllSections, displayActive, forYouActive, matchById]);
+
+  // Back to page 1 whenever the view changes. The live feed loading
+  // in also changes the list, which is fine: page 1 is the start.
   useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
-  }, [visible]);
+    setPage(1);
+    setAiPage(1);
+    setMarketplacePage(1);
+  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, fieldFilter, web3Filter, search, filters, forYouActive]);
 
+  // Read ?page=N once on load, then keep it in step without a reload.
+  const pageFromUrlRead = useRef(false);
   useEffect(() => {
-    if (visibleCount >= visible.length) return;
-    const el = loadMoreRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisibleCount((c) => Math.min(c + PAGE_SIZE, visible.length));
-        }
-      },
-      { rootMargin: "600px" },
+    if (pageFromUrlRead.current) return;
+    pageFromUrlRead.current = true;
+    const fromUrl = Number(new URLSearchParams(window.location.search).get("page"));
+    if (Number.isInteger(fromUrl) && fromUrl > 1) setPage(fromUrl);
+  }, []);
+  useEffect(() => {
+    if (!pageFromUrlRead.current) return;
+    const url = new URL(window.location.href);
+    if (currentPage > 1) url.searchParams.set("page", String(currentPage));
+    else url.searchParams.delete("page");
+    window.history.replaceState(null, "", url);
+  }, [currentPage]);
+
+  const goToPage = (next: number) => {
+    setPage(Math.min(Math.max(1, next), pageCount));
+    opportunitiesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const goToAiPage = (next: number) => {
+    setAiPage(Math.min(Math.max(1, next), aiPageCount));
+    aiTrainingRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
+  const goToMarketplacePage = (next: number) => {
+    setMarketplacePage(
+      Math.min(Math.max(1, next), marketplacePageCount),
     );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [visibleCount, visible.length]);
+    marketplaceRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
 
   const toggleFilter = (key: keyof Filters) =>
     setFilters((f) => ({ ...f, [key]: !f[key] }));
 
+  const renderDealCard = (deal: ResolvedDeal) => (
+    <DealCard
+      key={deal.id}
+      deal={deal}
+      saved={savedIds.includes(deal.id)}
+      onToggleSave={() => toggleSave(deal)}
+      onReport={() =>
+        openFeedback({
+          category: "broken-link",
+          dealId: deal.id,
+          dealTitle: deal.title,
+        })
+      }
+      matchReasons={
+        forYouActive ? matchById.get(deal.id)?.reasons : undefined
+      }
+      matchNote={forYouActive ? (matchById.get(deal.id)?.note ?? null) : null}
+    />
+  );
+
   return (
     <div className="min-h-screen bg-stone-50">
       <header className="sticky top-0 z-10 border-b border-stone-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3">
-          <a href="#top" className="flex items-center gap-2">
-            <span className="block h-9 w-9 shrink-0" aria-hidden="true">
-              <Hero3D compact />
-            </span>
-            <span className="text-lg font-semibold tracking-tight text-stone-900">
-              Alpha Scout
-            </span>
-          </a>
-          <div className="ml-auto flex items-center gap-2 text-xs text-stone-500">
+        <div
+          className={
+            "mx-auto flex w-full max-w-7xl flex-col gap-y-2 px-3 py-2.5 sm:gap-y-2.5 sm:px-4 sm:py-3" +
+            (userEmail ? "" : " sm:flex-row sm:items-center sm:gap-x-3")
+          }
+        >
+          <div
+            className={
+              "flex min-w-0 items-center justify-between gap-3" +
+              (userEmail ? " w-full" : " w-full sm:w-auto")
+            }
+          >
+            <a href="#top" className="flex shrink-0 items-center gap-2">
+              <span className="block h-9 w-9 shrink-0" aria-hidden="true">
+                <Hero3D compact />
+              </span>
+              <span className="whitespace-nowrap text-base font-semibold tracking-tight text-stone-900 sm:text-lg">
+                Alpha Scout
+              </span>
+            </a>
+            {userEmail ? (
+              <button
+                type="button"
+                onClick={() => setAuthOpen(true)}
+                title={userEmail}
+                className="ml-auto min-w-0 max-w-[52%] truncate text-right text-[11px] font-medium text-stone-500 hover:text-stone-900 sm:max-w-md sm:text-xs"
+              >
+                {userEmail}
+              </button>
+            ) : null}
+          </div>
+          <div
+            className={
+              "flex w-full min-w-0 flex-nowrap items-center justify-start gap-1.5 text-xs text-stone-500 sm:justify-end sm:gap-2" +
+              (userEmail ? "" : " sm:ml-auto sm:w-auto")
+            }
+          >
+            {signedIn ? (
+              <button
+                type="button"
+                onClick={() => setProfileOpen(true)}
+                aria-label="My Profile"
+                className="min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-medium text-stone-700 hover:border-stone-400 sm:px-2.5 sm:text-xs"
+              >
+                <span className="sm:hidden">Profile</span>
+                <span className="hidden sm:inline">My Profile</span>
+              </button>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => openFeedback()}
+              aria-label="Give feedback"
+              className="min-h-9 whitespace-nowrap rounded-md border border-green-800/40 bg-green-50 px-2 py-1.5 text-[11px] font-medium text-green-800 hover:border-green-800 sm:px-2.5 sm:text-xs"
+            >
+              <span className="sm:hidden">Feedback</span>
+              <span className="hidden sm:inline">Give feedback</span>
+            </button>
             {userEmail ? (
               <>
                 {interests !== null ? (
                   <button
                     type="button"
                     onClick={() => setPickerOpen(true)}
-                    className="rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:border-stone-400"
+                    aria-label="Edit my choices"
+                    className="min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-medium text-stone-700 hover:border-stone-400 sm:px-2.5 sm:text-xs"
                   >
-                    Edit my choices
+                    <span className="sm:hidden">Choices</span>
+                    <span className="hidden sm:inline">Edit my choices</span>
                   </button>
                 ) : null}
                 <button
                   type="button"
-                  onClick={() => setAuthOpen(true)}
-                  title={userEmail}
-                  className="max-w-44 truncate font-medium text-stone-700 hover:text-stone-900"
-                >
-                  {userEmail}
-                </button>
-                <button
-                  type="button"
                   onClick={async () => {
                     const supabase = getBrowserSupabase();
+                    clearLocalProfile(userId);
+                    setProfile(null);
                     if (supabase) await supabase.auth.signOut();
                     setUserEmail(null);
                     setUserId(null);
                     setCloudReady(false);
                     setInterests(null);
+                    setSubChoices({});
                     setPrefsLoaded(false);
                     setPickerOpen(false);
+                    setProfileOpen(false);
+                    setForYouRequested(false);
+                    setForYouPrompt(false);
+                    setProfileLoaded(false);
                   }}
-                  className="rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-600 hover:border-stone-400"
+                  className="ml-auto min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-medium text-stone-600 hover:border-stone-400 sm:px-2.5 sm:text-xs"
                 >
                   Sign out
                 </button>
@@ -860,7 +1423,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setAuthOpen(true)}
-                className="rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:border-stone-400"
+                className="ml-auto min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-medium text-stone-700 hover:border-stone-400 sm:ml-0 sm:px-2.5 sm:text-xs"
               >
                 Sign in
               </button>
@@ -871,11 +1434,13 @@ export default function Home() {
                 (feedSource === "live" ? "bg-green-700" : "bg-stone-400")
               }
             />
-            {feedSource === "live"
-              ? "Live feed"
-              : feedSource === "checking"
-                ? "Checking feed"
-                : "Offline snapshot"}
+            <span className="hidden whitespace-nowrap sm:inline">
+              {feedSource === "live"
+                ? "Live feed"
+                : feedSource === "checking"
+                  ? "Checking feed"
+                  : "Offline snapshot"}
+            </span>
             {lastSync ? (
               <span className="hidden text-stone-400 sm:inline">
                 · Updated {lastSync}
@@ -885,40 +1450,41 @@ export default function Home() {
         </div>
       </header>
 
-      <main id="top" className="mx-auto max-w-7xl px-4">
+      <main id="top" className="mx-auto w-full max-w-7xl px-3 sm:px-4">
         {/* Hero */}
-        <section className="grid items-center gap-6 py-10 md:grid-cols-2 md:py-14">
+        <section className="flex flex-col py-5 sm:py-8 md:grid md:grid-cols-2 md:items-center md:gap-6 md:py-14">
           <div>
-            <p className="text-sm font-medium text-green-800">
+            <p className="text-[11px] font-medium text-green-800 sm:text-sm">
               Free opportunities, open to Nigerians
             </p>
-            <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight text-stone-900 md:text-5xl">
-              Free opportunities, verified and up to date.
+            <h1 className="mt-2 text-[23px] font-semibold leading-snug tracking-tight text-stone-900 sm:mt-3 sm:text-4xl md:text-5xl">
+              Free opportunities, checked against official sources.
             </h1>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-stone-600">
-              Scholarships, grants, internships, hackathons,
-              competitions, remote jobs and free tools, checked against
-              official sources and updated every 24 hours.
+            <p className="mt-2.5 max-w-lg text-[13px] leading-relaxed text-stone-600 sm:mt-4 sm:text-base">
+              Scholarships, jobs, internships, grants and free tools, open to Nigerians, updated daily. Cards show if a listing is source verified.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
               <a
                 href="#opportunities"
-                className="inline-flex items-center gap-2 rounded-md bg-green-800 px-4 py-2.5 text-sm font-medium text-white hover:bg-green-900"
+                className="inline-flex items-center gap-2 rounded-md bg-green-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-green-900 sm:px-4 sm:py-2.5 sm:text-sm"
               >
                 Browse opportunities
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
                 href="#how-it-works"
-                className="inline-flex items-center gap-2 rounded-md border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-700 hover:border-stone-400"
+                className="inline-flex items-center gap-2 rounded-md border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:border-stone-400 sm:px-4 sm:py-2.5 sm:text-sm"
               >
                 How it works
               </a>
             </div>
             {signedIn && interests === null ? null : (
-              <p className="mt-4 text-sm text-stone-500">
-                {filteredActive.length} active opportunities
-                {signedIn ? " in your categories" : ""} ·{" "}
+              <p className="mt-2.5 text-xs text-stone-500 sm:mt-4 sm:text-sm">
+                {displayActive.length}{" "}
+                {forYouActive
+                  ? "matched opportunities for you"
+                  : "active opportunities"}
+                {signedIn && !forYouActive ? " in your categories" : ""} ·{" "}
                 <span className="inline-flex items-center gap-1 font-semibold text-amber-800">
                   <Timer className="h-3.5 w-3.5" />
                   {expiringCount} closing soon
@@ -926,8 +1492,11 @@ export default function Home() {
               </p>
             )}
           </div>
-          <div>
-            <Hero3D />
+          {/* Globe back below the hero text on mobile, centred
+              (Kenneth reversed the top-right placement after
+              seeing it, 29 Dec 2026). Desktop keeps its column. */}
+          <div className="mx-auto mt-4 flex w-full justify-center md:mt-0 md:justify-self-stretch">
+            <Hero3D className="h-44 w-44 sm:h-52 sm:w-52 md:h-80 md:w-full lg:h-96" />
           </div>
         </section>
 
@@ -943,8 +1512,9 @@ export default function Home() {
           <section className="pt-4">
             <InterestPicker
               initial={onboardingInitial}
+              initialSubChoices={{}}
               heading="What are you interested in?"
-              intro="Choose the categories you want to see on your dashboard. Select as many as you like, or none at all. You can change this at any time from “Edit my choices”."
+              intro="Pick categories for your dashboard. Change anytime."
               saveLabel="Continue to my dashboard"
               onSave={handleSaveInterests}
             />
@@ -953,7 +1523,8 @@ export default function Home() {
           <>
             {/* Stats: totals count only the selected categories. */}
             <StatsBar
-              activeCount={filteredActive.length}
+              activeCount={displayActive.length}
+              activeLabel={forYouActive ? "Matched for you" : undefined}
               expiringCount={expiringCount}
               savedCount={savedDeals.length + archivedDeals.length}
               verifiedCount={verifiedCount}
@@ -962,10 +1533,103 @@ export default function Home() {
             />
 
             {/* Opportunities */}
-            <section id="opportunities" className="scroll-mt-20 pt-8">
+            <section
+              id="opportunities"
+              ref={opportunitiesRef}
+              className="scroll-mt-20 pt-8"
+            >
+          {signedIn ? (
+            <div
+              className={
+                "mb-4 flex flex-wrap items-center gap-3 rounded-lg border p-3 sm:p-4 " +
+                (forYouActive
+                  ? "border-green-800/40 bg-green-50"
+                  : "border-stone-200 bg-white")
+              }
+            >
+              <Sparkles
+                className={
+                  "h-5 w-5 shrink-0 " +
+                  (forYouActive ? "text-green-800" : "text-stone-400")
+                }
+                aria-hidden="true"
+              />
+              <div className="min-w-0 flex-1 basis-48">
+                <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-stone-900">
+                  For You
+                  {forYouActive ? (
+                    <span className="rounded-full bg-green-800 px-2 py-0.5 text-[11px] font-medium text-white">
+                      On
+                    </span>
+                  ) : null}
+                </p>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-stone-600">
+                  {!profileLoaded
+                    ? "Loading your profile."
+                    : forYouActive
+                      ? "Matched to your profile, best fit first. Off shows everything."
+                      : profileThin
+                        ? "Listings matched to your profile. Set up My Profile with at least two answers."
+                        : "Listings matched to your profile, best fit first."}
+                </p>
+                {forYouPrompt && profileThin && profileLoaded ? (
+                  <p className="mt-1 text-[13px] font-medium text-amber-800">
+                    Add two answers and For You turns on.
+                  </p>
+                ) : null}
+              </div>
+              {profileLoaded && profileThin ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setForYouPrompt(true);
+                    setProfileOpen(true);
+                  }}
+                  className="shrink-0 rounded-md bg-green-800 px-3 py-2 text-[13px] font-medium text-white hover:bg-green-900"
+                >
+                  Set up My Profile
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={forYouActive}
+                  aria-label="For You mode"
+                  disabled={!profileLoaded}
+                  onClick={() => setForYouMode(!forYouActive)}
+                  className="flex shrink-0 items-center gap-2 rounded-full border border-stone-300 bg-white py-1 pl-1 pr-2.5 text-[13px] font-medium text-stone-700 disabled:opacity-50"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={
+                      "relative h-6 w-11 rounded-full transition-colors " +
+                      (forYouActive ? "bg-green-800" : "bg-stone-300")
+                    }
+                  >
+                    <span
+                      className={
+                        "absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all " +
+                        (forYouActive ? "left-[22px]" : "left-0.5")
+                      }
+                    />
+                  </span>
+                  {forYouActive ? "On" : "Off"}
+                </button>
+              )}
+              {forYouActive ? (
+                <button
+                  type="button"
+                  onClick={() => setProfileOpen(true)}
+                  className="shrink-0 text-[13px] font-medium text-green-800 hover:text-green-900"
+                >
+                  Edit profile
+                </button>
+              ) : null}
+            </div>
+          ) : null}
           <nav
             aria-label="Categories"
-            className="flex flex-wrap gap-1 border-b border-stone-200 max-sm:flex-nowrap max-sm:overflow-x-auto"
+            className="-mx-3 flex gap-0.5 overflow-x-auto border-b border-stone-200 px-3 sm:mx-0 sm:flex-wrap sm:gap-1 sm:px-0"
           >
             {visibleTabs.map(({ id, label, icon: Icon }) => {
               const active = tab === id;
@@ -983,12 +1647,17 @@ export default function Home() {
                       setInternshipScope("all");
                       setInternshipIndustry("all");
                     }
-                    if (id !== "jobs") setJobScope("all");
+                    if (id !== "jobs") {
+                      setJobScope("all");
+                      setJobKind("all");
+                    }
                     if (id !== "scholarships") setScholarshipScope("all");
+                    setFieldFilter("all");
+                    if (id !== "crypto") setWeb3Filter("all");
                   }}
                   aria-pressed={active}
                   className={
-                    "flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm " +
+                    "flex shrink-0 items-center gap-1 whitespace-nowrap border-b-2 px-2 py-2 text-[13px] sm:gap-1.5 sm:px-3 sm:py-2.5 sm:text-sm " +
                     (active
                       ? "border-green-800 font-semibold text-stone-900"
                       : "border-transparent font-normal text-stone-500 hover:text-stone-800")
@@ -1147,6 +1816,59 @@ export default function Home() {
               <div
                 className="flex flex-wrap gap-2"
                 role="group"
+                aria-label="Job type"
+              >
+                {(
+                  [
+                    { id: "all", label: "All sections", count: jobCounts.all },
+                    {
+                      id: "direct",
+                      label: JOB_KIND_LABELS.direct + "s",
+                      count: jobCounts.direct,
+                    },
+                    {
+                      id: "ai-training",
+                      label: JOB_KIND_LABELS["ai-training"] + "s",
+                      count: jobCounts.aiTraining,
+                    },
+                    {
+                      id: "marketplace",
+                      label: JOB_KIND_LABELS.marketplace + "s",
+                      count: jobCounts.marketplace,
+                    },
+                  ] as const
+                ).map(({ id, label, count }) => {
+                  const active = jobKind === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setJobKind(id)}
+                      className={
+                        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium " +
+                        (active
+                          ? "border-green-800 bg-green-800 text-white"
+                          : "border-stone-300 bg-white text-stone-600 hover:border-stone-400")
+                      }
+                    >
+                      {label}
+                      <span className="text-[11px] opacity-70">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-2 text-xs text-stone-500">
+                Jobs has separate sections. Direct employer roles come
+                first. AI training platform listings sit below them:
+                contract work training, annotating or evaluating AI
+                models through a platform. Marketplace gigs come last:
+                you set your own rate and find clients. Neither is a
+                direct employer job.
+              </p>
+              <div
+                className="mt-3 flex flex-wrap gap-2"
+                role="group"
                 aria-label="Job location"
               >
                 {(
@@ -1244,15 +1966,79 @@ export default function Home() {
             </div>
           ) : null}
 
+          {FIELD_TRACKS.includes(tab as DisplayTrack) ? (
+            <div className="mt-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
+                By field
+              </p>
+              <SubFilters
+                filters={FIELD_FILTERS}
+                counts={fieldCounts}
+                active={fieldFilter}
+                onSelect={setFieldFilter}
+                label="Fields"
+              />
+            </div>
+          ) : null}
+
+          {tab === "crypto" ? (
+            <div className="mt-4">
+              <SubFilters
+                filters={WEB3_FILTERS}
+                counts={web3Counts}
+                active={web3Filter}
+                onSelect={setWeb3Filter}
+                label="Crypto and Web3 types"
+              />
+            </div>
+          ) : null}
+
           <div className="mt-4">
             <FilterBar
               search={search}
               onSearchChange={setSearch}
               filters={filters}
               onToggle={toggleFilter}
-              resultCount={visible.length}
-              shownCount={shown.length}
+              resultCount={tab === "jobs" ? jobsShownTotal : visible.length}
+              rangeStart={rangeStart}
+              rangeEnd={rangeEnd}
+              summary={
+                forYouActive && search.trim() !== ""
+                  ? "Searching your matches only."
+                  : showAllSections
+                  ? `${displayActive.length} ${forYouActive ? "matched opportunities" : "active opportunities"} across ${allSections.length} categories, Scholarships first. Open a category tab, or search, to see everything in one list.`
+                  : tab === "jobs"
+                  ? `${jobsShownTotal} jobs in ${jobsSectionCount > 1 ? `${jobsSectionCount} sections` : "this section"}: ${[
+                      showDirectSection
+                        ? `${jobsDirect.length} direct employer roles`
+                        : null,
+                      showAiSection
+                        ? `${jobsAiTraining.length} AI training platform listings`
+                        : null,
+                      showMarketplaceSection
+                        ? `${jobsMarketplace.length} marketplace gigs`
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}`
+                  : forYouActive
+                  ? "Matched to your profile, best fit first."
+                  : undefined
+              }
             />
+            {forYouActive && search.trim() !== "" ? (
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-[13px] text-stone-600">
+                <span>Not finding it in your matches?</span>
+                <button
+                  type="button"
+                  onClick={() => setForYouMode(false)}
+                  className="font-medium text-green-800 hover:text-green-900"
+                >
+                  Search everything
+                </button>
+                
+              </div>
+            ) : null}
           </div>
 
           {tab === "archive" &&
@@ -1269,14 +2055,38 @@ export default function Home() {
             </div>
           ) : visible.length === 0 && archivedVisible.length === 0 ? (
             <div className="mt-4 rounded-lg border border-dashed border-stone-300 bg-white p-8 text-center">
-              {interests !== null && interests.length === 0 ? (
+              {forYouActive ? (
+                <>
+                  <h2 className="text-sm font-semibold text-stone-900">
+                    No matches in this view yet
+                  </h2>
+                  <p className="mx-auto mt-1 max-w-md text-sm text-stone-500">
+                    Add profile answers, widen your choices, or turn For You off.
+                  </p>
+                  <div className="mt-4 flex flex-wrap justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setProfileOpen(true)}
+                      className="rounded-md bg-green-800 px-4 py-2 text-sm font-medium text-white hover:bg-green-900"
+                    >
+                      Edit My Profile
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setForYouMode(false)}
+                      className="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:border-stone-400"
+                    >
+                      Turn off For You
+                    </button>
+                  </div>
+                </>
+              ) : interests !== null && interests.length === 0 ? (
                 <>
                   <h2 className="text-sm font-semibold text-stone-900">
                     You have not selected any categories yet
                   </h2>
                   <p className="mx-auto mt-1 max-w-md text-sm text-stone-500">
-                    Choose the categories you want to see, and your
-                    dashboard will fill with matching opportunities.
+                    Pick categories to fill your dashboard.
                   </p>
                   <button
                     type="button"
@@ -1292,39 +2102,176 @@ export default function Home() {
                     No opportunities match this view
                   </h2>
                   <p className="mx-auto mt-1 max-w-md text-sm text-stone-500">
-                    Try clearing a filter, switching tabs, or searching
-                    for a different keyword.
+                    Clear a filter or try another search.
                   </p>
                 </>
               )}
             </div>
           ) : (
             <>
-              {visible.length > 0 ? (
+              {showAllSections && allSections.length > 0 ? (
                 <>
-                  <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-                    {shown.map((deal) => (
-                      <DealCard
-                        key={deal.id}
-                        deal={deal}
-                        saved={savedIds.includes(deal.id)}
-                        onToggleSave={() => toggleSave(deal)}
-                      />
-                    ))}
-                  </div>
-                  {visible.length > shown.length ? (
-                    <div
-                      ref={loadMoreRef}
-                      className="mt-6 flex justify-center py-4 text-sm text-stone-500"
+                  {allSections.map((section) => (
+                    <section
+                      key={section.track}
+                      aria-label={DISPLAY_LABELS[section.track]}
+                      className="mt-8 first:mt-4"
                     >
-                      Showing {shown.length} of {visible.length} opportunities
-                      · Loading more as you scroll
-                    </div>
-                  ) : visible.length > PAGE_SIZE ? (
-                    <p className="mt-6 text-center text-sm text-stone-500">
-                      Showing all {visible.length} opportunities
-                    </p>
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <h2 className="text-base font-semibold tracking-tight text-stone-900 sm:text-lg">
+                          {DISPLAY_LABELS[section.track]} · {section.total}
+                        </h2>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setTab(section.track);
+                            setFieldFilter("all");
+                            setWeb3Filter("all");
+                            opportunitiesRef.current?.scrollIntoView({
+                              behavior: "smooth",
+                              block: "start",
+                            });
+                          }}
+                          className="inline-flex items-center gap-1 text-sm font-medium text-green-800 hover:text-green-900"
+                        >
+                          View all {section.total}{" "}
+                          {DISPLAY_LABELS[section.track].toLowerCase()}
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <div className="mx-auto mt-4 grid w-full grid-cols-1 justify-items-stretch gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+                        {section.cards.map((deal) => renderDealCard(deal))}
+                      </div>
+                    </section>
+                  ))}
+                </>
+              ) : visible.length > 0 && tab === "jobs" ? (
+                <>
+                  {showDirectSection ? (
+                    <section aria-label="Direct employer roles">
+                      <h2 className="mt-6 text-base font-semibold tracking-tight text-stone-900">
+                        Direct employer roles · {jobsDirect.length}
+                      </h2>
+                      <p className="mt-1 max-w-3xl text-sm text-stone-500">
+                        Apply directly with the employer.
+                      </p>
+                      {jobsDirect.length > 0 ? (
+                        <>
+                          <div className="mx-auto mt-4 grid w-full grid-cols-1 justify-items-stretch gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+                            {shownDirect.map((deal) => renderDealCard(deal))}
+                          </div>
+                          <Pagination
+                            page={directPage}
+                            pageCount={directPageCount}
+                            total={jobsDirect.length}
+                            rangeStart={directRangeStart}
+                            rangeEnd={directRangeEnd}
+                            onPageChange={goToPage}
+                            noun="direct employer roles"
+                            nounSingular="direct employer role"
+                            ariaLabel="Direct employer role pages"
+                          />
+                        </>
+                      ) : (
+                        <p className="mt-4 rounded-lg border border-dashed border-stone-300 bg-white p-6 text-center text-sm text-stone-500">
+                          No direct employer roles match this search or
+                          these filters.
+                        </p>
+                      )}
+                    </section>
                   ) : null}
+                  {showAiSection ? (
+                    <section
+                      ref={aiTrainingRef}
+                      aria-label="AI training platforms"
+                      className="mt-10 scroll-mt-24 border-t border-stone-200 pt-6"
+                    >
+                      <h2 className="text-base font-semibold tracking-tight text-stone-900">
+                        AI training platforms · {jobsAiTraining.length}
+                      </h2>
+                      <p className="mt-1 max-w-3xl text-sm text-stone-500">
+                        Contract AI training work through platforms like Mercor, micro1 or Turing. Not direct employer jobs.
+                      </p>
+                      {jobsAiTraining.length > 0 ? (
+                        <>
+                          <div className="mx-auto mt-4 grid w-full grid-cols-1 justify-items-stretch gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+                            {shownAiTraining.map((deal) => renderDealCard(deal))}
+                          </div>
+                          <Pagination
+                            page={aiCurrentPage}
+                            pageCount={aiPageCount}
+                            total={jobsAiTraining.length}
+                            rangeStart={aiRangeStart}
+                            rangeEnd={aiRangeEnd}
+                            onPageChange={goToAiPage}
+                            noun="AI training platform listings"
+                            nounSingular="AI training platform listing"
+                            ariaLabel="AI training platform pages"
+                          />
+                        </>
+                      ) : (
+                        <p className="mt-4 rounded-lg border border-dashed border-stone-300 bg-white p-6 text-center text-sm text-stone-500">
+                          No AI training platform listings match this search
+                          or these filters.
+                        </p>
+                      )}
+                    </section>
+                  ) : null}
+                  {showMarketplaceSection ? (
+                    <section
+                      ref={marketplaceRef}
+                      aria-label="Marketplace gigs"
+                      className="mt-10 scroll-mt-24 border-t border-stone-200 pt-6"
+                    >
+                      <h2 className="text-base font-semibold tracking-tight text-stone-900">
+                        Marketplace gigs · {jobsMarketplace.length}
+                      </h2>
+                      <p className="mt-1 max-w-3xl text-sm text-stone-500">
+                        You set your own rate and find clients on a
+                        marketplace like Superprof. Not employer jobs, and
+                        income is not guaranteed.
+                      </p>
+                      {jobsMarketplace.length > 0 ? (
+                        <>
+                          <div className="mx-auto mt-4 grid w-full grid-cols-1 justify-items-stretch gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+                            {shownMarketplace.map((deal) =>
+                              renderDealCard(deal),
+                            )}
+                          </div>
+                          <Pagination
+                            page={marketplaceCurrentPage}
+                            pageCount={marketplacePageCount}
+                            total={jobsMarketplace.length}
+                            rangeStart={marketplaceRangeStart}
+                            rangeEnd={marketplaceRangeEnd}
+                            onPageChange={goToMarketplacePage}
+                            noun="marketplace gigs"
+                            nounSingular="marketplace gig"
+                            ariaLabel="Marketplace gig pages"
+                          />
+                        </>
+                      ) : (
+                        <p className="mt-4 rounded-lg border border-dashed border-stone-300 bg-white p-6 text-center text-sm text-stone-500">
+                          No marketplace gigs match this search or these
+                          filters.
+                        </p>
+                      )}
+                    </section>
+                  ) : null}
+                </>
+              ) : visible.length > 0 ? (
+                <>
+                  <div className="mx-auto mt-4 grid w-full grid-cols-1 justify-items-stretch gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+                    {shown.map((deal) => renderDealCard(deal))}
+                  </div>
+                  <Pagination
+                    page={currentPage}
+                    pageCount={pageCount}
+                    total={visible.length}
+                    rangeStart={rangeStart}
+                    rangeEnd={rangeEnd}
+                    onPageChange={goToPage}
+                  />
                 </>
               ) : null}
               {archivedVisible.length > 0 ? (
@@ -1334,18 +2281,10 @@ export default function Home() {
                     {archivedVisible.length === 1 ? "deal" : "deals"}
                   </h2>
                   <p className="mt-1 text-xs text-stone-500">
-                    These closing dates have passed, so the deals left the
-                    board. They stay here because you saved them.
+                    Expired. Kept because you saved them.
                   </p>
-                  <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-                    {archivedVisible.map((deal) => (
-                      <DealCard
-                        key={deal.id}
-                        deal={deal}
-                        saved
-                        onToggleSave={() => toggleSave(deal)}
-                      />
-                    ))}
+                  <div className="mx-auto mt-4 grid w-full grid-cols-1 justify-items-stretch gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+                    {archivedVisible.map((deal) => renderDealCard(deal))}
                   </div>
                 </div>
               ) : null}
@@ -1354,6 +2293,26 @@ export default function Home() {
         </section>
           </>
         )}
+
+        <ProfilePanel
+          open={profileOpen && signedIn}
+          initial={profile}
+          signedIn={signedIn}
+          onClose={() => setProfileOpen(false)}
+          onSave={handleSaveProfile}
+          onDelete={handleDeleteProfile}
+          onSignIn={() => {
+            setProfileOpen(false);
+            setAuthOpen(true);
+          }}
+        />
+
+        <FeedbackPanel
+          open={feedbackOpen}
+          onClose={() => setFeedbackOpen(false)}
+          userEmail={userEmail}
+          prefill={feedbackPrefill}
+        />
 
         {/* How it works */}
         <section id="how-it-works" className="scroll-mt-20 border-t border-stone-200 py-10">
@@ -1378,11 +2337,12 @@ export default function Home() {
         <footer className="border-t border-stone-200 py-6 text-center text-xs leading-relaxed text-stone-500">
           <p className="text-xs font-medium text-stone-600">A note</p>
           <p className="mx-auto mt-1 max-w-2xl">
-            Always check eligibility, deadlines and terms on the official
-            source before you apply. Listings change, and some sources are
-            roundups, not the official page. Nothing on Alpha Scout asks
-            you to pay to take part. Never pay an application, deposit or
-            activation fee for a listing marked free.
+            Check eligibility, deadlines and terms on the official source. Some sources are roundups. Never pay to apply for a listing marked free. Card-required trials say so.
+          </p>
+          <p className="mt-3">
+            <a href="/privacy" className="font-medium text-emerald-800 hover:underline">
+              Privacy, in plain words
+            </a>
           </p>
         </footer>
       </main>
@@ -1395,13 +2355,14 @@ export default function Home() {
           onClick={() => setPickerOpen(false)}
         >
           <div
-            className="w-full max-w-2xl"
+            className="w-full min-w-0 max-w-full sm:max-w-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <InterestPicker
               initial={interests}
+              initialSubChoices={subChoices}
               heading="Edit my choices"
-              intro="Choose the categories you want to see on your dashboard. Select as many as you like, or none at all. Your dashboard, including the total and the number closing soon, will only count the categories you select here."
+              intro="Pick categories for your dashboard. For You matches within them."
               onSave={handleSaveInterests}
               onClose={() => setPickerOpen(false)}
             />
@@ -1411,15 +2372,27 @@ export default function Home() {
 
       <AuthPanel
         open={authOpen}
-        onClose={() => setAuthOpen(false)}
+        startInReset={authReset === "set"}
+        resetLinkExpired={authReset === "expired"}
+        onClose={() => {
+          setAuthOpen(false);
+          setAuthReset("none");
+        }}
         userEmail={userEmail}
         onSignedOut={() => {
+          clearLocalProfile(userId);
+          setProfile(null);
           setUserEmail(null);
           setUserId(null);
           setCloudReady(false);
           setInterests(null);
+          setSubChoices({});
           setPrefsLoaded(false);
           setPickerOpen(false);
+          setProfileOpen(false);
+          setForYouRequested(false);
+          setForYouPrompt(false);
+          setProfileLoaded(false);
         }}
         onSignedUp={() => setJustSignedUp(true)}
       />

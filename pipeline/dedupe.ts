@@ -33,6 +33,7 @@ import {
   aliasKey,
   hasDistinguishingConflict,
   normalizeUrl as siteUrlKey,
+  sameSupplyDuplicate,
   titleKey,
   titlesCompatible,
 } from "../lib/classify";
@@ -62,7 +63,21 @@ export function sameOpportunity(a: Listing, b: Listing): { same: boolean; via: "
   const ab = aliasKey(b.title);
   if (aa && ab && aa !== ab) return { same: false, via: null };
   if (hasDistinguishingConflict(a.title, b.title)) return { same: false, via: null };
+  // Identical titles at two different posting URLs on the same hiring
+  // host are two distinct roles, matching lib/classify.ts (shared
+  // fixture, 29 Dec 2026).
+  const urlA = siteUrlKey(a.sourceUrl);
+  const urlB = siteUrlKey(b.sourceUrl);
+  const HIRING_HOST = /(greenhouse\.io|ashbyhq\.com|lever\.co|workable\.com|smartrecruiters\.com|workdayjobs\.com|bamboohr\.com|recruitee\.com|teamtailor\.com)$/;
+  if (
+    a.title.trim().toLowerCase() === b.title.trim().toLowerCase() &&
+    urlA !== urlB &&
+    urlA.split("/")[0] === urlB.split("/")[0] &&
+    HIRING_HOST.test(urlA.split("/")[0])
+  )
+    return { same: false, via: null };
   if (aa && aa === ab) return { same: true, via: "alias" };
+  if (sameSupplyDuplicate(a, b)) return { same: true, via: "url" };
   const kb = new Set(siteKeys(b).map((k) => k.key));
   const shared = siteKeys(a).find((k) => k.kind !== "alias" && kb.has(k.key));
   if (!shared) return { same: false, via: null };
@@ -81,6 +96,22 @@ export function compatibleNearMatch(a: Listing, b: Listing): boolean {
   if (hasDistinguishingConflict(a.title, b.title)) return false;
   if (aa !== null && aa === ab) return true;
   if (!titlesCompatible(a.title, b.title)) return false;
+  // Two different posting URLs on the same hiring host are two distinct
+  // roles, even when one title sits inside the other: GiveDirectly's
+  // Senior Software Engineer, Fundraising (job 4738257005) is not its
+  // general Senior Software Engineer (job 4558349005). A repost under a
+  // new id is a human call, not a near-match merge. The site already
+  // keeps both visible; the pipeline must agree (shared fixture,
+  // 29 Dec 2026).
+  const urlA = siteUrlKey(a.sourceUrl);
+  const urlB = siteUrlKey(b.sourceUrl);
+  const HIRING_HOST = /(greenhouse\.io|ashbyhq\.com|lever\.co|workable\.com|smartrecruiters\.com|workdayjobs\.com|bamboohr\.com|recruitee\.com|teamtailor\.com)$/;
+  if (
+    urlA !== urlB &&
+    urlA.split("/")[0] === urlB.split("/")[0] &&
+    HIRING_HOST.test(urlA.split("/")[0])
+  )
+    return false;
   // Without a shared site key, one title's words must sit inside the
   // other's: "Turing SWE Bench Engineer - C++" and "- Java" each have a
   // word the other lacks, so they stay apart; "GSMA Innovation Fund for

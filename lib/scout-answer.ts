@@ -212,7 +212,7 @@ function dealNoun(d: ResolvedDeal): string {
     cloud: "cloud offer",
     software: "software offer",
     banking: "banking offer",
-    crypto: "crypto opportunity",
+    crypto: "crypto and Web3 opportunity",
   };
   return labels[d.track] ?? "opportunity";
 }
@@ -2501,7 +2501,7 @@ export const TRACK_LABELS: Record<string, string> = {
   cloud: "cloud",
   software: "software",
   banking: "banking",
-  crypto: "crypto",
+  crypto: "crypto and Web3",
 };
 
 export function countsSummary(deals: ResolvedDeal[]): string {

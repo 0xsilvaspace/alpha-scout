@@ -29,7 +29,10 @@ interface FilterBarProps {
   filters: Filters;
   onToggle: (key: keyof Filters) => void;
   resultCount: number;
-  shownCount: number;
+  rangeStart: number;
+  rangeEnd: number;
+  /** Overrides the count line, for views split into sections. */
+  summary?: string;
 }
 
 const TOGGLES: { key: keyof Filters; label: string; icon: typeof Globe }[] = [
@@ -37,7 +40,7 @@ const TOGGLES: { key: keyof Filters; label: string; icon: typeof Globe }[] = [
   { key: "worldwide", label: "Worldwide", icon: Globe },
   { key: "freeNoCard", label: "Free, no card", icon: ShieldCheck },
   { key: "expiringSoon", label: "Closing soon", icon: Clock },
-  { key: "vettedOnly", label: "Vetted only", icon: CheckCircle2 },
+  { key: "vettedOnly", label: "Verified only", icon: CheckCircle2 },
 ];
 
 export default function FilterBar({
@@ -46,7 +49,9 @@ export default function FilterBar({
   filters,
   onToggle,
   resultCount,
-  shownCount,
+  rangeStart,
+  rangeEnd,
+  summary,
 }: FilterBarProps) {
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-stone-200 bg-white p-3">
@@ -58,14 +63,23 @@ export default function FilterBar({
             type="search"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
+            onKeyDown={(e) => {
+              // Results already filter as you type; Enter just
+              // dismisses the keyboard on mobile.
+              if (e.key === "Enter") {
+                e.preventDefault();
+                e.currentTarget.blur();
+              }
+            }}
             placeholder="Search title, requirement, benefit…"
             className="w-full rounded-md border border-stone-300 bg-white py-2 pl-9 pr-3 text-sm text-stone-900 placeholder:text-stone-400 focus:border-green-800 focus:outline-none focus:ring-1 focus:ring-green-800"
           />
         </label>
         <span className="text-xs text-stone-500">
-          {shownCount < resultCount
-            ? `Showing ${shownCount} of ${resultCount} opportunities`
-            : `${resultCount} ${resultCount === 1 ? "opportunity" : "opportunities"} shown`}
+          {resultCount === 0
+            ? "No opportunities in this view"
+            : (summary ??
+              `Showing ${rangeStart} to ${rangeEnd} of ${resultCount} ${resultCount === 1 ? "opportunity" : "opportunities"}`)}
         </span>
       </div>
       <div className="flex flex-wrap gap-2">

@@ -86,7 +86,7 @@ export const DISPLAY_LABELS: Record<DisplayTrack, string> = {
   cloud: "Cloud",
   software: "Software",
   banking: "Banking",
-  crypto: "Crypto",
+  crypto: "Crypto & Web3",
 };
 
 export type GrantKind =
@@ -155,6 +155,26 @@ export const JOB_SCOPE_LABELS: Record<JobScope, string> = {
 };
 
 /**
+ * Job kind: who is actually hiring. Direct means a named employer or
+ * organisation hiring for its own role, with an application page for
+ * that role. AI training platform means a contractor platform
+ * (Mercor, micro1, Turing, Meridial and similar) recruiting people
+ * to train, annotate or evaluate AI models. Marketplace gig means
+ * a marketplace where the worker sets their own rate and finds
+ * clients (Superprof and similar), so nobody is hiring them.
+ * Kenneth's call, 29 Dec 2026: direct professional roles surface
+ * first, platform and marketplace listings stay listed but clearly
+ * separated and labelled.
+ */
+export type JobKind = "direct" | "ai-training" | "marketplace";
+
+export const JOB_KIND_LABELS: Record<JobKind, string> = {
+  direct: "Direct employer role",
+  "ai-training": "AI training platform",
+  marketplace: "Marketplace gig",
+};
+
+/**
  * Scholarship scope: where the study happens. Nigerian means study
  * at a Nigerian institution or on a Nigerian programme; a scholarship
  * for Nigerians to study abroad stays International. "Open to
@@ -204,6 +224,134 @@ export const COMPETITION_KIND_LABELS: Record<CompetitionKind, string> = {
   other: "Other Competitions",
 };
 
+/**
+ * Field of study or work, for the Jobs, Scholarships, Internships and
+ * Fellowships tabs. Kenneth, 29 Dec 2026: Alpha Scout serves people
+ * from many domains, not only technology, so those tabs carry field
+ * sub-headings. "all-fields" means the opportunity is open across
+ * disciplines and names no single field.
+ */
+export type FieldKind =
+  | "tech-engineering"
+  | "health-medicine"
+  | "business-finance"
+  | "law"
+  | "education"
+  | "agriculture-environment"
+  | "arts-media"
+  | "social-sciences"
+  | "public-ngo"
+  | "all-fields";
+
+export const FIELD_LABELS: Record<FieldKind, string> = {
+  "tech-engineering": "Technology and Engineering",
+  "health-medicine": "Health and Medicine",
+  "business-finance": "Business and Finance",
+  law: "Law",
+  education: "Education",
+  "agriculture-environment": "Agriculture and Environment",
+  "arts-media": "Arts and Media",
+  "social-sciences": "Social Sciences",
+  "public-ngo": "Public Sector and NGO",
+  "all-fields": "All fields",
+};
+
+/** Tracks that carry field sub-headings. */
+export const FIELD_TRACKS: DisplayTrack[] = [
+  "jobs",
+  "scholarships",
+  "internships",
+  "fellowships",
+];
+
+/**
+ * Crypto & Web3 sub-kinds (Kenneth, 29 Dec 2026: everything Web3 in
+ * one tab, NFT mints included, with sub-filters inside the tab).
+ */
+export type Web3Kind =
+  | "mints"
+  | "testnets"
+  | "airdrops"
+  | "grants"
+  | "wallets"
+  | "other";
+
+export const WEB3_KIND_LABELS: Record<Web3Kind, string> = {
+  mints: "NFT Mints",
+  testnets: "Testnets",
+  airdrops: "Airdrops and Points",
+  grants: "Grants",
+  wallets: "Wallets and Accounts",
+  other: "Other Web3",
+};
+
+/**
+ * AI Tools subcategories, for the Edit your choices accordion.
+ * Matched on the title, first match wins.
+ */
+export type AiToolKind =
+  | "chat"
+  | "image"
+  | "video-audio"
+  | "coding"
+  | "writing"
+  | "credits"
+  | "other";
+
+export const AI_TOOL_KIND_LABELS: Record<AiToolKind, string> = {
+  chat: "Chat and assistants",
+  image: "Image generation",
+  "video-audio": "Video and audio",
+  coding: "Coding tools",
+  writing: "Writing tools",
+  credits: "Credits and APIs",
+  other: "Other AI tools",
+};
+
+export function aiToolKindFor(deal: Deal): AiToolKind {
+  const t = deal.title;
+  if (/image|photo|picture|art generator|design generator/i.test(t)) return "image";
+  if (/video|audio|voice|speech|music|transcri/i.test(t)) return "video-audio";
+  if (/cod(e|ing)|developer|programming|github|copilot/i.test(t)) return "coding";
+  if (/writ|copy|essay|grammar|resume|cv builder/i.test(t)) return "writing";
+  if (/credit|api|token|free tier|starter/i.test(t)) return "credits";
+  if (/chat|assistant|gemini|chatgpt|claude|perplexity|search/i.test(t)) return "chat";
+  return "other";
+}
+
+/**
+ * Per-track Summary labels (Kenneth, 29 Dec 2026). One universal
+ * "What you get / Who fits / What you need" did not read well on a
+ * job, a scholarship and a mint alike, so each track names its
+ * three rows in its own language.
+ */
+export function summaryLabelsFor(track: DisplayTrack): [string, string, string] {
+  switch (track) {
+    case "scholarships":
+    case "fellowships":
+      return ["What it covers", "Who can apply", "What you need"];
+    case "jobs":
+      return ["The role", "Who can apply", "Requirements"];
+    case "internships":
+      return ["What you will do", "Who can apply", "Requirements"];
+    case "competitions":
+    case "hackathons":
+      return ["The prize", "Who can enter", "What you need"];
+    case "ai-tools":
+    case "software":
+    case "cloud":
+      return ["What is free", "Who can use it", "Limits"];
+    case "crypto":
+      return ["What you can claim", "Who can join", "What you need"];
+    case "banking":
+      return ["What you get", "Who can open it", "What you need"];
+    case "grants":
+      return ["What it funds", "Who can apply", "What you need"];
+    default:
+      return ["The offer", "Eligibility", "Requirements"];
+  }
+}
+
 export interface ResolvedDeal extends Omit<Deal, "track"> {
   /** Display track after re-classification (never "nfts"). */
   track: DisplayTrack;
@@ -214,7 +362,11 @@ export interface ResolvedDeal extends Omit<Deal, "track"> {
   internshipScope?: InternshipScope;
   internshipIndustry?: InternshipIndustry;
   jobScope?: JobScope;
+  jobKind?: JobKind;
   scholarshipScope?: ScholarshipScope;
+  field?: FieldKind;
+  web3Kind?: Web3Kind;
+  aiToolKind?: AiToolKind;
   /** Funder / provider name, derived from the title or source domain. */
   funder: string;
 }
@@ -339,7 +491,7 @@ export function funderName(deal: Deal): string {
 
 /** Hackathon kinds, matched on the title only, first match wins. */
 const HACKATHON_WEB3_RE =
-  /web3|blockchain|\bnear\b|solana|ethereum|\bbnb\b|okx|x layer|arbitrum|polygon|crypto|bitcoin|defi|\bnft\b|token|coin|wallet|onchain|on-chain/i;
+  /web3|blockchain|\bnear\b|solana|ethereum|\bbnb\b|okx|x layer|arbitrum|polygon|crypto|bitcoin|defi|\bnft\b|token|coin|wallet|onchain|on-chain|bittensor|usdt|pi network/i;
 const HACKATHON_AI_RE =
   /ai(?![a-z])|artificial intelligence|machine learning|\bml\b|llm|generative|neural|deep learning|openai|anthropic|gemini|chatgpt|computer vision|data science/i;
 const HACKATHON_ROBOTICS_RE =
@@ -450,6 +602,40 @@ export function jobScopeFor(deal: Deal): JobScope {
 }
 
 /**
+ * AI training and annotation platforms, by brand name in the title
+ * or by source host. A listing from one of these is platform work,
+ * however senior the role title sounds.
+ */
+const AI_TRAINING_PLATFORM_RE =
+  /\b(mercor|micro1|turing|meridial|invisible|appen|crowdgen|clickworker|datalens|corpshore|jwuma|nouvells|odixcity|sabirecruit|welo data|remotasks|taskly|opentrain|braintrust|ethos|begun|remoexperts|alignerr|labelbox|surge ai|ypai|priberry|productive playhouse|handshake ai|dataannotation|outlier|scale ai)\b/i;
+const AI_TRAINING_HOST_RE =
+  /(mercor\.com|micro1\.ai|turing\.com|inv\.tech|appen\.com|clickworker\.com|datalens\.africa|corpshore\.ai|nouvells\.com|remotasks|opentrain\.ai|usebraintrust\.com|askethos\.com|begun\.com|rex\.zone|alignerr\.com|ypai\.ai|insiderone\.in|applytojob\.com|joinhandshake\.com|aitraining\.jobs|aitrainer\.work)/i;
+/** Title wording that marks model training, annotation or evaluation work. */
+const AI_TRAINING_TITLE_RE =
+  /ai trainer|ai training|annotat|data labell|rlhf|red.?team|rubrics expert|model evaluator|prompt (&|and) verifier|llm (trainer|reviewer)|ai evaluation|ai data curator/i;
+
+/**
+ * Marketplace gig platforms where the worker sets their own rate
+ * and finds clients, rather than being hired by an employer.
+ * These are not direct employer roles, and they are not AI
+ * training either, so they carry their own label and section.
+ */
+const MARKETPLACE_PLATFORM_RE = /\b(superprof|preply|italki|upwork|fiverr)\b/i;
+
+export function isMarketplaceJob(deal: Deal): boolean {
+  return MARKETPLACE_PLATFORM_RE.test(`${deal.title} ${deal.sourceUrl}`);
+}
+
+export function jobKindFor(deal: Deal): JobKind {
+  const hay = `${deal.title} ${deal.sourceUrl}`;
+  if (isMarketplaceJob(deal)) return "marketplace";
+  if (AI_TRAINING_PLATFORM_RE.test(hay)) return "ai-training";
+  if (AI_TRAINING_HOST_RE.test(deal.sourceUrl)) return "ai-training";
+  if (AI_TRAINING_TITLE_RE.test(deal.title)) return "ai-training";
+  return "direct";
+}
+
+/**
  * Nigerian study, not a Nigerian applicant: a scholarship for
  * Nigerians to study abroad names its foreign destination in the
  * title or eligibility ("Nigerian students at Southampton",
@@ -494,7 +680,128 @@ export function internshipIndustryFor(deal: Deal): InternshipIndustry {
   return "other";
 }
 
-export function resolveDeal(deal: Deal): ResolvedDeal {
+
+/**
+ * Field classification from the listing's own words. Title first,
+ * then the offer and requirements text. Order is the taxonomy:
+ * specific professional fields win over the broad technology and
+ * business buckets, so a health-data role is Health, not Technology,
+ * and a law-and-AI fellowship is Law. No field signal at all means
+ * the opportunity is open across disciplines: All fields.
+ */
+const FIELD_RULES: [RegExp, FieldKind][] = [
+  [/\b(law|legal|lawyer|attorney|jurisprudence|human rights law|paralegal|court|justice system)[a-z]*\b/i, "law"],
+  [/\b(?:health(?:care|tech)?|health tech|medical|medicine|nurse|nursing|clinical|hospital|public health|epidemiolog[a-z]*|pharma[a-z]*|biomedical|life sciences?|genomics?|bioinformatics|vaccine|disease|nutritionist|midwif[a-z]*|dentist|physiotherap[a-z]*|mental health|one health|veterinary|doctors?|violence against (women|children)|gender-based violence)\b/i, "health-medicine"],
+  [/\b(agricultur|agritech|farming|farmers?|food security|climate|environment|conservation|forest|fisheries|livestock|agro|ecosystem|biodiversity|sustainab|renewable energy|water and sanitation|wash)[a-z]*\b/i, "agriculture-environment"],
+  [/\b(education|teaching|teacher|teachers|classroom|pedagog|literacy|early childhood|curriculum|tutoring|tutors?)[a-z]*\b/i, "education"],
+  [/\b(journalis|media|film|content (writer|creator|strategist)|copywrit|editorial|cinema|arts?|artist|(graphic|fashion|interior|game|product|visual|communication) design|designers?|creative|music|photograph|(creative|content|technical) writing|writer|performance and cultural|cultural industries|poetry|theatre|theater|animation|fashion|architecture|heritage|museum|broadcast|publishing)[a-z]*\b/i, "arts-media"],
+  [/\b(social scien|sociolog|psycholog|economics|political science|anthropolog|development studies|gender|migration|refugee|forced migration|demograph|geograph|history|philosophy|linguistic|language expert|public policy|international relations|peace|conflict)[a-z]*\b/i, "social-sciences"],
+  [/\b(public sector|government|civil service|ngo|nonprofit|non-profit|humanitarian|united nations|\bun\b|undp|unicef|wfp|who\b|world bank|development programme|community development|social impact|youth development|governance|global programs?|global programmes?)[a-z]*\b/i, "public-ngo"],
+  [/\b(business|finance|financial|banking|accounting|audit|marketing|sales|entrepreneur|mba|commerce|insurance|investment|fintech|human resources|operations|supply chain|procurement|compliance|risk management|product manager|program(me)? manager|project manager|recruit|talent acquisition|customer (support|success|experience)|growth (associate|manager|lead)|business development|market research|account (manager|executive)|accounts receivable|accountants?|clerks?|card settlement|settlement|organisational development|organizational development|growth (analyst|associate|manager|lead)|revenue operations|sales operations|gtm|strategic planning|people partner|workforce|internal control|treasury|payroll|credit|underwriting|economics and finance)[a-z]*\b/i, "business-finance"],
+  [/\b(software|engineer|engineering|developer|data scien|machine learning|artificial intelligence|\bai\b|computer|robotics|electronics|electrical|mechanical|civil engineering|chemical engineering|physics|mathematics|stem|technology|cyber|cloud|devops|programming|solutions architect|infrastructure|site reliability|quality assurance|\bqa\b|technical support|systems administrator|network engineer|security engineer|support engineer|devsecops|data analysis|data analyst|programmer|\bllm\b|annotat|open-source|open source|\bchip\b|\brtl\b|\bnlp\b|field operator|flight operator|aviation|physics|chemistry|biology|biotech|space|aerospace|energy engineering|telecom)[a-z]*\b/i, "tech-engineering"],
+];
+
+/**
+ * Explicit role phrases in a title beat employer sector words:
+ * a Growth Analyst or DevSecOps Engineer at a health company is
+ * filed by the role, not by the employer.
+ */
+const TITLE_ROLE_RULES: [RegExp, FieldKind][] = [
+  [/\b(growth (analyst|associate|manager|lead)|accounts receivable|accountants?|clerks?|card settlement|organisational development|organizational development|revenue operations|sales operations|gtm|strategic planning)\b/i, "business-finance"],
+  [/\b(devsecops|data analysis|data analyst|software engineer|support engineer|security engineer|network engineer)\b/i, "tech-engineering"],
+  [/\b(visual designer|communication designer|graphic designer|product designer|designers?|performance and cultural|cultural industries)\b/i, "arts-media"],
+  [/\btutors?\b/i, "education"],
+  // Animal biodiversity is environment even when genomics is in
+  // the title; the health rule would otherwise claim it first.
+  [/\bbiodiversity\b/i, "agriculture-environment"],
+  [/\bplant ?health\b/i, "agriculture-environment"],
+];
+
+export function fieldFor(deal: Deal): FieldKind {
+  const title = deal.title;
+  for (const [re, field] of TITLE_ROLE_RULES) {
+    if (re.test(title)) return field;
+  }
+  // Employer first, role after the first comma: the employer name
+  // must not file the role (a growth role at a health company is
+  // Business, not Health). Classify the part after the comma
+  // first when it carries a field signal, then the whole title.
+  const afterComma = title.includes(",")
+    ? title.slice(title.indexOf(",") + 1)
+    : "";
+  if (afterComma) {
+    for (const [re, field] of FIELD_RULES) {
+      if (re.test(afterComma)) return field;
+    }
+  }
+  for (const [re, field] of FIELD_RULES) {
+    if (re.test(title)) return field;
+  }
+  // Jobs and internships carry their field in the requirements text
+  // (a Growth Associate title says little); scholarships and
+  // fellowships carry it in the offer text, and their requirements
+  // mention every field a programme touches, so they stay out.
+  const body = (
+    deal.track === "jobs" || deal.track === "internships"
+      ? `${deal.estimatedValue} ${deal.requirements}`
+      : deal.estimatedValue
+  )
+    .replace(/health insurance|medical insurance|travel insurance|health benefits|medical and life insurance|life insurance|education assistance|education allowance|plus insurance|insurance and travel allowance/gi, "")
+    // "Accounting or Finance education" names a subject studied,
+    // not the Education field. Drop the trailing word so the
+    // subject itself classifies the role.
+    .replace(/\b(accounting|finance|business|engineering|medical|legal|economics) education\b/gi, "$1");
+  for (const [re, field] of FIELD_RULES) {
+    if (re.test(body)) return field;
+  }
+  // Some scholarships carry their field only in eligibility
+  // ("Bachelor's in life sciences", "medical students"). Use it
+  // as a last resort before All fields.
+  if (
+    deal.track === "scholarships" ||
+    deal.track === "fellowships" ||
+    deal.track === "grants"
+  ) {
+    const eligibility = deal.eligibility.replace(
+      /health insurance|medical insurance/gi,
+      "",
+    );
+    for (const [re, field] of FIELD_RULES) {
+      if (re.test(eligibility)) return field;
+    }
+    // A named degree subject in requirements is a field signal
+    // ("Bachelor's in life sciences/veterinary/medicine").
+    if (
+      /\b(bachelor'?s|degree) in [^.]{0,60}\b(life sciences?|medicine|medical|nursing|veterinary|pharmacy)\b/i.test(
+        deal.requirements,
+      )
+    ) {
+      return "health-medicine";
+    }
+  }
+  return "all-fields";
+}
+
+/** Crypto & Web3 sub-kind from the title, first match wins. */
+export function web3KindFor(deal: Deal): Web3Kind {
+  const t = deal.title;
+  if (/grant|subsidy|builder funding|ecosystem support/i.test(t)) return "grants";
+  if (/\bmint|nft|whitelist|agent id|first-share|first share/i.test(t)) return "mints";
+  if (/testnet|faucet/i.test(t)) return "testnets";
+  if (/wallet|virtual account|usd\/eur account/i.test(t)) return "wallets";
+  if (/airdrop|points|learn (&|and) earn|claim|rewards|season \d|tasks|missions|sign-up rewards|validator/i.test(t))
+    return "airdrops";
+  return "other";
+}
+
+/** Web3 offer wording that belongs in Crypto & Web3 whatever raw track it arrived in. */
+const WEB3_OFFER_RE =
+  /\b(testnet|airdrop|faucet|nft mint|free mint|learn (&|and) earn|agent id)\b/i;
+/** Crypto-exchange wallets and accounts are Web3, not Banking. Fiat multi-currency wallets stay Banking. */
+const CRYPTO_WALLET_RE =
+  /\b(bitget|binance|okx|bybit|metamask|trust wallet|phantom|coinbase)\b.*\b(wallet|account)\b|\b(wallet|account)\b.*\b(bitget|binance|okx|bybit|metamask|trust wallet|phantom|coinbase)\b/i;
+
+function resolveDealInner(deal: Deal): ResolvedDeal {
   const base = { ...deal, rawTrack: deal.track, funder: funderName(deal) };
 
   // Raw tracks set by the autonomous pipeline (pipeline/) were chosen by
@@ -534,17 +841,36 @@ export function resolveDeal(deal: Deal): ResolvedDeal {
     };
   }
 
+  // Web3 testnets and airdrops named as challenges are Web3 first.
+  if (
+    deal.track !== "jobs" &&
+    deal.track !== "scholarships" &&
+    WEB3_OFFER_RE.test(deal.title)
+  ) {
+    return { ...base, track: "crypto" };
+  }
+
   // Competitions beat every other tab except Hackathons.
   if (COMPETITION_RE.test(deal.title)) {
     return { ...base, track: "competitions", competitionKind: competitionKindFor(deal) };
   }
 
   if (deal.track === "nfts") {
-    // Minting tools/platforms go to Software; mint events, whitelists
-    // and passes go to Crypto (on-chain mint opportunities).
-    if (/rarible|opensea/i.test(deal.title) && /mint/i.test(deal.title)) {
-      return { ...base, track: "software" };
-    }
+    // Everything NFT lives in Crypto & Web3 (Kenneth, 29 Dec 2026),
+    // minting platforms included.
+    return { ...base, track: "crypto" };
+  }
+
+  // Web3 offers (testnets, airdrops, faucets, mints, Learn and Earn)
+  // belong in Crypto & Web3 even when the title also says challenge
+  // or competition, and crypto-exchange wallets leave Banking.
+  // Jobs and hackathons keep their own tabs: a Web3 employer role is
+  // a job, and a Web3 hackathon is a hackathon with a Web3 kind.
+  if (
+    deal.track !== "jobs" &&
+    deal.track !== "scholarships" &&
+    (WEB3_OFFER_RE.test(deal.title) || CRYPTO_WALLET_RE.test(deal.title))
+  ) {
     return { ...base, track: "crypto" };
   }
 
@@ -561,9 +887,28 @@ export function resolveDeal(deal: Deal): ResolvedDeal {
   return {
     ...base,
     track: deal.track as DisplayTrack,
-    ...(deal.track === "jobs" ? { jobScope: jobScopeFor(deal) } : null),
+    ...(deal.track === "jobs"
+      ? { jobScope: jobScopeFor(deal), jobKind: jobKindFor(deal) }
+      : null),
     ...(deal.track === "scholarships"
       ? { scholarshipScope: scholarshipScopeFor(deal) }
+      : null),
+  };
+}
+
+
+export function resolveDeal(deal: Deal): ResolvedDeal {
+  const resolved = resolveDealInner(deal);
+  return {
+    ...resolved,
+    ...(FIELD_TRACKS.includes(resolved.track)
+      ? { field: fieldFor(deal) }
+      : null),
+    ...(resolved.track === "crypto"
+      ? { web3Kind: web3KindFor(deal) }
+      : null),
+    ...(resolved.track === "ai-tools"
+      ? { aiToolKind: aiToolKindFor(deal) }
       : null),
   };
 }
@@ -898,6 +1243,34 @@ export function bestOf(group: Deal[]): Deal {
  * still merge when an incompatible listing claimed the key first
  * (the combined Mercor and micro1 listing behind the Mercor roles).
  */
+/**
+ * Same single-purpose URL, same brand word and same supply
+ * number is one collection even when titles are worded
+ * differently (Pocket Ai 1310 and 1380, 29 Dec 2026).
+ */
+export function sameSupplyDuplicate(
+  a: Pick<Deal, "title" | "sourceUrl"> & { eligibility?: string },
+  b: Pick<Deal, "title" | "sourceUrl"> & { eligibility?: string },
+): boolean {
+  const urlA = normalizeUrl(a.sourceUrl);
+  const urlB = normalizeUrl(b.sourceUrl);
+  if (urlA !== urlB) return false;
+  const supplyOf = (d: typeof a) =>
+    new Set(`${d.title} ${d.eligibility ?? ""}`.match(/\b\d{1,3}(?:,\d{3})+\b/g) ?? []);
+  const brandTokens = (d: typeof a) =>
+    new Set(
+      d.title.toLowerCase().split(/[^a-z0-9]+/).filter(
+        (t) => t.length >= 4 && !["free","mint","supply","nfts","agent","wallet","first","holders","chain","only"].includes(t),
+      ),
+    );
+  const sharedSupply = [...supplyOf(a)].some((x) => supplyOf(b).has(x));
+  const host = urlA.split("/")[0];
+  const sharedBrandOnHost = [...brandTokens(a)].some(
+    (t) => brandTokens(b).has(t) && host.includes(t),
+  );
+  return sharedSupply && sharedBrandOnHost;
+}
+
 export function dedupeDeals(deals: Deal[]): Deal[] {
   const aliases = deals.map((d) => aliasKey(d.title));
   const parent = new Map<number, number>();
@@ -917,9 +1290,34 @@ export function dedupeDeals(deals: Deal[]): Deal[] {
     if (aa && ab && aa !== ab) return;
     // Different variants of one programme never merge either.
     if (hasDistinguishingConflict(deals[a].title, deals[b].title)) return;
+    // Two different posting URLs on the same hiring host with
+    // identical titles are two distinct roles: an employer can hold
+    // two Senior Software Engineer postings at once. A repost under
+    // a new id is a human call, not a title merge. Scoped to
+    // identical titles so the parentheses convention case in the
+    // shared fixture still merges as documented (29 Dec 2026).
+    const urlA = normalizeUrl(deals[a].sourceUrl);
+    const urlB = normalizeUrl(deals[b].sourceUrl);
+    const HIRING_HOST =
+      /(greenhouse\.io|ashbyhq\.com|lever\.co|workable\.com|smartrecruiters\.com|workdayjobs\.com|bamboohr\.com|recruitee\.com|teamtailor\.com)$/;
+    const sameTitle =
+      deals[a].title.trim().toLowerCase() ===
+      deals[b].title.trim().toLowerCase();
+    if (
+      sameTitle &&
+      urlA !== urlB &&
+      urlA.split("/")[0] === urlB.split("/")[0] &&
+      HIRING_HOST.test(urlA.split("/")[0])
+    )
+      return;
     // A shared generic page or title key is not enough on its own:
     // the titles must also name the same opportunity. A shared brand
     // alias is the exception, because aliases name single offers.
+    if (kind === "url" && sameSupplyDuplicate(deals[a], deals[b])) {
+      const ra = find(a); const rb = find(b);
+      if (ra !== rb) parent.set(ra, rb);
+      return;
+    }
     if (kind !== "alias" && !titlesCompatible(deals[a].title, deals[b].title)) {
       return;
     }
@@ -995,7 +1393,36 @@ export function dedupeDeals(deals: Deal[]): Deal[] {
   return splitGroups.map(bestOf).sort((a, b) => a.id - b.id);
 }
 
-/** Full load path: dedupe first, then re-classify each kept deal. */
+/**
+ * Pending listings whose only link is an aggregator, blog or
+ * roundup are held out of public display until an official page
+ * is confirmed (Claude review 29 Dec 2026). They stay in the
+ * feed data, so nothing uncertain is deleted, and a saved copy
+ * still shows in Archive from its snapshot.
+ */
+const UNOFFICIAL_PENDING_HOST =
+  /(^|\.)(jobberman\.com|linkedin\.com|myjobmag\.com|himalayas\.app|aitraining\.jobs|boltbook\.fun|alphabot\.app|airdrops\.io|medium\.com|spendnode\.io|fellowshipsguide\.com|iiserconnect\.com|erasmusmundusscholarships\.com|exchange\.news|winningpc\.com|gganbitan\.com|aifree\.dev|thesoftware\.shop|techcabal\.com)$/i;
+
+/**
+ * Pending listings held from display by id: Mercor Rubrics
+ * Expert roles 1157 and 1158 carry no confirmed Nigeria
+ * eligibility on the official page, so they add little value
+ * shown as pending (Claude verification, 29 Dec 2026). They
+ * stay in the feed data and return if verified.
+ */
+const HELD_PENDING_IDS = new Set([1157, 1158]);
+
+export function isPubliclyDisplayable(deal: Deal): boolean {
+  if (deal.verification === "verified") return true;
+  if (HELD_PENDING_IDS.has(deal.id)) return false;
+  try {
+    return !UNOFFICIAL_PENDING_HOST.test(new URL(deal.sourceUrl).hostname.replace(/^www\./, ""));
+  } catch {
+    return false;
+  }
+}
+
+/** Full load path: hold unofficial pending, dedupe, re-classify. */
 export function prepareDeals(deals: Deal[]): ResolvedDeal[] {
-  return dedupeDeals(deals).map(resolveDeal);
+  return dedupeDeals(deals.filter(isPubliclyDisplayable)).map(resolveDeal);
 }

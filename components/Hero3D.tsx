@@ -10,7 +10,13 @@ import * as THREE from "three";
  * a static ring graphic when WebGL is unavailable. With `compact` it
  * renders the same globe at header-mark size (36px) for the wordmark.
  */
-export default function Hero3D({ compact = false }: { compact?: boolean }) {
+export default function Hero3D({
+  compact = false,
+  className,
+}: {
+  compact?: boolean;
+  className?: string;
+}) {
   const mountRef = useRef<HTMLDivElement>(null);
   const [webglFailed, setWebglFailed] = useState(false);
 
@@ -186,7 +192,7 @@ export default function Hero3D({ compact = false }: { compact?: boolean }) {
     return (
       <div
         aria-hidden="true"
-        className="relative mx-auto h-64 w-64 md:h-80 md:w-80"
+        className={"relative mx-auto " + (className ?? "h-64 w-64 md:h-80 md:w-80")}
       >
         <div className="absolute inset-0 rounded-full border border-green-800/25" />
         <div className="absolute inset-8 rounded-full border border-green-800/20" />
@@ -201,7 +207,7 @@ export default function Hero3D({ compact = false }: { compact?: boolean }) {
     <div
       ref={mountRef}
       aria-hidden="true"
-      className={compact ? "h-9 w-9" : "h-64 w-full md:h-80 lg:h-96"}
+      className={compact ? "h-9 w-9" : (className ?? "h-64 w-full md:h-80 lg:h-96")}
     />
   );
 }

@@ -18,6 +18,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   background-color: #fafaf9;
   color: #1c1917;
   font-family: var(--font-sans);

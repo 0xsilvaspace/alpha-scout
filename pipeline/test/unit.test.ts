@@ -639,7 +639,7 @@ test("closed application forms and closed listings at extraction", () => {
 
 /* ---------------- accuracy plan (5 Dec 2026): A1 partners, A3, A4, A9, A6, A7, §9 ---------------- */
 import { corrections, partnerName } from "../verify";
-import { categoryFixes, duplicateGroups, metrics, isDirectLink } from "../quality";
+import { categoryFixes, duplicateGroups, metrics, isDirectLink, pastTextDeadline } from "../quality";
 test("accuracy plan: partner claim routes, cost type, value and deadline checks", () => {
   assert.equal(partnerName("https://winningpc.com/erupt-dm-license-code-free-download-review/"), "WinningPC");
   assert.equal(partnerName("https://www.giveawayoftheday.com/x/"), "Giveaway of the Day");
@@ -689,6 +689,11 @@ test("accuracy plan: category (lib/classify.ts), duplicates and metrics", () => 
   assert.equal(m.verifiedWithin7DaysShare, 50);
   assert.equal(m.pendingOldestDays, 10);
   assert.equal(m.deadLinkRate, 10);
+  // Deadlines written in text, including prerequisite deadlines.
+  assert.equal(pastTextDeadline({ eligibility: "", requirements: "Complete application to a master's programme before 10 December 2026" }, "2026-12-29"), "2026-12-10");
+  assert.equal(pastTextDeadline({ eligibility: "Must hold an offer (UCAS deadline 15 Oct 2026 has passed)", requirements: "" }, "2026-12-29"), "2026-10-15");
+  assert.equal(pastTextDeadline({ eligibility: "", requirements: "Apply by 15 January 2027" }, "2026-12-29"), null);
+  assert.equal(pastTextDeadline({ eligibility: "Graduated in June 2026", requirements: "" }, "2026-12-29"), null);
 });
 
 test("remote-job feeds: region is read and limited regions are skipped", () => {
