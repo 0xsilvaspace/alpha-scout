@@ -282,6 +282,40 @@ export const WEB3_KIND_LABELS: Record<Web3Kind, string> = {
 };
 
 /**
+ * AI Tools subcategories, for the Edit your choices accordion.
+ * Matched on the title, first match wins.
+ */
+export type AiToolKind =
+  | "chat"
+  | "image"
+  | "video-audio"
+  | "coding"
+  | "writing"
+  | "credits"
+  | "other";
+
+export const AI_TOOL_KIND_LABELS: Record<AiToolKind, string> = {
+  chat: "Chat and assistants",
+  image: "Image generation",
+  "video-audio": "Video and audio",
+  coding: "Coding tools",
+  writing: "Writing tools",
+  credits: "Credits and APIs",
+  other: "Other AI tools",
+};
+
+export function aiToolKindFor(deal: Deal): AiToolKind {
+  const t = deal.title;
+  if (/image|photo|picture|art generator|design generator/i.test(t)) return "image";
+  if (/video|audio|voice|speech|music|transcri/i.test(t)) return "video-audio";
+  if (/cod(e|ing)|developer|programming|github|copilot/i.test(t)) return "coding";
+  if (/writ|copy|essay|grammar|resume|cv builder/i.test(t)) return "writing";
+  if (/credit|api|token|free tier|starter/i.test(t)) return "credits";
+  if (/chat|assistant|gemini|chatgpt|claude|perplexity|search/i.test(t)) return "chat";
+  return "other";
+}
+
+/**
  * Per-track Summary labels (Kenneth, 29 Dec 2026). One universal
  * "What you get / Who fits / What you need" did not read well on a
  * job, a scholarship and a mint alike, so each track names its
@@ -328,6 +362,7 @@ export interface ResolvedDeal extends Omit<Deal, "track"> {
   scholarshipScope?: ScholarshipScope;
   field?: FieldKind;
   web3Kind?: Web3Kind;
+  aiToolKind?: AiToolKind;
   /** Funder / provider name, derived from the title or source domain. */
   funder: string;
 }
@@ -793,6 +828,9 @@ export function resolveDeal(deal: Deal): ResolvedDeal {
       : null),
     ...(resolved.track === "crypto"
       ? { web3Kind: web3KindFor(deal) }
+      : null),
+    ...(resolved.track === "ai-tools"
+      ? { aiToolKind: aiToolKindFor(deal) }
       : null),
   };
 }

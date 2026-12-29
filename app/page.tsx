@@ -60,7 +60,9 @@ import { fetchLiveFeed } from "@/lib/feed";
 import {
   ALL_INTEREST_IDS,
   loadInterests,
+  matchesSubChoices,
   saveInterests,
+  type SubChoices,
 } from "@/lib/preferences";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import AuthPanel from "@/components/AuthPanel";
@@ -254,6 +256,9 @@ export default function Home() {
   // interests yet (show onboarding). An empty list is a real choice:
   // show the empty state, not onboarding again.
   const [interests, setInterests] = useState<DisplayTrack[] | null>(null);
+  // Sub-choices inside selected tabs (field, kind, location...).
+  // Empty for a tab means everything in that tab.
+  const [subChoices, setSubChoices] = useState<SubChoices>({});
   const [prefsLoaded, setPrefsLoaded] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [justSignedUp, setJustSignedUp] = useState(false);
@@ -464,7 +469,8 @@ export default function Home() {
     setPrefsLoaded(false);
     loadInterests(getBrowserSupabase(), userId).then((loaded) => {
       if (cancelled) return;
-      setInterests(loaded);
+      setInterests(loaded ? loaded.interests : null);
+      setSubChoices(loaded ? loaded.subChoices : {});
       if (loaded === null) {
         let isNewAccount = justSignedUp;
         try {
@@ -490,8 +496,12 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);
 
-  const handleSaveInterests = (selected: DisplayTrack[]) => {
+  const handleSaveInterests = (
+    selected: DisplayTrack[],
+    selectedSubChoices: SubChoices = {},
+  ) => {
     setInterests(selected);
+    setSubChoices(selectedSubChoices);
     setPickerOpen(false);
     setJustSignedUp(false);
     // Do not leave the user on a tab they just unselected.
@@ -504,7 +514,12 @@ export default function Home() {
       setTab("all");
     }
     if (userId) {
-      void saveInterests(getBrowserSupabase(), userId, selected);
+      void saveInterests(
+        getBrowserSupabase(),
+        userId,
+        selected,
+        selectedSubChoices,
+      );
     }
   };
 
@@ -623,8 +638,12 @@ export default function Home() {
         ? activeDeals
         : interests === null
           ? []
-          : activeDeals.filter((d) => interests.includes(d.track)),
-    [activeDeals, interests, signedIn],
+          : activeDeals.filter(
+              (d) =>
+                interests.includes(d.track) &&
+                matchesSubChoices(d, subChoices),
+            ),
+    [activeDeals, interests, subChoices, signedIn],
   );
   // The Archive is the user's saved list, not expired deals. Expired
   // deals simply leave the active list; saved ones stay here even after
@@ -835,14 +854,19 @@ export default function Home() {
   }, [filteredActive]);
 
   const visible = useMemo(() => {
+    // Searching reaches everything, even categories and
+    // sub-options the user did not select, so choices never trap
+    // anyone. Browsing respects the dashboard selection.
+    const searching = search.trim() !== "";
+    const pool = searching ? activeDeals : filteredActive;
     let base =
       tab === "all"
-        ? filteredActive
+        ? pool
         : tab === "expiring"
-          ? filteredActive.filter(isExpiringSoon)
+          ? pool.filter(isExpiringSoon)
           : tab === "archive"
             ? savedDeals
-            : filteredActive.filter((d) => d.track === tab);
+            : pool.filter((d) => d.track === tab);
 
     if (tab === "grants" && grantFilter !== "all") {
       base = base.filter((d) => d.grantKind === grantFilter);
@@ -904,7 +928,7 @@ export default function Home() {
         ? 1
         : 0;
     return [...base].sort((a, b) => rank(a) - rank(b));
-  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, fieldFilter, web3Filter, search, filters, filteredActive, savedDeals]);
+  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, fieldFilter, web3Filter, search, filters, filteredActive, activeDeals, savedDeals]);
 
   const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
@@ -1076,6 +1100,7 @@ export default function Home() {
                     setUserId(null);
                     setCloudReady(false);
                     setInterests(null);
+                    setSubChoices({});
                     setPrefsLoaded(false);
                     setPickerOpen(false);
                   }}
@@ -1173,6 +1198,7 @@ export default function Home() {
           <section className="pt-4">
             <InterestPicker
               initial={onboardingInitial}
+              initialSubChoices={{}}
               heading="What are you interested in?"
               intro="Choose the categories you want to see on your dashboard. Select as many as you like, or none at all. You can change this at any time from “Edit my choices”."
               saveLabel="Continue to my dashboard"
@@ -1896,6 +1922,7 @@ export default function Home() {
           >
             <InterestPicker
               initial={interests}
+              initialSubChoices={subChoices}
               heading="Edit my choices"
               intro="Choose the categories you want to see on your dashboard. Select as many as you like, or none at all. Your dashboard, including the total and the number closing soon, will only count the categories you select here."
               onSave={handleSaveInterests}
@@ -1914,6 +1941,7 @@ export default function Home() {
           setUserId(null);
           setCloudReady(false);
           setInterests(null);
+          setSubChoices({});
           setPrefsLoaded(false);
           setPickerOpen(false);
         }}
