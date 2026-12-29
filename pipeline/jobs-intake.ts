@@ -1,0 +1,262 @@
+/**
+ * Direct jobs intake (pre-share sprint, 29 Dec 2026).
+ *
+ * Reads the public job APIs that employers' own hiring systems publish
+ * (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee) for a
+ * list of remote-first and Africa-based employers, and keeps only:
+ *   - remote roles whose posting states eligibility that includes Nigeria
+ *     (worldwide / anywhere / Africa / EMEA / Nigeria), or Nigeria-based
+ *     roles (flagged, since this intake is mainly remote);
+ *   - direct employer roles: no AI-training or annotation platforms;
+ *   - a direct link to that one role's posting (never a board page).
+ *
+ * Every field is copied from the employer's own API response, the same
+ * data the posting page shows. Writes pipeline-output/jobs-intake.json
+ * only: no database writes, nothing to the live feed.
+ *
+ *   npx tsx pipeline/jobs-intake.ts
+ */
+import fs from "node:fs";
+import { isPlatformJob } from "./quotas";
+
+type Ats = "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" | "recruitee";
+interface Board { ats: Ats; token: string; employer: string }
+
+/** Remote-first employers and African employers, by hiring system. Unknown tokens just 404. */
+const BOARDS: Board[] = [
+  ...[
+    ["gitlab", "GitLab"], ["canonical", "Canonical"], ["wikimedia", "Wikimedia Foundation"], ["mozilla", "Mozilla"],
+    ["elastic", "Elastic"], ["grafanalabs", "Grafana Labs"], ["vercel", "Vercel"], ["remotecom", "Remote"],
+    ["consensys", "Consensys"], ["chainalysis", "Chainalysis"], ["mongodb", "MongoDB"], ["airtable", "Airtable"],
+    ["sourcegraph91", "Sourcegraph"], ["hashicorp", "HashiCorp"], ["twilio", "Twilio"], ["okx", "OKX"],
+    ["chippercash", "Chipper Cash"], ["flutterwave", "Flutterwave"], ["moniepoint", "Moniepoint"], ["mpharma", "mPharma"],
+    ["fairmoney", "FairMoney"], ["paystack", "Paystack"], ["kuda", "Kuda"], ["interswitch", "Interswitch"],
+    ["helpscout", "Help Scout"], ["doist", "Doist"], ["automattic", "Automattic"], ["toggl", "Toggl"],
+    ["hotjar", "Hotjar"], ["wave", "Wave"], ["sendwave", "Sendwave"], ["onafriq", "Onafriq"],
+    ["tether", "Tether"], ["ledger", "Ledger"], ["bitgo", "BitGo"], ["circle", "Circle"],
+    ["coinbase", "Coinbase"], ["kraken", "Kraken"], ["gemini", "Gemini"], ["discord", "Discord"],
+    ["reddit", "Reddit"], ["dropbox", "Dropbox"], ["gusto", "Gusto"], ["webflow", "Webflow"],
+    ["zapier", "Zapier"], ["articulate", "Articulate"], ["clickup", "ClickUp"], ["hubspotjobs", "HubSpot"],
+    ["oyster", "Oyster"], ["deel", "Deel"], ["papayaglobal", "Papaya Global"], ["safetywing", "SafetyWing"],
+    ["contentful", "Contentful"], ["datacamp", "DataCamp"],
+    ["coursera", "Coursera"], ["udemy", "Udemy"], ["khanacademy", "Khan Academy"], ["duolingo", "Duolingo"],
+    ["one", "ONE Campaign"], ["givedirectly", "GiveDirectly"], ["ifc", "IFC"], ["clintonhealthaccessinitiative", "Clinton Health Access Initiative"],
+  ].map(([token, employer]) => ({ ats: "greenhouse" as Ats, token, employer })),
+  ...[
+    ["binance", "Binance"], ["yellowcard", "Yellow Card"], ["close", "Close"], ["netlify", "Netlify"],
+    ["aircall", "Aircall"], ["wealthsimple", "Wealthsimple"], ["bitpanda", "Bitpanda"], ["moove", "Moove"],
+    ["paystack", "Paystack"], ["kuda", "Kuda"], ["fairmoney", "FairMoney"], ["cowrywise", "Cowrywise"],
+    ["piggyvest", "PiggyVest"], ["risevest", "Risevest"], ["carbon", "Carbon"], ["mono", "Mono"],
+    ["paga", "Paga"], ["lemfi", "LemFi"], ["grey", "Grey"], ["raenest", "Raenest"],
+    ["kobo360", "Kobo360"], ["gozem", "Gozem"], ["wasoko", "Wasoko"], ["twiga", "Twiga"],
+    ["shopify", "Shopify"], ["hackerone", "HackerOne"], ["kinsta", "Kinsta"], ["hubstaff", "Hubstaff"],
+    ["mattermost", "Mattermost"], ["sticker-mule", "Sticker Mule"], ["protocol", "Protocol Labs"], ["ethereumfoundation", "Ethereum Foundation"], ["aave", "Aave"], ["status", "Status"],
+    ["safe", "Safe"], ["gnosis", "Gnosis"], ["nethermind", "Nethermind"], ["paradigm", "Paradigm"],
+    ["dlocal", "dLocal"], ["thunes", "Thunes"], ["mfs-africa", "MFS Africa"], ["cellulant", "Cellulant"],
+  ].map(([token, employer]) => ({ ats: "lever" as Ats, token, employer })),
+  ...[
+    ["posthog", "PostHog"], ["supabase", "Supabase"], ["deel", "Deel"], ["zapier", "Zapier"],
+    ["kraken.com", "Kraken"], ["duck-duck-go", "DuckDuckGo"], ["linear", "Linear"], ["replit", "Replit"],
+    ["cal", "Cal.com"], ["n8n", "n8n"], ["sentry", "Sentry"], ["zed", "Zed"],
+    ["1password", "1Password"], ["dune", "Dune"], ["phantom", "Phantom"], ["alchemy", "Alchemy"],
+    ["chainlink-labs", "Chainlink Labs"], ["moniepoint", "Moniepoint"], ["yellowcard", "Yellow Card"], ["lemfi", "LemFi"],
+    ["grey", "Grey"], ["raenest", "Raenest"], ["chowdeck", "Chowdeck"], ["paystack", "Paystack"],
+    ["kuda", "Kuda"], ["flutterwave", "Flutterwave"], ["oyster", "Oyster"], ["remote", "Remote"],
+    ["safetywing", "SafetyWing"], ["automattic", "Automattic"], ["buffer", "Buffer"], ["ghost", "Ghost"],
+    ["hashnode", "Hashnode"], ["huggingface", "Hugging Face"], ["elevenlabs", "ElevenLabs"], ["livekit", "LiveKit"],
+    ["resend", "Resend"], ["clerk", "Clerk"], ["neon", "Neon"], ["railway", "Railway"],
+    ["render", "Render"], ["fly", "Fly.io"], ["tailscale", "Tailscale"], ["airbyte", "Airbyte"],
+    ["dbt-labs", "dbt Labs"], ["metabase", "Metabase"], ["cockroach-labs", "Cockroach Labs"], ["temporal", "Temporal"],
+    ["solana-foundation", "Solana Foundation"], ["polygon-labs", "Polygon Labs"], ["near", "NEAR"], ["celo", "Celo"],
+    ["wikimedia", "Wikimedia Foundation"], ["mercycorps", "Mercy Corps"], ["gitbook", "GitBook"], ["miro", "Miro"],
+  ].map(([token, employer]) => ({ ats: "ashby" as Ats, token, employer })),
+  ...[
+    ["flutterwave", "Flutterwave"], ["kuda", "Kuda"], ["teamapt", "TeamApt"], ["paga", "Paga"],
+    ["interswitch", "Interswitch"], ["moniepoint", "Moniepoint"], ["cowrywise", "Cowrywise"], ["sterling", "Sterling"],
+    ["helium-health", "Helium Health"], ["remote", "Remote"], ["hubstaff", "Hubstaff"],
+    ["toggl", "Toggl"], ["kinsta", "Kinsta"], ["semrush", "Semrush"], ["typeform", "Typeform"],
+  ].map(([token, employer]) => ({ ats: "workable" as Ats, token, employer })),
+  ...[
+    ["Wikimedia", "Wikimedia Foundation"], ["Canonical", "Canonical"], ["Interswitch", "Interswitch"], ["MTNGroup", "MTN Group"],
+    ["Visa", "Visa"], ["Bosch", "Bosch"], ["Equinix", "Equinix"], ["Ecobank", "Ecobank"],
+  ].map(([token, employer]) => ({ ats: "smartrecruiters" as Ats, token, employer })),
+  ...[
+    ["hotjar", "Hotjar"], ["kuda", "Kuda"], ["paystack", "Paystack"], ["remote", "Remote"],
+  ].map(([token, employer]) => ({ ats: "recruitee" as Ats, token, employer })),
+];
+
+export interface IntakeJob {
+  employer: string;
+  ats: Ats;
+  title: string;
+  url: string;
+  location: string;
+  remote: boolean;
+  nigeriaBased: boolean;
+  eligibility: string; // wording as stated on the posting
+  eligibilitySource: "location field" | "description";
+  team: string;
+  pay: string | null;
+  deadline: string | null; // wording from the posting, or null = no deadline stated
+  posted: string | null;
+  excerpt: string;
+  checkedAt: string;
+}
+
+const UA = "AlphaScoutBot/1.0 (+https://alpha-scout.vercel.app; direct jobs intake)";
+async function getJson(url: string): Promise<any | null> {
+  try {
+    const r = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(20_000) });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch {
+    return null;
+  }
+}
+
+const strip = (h: string) =>
+  String(h ?? "")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
+    .replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+
+/** Location wording that includes Nigeria. */
+export const ELIGIBLE_LOCATION = /\b(worldwide|world-wide|anywhere|global(ly)?|international|all countries|any (country|location)|africa|african|nigeria|lagos|abuja|emea|europe,? middle east,? (and|&) africa|mea\b|sub-saharan|west africa)\b/i;
+/** Location wording that excludes Nigeria. */
+const EXCLUDING_LOCATION = /\b(us only|usa only|united states only|u\.s\. only|canada only|uk only|eu only|europe only|latam only|apac only|must be (based|located) in (the )?(us|usa|united states|uk|eu|canada))\b/i;
+/** Description sentences that state where a remote hire can be. */
+const ELIGIBLE_SENTENCE =
+  /[^.]*\b(work from anywhere|based anywhere|anywhere in the world|from any country|fully remote,? (worldwide|global)|remote[- ]first,? (worldwide|global)|hire (globally|worldwide|anywhere)|open to candidates (worldwide|globally|in africa|in nigeria)|across africa|in africa|in nigeria)\b[^.]*\./i;
+const DEADLINE_SENTENCE = /[^.]*\b(apply by|application deadline|deadline( for applications)?|closing date|applications close|close[sd]? on)\b[^.]*\d[^.]*\./i;
+const PAY = /([$€£₦]\s?\d[\d,.]*\s?[kK]?(\s?[-–to]+\s?[$€£₦]?\s?\d[\d,.]*\s?[kK]?)?(\s?(per|\/)\s?(year|yr|annum|month|mo|hour|hr))?)/;
+
+/** Board home pages and generic careers pages: never a role's own link. */
+export function isBoardHome(url: string): boolean {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return true;
+  }
+  const p = u.pathname.replace(/\/+$/, "");
+  const host = u.hostname.replace(/^www\./, "");
+  if (/(^|\.)greenhouse\.io$/.test(host)) return !/\/jobs\/\d+/.test(p) && !u.searchParams.get("gh_jid");
+  if (host === "jobs.lever.co") return p.split("/").filter(Boolean).length < 2;
+  if (host === "jobs.ashbyhq.com") return p.split("/").filter(Boolean).length < 2;
+  if (host === "apply.workable.com") return !/\/j\/[A-Z0-9]+/i.test(p);
+  if (host === "jobs.smartrecruiters.com") return p.split("/").filter(Boolean).length < 2;
+  if (/\.recruitee\.com$/.test(host)) return !/\/o\//.test(p);
+  if (u.searchParams.get("gh_jid")) return false;
+  return p === "" || /^\/?(careers?|jobs|join(-us)?|work-with-us|open-positions|vacancies|opportunities|hiring|explore)$/i.test(p);
+}
+
+function judge(b: Board, raw: { title: string; url: string; location: string; workplace?: string; description: string; team?: string; pay?: string | null; posted?: string | null }): IntakeJob | { reject: string } {
+  const now = new Date().toISOString();
+  const desc = strip(raw.description);
+  const loc = strip(raw.location);
+  if (!raw.url || isBoardHome(raw.url)) return { reject: "no direct posting link" };
+  if (isPlatformJob({ title: `${b.employer} ${raw.title}`, sourceUrl: raw.url })) return { reject: "AI-training/annotation platform role" };
+  const remote = /remote|anywhere|distributed|work from home|home[- ]based/i.test(`${loc} ${raw.workplace ?? ""}`);
+  const nigeriaBased = /\b(nigeria|lagos|abuja|port harcourt|ibadan)\b/i.test(loc);
+  if (EXCLUDING_LOCATION.test(loc)) return { reject: `location excludes Nigeria: ${loc}` };
+  let eligibility = "";
+  let source: IntakeJob["eligibilitySource"] = "location field";
+  if (ELIGIBLE_LOCATION.test(loc)) eligibility = loc;
+  else {
+    const m = desc.match(ELIGIBLE_SENTENCE);
+    if (m && remote) {
+      eligibility = m[0].trim().slice(0, 240);
+      source = "description";
+    }
+  }
+  if (!eligibility && !nigeriaBased) return { reject: `eligibility not stated for Nigeria (location: ${loc || "none"})` };
+  if (!remote && !nigeriaBased) return { reject: `not remote (location: ${loc})` };
+  const dl = desc.match(DEADLINE_SENTENCE);
+  const pay = raw.pay ?? desc.match(PAY)?.[1] ?? null;
+  return {
+    employer: b.employer, ats: b.ats, title: raw.title.trim(), url: raw.url, location: loc, remote, nigeriaBased,
+    eligibility, eligibilitySource: source, team: raw.team ?? "", pay: pay ? String(pay).trim() : null,
+    deadline: dl ? dl[0].trim().slice(0, 200) : null, posted: raw.posted ?? null, excerpt: desc.slice(0, 500), checkedAt: now,
+  };
+}
+
+async function readBoard(b: Board): Promise<{ jobs: any[]; found: boolean }> {
+  const t = encodeURIComponent(b.token);
+  if (b.ats === "greenhouse") {
+    const j = await getJson(`https://boards-api.greenhouse.io/v1/boards/${t}/jobs?content=true`);
+    return { found: !!j?.jobs, jobs: (j?.jobs ?? []).map((x: any) => ({
+      title: x.title, url: x.absolute_url, location: [x.location?.name, ...(x.offices ?? []).map((o: any) => o.name)].filter(Boolean).join("; "),
+      description: x.content ?? "", team: (x.departments ?? []).map((d: any) => d.name).join(", "), posted: x.first_published ?? x.updated_at ?? null,
+    })) };
+  }
+  if (b.ats === "lever") {
+    const j = await getJson(`https://api.lever.co/v0/postings/${t}?mode=json`);
+    return { found: Array.isArray(j), jobs: (Array.isArray(j) ? j : []).map((x: any) => ({
+      title: x.text, url: x.hostedUrl, location: [x.categories?.location, ...(x.categories?.allLocations ?? []), x.country].filter(Boolean).join("; "),
+      workplace: x.workplaceType, description: `${x.descriptionPlain ?? ""} ${(x.lists ?? []).map((l: any) => `${l.text}: ${l.content}`).join(" ")} ${x.additionalPlain ?? ""}`,
+      team: [x.categories?.team, x.categories?.department].filter(Boolean).join(", "),
+      pay: x.salaryRange ? `${x.salaryRange.currency ?? ""} ${x.salaryRange.min ?? ""}-${x.salaryRange.max ?? ""} ${x.salaryRange.interval ?? ""}`.trim() : null,
+      posted: x.createdAt ? new Date(x.createdAt).toISOString().slice(0, 10) : null,
+    })) };
+  }
+  if (b.ats === "ashby") {
+    const j = await getJson(`https://api.ashbyhq.com/posting-api/job-board/${t}?includeCompensation=true`);
+    return { found: !!j?.jobs, jobs: (j?.jobs ?? []).filter((x: any) => x.isListed !== false).map((x: any) => ({
+      title: x.title, url: x.jobUrl, location: [x.location, ...(x.secondaryLocations ?? []).map((s: any) => s.location), x.address?.postalAddress?.addressCountry].filter(Boolean).join("; "),
+      workplace: x.isRemote ? "remote" : x.workplaceType, description: x.descriptionPlain ?? x.descriptionHtml ?? "",
+      team: [x.department, x.team].filter(Boolean).join(", "), pay: x.compensation?.compensationTierSummary ?? null, posted: x.publishedAt?.slice(0, 10) ?? null,
+    })) };
+  }
+  if (b.ats === "workable") {
+    const j = await getJson(`https://apply.workable.com/api/v1/widget/accounts/${t}?details=true`);
+    return { found: !!j?.jobs, jobs: (j?.jobs ?? []).map((x: any) => ({
+      title: x.title, url: x.url ?? x.shortlink ?? x.application_url,
+      location: [x.telecommuting ? "Remote" : "", x.city, x.state, x.country, ...(x.locations ?? []).map((l: any) => [l.city, l.country].filter(Boolean).join(", "))].filter(Boolean).join("; "),
+      workplace: x.telecommuting ? "remote" : "", description: x.description ?? "", team: x.department ?? "", posted: x.published_on ?? x.created_at ?? null,
+    })) };
+  }
+  if (b.ats === "smartrecruiters") {
+    const j = await getJson(`https://api.smartrecruiters.com/v1/companies/${t}/postings?limit=100`);
+    return { found: !!j?.content, jobs: (j?.content ?? []).map((x: any) => ({
+      title: x.name, url: `https://jobs.smartrecruiters.com/${b.token}/${x.id}`,
+      location: [x.location?.remote ? "Remote" : "", x.location?.fullLocation, x.location?.city, x.location?.country].filter(Boolean).join("; "),
+      workplace: x.location?.remote ? "remote" : "", description: "", team: x.department?.label ?? "", posted: x.releasedDate?.slice(0, 10) ?? null,
+    })) };
+  }
+  const j = await getJson(`https://${t}.recruitee.com/api/offers/`);
+  return { found: !!j?.offers, jobs: (j?.offers ?? []).map((x: any) => ({
+    title: x.title, url: x.careers_url, location: [x.remote ? "Remote" : "", x.location, x.country].filter(Boolean).join("; "),
+    workplace: x.remote ? "remote" : "", description: `${x.description ?? ""} ${x.requirements ?? ""}`, team: x.department ?? "", posted: x.published_at?.slice(0, 10) ?? null,
+  })) };
+}
+
+async function main() {
+  const kept: IntakeJob[] = [];
+  const boards: { employer: string; ats: Ats; token: string; found: boolean; roles: number; kept: number; rejects: Record<string, number> }[] = [];
+  for (const b of BOARDS) {
+    const { jobs, found } = await readBoard(b);
+    const rejects: Record<string, number> = {};
+    let n = 0;
+    for (const raw of jobs) {
+      const r = judge(b, raw);
+      if ("reject" in r) {
+        const k = r.reject.replace(/\(.*$|:.*$/, "").trim();
+        rejects[k] = (rejects[k] ?? 0) + 1;
+      } else if (!kept.some((k) => k.url === r.url)) {
+        kept.push(r);
+        n++;
+      }
+    }
+    boards.push({ employer: b.employer, ats: b.ats, token: b.token, found, roles: jobs.length, kept: n, rejects });
+    await new Promise((res) => setTimeout(res, 300));
+  }
+  fs.mkdirSync("pipeline-output", { recursive: true });
+  fs.writeFileSync("pipeline-output/jobs-intake.json", JSON.stringify({ generatedAt: new Date().toISOString(), kept: kept.length, boards, jobs: kept }, null, 1));
+  const live = boards.filter((b) => b.found);
+  console.log(`boards answered: ${live.length}/${boards.length}; roles read: ${live.reduce((n, b) => n + b.roles, 0)}; kept: ${kept.length}`);
+  for (const b of live.filter((b) => b.kept)) console.log(`  ${b.employer} (${b.ats}): ${b.kept} of ${b.roles}`);
+}
+
+if (process.argv[1]?.endsWith("jobs-intake.ts")) main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
