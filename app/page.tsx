@@ -230,8 +230,10 @@ export default function Home() {
   const [jobKind, setJobKind] = useState<"all" | JobKind>("all");
   const [scholarshipScope, setScholarshipScope] =
     useState<"all" | ScholarshipScope>("all");
-  // Deals start as the baked-in snapshot; the GitHub live feed replaces
-  // them in place when it loads. Any feed failure keeps the snapshot.
+  // Deals start as the baked-in snapshot; this deployment's GitHub feed
+  // replaces them in place when it loads (production: main branch,
+  // preview: the previewed commit, see lib/feed.ts). Any feed failure,
+  // or a deployment with no feed to fetch, keeps the snapshot.
   const [deals, setDeals] = useState<Deal[]>(ALL_DEALS);
   // Pagination: current page of the filtered list. Resets to page 1
   // whenever the tab, search or filters change, and is mirrored in

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { checkModelQuota } from "@/lib/quotas";
 import { ALL_DEALS, type Deal } from "@/lib/deals";
-import { FEED_URL } from "@/lib/feed";
+import { resolveFeedUrl } from "@/lib/feed";
 import { prepareDeals } from "@/lib/classify";
 import {
   appendMissingFieldRoles,
@@ -78,11 +78,20 @@ interface IncomingMessage {
   content?: unknown;
 }
 
-async function loadDeals(): Promise<Deal[]> {
+async function loadDeals(hostname: string | null): Promise<Deal[]> {
+  // Same feed the homepage shows for this deployment: production reads
+  // the main-branch live feed, preview reads its own commit's feed or
+  // the bundled snapshot, never production data under a preview UI.
+  const feedUrl = resolveFeedUrl({
+    vercelEnv: process.env.VERCEL_ENV,
+    commitSha: process.env.VERCEL_GIT_COMMIT_SHA,
+    hostname,
+  });
+  if (!feedUrl) return ALL_DEALS;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 5000);
   try {
-    const res = await fetch(FEED_URL, {
+    const res = await fetch(feedUrl, {
       cache: "no-store",
       signal: controller.signal,
     });
@@ -528,7 +537,9 @@ export async function POST(req: Request) {
   const questionLog = question.slice(0, 80);
   // Same list the site displays: dedupe and re-classify first, so the
   // counts, ranking and snapshot all describe the same opportunities.
-  const deals = prepareDeals(await loadDeals());
+  const deals = prepareDeals(
+    await loadDeals(req.headers.get("host")?.split(":")[0] ?? null),
+  );
 
   // A follow-up asking for more lists the next deals from the same
   // shortlist the previous answer drew from, never repeats the ones
