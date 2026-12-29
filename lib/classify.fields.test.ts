@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   DISPLAY_LABELS,
   fieldFor,
+  isPubliclyDisplayable,
   resolveDeal,
   summaryLabelsFor,
   web3KindFor,
@@ -129,4 +130,28 @@ test("classifier regressions from Claude review", () => {
     requirements: "Comfortable writing SQL and reports",
   })), "business-finance");
   assert.equal(fieldFor(deal("Creative Writing Fellowship", "fellowships")), "arts-media");
+});
+
+test("health endings restored, doctoral is not doctor", () => {
+  assert.equal(fieldFor(deal("UNESCO Fellowship for Young African Women in Life Sciences", "fellowships")), "health-medicine");
+  assert.equal(fieldFor(deal("African STARS Genomics Training Fellowship", "scholarships")), "health-medicine");
+  assert.equal(fieldFor(deal("SVRI Early Career Research Fellowships on Violence Against Women and Children", "fellowships")), "health-medicine");
+  assert.equal(fieldFor(deal("UNDP timbuktoo Launchpad, HealthTech Startups", "scholarships")), "health-medicine");
+  assert.equal(fieldFor(deal("Healthcare Innovation Grant", "grants")), "health-medicine");
+  assert.equal(fieldFor(deal("Erasmus Mundus European Master in Animal Biodiversity and Genomics", "scholarships")), "agriculture-environment");
+  // Insurance in the offer text is a benefit, not Business.
+  assert.equal(fieldFor(deal("DAAD EPOS Scholarship, Development-Related Postgraduate Courses", "scholarships", {
+    estimatedValue: "EUR 992/month plus insurance and travel allowance",
+  })), "all-fields");
+  // Doctoral wording alone never files a listing as Health.
+  assert.notEqual(fieldFor(deal("Doctoral Scholarships in History", "scholarships")), "health-medicine");
+});
+
+test("held pending Mercor rubrics roles stay out of public display", () => {
+  const held = deal("Mercor Rubrics Expert, Generalist", "jobs", {
+    id: 1158,
+    verification: "pending",
+  });
+  assert.equal(isPubliclyDisplayable(held), false);
+  assert.equal(isPubliclyDisplayable({ ...held, verification: "verified" }), true);
 });

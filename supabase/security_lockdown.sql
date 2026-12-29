@@ -37,6 +37,7 @@ set search_path = public
 as $$
 declare
   recent_count integer;
+  anon_recent_count integer;
 begin
   if p_category not in ('missing','fix','add','remove','broken-link','other') then
     raise exception 'invalid_category';
@@ -53,6 +54,21 @@ begin
     );
   if recent_count >= 5 then
     raise exception 'rate_limited';
+  end if;
+  -- The caller supplies p_ip_hash, so a direct caller can send a
+  -- fresh fake hash, or none, each time and skip the per-sender
+  -- limit above. A total cap across all anonymous senders
+  -- bounds that bypass. 60 anonymous submissions per 10 minutes
+  -- is far above genuine feedback volume for this site, even
+  -- during a share burst, and stops a flood cold.
+  if auth.uid() is null then
+    select count(*) into anon_recent_count
+    from public.feedback
+    where created_at > now() - interval '10 minutes'
+      and user_id is null;
+    if anon_recent_count >= 60 then
+      raise exception 'rate_limited';
+    end if;
   end if;
   insert into public.feedback (
     category, message, contact_email, user_id, deal_id,

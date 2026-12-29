@@ -796,3 +796,137 @@ test("interests alone open For You with two interests", () => {
     "on",
   );
 });
+
+test("postdoctoral and PhD-obtained listings exclude bachelor's graduates", () => {
+  const bachelor = profile({
+    status: "recent-graduate",
+    education: "bachelor",
+    field: "tech-engineering",
+    experience: "1-3",
+  });
+  const excludedCases = [
+    deal("TWAS-FAPESP Postdoctoral Fellowship Programme", "scholarships", {
+      eligibility: "PhD obtained within the last 7 years",
+      requirements: "PhD in natural sciences within 7 years",
+    }),
+    deal("ICLA Postdoctoral Fellowship 2027", "scholarships", {
+      eligibility: "Doctorate in law obtained within the preceding five years",
+      requirements: "Doctoral degree in law obtained within the preceding five years",
+    }),
+    deal("Jacobs CIFAR Research Fellowship", "scholarships", {
+      requirements: "PhD or equivalent obtained in or after November 2016, completed by end of August 2027",
+    }),
+    deal("Yale Visiting African Scholars Fellowship", "scholarships", {
+      eligibility: "Mid-career academics, PhD earned at least 7 years ago",
+      requirements: "PhD earned at least 7 years ago",
+    }),
+  ];
+  for (const listing of excludedCases) {
+    const match = scoreDeal(listing, bachelor, NOW);
+    assert.equal(match.excluded, true, listing.title);
+    assert.equal(isProfileMatch(match), false, listing.title);
+  }
+  // A PhD-or-equivalent route with an experience alternative is
+  // check-fit, never likely, for a bachelor's graduate.
+  const wellcome = deal("Wellcome Early-Career Awards", "scholarships", {
+    eligibility: "Early-career researcher with a PhD or equivalent (or 4+ years research experience); no more than 3 years postdoctoral experience",
+    requirements: "PhD or equivalent higher research degree or at least 4 years research experience equivalent to a PhD",
+  });
+  const wellcomeMatch = scoreDeal(wellcome, bachelor, NOW);
+  assert.equal(wellcomeMatch.excluded, false);
+  assert.equal(wellcomeMatch.tier, "check-fit");
+  // PhD admission is a separate step: check-fit, not excluded.
+  const ucl = deal("UCL Research Excellence Scholarship, Fully Funded PhD", "scholarships", {
+    eligibility: "International PhD applicants",
+    requirements: "PhD admission at UCL",
+  });
+  const uclMatch = scoreDeal(ucl, bachelor, NOW);
+  assert.equal(uclMatch.excluded, false);
+  assert.equal(uclMatch.tier, "check-fit");
+  assert.match(uclMatch.note ?? "", /PhD admission/);
+});
+
+test("secondary school excludes university, graduate and mid-career schemes", () => {
+  const secondary = profile({
+    status: "student",
+    education: "secondary",
+    field: "tech-engineering",
+    interests: ["no-experience", "research"],
+  });
+  const cases = [
+    deal("CERN Summer Student Programme 2027", "internships", {
+      eligibility: "Students worldwide",
+      requirements: "Undergraduate student in physics, engineering or computing",
+    }),
+    deal("Stowers Summer Scholars Program 2027", "internships", {
+      eligibility: "Domestic and international undergraduates in biology",
+      requirements: "Undergraduate student (not starting a master's, medical or PhD programme in Fall 2027)",
+    }),
+    deal("HZDR Summer Student Program 2027 Internship", "internships", {
+      eligibility: "International students",
+      requirements: "Science/engineering student",
+    }),
+    deal("FAO Internship Programme for Africa", "internships", {
+      eligibility: "Aged 21-30, enrolled in undergraduate or graduate degree or recent graduate",
+      requirements: "Evidence of attendance at a recognised university",
+    }),
+    deal("UN Joint Inspection Unit Research Intern", "internships", {
+      eligibility: "Enrolled in or recently completed a graduate programme, or final year of a first degree",
+      requirements: "Enrolled in or recently completed a graduate programme",
+    }),
+    deal("First IBAM Group Graduate Trainee Programme", "internships", {
+      eligibility: "Graduates who have completed NYSC",
+      requirements: "A degree and an NYSC discharge certificate",
+    }),
+    deal("Harvard Loeb Fellowship 2027-2028", "fellowships", {
+      eligibility: "Mid-career practitioners with at least 8 years of experience",
+      requirements: "Not for students",
+    }),
+  ];
+  for (const listing of cases) {
+    const match = scoreDeal(listing, secondary, NOW);
+    assert.equal(match.excluded, true, listing.title);
+    assert.equal(isProfileMatch(match), false, listing.title);
+  }
+  // Amgen Scholars is an undergraduate programme, not
+  // postgraduate, despite the PhD aspiration wording.
+  const amgen = deal("Amgen Scholars Program 2027, Kyoto University", "scholarships", {
+    eligibility: "Undergraduates enrolled at a university in Asia, interested in science research and a PhD.",
+    requirements: "Not for masters or doctoral students, and not for students who will graduate before the programme.",
+  });
+  const undergrad = profile({ status: "student", education: "undergraduate" });
+  const amgenMatch = scoreDeal(amgen, undergrad, NOW);
+  assert.equal(amgenMatch.excluded, false);
+  assert.ok(!(amgenMatch.note ?? "").includes("postgraduate"));
+  assert.equal(scoreDeal(amgen, secondary, NOW).excluded, true);
+});
+
+test("any Nigeria mention is check-fit for non-residents, diaspora exempt", () => {
+  const ghana = profile({
+    status: "working",
+    field: "business-finance",
+    residenceCountry: "Ghana",
+    nationality: "Ghana",
+  });
+  for (const eligibility of [
+    "Remote role, Nigeria explicitly listed among eligible countries",
+    "Remote from anywhere in Nigeria",
+    "Open to Nigeria and other African countries",
+  ]) {
+    const match = scoreDeal(
+      deal("Remote Operations Role", "jobs", { eligibility }),
+      ghana,
+      NOW,
+    );
+    assert.equal(match.tier, "check-fit", eligibility);
+    assert.match(match.note ?? "", /live in Ghana/);
+  }
+  const diaspora = scoreDeal(
+    deal("Diaspora Investment Fellowship", "fellowships", {
+      eligibility: "For Nigerians in the diaspora living abroad",
+    }),
+    ghana,
+    NOW,
+  );
+  assert.ok(!(diaspora.note ?? "").includes("live in Ghana"));
+});

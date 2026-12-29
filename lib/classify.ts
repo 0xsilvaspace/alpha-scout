@@ -691,8 +691,8 @@ export function internshipIndustryFor(deal: Deal): InternshipIndustry {
  */
 const FIELD_RULES: [RegExp, FieldKind][] = [
   [/\b(law|legal|lawyer|attorney|jurisprudence|human rights law|paralegal|court|justice system)[a-z]*\b/i, "law"],
-  [/\b(?:health|medical|medicine|nurse|nursing|clinical|hospital|public health|epidemiolog[a-z]*|pharma[a-z]*|biomedical|life science|genomic|vaccine|disease|nutritionist|midwif[a-z]*|dentist|physiotherap[a-z]*|mental health|one health|veterinary|doctors?)\b/i, "health-medicine"],
-  [/\b(agricultur|agritech|farming|farmers?|food security|climate|environment|conservation|forest|fisheries|livestock|agro|ecosystem|sustainab|renewable energy|water and sanitation|wash)[a-z]*\b/i, "agriculture-environment"],
+  [/\b(?:health(?:care|tech)?|health tech|medical|medicine|nurse|nursing|clinical|hospital|public health|epidemiolog[a-z]*|pharma[a-z]*|biomedical|life sciences?|genomics?|bioinformatics|vaccine|disease|nutritionist|midwif[a-z]*|dentist|physiotherap[a-z]*|mental health|one health|veterinary|doctors?|violence against (women|children)|gender-based violence)\b/i, "health-medicine"],
+  [/\b(agricultur|agritech|farming|farmers?|food security|climate|environment|conservation|forest|fisheries|livestock|agro|ecosystem|biodiversity|sustainab|renewable energy|water and sanitation|wash)[a-z]*\b/i, "agriculture-environment"],
   [/\b(education|teaching|teacher|teachers|classroom|pedagog|literacy|early childhood|curriculum|tutoring|tutors?)[a-z]*\b/i, "education"],
   [/\b(journalis|media|film|content (writer|creator|strategist)|copywrit|editorial|cinema|arts?|artist|(graphic|fashion|interior|game|product|visual|communication) design|designers?|creative|music|photograph|(creative|content|technical) writing|writer|performance and cultural|cultural industries|poetry|theatre|theater|animation|fashion|architecture|heritage|museum|broadcast|publishing)[a-z]*\b/i, "arts-media"],
   [/\b(social scien|sociolog|psycholog|economics|political science|anthropolog|development studies|gender|migration|refugee|forced migration|demograph|geograph|history|philosophy|linguistic|language expert|public policy|international relations|peace|conflict)[a-z]*\b/i, "social-sciences"],
@@ -711,6 +711,10 @@ const TITLE_ROLE_RULES: [RegExp, FieldKind][] = [
   [/\b(devsecops|data analysis|data analyst|software engineer|support engineer|security engineer|network engineer)\b/i, "tech-engineering"],
   [/\b(visual designer|communication designer|graphic designer|product designer|designers?|performance and cultural|cultural industries)\b/i, "arts-media"],
   [/\btutors?\b/i, "education"],
+  // Animal biodiversity is environment even when genomics is in
+  // the title; the health rule would otherwise claim it first.
+  [/\bbiodiversity\b/i, "agriculture-environment"],
+  [/\bplant ?health\b/i, "agriculture-environment"],
 ];
 
 export function fieldFor(deal: Deal): FieldKind {
@@ -742,13 +746,38 @@ export function fieldFor(deal: Deal): FieldKind {
       ? `${deal.estimatedValue} ${deal.requirements}`
       : deal.estimatedValue
   )
-    .replace(/health insurance|medical insurance|travel insurance|health benefits|medical and life insurance|life insurance|education assistance|education allowance/gi, "")
+    .replace(/health insurance|medical insurance|travel insurance|health benefits|medical and life insurance|life insurance|education assistance|education allowance|plus insurance|insurance and travel allowance/gi, "")
     // "Accounting or Finance education" names a subject studied,
     // not the Education field. Drop the trailing word so the
     // subject itself classifies the role.
     .replace(/\b(accounting|finance|business|engineering|medical|legal|economics) education\b/gi, "$1");
   for (const [re, field] of FIELD_RULES) {
     if (re.test(body)) return field;
+  }
+  // Some scholarships carry their field only in eligibility
+  // ("Bachelor's in life sciences", "medical students"). Use it
+  // as a last resort before All fields.
+  if (
+    deal.track === "scholarships" ||
+    deal.track === "fellowships" ||
+    deal.track === "grants"
+  ) {
+    const eligibility = deal.eligibility.replace(
+      /health insurance|medical insurance/gi,
+      "",
+    );
+    for (const [re, field] of FIELD_RULES) {
+      if (re.test(eligibility)) return field;
+    }
+    // A named degree subject in requirements is a field signal
+    // ("Bachelor's in life sciences/veterinary/medicine").
+    if (
+      /\b(bachelor'?s|degree) in [^.]{0,60}\b(life sciences?|medicine|medical|nursing|veterinary|pharmacy)\b/i.test(
+        deal.requirements,
+      )
+    ) {
+      return "health-medicine";
+    }
   }
   return "all-fields";
 }
@@ -1374,8 +1403,18 @@ export function dedupeDeals(deals: Deal[]): Deal[] {
 const UNOFFICIAL_PENDING_HOST =
   /(^|\.)(jobberman\.com|linkedin\.com|myjobmag\.com|himalayas\.app|aitraining\.jobs|boltbook\.fun|alphabot\.app|airdrops\.io|medium\.com|spendnode\.io|fellowshipsguide\.com|iiserconnect\.com|erasmusmundusscholarships\.com|exchange\.news|winningpc\.com|gganbitan\.com|aifree\.dev|thesoftware\.shop|techcabal\.com)$/i;
 
+/**
+ * Pending listings held from display by id: Mercor Rubrics
+ * Expert roles 1157 and 1158 carry no confirmed Nigeria
+ * eligibility on the official page, so they add little value
+ * shown as pending (Claude verification, 29 Dec 2026). They
+ * stay in the feed data and return if verified.
+ */
+const HELD_PENDING_IDS = new Set([1157, 1158]);
+
 export function isPubliclyDisplayable(deal: Deal): boolean {
   if (deal.verification === "verified") return true;
+  if (HELD_PENDING_IDS.has(deal.id)) return false;
   try {
     return !UNOFFICIAL_PENDING_HOST.test(new URL(deal.sourceUrl).hostname.replace(/^www\./, ""));
   } catch {

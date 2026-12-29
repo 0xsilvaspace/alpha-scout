@@ -749,6 +749,13 @@ export function scoreDeal(
   // Status wording in the listing.
   if (
     profile.status === "student" &&
+    // A secondary-school student is not a university student:
+    // generic "students" wording aligns only when the listing
+    // actually names school-level students.
+    (profile.education !== "secondary" ||
+      /\b(secondary|high school|school students?|grade \d+|ages? 1[3-8])\b/.test(
+        text,
+      )) &&
     /\b(open to|for|aimed at) (current |undergraduate |university |college )?students?\b|\bstudent (scholarship|internship|programme|program|opportunit\w*|placement)\b|\bundergraduate students?\b|\bcurrently enrolled\b|\bpenultimate\b|\benrolled (in|at) (a |an )?(university|college|degree|undergraduate)/.test(
       text,
     )
@@ -859,22 +866,22 @@ export function scoreDeal(
     note = `This may require living in Nigeria. Your profile says you live in ${profile.residenceCountry}. Check the official page.`;
     score -= 15;
   }
-  // Residence outside Nigeria: Nigeria-listed and on-site Nigeria
-  // listings are check-fit, never likely, because eligibility may
-  // turn on residence or nationality the listing text leaves open.
+  // Residence outside Nigeria: any Nigeria mention is check-fit,
+  // never likely, because eligibility may turn on residence or
+  // nationality the listing text leaves open. Phrasings like
+  // "Nigeria explicitly listed", "remote from anywhere in
+  // Nigeria" and "open to Nigeria" all count. Diaspora wording
+  // is exempt, since it is aimed at Nigerians living abroad.
   if (
     profile.residenceCountry &&
     profile.residenceCountry !== "Nigeria" &&
-    (location === "nigeria" ||
-      /\b(open to|for) nigerians?\b|\bnigeria listed\b|\bnigerian nationals?\b|\bnigerian citizens?\b/.test(
-        text,
-      )) &&
+    (location === "nigeria" || /\bnigeria\b|\bnigerians?\b/.test(text)) &&
     !/nigerians? (abroad|in the diaspora)|diaspora/.test(text)
   ) {
-    note =
-      note ??
-      `This is listed for Nigeria. Your profile says you live in ${profile.residenceCountry}. Check residence and nationality rules on the official page.`;
-    score -= 15;
+    if (!note) {
+      note = `This is listed for Nigeria. Your profile says you live in ${profile.residenceCountry}. Check residence and nationality rules on the official page.`;
+      score -= 15;
+    }
   }
 
   // Skills and keywords, free text.
@@ -942,7 +949,15 @@ export function scoreDeal(
       hit = true;
     if (
       id === "no-experience" &&
-      /no experience|beginner|entry.level|trainee|free (nft )?mint/.test(text)
+      /no experience|beginner|entry.level|trainee|free (nft )?mint/.test(text) &&
+      // Starting out does not make a secondary-school student
+      // eligible for university, graduate or mid-career schemes.
+      !(
+        profile.education === "secondary" &&
+        /\b(undergraduates?|university|graduate trainee|recent graduates?|mid-career|not for students)\b/.test(
+          text,
+        )
+      )
     )
       hit = true;
     if (hit) {
@@ -986,18 +1001,74 @@ export function scoreDeal(
     }
   }
   if (rank > 0 && rank < 5) {
-    if (
+    // A PhD-or-equivalent route with a stated experience
+    // alternative is uncertain, not clear ineligibility.
+    const phdAlternative =
+      /equivalent[^.]{0,60}\d+\+? years|or (at least )?\d+\+? years[^.]{0,40}(research )?experience equivalent|or \d+\+? years (of )?(research )?experience/.test(
+        text,
+      );
+    const phdRequired =
       /phd (is )?required|must hold a phd|doctoral degree required|phd holders? only/.test(
         text,
-      )
-    ) {
+      ) ||
+      // Postdoctoral roles presuppose a completed doctorate.
+      /\bpostdoctoral (fellowship|programme|program|research|researcher|position|appointment|scholar)/.test(
+        text,
+      ) ||
+      /\bpostdoc\b/.test(deal.title.toLowerCase()) ||
+      // Degree already obtained, in any common phrasing.
+      /\b(phd|doctorate|doctoral degree) (obtained|awarded|earned|completed|conferred)\b/.test(
+        text,
+      ) ||
+      /\b(phd|doctorate) or equivalent (obtained|awarded|earned|completed)\b/.test(
+        text,
+      ) ||
+      /\bwith a (phd|doctorate) or equivalent\b/.test(text) ||
+      /\b(hold|holds|holding|holders? of) (a |an )?(phd|doctorate|doctoral degree)\b/.test(
+        text,
+      ) ||
+      /\bphd (in|within|earned|obtained)\b[^.]{0,60}\b(years?|ago)\b/.test(
+        text,
+      ) ||
+      /\bdoctorate in [a-z ]+ obtained\b/.test(text) ||
+      /\bphd dissertation or postdoctoral\b/.test(text);
+    if (phdRequired && phdAlternative) {
+      note =
+        note ??
+        "This asks for a PhD or equivalent experience. Check the official page against your profile.";
+      score -= 12;
+    } else if (phdRequired) {
       exclude("This asks applicants to hold a PhD.");
+    } else if (
+      // Applying for PhD admission is open to bachelor's holders,
+      // but the separate admission step makes it check-fit.
+      /\bphd (admission|applicants?)\b/.test(text)
+    ) {
+      note =
+        note ??
+        "This needs PhD admission as a separate step. Check the official page against your profile.";
+      score -= 8;
     }
   }
+  // Negated and aspirational mentions do not make a listing
+  // postgraduate: an undergraduate programme "not for masters or
+  // doctoral students" whose applicants are "interested in a
+  // PhD" is an undergraduate programme (Amgen Scholars).
+  const postgraduateText =
+    `${deal.title} ${deal.eligibility} ${deal.estimatedValue}`
+      .toLowerCase()
+      .replace(/not for (masters?|doctoral|phd)[^.]*\.?/g, "")
+      .replace(/not starting a (master'?s|medical|phd)[^.]*\.?/g, "")
+      .replace(/interested in[^.]*\bphd\b/g, "");
+  const undergraduateProgramme =
+    /\bundergraduates? (enrolled|students?|programme|program)\b|\bundergraduate (programme|program|scholarship|internship)\b/.test(
+      `${deal.title} ${deal.eligibility}`.toLowerCase(),
+    );
   const postgraduateListing =
-    /\b(master'?s|masters?|msc|m\.?sc|phd|doctoral|postgraduate|post-graduate|graduate students?|erasmus mundus)\b/.test(
-      `${deal.title} ${deal.eligibility} ${deal.estimatedValue}`.toLowerCase(),
-    ) ||
+    (/\b(master'?s|masters?|msc|m\.?sc|phd|doctoral|postgraduate|post-graduate|graduate students?|erasmus mundus)\b/.test(
+      postgraduateText,
+    ) &&
+      !undergraduateProgramme) ||
     /\b(enrolled in|currently enrolled in) (a |an )?(master|msc|phd|doctoral|postgraduate)/.test(
       text,
     );
@@ -1049,6 +1120,32 @@ export function scoreDeal(
     )
   ) {
     exclude("This asks applicants to be enrolled at a university.");
+  }
+  // University, graduate and mid-career schemes exclude
+  // secondary school even when they never say "enrolled":
+  // summer student programmes for undergraduates, graduate
+  // trainee schemes, and mid-career fellowships are not school
+  // opportunities. Listings that name school-level students are
+  // exempt, since they may genuinely include them.
+  if (
+    profile.education === "secondary" &&
+    !/\b(secondary|high school|school students?)\b/.test(text) &&
+    (/\bundergraduates?\b|\b(university|college) students?\b|\bsummer student (programme|program)\b/.test(
+      text,
+    ) ||
+      /\bgraduate (trainee|programme|program)\b|\bgraduates who\b|\brecent graduates?\b|\bcompleted nysc\b|\bfinal year of a first degree\b|\bfinal-year undergraduate\b/.test(
+        text,
+      ) ||
+      /\bmid-career\b|\bnot for students\b|\bsenior academics?\b|\bfull-time post at (a|an) [^.]{0,40}university\b/.test(
+        text,
+      ) ||
+      /\bat least ([3-9]|\d{2,}) years of (relevant )?experience\b/.test(
+        text,
+      ))
+  ) {
+    exclude(
+      "This is for university students, graduates or experienced professionals. Your profile says secondary school.",
+    );
   }
   // Current enrolment conflicts: a graduate cannot be a current
   // undergraduate, and a bachelor's holder is not a PhD candidate.
