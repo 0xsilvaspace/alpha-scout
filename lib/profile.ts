@@ -548,18 +548,32 @@ export async function saveProfile(
   }
 }
 
-/** Delete the profile everywhere it is stored. */
+/** Clear this device's profile copies. Used on sign out, so a
+ * shared or cafe computer keeps nothing. The account copy in
+ * Supabase is untouched and returns on next sign in. A guest
+ * profile filled before ever signing in is also cleared here:
+ * privacy on shared devices wins over that pickup. */
+export function clearLocalProfile(userId: string | null): void {
+  removeLocal(userId);
+  if (userId) removeLocal(null);
+}
+
+/** Delete the profile everywhere it is stored. Reports whether
+ * the account copy was really deleted, never fakes success. */
 export async function deleteProfile(
   supabase: SupabaseClient | null,
   userId: string | null,
-): Promise<void> {
-  removeLocal(userId);
-  if (userId) removeLocal(null);
-  if (!supabase || !userId) return;
+): Promise<{ deletedFromAccount: boolean }> {
+  clearLocalProfile(userId);
+  if (!supabase || !userId) return { deletedFromAccount: true };
   try {
-    await supabase.from("user_profiles").delete().eq("user_id", userId);
+    const { error } = await supabase
+      .from("user_profiles")
+      .delete()
+      .eq("user_id", userId);
+    return { deletedFromAccount: !error };
   } catch {
-    // Table missing or offline: the local copy is already gone.
+    return { deletedFromAccount: false };
   }
 }
 

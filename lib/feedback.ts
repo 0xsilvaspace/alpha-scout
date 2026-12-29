@@ -78,7 +78,8 @@ export const initialFeedbackPanelState: FeedbackPanelState = {
 };
 
 export function feedbackStarterMessage(dealTitle: string): string {
-  return `Report: expired, suspicious or broken link. Listing: ${dealTitle}. `;
+  const clean = dealTitle.replace(/[\u2014\u2013]/g, "-");
+  return `Report: expired, suspicious or broken link. Listing: ${clean}. `;
 }
 
 /** The user's own words: message minus the generated starter. */

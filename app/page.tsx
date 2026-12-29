@@ -67,6 +67,7 @@ import {
 } from "@/lib/preferences";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import {
+  clearLocalProfile,
   deleteProfile,
   isThinProfile,
   loadProfile,
@@ -568,7 +569,13 @@ export default function Home() {
     setProfileOpen(false);
     setForYouMode(false);
     setForYouPrompt(false);
-    void deleteProfile(getBrowserSupabase(), userId);
+    void deleteProfile(getBrowserSupabase(), userId).then((result) => {
+      if (!result.deletedFromAccount) {
+        window.alert(
+          "Your profile was removed from this device, but the account copy could not be deleted. Sign in and delete it again, or message us through Give feedback.",
+        );
+      }
+    });
   };
 
   // Personal dashboard interests: load once the account is known.
@@ -1334,6 +1341,8 @@ export default function Home() {
                   type="button"
                   onClick={async () => {
                     const supabase = getBrowserSupabase();
+                    clearLocalProfile(userId);
+                    setProfile(null);
                     if (supabase) await supabase.auth.signOut();
                     setUserEmail(null);
                     setUserId(null);
@@ -2254,6 +2263,8 @@ export default function Home() {
         }}
         userEmail={userEmail}
         onSignedOut={() => {
+          clearLocalProfile(userId);
+          setProfile(null);
           setUserEmail(null);
           setUserId(null);
           setCloudReady(false);

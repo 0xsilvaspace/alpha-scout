@@ -24,7 +24,7 @@ function friendlyError(message: string): string {
     return "That code did not match. Check the email and try again.";
   }
   if (m.includes("password")) {
-    return "Use a password of at least 6 characters.";
+    return "Use a password of at least 8 characters.";
   }
   if (m.includes("email")) {
     return "Enter a valid email address.";
@@ -171,8 +171,8 @@ export default function AuthPanel({
       setError("Sign up is not set up yet. Try again later.");
       return;
     }
-    if (password.length < 6) {
-      setError("Use a password of at least 6 characters.");
+    if (password.length < 8) {
+      setError("Use a password of at least 8 characters.");
       return;
     }
     if (password !== confirmPassword) {
@@ -287,9 +287,8 @@ export default function AuthPanel({
           setError(friendlyError(resendError.message));
         } else {
           setNotice(
-            `We sent a code to ${email}. Enter it below to verify your account.`,
+            `That email is not confirmed yet. We sent a code to ${email}. Enter it below to verify your account.`,
           );
-          setError(friendlyError(error.message));
         }
         return;
       }
@@ -323,8 +322,30 @@ export default function AuthPanel({
       return;
     }
     setNotice(
-      "If an account exists for that email, a password reset link is on its way. Check your inbox and spam folder.",
+      "If an account exists for that email, a password reset email is on its way. Open the link in this browser, or enter the code from the email below. Check spam too.",
     );
+  };
+
+  const handleResetCode = async () => {
+    if (busy) return;
+    resetMessages();
+    if (!supabase) {
+      setError("Password reset is not set up yet. Try again later.");
+      return;
+    }
+    setBusy(true);
+    const { error } = await supabase.auth.verifyOtp({
+      email,
+      token: code.trim(),
+      type: "recovery",
+    });
+    setBusy(false);
+    if (error) {
+      setError(friendlyError(error.message));
+      return;
+    }
+    setCode("");
+    setMode("reset");
   };
 
   const handleSetNewPassword = async () => {
@@ -334,8 +355,8 @@ export default function AuthPanel({
       setError("Password reset is not set up yet. Try again later.");
       return;
     }
-    if (password.length < 6) {
-      setError("Use a password of at least 6 characters.");
+    if (password.length < 8) {
+      setError("Use a password of at least 8 characters.");
       return;
     }
     if (password !== confirmPassword) {
@@ -410,7 +431,8 @@ export default function AuthPanel({
             }}
           >
             <p className="text-sm leading-relaxed text-stone-600">
-              We will email you a reset link.
+              We will email you a reset link and code. Open the link
+              in this browser, or enter the code here on any device.
             </p>
             <label className="mt-3 block text-xs font-medium text-stone-600">
               Email
@@ -434,7 +456,26 @@ export default function AuthPanel({
               disabled={busy || !email}
               className="mt-4 w-full rounded-md bg-green-800 px-4 py-2.5 text-sm font-medium text-white hover:bg-green-900 disabled:opacity-50"
             >
-              {busy ? "Please wait..." : "Send reset link"}
+              {busy ? "Please wait..." : "Send reset email"}
+            </button>
+            <label className="mt-4 block text-xs font-medium text-stone-600">
+              Code from the reset email
+              <input
+                className={inputClass + " mt-1"}
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                placeholder="6-digit code"
+              />
+            </label>
+            <button
+              type="button"
+              disabled={busy || !email || code.trim().length !== 6}
+              onClick={() => void handleResetCode()}
+              className="mt-2 w-full rounded-md border border-green-800 px-4 py-2.5 text-sm font-medium text-green-800 hover:bg-green-50 disabled:opacity-50"
+            >
+              Use code instead
             </button>
             <div className="mt-4 border-t border-stone-200 pt-3 text-center text-sm text-stone-600">
               Remembered it?{" "}
@@ -464,7 +505,7 @@ export default function AuthPanel({
               value={password}
               onChange={setPassword}
               autoComplete="new-password"
-              placeholder="At least 6 characters"
+              placeholder="At least 8 characters"
               inputClass={inputClass}
             />
             <PasswordField
@@ -594,7 +635,7 @@ export default function AuthPanel({
               autoComplete={
                 mode === "signup" ? "new-password" : "current-password"
               }
-              placeholder="At least 6 characters"
+              placeholder="At least 8 characters"
               inputClass={inputClass}
             />
             {mode === "signup" ? (

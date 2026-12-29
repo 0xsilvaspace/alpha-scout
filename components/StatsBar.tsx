@@ -63,9 +63,11 @@ export default function StatsBar({
                 ? "Checking feed"
                 : "Offline snapshot"}
         </div>
-        <div className="mt-1 text-xs text-stone-500">
-          Last updated: {lastSync}
-        </div>
+        {lastSync ? (
+          <div className="mt-1 text-xs text-stone-500">
+            Last updated: {lastSync}
+          </div>
+        ) : null}
         <div className="mt-1 text-xs text-stone-500">
           {verifiedCount} of {activeCount} sources verified
         </div>

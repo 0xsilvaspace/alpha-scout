@@ -16,10 +16,18 @@ import { getServerSupabase } from "@/lib/supabase/server";
  */
 export async function GET(req: NextRequest) {
   const code = req.nextUrl.searchParams.get("code");
-  if (code) {
+  const tokenHash = req.nextUrl.searchParams.get("token_hash");
+  if (code || tokenHash) {
     const supabase = await getServerSupabase();
     if (supabase) {
-      const { error } = await supabase.auth.exchangeCodeForSession(code);
+      // token_hash links work on any device. Plain code links are
+      // PKCE and only work in the browser that requested them.
+      const { error } = tokenHash
+        ? await supabase.auth.verifyOtp({
+            token_hash: tokenHash,
+            type: "recovery",
+          })
+        : await supabase.auth.exchangeCodeForSession(code as string);
       if (!error) {
         return NextResponse.redirect(
           new URL("/?reset-password=1", req.url),

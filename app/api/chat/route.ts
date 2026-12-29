@@ -534,7 +534,7 @@ export async function POST(req: Request) {
   }
 
   const question = messages[messages.length - 1].content;
-  const questionLog = question.slice(0, 80);
+  // Question text is never logged (privacy page promises this).
   // Same list the site displays: dedupe and re-classify first, so the
   // counts, ranking and snapshot all describe the same opportunities.
   const deals = prepareDeals(
@@ -564,7 +564,6 @@ export async function POST(req: Request) {
       "[ask-scout] answered",
       JSON.stringify({
         path: `deterministic:${showMore.type}`,
-        question: questionLog,
       }),
     );
     return NextResponse.json({ reply: showMore.reply });
@@ -579,7 +578,6 @@ export async function POST(req: Request) {
       "[ask-scout] answered",
       JSON.stringify({
         path: `deterministic:${deterministic.type}`,
-        question: questionLog,
       }),
     );
     return NextResponse.json({ reply: deterministic.reply });
@@ -619,7 +617,7 @@ export async function POST(req: Request) {
     );
     console.log(
       "[ask-scout] answered",
-      JSON.stringify({ path: "deterministic:fit", question: questionLog }),
+      JSON.stringify({ path: "deterministic:fit" }),
     );
     return NextResponse.json({ reply });
   }
@@ -812,7 +810,6 @@ export async function POST(req: Request) {
         aborted: r.aborted,
         elapsedMs: r.elapsedMs,
         error: r.errorSnippet,
-        question: questionLog,
       }),
     );
   };
@@ -924,7 +921,6 @@ export async function POST(req: Request) {
               JSON.stringify({
                 model: r.model,
                 reason: gate.reason,
-                question: questionLog,
                 reply: r.reply.slice(0, 200),
               }),
             );
@@ -987,7 +983,6 @@ export async function POST(req: Request) {
           JSON.stringify({
             model: r.model,
             reason: gate.reason,
-            question: questionLog,
             reply: r.reply.slice(0, 200),
           }),
         );
@@ -1038,7 +1033,6 @@ export async function POST(req: Request) {
       "[ask-scout] answered",
       JSON.stringify({
         path: `model:${winner.model}`,
-        question: questionLog,
         ...(judgment
           ? { appendedScholarships: appended, appendedFieldRoles: appendedField }
           : {}),

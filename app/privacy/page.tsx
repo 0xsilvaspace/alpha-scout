@@ -21,15 +21,15 @@ const SECTIONS: { heading: string; body: string[] }[] = [
       "Account: your email and a securely hashed password, held by Supabase. We never see your password.",
       "Saved deals: your Archive, in Supabase when signed in and in your browser storage.",
       "Edit your choices: your categories and sub-options, in Supabase and browser storage.",
-      "My Profile: your optional answers, including summary, gender and age range if you give them. Used only to match and screen listings for you in For You. Stored in Supabase under your account, with a copy in browser storage. Never public, never shared.",
+      "My Profile: your optional answers, including summary, gender and age range if you give them. Used only to match and screen listings for you in For You. Stored in Supabase under your account, with a copy in browser storage that is cleared when you sign out. Never public, never shared.",
       "Feedback: your message, category, the listing reported if any, and the page sent from. Attached to your account if signed in; otherwise an optional contact email. For spam control, a one-way hashed IP address and browser type. Readable only by the Alpha Scout team. Never published.",
-      "Ask Scout: your daily question count, for fair limits. Questions needing a judgement answer go to an AI model provider. Do not paste passwords or secrets.",
+      "Ask Scout: your daily question count, for fair limits. Questions needing a judgement answer go to an AI provider (Google Gemini or OpenRouter). Voice questions are transcribed by Deepgram, and Listen plays are spoken by Deepgram. Your question text is not written to our server logs. Do not paste passwords or secrets.",
     ],
   },
   {
     heading: "Cookies and browser storage",
     body: [
-      "Browser storage holds your session, saved deals, choices and profile. Vercel Analytics gives aggregated page-view counts. No advertising cookies, no tracking across sites.",
+      "Browser storage holds your session, saved deals and choices, plus your profile until you sign out. Vercel Analytics gives aggregated page-view counts. No advertising cookies, no tracking across sites.",
     ],
   },
   {
@@ -41,7 +41,7 @@ const SECTIONS: { heading: string; body: string[] }[] = [
   {
     heading: "Editing and deleting your information",
     body: [
-      "Edit choices and profile anytime after signing in. Delete profile removes your answers from our database and your device.",
+      "Edit choices and profile anytime after signing in. Delete profile removes your answers from our database and your device, and tells you plainly if the database delete fails so you can retry.",
       "To delete your account and everything attached, message us through Give feedback from the account email. We will confirm and remove it.",
     ],
   },
