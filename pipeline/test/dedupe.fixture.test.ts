@@ -18,7 +18,7 @@ import { findDuplicate, indexListing, resetIndex } from "../store";
 
 interface Row { id: number; title: string; sourceUrl: string; verification?: "verified" | "pending" }
 const DIR = path.join(__dirname, "..", "..", "fixtures", "dedupe");
-const cases: { name: string; rows: Row[]; partition: number[][] }[] = JSON.parse(fs.readFileSync(path.join(DIR, "cases.json"), "utf8")).cases;
+const cases: { name: string; rows: Row[]; partition: number[][]; todo?: string }[] = JSON.parse(fs.readFileSync(path.join(DIR, "cases.json"), "utf8")).cases;
 const feed: { rows: Row[]; expect: { rows: number; visible: number; groups: number[][] } } = JSON.parse(
   fs.readFileSync(path.join(DIR, "feed-2026-12-16.json"), "utf8"),
 );
@@ -63,7 +63,8 @@ function storeGroups(rows: Row[]): number[][] {
 }
 
 for (const c of cases) {
-  test(`dedupe fixture: ${c.name}`, () => {
+  // A case with "todo" records an agreed rule the site does not apply yet.
+  test(`dedupe fixture: ${c.name}`, c.todo ? { todo: c.todo } : {}, () => {
     const expected = multi(c.partition);
     assert.equal(siteOk(c.rows, expected), null, "site (lib/classify.ts)");
     assert.deepEqual(multi(storeGroups(c.rows)), expected, "pipeline store");

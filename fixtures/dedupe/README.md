@@ -49,3 +49,8 @@ Add a case to `cases.json` with every dedupe fix, on whichever side it was
 found. Change an expected partition only when Kenneth agrees the old
 expectation was wrong. Refresh the frozen feed only together with a new
 dated file, never by editing the old one.
+
+## 29 Dec 2026 additions (batch 2)
+
+- Titles must carry distinguishing words (state, city, language, level, region) in the open, not in parentheses: the title key drops bracketed text, so "Growth Analyst (Delta State)" and "Growth Analyst (Oyo State)" merge, while "Business Relationship Manager, Borno" and "..., Edo" stay apart.
+- Two posting ids on the same hiring host are two roles (Muse's lesson). The site does not apply this yet, so the case is marked `todo` and reported as a TODO, not a failure, until lib/classify.ts carries the rule.

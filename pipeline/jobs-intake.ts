@@ -42,6 +42,19 @@ const BOARDS: Board[] = [
     ["contentful", "Contentful"], ["datacamp", "DataCamp"],
     ["coursera", "Coursera"], ["udemy", "Udemy"], ["khanacademy", "Khan Academy"], ["duolingo", "Duolingo"],
     ["one", "ONE Campaign"], ["givedirectly", "GiveDirectly"], ["ifc", "IFC"], ["clintonhealthaccessinitiative", "Clinton Health Access Initiative"],
+    ["branchinternational", "Branch International"], ["tala", "Tala"], ["mkopa", "M-KOPA"], ["greenlightplanet", "Sun King"],
+    ["flyzipline", "Zipline"], ["wavemm", "Wave"], ["oneacrefund", "One Acre Fund"], ["idinsight", "IDinsight"],
+    ["evidenceaction", "Evidence Action"], ["lastmilehealth", "Last Mile Health"], ["livinggoods", "Living Goods"], ["dimagi", "Dimagi"],
+    ["luno", "Luno"], ["stripe", "Stripe"], ["paystack", "Paystack"], ["jumia", "Jumia"],
+    ["ilara", "Ilara Health"], ["reliancehealth", "Reliance Health"], ["fieldintelligence", "Field Intelligence"], ["sendy", "Sendy"],
+    ["glovo", "Glovo"], ["yassir", "Yassir"], ["chipper", "Chipper Cash"], ["interswitchgroup", "Interswitch"],
+    ["aledade", "Aledade"], ["instructure", "Instructure"], ["edx", "edX"], ["2u", "2U"],
+    ["wikimediafoundation", "Wikimedia Foundation"], ["creativecommons", "Creative Commons"], ["internetarchive", "Internet Archive"], ["eff", "EFF"],
+    ["accessnow", "Access Now"], ["globalintegrity", "Global Integrity"], ["opensocietyfoundations", "Open Society Foundations"], ["fordfoundation", "Ford Foundation"],
+    ["mastercardfoundation", "Mastercard Foundation"], ["aga", "Aga Khan"], ["path", "PATH"], ["jhpiego", "Jhpiego"],
+    ["africanleadershipacademy", "African Leadership Academy"], ["alueducation", "African Leadership University"], ["andelaeducation", "Andela Education"], ["moringaschool", "Moringa School"],
+    ["toptal-careers", "Toptal (staff)"], ["automattic", "Automattic"], ["hubspot", "HubSpot"], ["intercom", "Intercom"],
+    ["zendesk", "Zendesk"], ["canva", "Canva"], ["miro", "Miro"], ["typeform", "Typeform"],
   ].map(([token, employer]) => ({ ats: "greenhouse" as Ats, token, employer })),
   ...[
     ["binance", "Binance"], ["yellowcard", "Yellow Card"], ["close", "Close"], ["netlify", "Netlify"],
@@ -54,6 +67,12 @@ const BOARDS: Board[] = [
     ["mattermost", "Mattermost"], ["sticker-mule", "Sticker Mule"], ["protocol", "Protocol Labs"], ["ethereumfoundation", "Ethereum Foundation"], ["aave", "Aave"], ["status", "Status"],
     ["safe", "Safe"], ["gnosis", "Gnosis"], ["nethermind", "Nethermind"], ["paradigm", "Paradigm"],
     ["dlocal", "dLocal"], ["thunes", "Thunes"], ["mfs-africa", "MFS Africa"], ["cellulant", "Cellulant"],
+    ["flutterwave", "Flutterwave"], ["reliancehealth", "Reliance Health"], ["lidya", "Lidya"], ["trove", "Trove"],
+    ["bamboo", "Bamboo"], ["seamlesshr", "SeamlessHR"], ["termii", "Termii"], ["sendbox", "Sendbox"],
+    ["opay", "OPay"], ["palmpay", "PalmPay"], ["renmoney", "Renmoney"], ["eden-life", "Eden Life"],
+    ["wellahealth", "Wella Health"], ["ulesson", "uLesson"], ["gradely", "Gradely"], ["edukoya", "Edukoya"],
+    ["busha", "Busha"], ["quidax", "Quidax"], ["paxful", "Paxful"], ["bitmama", "Bitmama"],
+    ["ona", "Ona"], ["akros", "Akros"], ["kopo-kopo", "Kopo Kopo"], ["africastalking", "Africa's Talking"],
   ].map(([token, employer]) => ({ ats: "lever" as Ats, token, employer })),
   ...[
     ["posthog", "PostHog"], ["supabase", "Supabase"], ["deel", "Deel"], ["zapier", "Zapier"],
@@ -70,11 +89,27 @@ const BOARDS: Board[] = [
     ["dbt-labs", "dbt Labs"], ["metabase", "Metabase"], ["cockroach-labs", "Cockroach Labs"], ["temporal", "Temporal"],
     ["solana-foundation", "Solana Foundation"], ["polygon-labs", "Polygon Labs"], ["near", "NEAR"], ["celo", "Celo"],
     ["wikimedia", "Wikimedia Foundation"], ["mercycorps", "Mercy Corps"], ["gitbook", "GitBook"], ["miro", "Miro"],
+    ["piggyvest", "PiggyVest"], ["cowrywise", "Cowrywise"], ["risevest", "Risevest"], ["bamboo", "Bamboo"],
+    ["trove", "Trove"], ["carbon", "Carbon"], ["fairmoney", "FairMoney"], ["mono", "Mono"],
+    ["okra", "Okra"], ["stitch", "Stitch"], ["pngme", "Pngme"], ["kippa", "Kippa"],
+    ["brass", "Brass"], ["float", "Float"], ["duplo", "Duplo"], ["breadwinner", "Breadwinner"],
+    ["juicyway", "Juicyway"], ["fincra", "Fincra"], ["leatherback", "Leatherback"], ["nala", "NALA"],
+    ["chipper-cash", "Chipper Cash"], ["mpharma", "mPharma"], ["helium-health", "Helium Health"], ["vendease", "Vendease"],
+    ["shuttlers", "Shuttlers"], ["sabi", "Sabi"], ["thepeer", "Thepeer"], ["paystack", "Paystack"],
+    ["deel", "Deel"], ["remote-com", "Remote"], ["multiplier", "Multiplier"], ["rippling", "Rippling"],
+    ["hotjar", "Hotjar"], ["doist", "Doist"], ["toggl", "Toggl"], ["help-scout", "Help Scout"],
+    ["kit", "Kit"], ["beehiiv", "beehiiv"], ["descript", "Descript"], ["loom", "Loom"],
+    ["superhuman", "Superhuman"], ["notion", "Notion"], ["raycast", "Raycast"], ["vanta", "Vanta"],
   ].map(([token, employer]) => ({ ats: "ashby" as Ats, token, employer })),
   ...[
     ["flutterwave", "Flutterwave"], ["kuda", "Kuda"], ["teamapt", "TeamApt"], ["paga", "Paga"],
     ["interswitch", "Interswitch"], ["moniepoint", "Moniepoint"], ["cowrywise", "Cowrywise"], ["sterling", "Sterling"],
     ["helium-health", "Helium Health"], ["remote", "Remote"], ["hubstaff", "Hubstaff"],
+    ["piggyvest", "PiggyVest"], ["risevest", "Risevest"], ["carbon", "Carbon"], ["lemfi", "LemFi"],
+    ["seamlesshr", "SeamlessHR"], ["eden-life", "Eden Life"], ["vendease", "Vendease"], ["sabi", "Sabi"],
+    ["termii", "Termii"], ["paga-group", "Paga"], ["wema-bank", "Wema Bank"], ["access-bank", "Access Bank"],
+    ["sterling-bank", "Sterling Bank"], ["fcmb", "FCMB"], ["stanbic", "Stanbic IBTC"], ["mtn-nigeria", "MTN Nigeria"],
+    ["airtel-africa", "Airtel Africa"], ["jumia", "Jumia"], ["konga", "Konga"], ["andela", "Andela"],
     ["toggl", "Toggl"], ["kinsta", "Kinsta"], ["semrush", "Semrush"], ["typeform", "Typeform"],
   ].map(([token, employer]) => ({ ats: "workable" as Ats, token, employer })),
   ...[
@@ -84,7 +119,122 @@ const BOARDS: Board[] = [
   ...[
     ["hotjar", "Hotjar"], ["kuda", "Kuda"], ["paystack", "Paystack"], ["remote", "Remote"],
   ].map(([token, employer]) => ({ ats: "recruitee" as Ats, token, employer })),
+  // Batch 2 widening: worldwide-hiring employers, African employers, NGOs.
+  ...[
+    ["wikimedia", "Wikimedia Foundation"], ["chesscom", "Chess.com"], ["proton", "Proton"], ["tailscale", "Tailscale"],
+    ["brave", "Brave"], ["bitwarden", "Bitwarden"], ["web3foundation", "Web3 Foundation"], ["paritytechnologies", "Parity Technologies"],
+    ["dfinity", "DFINITY Foundation"], ["protocollabs", "Protocol Labs"], ["offchainlabs", "Offchain Labs"], ["figment", "Figment"],
+    ["messari", "Messari"], ["stellar", "Stellar Development Foundation"], ["stellardevelopmentfoundation", "Stellar Development Foundation"],
+    ["blockchain", "Blockchain.com"], ["valr", "VALR"], ["alxafrica", "ALX Africa"], ["alx", "ALX Africa"], ["dalberg", "Dalberg"],
+    ["dlight", "d.light"], ["crossboundary", "CrossBoundary"], ["r4d", "Results for Development"], ["villagereach", "VillageReach"],
+    ["sunking", "Sun King"], ["bboxx", "BBOXX"], ["lumos", "Lumos"], ["bolt", "Bolt"], ["max", "MAX"], ["ehealthafrica", "eHealth Africa"],
+    ["pathfinderinternational", "Pathfinder International"], ["malariaconsortium", "Malaria Consortium"], ["innovationsforpovertyaction", "Innovations for Poverty Action"],
+    ["poverty-action", "Innovations for Poverty Action"], ["ipa", "Innovations for Poverty Action"], ["thinkific", "Thinkific"], ["elementor", "Elementor"],
+    ["wpengine", "WP Engine"], ["automatticinc", "Automattic"], ["taskus", "TaskUs"], ["teleport", "Teleport"], ["planetscale", "PlanetScale"],
+    ["fivetran", "Fivetran"], ["cloudflare", "Cloudflare"], ["datadog", "Datadog"], ["okta", "Okta"], ["affirm", "Affirm"], ["airbnb", "Airbnb"],
+    ["dropboxinc", "Dropbox"], ["chainlinklabs", "Chainlink Labs"], ["uniswaplabs", "Uniswap Labs"], ["aptoslabs", "Aptos Labs"], ["mysten", "Mysten Labs"],
+    ["wintermute", "Wintermute"], ["anchorage", "Anchorage Digital"], ["fireblocks", "Fireblocks"], ["ledn", "Ledn"], ["bitso", "Bitso"],
+    ["paxos", "Paxos"], ["moonpay", "MoonPay"], ["ramp", "Ramp Network"], ["transak", "Transak"], ["onafriqcareers", "Onafriq"],
+    ["canonical_managed_posts", "Canonical"], ["beaconpowerservices", "Beacon Power Services"],
+    ["tradedepot", "TradeDepot"], ["wasokocareers", "Wasoko"], ["moniepointinc", "Moniepoint"], ["sterlingbankng", "Sterling Bank"],
+  ].map(([token, employer]) => ({ ats: "greenhouse" as Ats, token, employer })),
+  ...[
+    ["Yassir", "Yassir"], ["tokenmetrics", "Token Metrics"], ["aleph", "Aleph"],
+    ["chess", "Chess.com"], ["bybit", "Bybit"], ["blockchain", "Blockchain.com"], ["chainsafe", "ChainSafe"], ["tradedepot", "TradeDepot"],
+    ["ehealthafrica", "eHealth Africa"], ["bboxx", "BBOXX"], ["crossboundary", "CrossBoundary"], ["altschool", "AltSchool Africa"],
+    ["stears", "Stears"], ["mpost", "mPost"], ["omnibiz", "Omnibiz"], ["kudi", "Nomba"], ["nomba", "Nomba"], ["credpal", "CredPal"],
+    ["bankly", "Bankly"], ["bumpa", "Bumpa"], ["prospa", "Prospa"], ["brass", "Brass"], ["autochek", "Autochek"], ["moove-africa", "Moove"],
+    ["mozilla", "Mozilla"], ["wikimedia", "Wikimedia Foundation"], ["yoast", "Yoast"], ["nextcloud", "Nextcloud"], ["toptal", "Toptal"],
+    ["valr", "VALR"], ["ajaib", "Ajaib"], ["zerion", "Zerion"], ["consensys", "Consensys"], ["metamask", "MetaMask"], ["immutable", "Immutable"],
+    ["animoca-brands", "Animoca Brands"], ["okx", "OKX"], ["kucoin", "KuCoin"], ["crypto", "Crypto.com"], ["ripple", "Ripple"],
+  ].map(([token, employer]) => ({ ats: "lever" as Ats, token, employer })),
+  ...[
+    ["m-kopa", "M-KOPA"], ["lemfi", "LemFi"],
+    ["chess", "Chess.com"], ["zama", "Zama"], ["lightdash", "Lightdash"], ["mintlify", "Mintlify"], ["dagster", "Dagster Labs"], ["prefect", "Prefect"],
+    ["infisical", "Infisical"], ["cal-com", "Cal.com"], ["documenso", "Documenso"], ["twenty", "Twenty"], ["appsmith", "Appsmith"], ["plane", "Plane"],
+    ["tldraw", "tldraw"], ["warp", "Warp"], ["coder", "Coder"], ["gitpod", "Gitpod"], ["ollama", "Ollama"], ["trigger", "Trigger.dev"], ["inngest", "Inngest"],
+    ["convex", "Convex"], ["paddle", "Paddle"], ["bitwarden", "Bitwarden"], ["proton", "Proton"], ["uniswap", "Uniswap Labs"], ["eigen-labs", "Eigen Labs"],
+    ["celestia", "Celestia"], ["offchain-labs", "Offchain Labs"], ["wormhole", "Wormhole"], ["layerzero", "LayerZero"], ["aztec", "Aztec"], ["starkware", "StarkWare"],
+    ["blockworks", "Blockworks"], ["kiln", "Kiln"], ["ledger", "Ledger"], ["base", "Base"], ["moonpay", "MoonPay"], ["privy", "Privy"], ["dynamic", "Dynamic"],
+    ["ramp-network", "Ramp Network"], ["mural", "Mural"], ["lemon", "Lemon"], ["sendwave", "Sendwave"], ["onafriq", "Onafriq"], ["mpesa", "M-Pesa"],
+    ["umba", "Umba"], ["kora", "Kora"], ["korapay", "Korapay"], ["bitnob", "Bitnob"], ["nomba", "Nomba"], ["paystack-careers", "Paystack"], ["stears", "Stears"],
+    ["altschool", "AltSchool Africa"], ["alx", "ALX Africa"], ["semicolon", "Semicolon Africa"], ["bumpa", "Bumpa"], ["mavin", "Mavin"], ["tix", "Tix Africa"],
+    ["wikimedia-foundation", "Wikimedia Foundation"], ["givedirectly", "GiveDirectly"], ["oneacrefund", "One Acre Fund"], ["zipline", "Zipline"],
+  ].map(([token, employer]) => ({ ats: "ashby" as Ats, token, employer })),
+  ...[
+    ["paystack", "Paystack"], ["stears", "Stears"], ["ehealth-africa", "eHealth Africa"], ["ehealthafrica", "eHealth Africa"], ["bboxx", "BBOXX"],
+    ["daystar-power", "Daystar Power"], ["arnergy", "Arnergy"], ["altschool-africa", "AltSchool Africa"], ["alx-africa", "ALX Africa"], ["credpal", "CredPal"],
+    ["bankly", "Bankly"], ["nomba", "Nomba"], ["moove", "Moove"], ["bumpa", "Bumpa"], ["prospa", "Prospa"], ["autochek", "Autochek"], ["tradedepot", "TradeDepot"],
+    ["omnibiz", "Omnibiz"], ["max-ng", "MAX"], ["gokada", "Gokada"], ["mines", "Mines"], ["lidya", "Lidya"], ["anchor", "Anchor"], ["brass", "Brass"],
+    ["ihs-towers", "IHS Towers"], ["seplat", "Seplat"], ["dangote", "Dangote"], ["union-bank", "Union Bank"], ["fidelity-bank", "Fidelity Bank"],
+    ["zenith-bank", "Zenith Bank"], ["gtco", "GTCO"], ["uba", "UBA"], ["first-bank", "FirstBank"], ["ecobank", "Ecobank"], ["coronation", "Coronation"],
+    ["opay", "OPay"], ["palmpay", "PalmPay"], ["teamapt-limited", "Moniepoint"], ["sterling-one", "Sterling One Foundation"], ["tony-elumelu-foundation", "Tony Elumelu Foundation"],
+    ["aiesec", "AIESEC"], ["techcabal", "TechCabal"], ["smileid", "Smile ID"], ["smile-identity", "Smile ID"], ["ajocard", "AjoCard"], ["chowdeck", "Chowdeck"],
+    ["glovo", "Glovo"], ["yango", "Yango"], ["indrive", "inDrive"], ["wikimedia", "Wikimedia Foundation"], ["doist", "Doist"], ["automattic", "Automattic"],
+  ].map(([token, employer]) => ({ ats: "workable" as Ats, token, employer })),
+  ...[
+    ["Jumia", "Jumia"], ["IHSTowers", "IHS Towers"], ["Bolt", "Bolt"], ["UBA", "UBA"], ["Dangote", "Dangote"], ["Glovo", "Glovo"], ["Yango", "Yango"],
+    ["PwC", "PwC"], ["Deloitte", "Deloitte"], ["KPMG", "KPMG"], ["Airtel", "Airtel Africa"], ["Unilever", "Unilever"], ["Nestle", "Nestle"],
+    ["GuinnessNigeria", "Guinness Nigeria"], ["Diageo", "Diageo"], ["Heineken", "Heineken"], ["Olam", "Olam"], ["Sanofi", "Sanofi"],
+  ].map(([token, employer]) => ({ ats: "smartrecruiters" as Ats, token, employer })),
 ];
+
+/** Sentences in the body that talk about where the hire can be. */
+const WHERE_TALK =
+  /\b(based in|located in|locat(ed|ion)|resid(e|ent|ency|ing)|time ?zones?|work from|right to work|authori[sz]ed to work|work permit|visa|sponsor|countr(y|ies)|regions?|anywhere|worldwide|global(ly)?|remote|emea|africa|nigeria|lagos|united states|u\.s\.|\busa?\b|americas|europe|united kingdom|\buk\b|eligib)/i;
+/**
+ * Body wording about where the HIRE may be (not the company's reach or
+ * its customers): "Location: This role will be based remotely worldwide",
+ * "This is a globally remote role", "available anywhere in the world",
+ * "We hire globally", "open to candidates in EMEA", "based in Nigeria".
+ */
+const NG_PLACE = "(nigeria|lagos|abuja|ibadan|minna|lafia|port harcourt|kano|kaduna|asaba|benin city|enugu|owerri|oshogbo|osogbo|ilorin|jos|calabar|uyo|warri|abeokuta|akure|maiduguri|sokoto|yola|makurdi|ikeja|lekki|victoria island)";
+const PLACE_YES = `(worldwide|world-wide|globally|global|anywhere(?! in (?!the world))|any country|all countries|emea|africa|${NG_PLACE.slice(1, -1)})`;
+const BODY_YES = new RegExp(
+  [
+    `\\blocation\\s*:\\s*[^.:]{0,140}\\b${PLACE_YES}\\b`,
+    `\\b(this|the) (role|position|job|opportunity) (is|will be|can be|may be)( a)?( fully| globally| 100%)? (remote|based remotely|home[- ]based)[^.]{0,80}\\b${PLACE_YES}\\b`,
+    `\\bglobally[- ]remote (role|position|job)\\b`,
+    `\\b(remote )?(position|role|job) (is )?available anywhere in the world\\b`,
+    `\\b(we|you can|you may|you could) (hire|recruit|work|be based|be located|live|apply)( from)? (globally|worldwide|internationally|anywhere)\\b`,
+    `\\bopen to (candidates|applicants|people|talent) (based |located |living )?(in|from|across) (any|all|africa|nigeria|emea|the emea)`,
+    `\\b(must be|should be|ideally|you are|you're|candidates?|applicants?)[^.]{0,30}\\b(based|located|resident|living) in (nigeria|africa|lagos|abuja|emea|sub-saharan africa|west africa)\\b`,
+    `\\bwork from anywhere(?! in (?!the world))\\b`,
+    // A workplace stated in Nigeria: "Based in Abuja, you will ...", "This role is based in Lagos", "Locations: Lagos | Oshogbo".
+    `(?:^|[.!?:]\\s+|\\b(?:role|position|job|you will be|you'll be|will be|is|are)\\s+)(?:primarily |fully )?based (?:in|out of) ${NG_PLACE}\\b`,
+    `\\blocations?\\s*:\\s*[^.]{0,60}\\b${NG_PLACE}\\b`,
+    `\\b(?:work|working) (?:from|in|at) (?:our|the) (?:${NG_PLACE.slice(1, -1)}) (?:office|hub|headquarters)\\b`,
+  ].join("|"),
+  "i",
+);
+/** Body wording that limits the hire to places that exclude Nigeria. */
+const BODY_NO =
+  /\b(must (be|reside|live)( (based|located))? in (the )?(us|u\.s\.|united states|usa|uk|united kingdom|europe|eu|canada|americas|south africa|kenya|india)|(require|requires|required)[^.]{0,40}(to be )?(located|based|resident) in (the )?(united states|us|usa|uk|united kingdom|europe|eu|canada|americas|south africa)|(?<!(applies|apply|applicable) (only )?to )(us|u\.s\.|united states|uk|eu|europe|canada)[- ]based (role|position|candidates|applicants|employees)(?! only)|authori[sz]ed to work in the (us|u\.s\.|united states|uk|united kingdom|eu)|right to work in the (uk|us|eu)|(americas|north america|us|usa|europe|eu|apac|latam) only|preferred location: (usa|us|united states|europe|uk)|european time ?zones?|(within|in) (the )?(us|americas|european|pacific|eastern|central european) time ?zones?|\b(est|pst|cet|cst)\b (hours|time ?zone)|\bre ?1\b|\bre ?5\b|fsca|sarb|cannot sponsor|unable to sponsor|not able to sponsor|no (visa )?sponsorship)/i;
+/** The sentence around a match. */
+function around(text: string, index: number, length: number): string {
+  const dot = text.lastIndexOf(". ", index);
+  const start = Math.max(dot === -1 ? 0 : dot + 2, index - 200, 0);
+  const endDot = text.indexOf(". ", index + length);
+  const end = Math.min(endDot === -1 ? text.length : endDot + 1, index + length + 200);
+  return text.slice(start, end).trim();
+}
+export function bodyEligibility(body: string): { verdict: "yes" | "no" | "conflict" | "silent"; quote: string; against: string; sentences: string[] } {
+  const yes = BODY_YES.exec(body);
+  const no = BODY_NO.exec(body);
+  const sentences: string[] = [];
+  const talk = new RegExp(WHERE_TALK.source, "gi");
+  let m: RegExpExecArray | null;
+  while ((m = talk.exec(body)) && sentences.length < 8) {
+    const s = around(body, m.index, m[0].length);
+    if (!sentences.includes(s)) sentences.push(s);
+  }
+  const q = (x: RegExpExecArray | null) => (x ? around(body, x.index, x[0].length) : "");
+  if (yes && no) return { verdict: "conflict", quote: q(yes), against: q(no), sentences };
+  if (no) return { verdict: "no", quote: "", against: q(no), sentences };
+  if (yes) return { verdict: "yes", quote: q(yes), against: "", sentences };
+  return { verdict: "silent", quote: "", against: "", sentences };
+}
+const PAY_SENTENCE = /[^.]*\b(salary|compensation|pay range|base pay|pay band|remuneration|per (annum|year|month|hour))\b[^.]*[$€£₦]\s?\d[^.]*\.|[^.]*[$€£₦]\s?\d[\d,.]*\s?[kK]?\s?(-|–|to)\s?[$€£₦]?\s?\d[^.]*\b(salary|year|annum|month|hour|base)\b[^.]*\./i;
 
 export interface IntakeJob {
   employer: string;
@@ -102,6 +252,12 @@ export interface IntakeJob {
   posted: string | null;
   excerpt: string;
   checkedAt: string;
+  bodyVerdict: "yes" | "no" | "conflict" | "silent";
+  bodyQuote: string;
+  bodyAgainst: string;
+  bodySentences: string[];
+  payInBody: string | null;
+  body: string;
 }
 
 const UA = "AlphaScoutBot/1.0 (+https://alpha-scout.vercel.app; direct jobs intake)";
@@ -154,11 +310,21 @@ function judge(b: Board, raw: { title: string; url: string; location: string; wo
       source = "description";
     }
   }
+  const be = bodyEligibility(desc);
+  // The body is the authority: an unclear location field (for example
+  // "Remote" alone) passes when the body states worldwide, Africa, EMEA or
+  // Nigeria eligibility.
+  if (!eligibility && !nigeriaBased && (be.verdict === "yes" || be.verdict === "conflict") && remote) {
+    eligibility = be.quote.slice(0, 240);
+    source = "description";
+  }
   if (!eligibility && !nigeriaBased) return { reject: `eligibility not stated for Nigeria (location: ${loc || "none"})` };
   if (!remote && !nigeriaBased) return { reject: `not remote (location: ${loc})` };
   const dl = desc.match(DEADLINE_SENTENCE);
-  const pay = raw.pay ?? desc.match(PAY)?.[1] ?? null;
+  const pay = raw.pay ?? null;
   return {
+    bodyVerdict: be.verdict, bodyQuote: be.quote, bodyAgainst: be.against, bodySentences: be.sentences,
+    payInBody: desc.match(PAY_SENTENCE)?.[0]?.trim().slice(0, 240) ?? null, body: desc.slice(0, 2500),
     employer: b.employer, ats: b.ats, title: raw.title.trim(), url: raw.url, location: loc, remote, nigeriaBased,
     eligibility, eligibilitySource: source, team: raw.team ?? "", pay: pay ? String(pay).trim() : null,
     deadline: dl ? dl[0].trim().slice(0, 200) : null, posted: raw.posted ?? null, excerpt: desc.slice(0, 500), checkedAt: now,
@@ -194,6 +360,12 @@ async function readBoard(b: Board): Promise<{ jobs: any[]; found: boolean }> {
   }
   if (b.ats === "workable") {
     const j = await getJson(`https://apply.workable.com/api/v1/widget/accounts/${t}?details=true`);
+    // The widget list carries no job text; read each job's own record.
+    for (const x of j?.jobs ?? []) {
+      if (!x.shortcode || x.description) continue;
+      const one = await getJson(`https://apply.workable.com/api/v2/accounts/${t}/jobs/${x.shortcode}`);
+      if (one) x.description = [one.description, one.requirements, one.benefits].filter(Boolean).join(" ");
+    }
     return { found: !!j?.jobs, jobs: (j?.jobs ?? []).map((x: any) => ({
       title: x.title, url: x.url ?? x.shortlink ?? x.application_url,
       location: [x.telecommuting ? "Remote" : "", x.city, x.state, x.country, ...(x.locations ?? []).map((l: any) => [l.city, l.country].filter(Boolean).join(", "))].filter(Boolean).join("; "),
@@ -218,7 +390,8 @@ async function readBoard(b: Board): Promise<{ jobs: any[]; found: boolean }> {
 async function main() {
   const kept: IntakeJob[] = [];
   const boards: { employer: string; ats: Ats; token: string; found: boolean; roles: number; kept: number; rejects: Record<string, number> }[] = [];
-  for (const b of BOARDS) {
+  const unique = [...new Map(BOARDS.map((b) => [`${b.ats}:${b.token.toLowerCase()}`, b])).values()];
+  for (const b of unique) {
     const { jobs, found } = await readBoard(b);
     const rejects: Record<string, number> = {};
     let n = 0;
