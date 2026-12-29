@@ -477,9 +477,17 @@ export default function Home() {
   const [forYouRequested, setForYouRequested] = useState(false);
   const [forYouPrompt, setForYouPrompt] = useState(false);
   const [cloudReady, setCloudReady] = useState(false);
+  // Auth starts unresolved. Signed-in-only UI such as Ask Scout
+  // waits for the first auth state event, so a stale stored session
+  // that then fails refresh cannot flash the pill at a signed-out
+  // visitor before disappearing.
+  const [authResolved, setAuthResolved] = useState(false);
   useEffect(() => {
     const supabase = getBrowserSupabase();
-    if (!supabase) return;
+    if (!supabase) {
+      setAuthResolved(true);
+      return;
+    }
     supabase.auth.getSession().then(({ data }) => {
       const u = data.session?.user ?? null;
       setUserEmail(u?.email ?? null);
@@ -494,6 +502,7 @@ export default function Home() {
         const u = session?.user ?? null;
         setUserEmail(u?.email ?? null);
         setUserId(u?.id ?? null);
+        setAuthResolved(true);
         if (!u) setCloudReady(false);
       },
     );
@@ -2396,7 +2405,7 @@ export default function Home() {
         }}
         onSignedUp={() => setJustSignedUp(true)}
       />
-      <Chatbot signedIn={userEmail !== null} />
+      <Chatbot signedIn={authResolved && userEmail !== null} />
     </div>
   );
 }
