@@ -536,3 +536,101 @@ test("enrolment and graduation-year conflicts are excluded", () => {
   assert.equal(scoreDeal(recentOnly, older, NOW).excluded, true);
   assert.equal(scoreDeal(recentOnly, p, NOW).excluded, false);
 });
+
+test("women-only listings screen by gender, topics do not", () => {
+  const womenOnly = deal("Women in STEM Scholarship", "scholarships", {
+    eligibility: "Women from eligible countries including Nigeria.",
+    requirements: "Woman applicant with a STEM degree.",
+  });
+  const topic = deal("Research Fellowship on Violence Against Women", "fellowships", {
+    eligibility: "Open to all genders working on violence against women.",
+  });
+  const encouraged = deal("Journalism Fellowship", "fellowships", {
+    eligibility: "Journalists in Nigeria. Women are highly encouraged to apply.",
+  });
+  const male = scoreDeal(womenOnly, profile({ gender: "male" }), NOW);
+  assert.equal(male.excluded, true);
+  assert.equal(isProfileMatch({ ...male, alignments: ["field"] }), false);
+  const female = scoreDeal(womenOnly, profile({ gender: "female" }), NOW);
+  assert.equal(female.excluded, false);
+  assert.ok(female.reasons.includes("Open to women"));
+  for (const gender of ["non-binary", "prefer-not-to-say", ""] as const) {
+    const m = scoreDeal(womenOnly, profile({ gender }), NOW);
+    assert.equal(m.excluded, false);
+    assert.equal(m.tier, "check-fit");
+    assert.match(m.note ?? "", /aimed at women/);
+  }
+  // Women and non-binary wording includes non-binary profiles.
+  const both = deal("Fellowship for Women and Nonbinary Journalists", "fellowships", {
+    eligibility: "Open to women and nonbinary journalists of all nationalities.",
+  });
+  const nb = scoreDeal(both, profile({ gender: "non-binary" }), NOW);
+  assert.equal(nb.excluded, false);
+  assert.ok(nb.reasons.some((r) => r.includes("non-binary")));
+  assert.equal(scoreDeal(both, profile({ gender: "male" }), NOW).excluded, true);
+  // Topic and encouragement wording never screen a male profile.
+  assert.equal(scoreDeal(topic, profile({ gender: "male" }), NOW).excluded, false);
+  const enc = scoreDeal(encouraged, profile({ gender: "male" }), NOW);
+  assert.equal(enc.excluded, false);
+  assert.equal(enc.note, null);
+});
+
+test("age limits screen by year of birth, boundary stays check-fit", () => {
+  const youth = deal("Youth Leaders Programme", "fellowships", {
+    eligibility: "Young people aged 18-29 in Nigeria.",
+  });
+  const older = scoreDeal(youth, profile({ birthYear: 1990 }), NOW);
+  assert.equal(older.excluded, true);
+  assert.match(older.exclusionReason ?? "", /aged 18 to 29/);
+  const inside = scoreDeal(youth, profile({ birthYear: 2002 }), NOW);
+  assert.equal(inside.excluded, false);
+  assert.ok(inside.reasons.includes("Within the age range"));
+  // Age 30 against a 29 cap could be a birthday boundary: note, not out.
+  const boundary = scoreDeal(youth, profile({ birthYear: 1996 }), NOW);
+  assert.equal(boundary.excluded, false);
+  assert.equal(boundary.tier, "check-fit");
+  assert.match(boundary.note ?? "", /close to your age/);
+  // Unanswered: no screening at all.
+  const unanswered = scoreDeal(youth, profile({}), NOW);
+  assert.equal(unanswered.excluded, false);
+  assert.equal(unanswered.note, null);
+  // Born-after wording and widest reading of several limits.
+  const bornAfter = deal("PhD Scholarship", "scholarships", {
+    eligibility: "PhD applicants born after 1 Jan 1992.",
+  });
+  assert.equal(
+    scoreDeal(bornAfter, profile({ birthYear: 1985 }), NOW).excluded,
+    true,
+  );
+  const levels = deal("Eiffel-style Scholarship", "scholarships", {
+    requirements: "Master's age max 29, PhD max 35.",
+  });
+  assert.equal(
+    scoreDeal(levels, profile({ birthYear: 1994 }), NOW).excluded,
+    false,
+  );
+});
+
+test("gender and birth year: backward compat, completeness unpenalised", () => {
+  const old = sanitizeProfile({ status: "student", field: "law" });
+  assert.equal(old.gender, "");
+  assert.equal(old.birthYear, null);
+  const junk = sanitizeProfile({ gender: "x", birthYear: 1800 });
+  assert.equal(junk.gender, "");
+  assert.equal(junk.birthYear, null);
+  const kept = sanitizeProfile({ gender: "female", birthYear: 2001 });
+  assert.equal(kept.gender, "female");
+  assert.equal(kept.birthYear, 2001);
+  // Sensitive answers do not change completeness either way.
+  const base = profile({ status: "student", field: "law" });
+  const withSensitive = profile({
+    status: "student",
+    field: "law",
+    gender: "female",
+    birthYear: 2001,
+  });
+  assert.deepEqual(
+    profileCompleteness(withSensitive),
+    profileCompleteness(base),
+  );
+});

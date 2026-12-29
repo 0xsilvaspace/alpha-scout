@@ -53,6 +53,12 @@ export type ExperienceBand = "none" | "0-1" | "1-3" | "3-5" | "5-plus";
 
 export type LocationPreference = "remote" | "nigeria" | "relocate" | "any";
 
+export type ProfileGender =
+  | "female"
+  | "male"
+  | "non-binary"
+  | "prefer-not-to-say";
+
 export interface UserProfile {
   status: ProfileStatus | "";
   education: EducationLevel | "";
@@ -73,6 +79,16 @@ export interface UserProfile {
    */
   summary: string;
   interests: string[];
+  /**
+   * Optional gender, used only to screen clearly gender-specific
+   * listings (for example women-only) in For You.
+   */
+  gender: ProfileGender | "";
+  /**
+   * Optional year of birth, used only to screen clearly stated
+   * age limits in For You. Year only, never a full date of birth.
+   */
+  birthYear: number | null;
 }
 
 export const EMPTY_PROFILE: UserProfile = {
@@ -88,6 +104,8 @@ export const EMPTY_PROFILE: UserProfile = {
   skills: "",
   summary: "",
   interests: [],
+  gender: "",
+  birthYear: null,
 };
 
 export const STATUS_OPTIONS: { id: ProfileStatus; label: string }[] = [
@@ -151,6 +169,13 @@ function normalizeLocationPreferences(
   );
   return picked.includes("any") ? ["any"] : picked;
 }
+
+export const GENDER_OPTIONS: { id: ProfileGender; label: string }[] = [
+  { id: "female", label: "Female" },
+  { id: "male", label: "Male" },
+  { id: "non-binary", label: "Non-binary" },
+  { id: "prefer-not-to-say", label: "Prefer not to say" },
+];
 
 export const COUNTRY_OPTIONS: string[] = [
   "Nigeria",
@@ -273,7 +298,12 @@ export const PROFILE_INTERESTS: ProfileInterest[] = [
 
 const INTEREST_BY_ID = new Map(PROFILE_INTERESTS.map((i) => [i.id, i]));
 
-/** How many answer groups are filled, out of the total groups. */
+/**
+ * How many answer groups are filled, out of the total groups.
+ * Gender and year of birth are deliberately not counted: they are
+ * sensitive, optional screening answers, and skipping them must
+ * never make a profile look less complete.
+ */
 export function profileCompleteness(profile: UserProfile): {
   filled: number;
   total: number;
@@ -350,6 +380,16 @@ export function sanitizeProfile(raw: unknown): UserProfile {
     // Profiles saved before the summary field have no summary key;
     // they load with an empty summary, nothing else changes.
     summary: text(r.summary, 1000),
+    // Profiles saved before gender and birth year have neither
+    // key; they load unanswered, so nothing is screened.
+    gender: pick(r.gender, GENDER_OPTIONS.map((o) => o.id)),
+    birthYear:
+      typeof r.birthYear === "number" &&
+      Number.isInteger(r.birthYear) &&
+      r.birthYear >= 1900 &&
+      r.birthYear <= new Date().getFullYear()
+        ? r.birthYear
+        : null,
     interests: Array.isArray(r.interests)
       ? r.interests.filter(
           (id): id is string =>
@@ -953,6 +993,175 @@ export function scoreDeal(
       exclude("This is for Nigerian citizens only.");
     }
   }
+  // Gender-specific listings, only where the listing text is
+  // clear (Kenneth, 29 Dec 2026). Topic mentions (research on
+  // violence against women, women's health open to all genders)
+  // and encouragement wording (women are encouraged to apply)
+  // are not restrictions and never screen anyone.
+  const eligibilityText =
+    `${deal.title} ${deal.eligibility} ${deal.requirements}`.toLowerCase();
+  const encouragedOnly =
+    /(women|female|girls)[^.]{0,40}(encouraged|welcome)|encouraged[^.]{0,40}(women|female)/.test(
+      eligibilityText,
+    );
+  const openToAllGenders =
+    /open to all genders|all genders (are )?(welcome|eligible)|regardless of gender/.test(
+      eligibilityText,
+    );
+  const womenAndNonbinary =
+    /women and non-?binary|female and non-?binary/.test(eligibilityText);
+  const womenOnly =
+    !openToAllGenders &&
+    (womenAndNonbinary ||
+      /\b(women|female|girls)[- ]only\b|\bonly (open to )?(women|females?|girls)\b|\bopen to (women|females?) only\b/.test(
+        eligibilityText,
+      ) ||
+      (!encouragedOnly &&
+        (/\b(woman|women|female) (applicants?|founders?|leaders?|journalists?|researchers?|entrepreneurs?|scientists?|professionals?|graduates?|students?|nationals?|citizens?)\b/.test(
+          eligibilityText,
+        ) ||
+          /\b(women|female) (from|in) (eligible|african|developing|low)/.test(
+            eligibilityText,
+          ) ||
+          /\bafrican women\b|\byoung african women\b/.test(
+            eligibilityText,
+          ) ||
+          /\bfor (women|female) (in|from|entrepreneurs|leaders|journalists|researchers|scientists)\b/.test(
+            eligibilityText,
+          ) ||
+          /\bwomen entrepreneurs award\b|\bwomen in stem scholarship\b/.test(
+            eligibilityText,
+          ) ||
+          /\bfor (women|female)\b/.test(deal.title.toLowerCase()))));
+  const menOnly =
+    !openToAllGenders &&
+    (/\b(men|male|boys)[- ]only\b|\bonly (open to )?(men|males?|boys)\b|\bopen to (men|males?) only\b/.test(
+      eligibilityText,
+    ) ||
+      (!encouragedOnly &&
+        /\b(man|men|male) (applicants?|founders?|leaders?|journalists?|researchers?|entrepreneurs?|scientists?|professionals?)\b/.test(
+          eligibilityText,
+        )));
+  if (womenOnly) {
+    if (profile.gender === "male") {
+      exclude("This opportunity is for women only.");
+    } else if (profile.gender === "female") {
+      reasons.push("Open to women");
+    } else if (profile.gender === "non-binary" && womenAndNonbinary) {
+      reasons.push("Open to women and non-binary applicants");
+    } else {
+      // Non-binary, prefer not to say, or unanswered: wording
+      // varies by programme, so it stays in with a check-fit note.
+      note =
+        note ??
+        "This opportunity is aimed at women. Check the official page for who can apply.";
+      score -= 8;
+    }
+  }
+  if (menOnly) {
+    if (profile.gender === "female") {
+      exclude("This opportunity is for men only.");
+    } else if (profile.gender === "male") {
+      reasons.push("Open to men");
+    } else {
+      note =
+        note ??
+        "This opportunity is aimed at men. Check the official page for who can apply.";
+      score -= 8;
+    }
+  }
+
+  // Age limits clearly stated in the listing, screened only when
+  // the user gave a year of birth. Age from year of birth can be
+  // out by one depending on birthday, so boundary cases stay in
+  // with a check-fit note and only clear misses leave For You.
+  // Several limits in one listing (for example master's max 29,
+  // PhD max 35) use the widest reading, never the strictest.
+  if (profile.birthYear) {
+    const age = now.getFullYear() - profile.birthYear;
+    let minAge: number | null = null;
+    let maxAge: number | null = null;
+    const widen = (min: number | null, max: number | null) => {
+      if (min !== null)
+        minAge = minAge === null ? min : Math.min(minAge, min);
+      if (max !== null)
+        maxAge = maxAge === null ? max : Math.max(maxAge, max);
+    };
+    for (const m of eligibilityText.matchAll(
+      /\b(?:aged?|ages?)\s*(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})\b|\((\d{1,2})\s*(?:-|–)\s*(\d{1,2})\)/g,
+    )) {
+      widen(Number(m[1] ?? m[3]), Number(m[2] ?? m[4]));
+    }
+    for (const m of eligibilityText.matchAll(
+      /\b(?:aged?\s*)?(\d{1,2})\s*(?:or younger|or under|and under)\b|\bage\s*(?:max(?:imum)?|limit)?\s*(\d{1,2})\b[^.]{0,20}\b(?:max|maximum|or younger|or under)\b|\bmax(?:imum)? age\s*(?:of\s*)?(\d{1,2})\b|\bno older than\s*(\d{1,2})\b|\bunder\s*(\d{1,2})\b(?!\s*(?:years?|months?|%|usd|eur|gbp))/g,
+    )) {
+      const value = Number(m[1] ?? m[2] ?? m[3] ?? m[4] ?? m[5]);
+      // "No applicants under 18" is a minimum age, not a cap.
+      const before = eligibilityText.slice(
+        Math.max(0, (m.index ?? 0) - 24),
+        m.index ?? 0,
+      );
+      if (/\b(no|not)\s+(applicants?\s+)?$/.test(before)) {
+        if (value >= 10 && value <= 80) widen(value, null);
+      } else if (value >= 10 && value <= 80) {
+        widen(null, value);
+      }
+    }
+    for (const m of eligibilityText.matchAll(
+      /\b(?:aged?\s*)?(\d{1,2})\s*(?:or older|and over|and above)\b|\bminimum age\s*(?:of\s*)?(\d{1,2})\b|\bage\s*(\d{1,2})\+/g,
+    )) {
+      const value = Number(m[1] ?? m[2] ?? m[3]);
+      if (value >= 10 && value <= 80) widen(value, null);
+    }
+    // A second cap in the same breath, such as master's age max
+    // 29 and PhD max 35, counts too, so the widest reading wins.
+    if (/\bage\b/.test(eligibilityText)) {
+      for (const m of eligibilityText.matchAll(/\bmax(?:imum)?\s*(\d{1,2})\b/g)) {
+        const value = Number(m[1]);
+        if (value >= 10 && value <= 80) widen(null, value);
+      }
+    }
+    const bornAfter = eligibilityText.match(
+      /born (?:after|on or after)(?: \d{1,2} [a-z]+)? (\d{4})|born in (\d{4}) or later/,
+    );
+    if (bornAfter) {
+      widen(null, now.getFullYear() - Number(bornAfter[1] ?? bornAfter[2]));
+    }
+    const bornBefore = eligibilityText.match(
+      /born (?:before|on or before)(?: \d{1,2} [a-z]+)? (\d{4})|born in (\d{4}) or earlier/,
+    );
+    if (bornBefore) {
+      widen(now.getFullYear() - Number(bornBefore[1] ?? bornBefore[2]), null);
+    }
+    if (minAge !== null || maxAge !== null) {
+      const limitLabel =
+        minAge !== null && maxAge !== null
+          ? `aged ${minAge} to ${maxAge}`
+          : maxAge !== null
+            ? `aged ${maxAge} or younger`
+            : `aged ${minAge} or older`;
+      const belowBy = minAge !== null ? minAge - age : 0;
+      const aboveBy = maxAge !== null ? age - maxAge : 0;
+      if (belowBy >= 2 || aboveBy >= 2) {
+        exclude(
+          `This is for people ${limitLabel}. Your year of birth puts you outside that range.`,
+        );
+      } else if (
+        belowBy === 1 ||
+        aboveBy === 1 ||
+        (minAge !== null && age - minAge <= 1) ||
+        (maxAge !== null && maxAge - age <= 1)
+      ) {
+        note =
+          note ??
+          `This is for people ${limitLabel}, close to your age. Check the exact age rule on the official page.`;
+        score -= 6;
+      } else {
+        reasons.push("Within the age range");
+      }
+    }
+  }
+
   // Senior titles against an early-career band are uncertain,
   // not clear ineligibility: check-fit note, ranked later.
   if (

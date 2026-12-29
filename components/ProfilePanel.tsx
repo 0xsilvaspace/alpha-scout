@@ -8,6 +8,7 @@ import {
   EDUCATION_OPTIONS,
   EMPTY_PROFILE,
   EXPERIENCE_OPTIONS,
+  GENDER_OPTIONS,
   LOCATION_OPTIONS,
   OPPORTUNITY_TYPE_OPTIONS,
   PROFILE_INTERESTS,
@@ -316,6 +317,47 @@ export default function ProfilePanel({
             </label>
           </div>
 
+          <div>
+            <ChipGroup
+              label="Gender"
+              options={GENDER_OPTIONS}
+              value={profile.gender}
+              onSelect={(gender) => set({ gender })}
+            />
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <label className="block">
+                <span className="text-sm font-semibold text-stone-900">
+                  Year of birth{" "}
+                  <span className="font-normal text-stone-400">(optional)</span>
+                </span>
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min={1900}
+                  max={new Date().getFullYear()}
+                  placeholder="2002"
+                  value={profile.birthYear ?? ""}
+                  onChange={(e) => {
+                    const value = e.target.value.trim();
+                    const year = Number(value);
+                    set({
+                      birthYear:
+                        value !== "" && Number.isInteger(year) ? year : null,
+                    });
+                  }}
+                  className="mt-2 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900"
+                />
+              </label>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-stone-500">
+              Some opportunities are for women only, and some have age
+              limits. Answering lets For You screen those out when they
+              do not fit you. Both are optional, they do not count
+              toward profile completeness, and deleting your profile
+              removes them.
+            </p>
+          </div>
+
           <fieldset>
             <legend className="text-sm font-semibold text-stone-900">
               Where do you want opportunities?{" "}
@@ -458,7 +500,7 @@ export default function ProfilePanel({
           <div className="rounded-md border border-stone-200 bg-stone-50 px-3 py-2.5 text-xs leading-relaxed text-stone-600">
             <p className="font-semibold text-stone-900">Your privacy</p>
             <p className="mt-1">
-              Your answers, including your profile summary, are used only to match and rank listings for you.{" "}
+              Your answers, including your profile summary, gender and year of birth if you give them, are used only to match and rank listings for you, including screening women-only and age-limited listings.{" "}
               {signedIn
                 ? "They are saved to your account, visible only to you."
                 : "Without an account they stay in this browser on this device."}{" "}
