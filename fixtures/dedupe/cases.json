@@ -576,6 +576,27 @@
           90006
         ]
       ]
+    },
+    {
+      "name": "Pocket Ai same single-purpose URL, brand and 5,555 supply (29 Dec 2026)",
+      "rows": [
+        {
+          "id": 1310,
+          "title": "Pocket Ai - Free mint for Agent ID holders (5,555 supply, BNB Chain)",
+          "sourceUrl": "https://pocket.agenticwallet.workers.dev/"
+        },
+        {
+          "id": 1380,
+          "title": "Pocket Ai - First NFT Free for Binance Agent ID Wallets (5,555 AI Agent NFTs, BNB Chain)",
+          "sourceUrl": "https://pocket.agenticwallet.workers.dev/"
+        }
+      ],
+      "partition": [
+        [
+          1310,
+          1380
+        ]
+      ]
     }
   ]
 }

@@ -27,7 +27,7 @@ import {
   todayLagos,
 } from "./config";
 import { db, finishRun, selectAll, startRun, type OpportunityRow } from "./db";
-import { categoryFixes, duplicateGroups, metrics } from "./quality";
+import { categoryFixes, duplicateGroups, metrics, pastTextDeadline } from "./quality";
 import { hasEligibilityEvidence, hostOf, isBoardHome, isValidDeal, lintDeal, rowToDeal } from "./normalize";
 import { isRepostHost } from "./verify";
 import { compatibleNearMatch, sameOpportunity } from "./dedupe";
@@ -83,6 +83,11 @@ export function buildFeed(
       lintHeld.push({ id: d.id, title: d.title, reason: lint.hold });
       continue;
     }
+    const textDeadline = pastTextDeadline(d, today);
+    if (textDeadline) {
+      lintHeld.push({ id: d.id, title: d.title, reason: `deadline written in listing text has passed (${textDeadline})` });
+      continue;
+    }
     if (lint.scrubbed) scrubbedCount++;
     if (!isValidDeal(d)) {
       invalid.push({ id: d.id, title: d.title });
@@ -125,7 +130,7 @@ export function buildFeed(
   const held = unexplained.length > threshold;
   const carriedOver = [...pinnedCarry, ...(held ? unexplained : [])]
     .map((d) => lintDeal(d))
-    .filter((l) => !l.hold)
+    .filter((l) => !l.hold && !pastTextDeadline(l.deal, today))
     .map((l) => l.deal)
     .filter(isValidDeal);
   const deals = [...fresh, ...carriedOver].sort((a, b) => a.id - b.id);

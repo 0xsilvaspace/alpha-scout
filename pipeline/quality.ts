@@ -73,6 +73,32 @@ export function isDirectLink(d: Pick<Deal, "sourceUrl">): boolean {
   return !AGGREGATOR_HOST.test(hostOf(d.sourceUrl)) && !isSiteRoot(d.sourceUrl);
 }
 
+/**
+ * Deadlines written in listing text that have already passed,
+ * including prerequisite deadlines (admission or offer deadlines
+ * before the scholarship deadline itself). The expiry sweep only
+ * reads expiresOn, so a passed date in eligibility or
+ * requirements must hold the listing for review instead of
+ * showing it as open (Claude review 29 Dec 2026: Aradel,
+ * Reach Oxford, Maastricht, Mastercard AUC).
+ */
+export function pastTextDeadline(
+  d: Pick<Deal, "eligibility" | "requirements">,
+  today: string,
+): string | null {
+  const months: Record<string, string> = {
+    jan: "01", feb: "02", mar: "03", apr: "04", may: "05", jun: "06",
+    jul: "07", aug: "08", sep: "09", oct: "10", nov: "11", dec: "12",
+  };
+  const re =
+    /\b(?:apply before|apply by|application deadline|deadline|closing date|applications close|closes? on|submitted by|submit by|complete application[^.]{0,40}?before|admission[^.]{0,30}?deadline|regular admission deadline)\b[^.]{0,60}?(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(20\d{2})/gi;
+  for (const m of `${d.eligibility} ${d.requirements}`.matchAll(re)) {
+    const iso = `${m[3]}-${months[m[2].toLowerCase().slice(0, 3)]}-${m[1].padStart(2, "0")}`;
+    if (iso < today) return iso;
+  }
+  return null;
+}
+
 export interface Metrics {
   published: number;
   directLinkShare: number;

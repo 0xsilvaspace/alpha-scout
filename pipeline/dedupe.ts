@@ -33,6 +33,7 @@ import {
   aliasKey,
   hasDistinguishingConflict,
   normalizeUrl as siteUrlKey,
+  sameSupplyDuplicate,
   titleKey,
   titlesCompatible,
 } from "../lib/classify";
@@ -76,6 +77,7 @@ export function sameOpportunity(a: Listing, b: Listing): { same: boolean; via: "
   )
     return { same: false, via: null };
   if (aa && aa === ab) return { same: true, via: "alias" };
+  if (sameSupplyDuplicate(a, b)) return { same: true, via: "url" };
   const kb = new Set(siteKeys(b).map((k) => k.key));
   const shared = siteKeys(a).find((k) => k.kind !== "alias" && kb.has(k.key));
   if (!shared) return { same: false, via: null };
