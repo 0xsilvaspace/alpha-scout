@@ -509,8 +509,8 @@ export default function AuthPanel({
           >
             <p className="text-sm leading-relaxed text-stone-600">
               {mode === "signup"
-                ? "Create a free account to browse opportunities, choose the categories you want to see, and save opportunities to your archive."
-                : "Sign in to browse opportunities, see your saved archive and ask Scout, the site assistant."}
+                ? "Create a free account to browse opportunities, choose the categories you want to see, save opportunities to your archive, and set up My Profile for personalised matches."
+                : "Sign in to browse opportunities, see your saved archive, ask Scout, the site assistant, and get personalised matches from My Profile."}
             </p>
             <label className="mt-3 block text-xs font-medium text-stone-600">
               Email

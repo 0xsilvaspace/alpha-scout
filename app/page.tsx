@@ -781,16 +781,18 @@ export default function Home() {
   }, [filteredActive, forYouMatches, savedDeals, archivedDeals, expiringCount]);
 
   // Tabs the user actually sees. Signed out: every category.
-  // Signed in: only their selected categories, plus All, Expiring
-  // soon and Archive. In both cases a tab with no deals in it is
-  // not shown at all until something is added there.
+  // Signed in: only their selected categories, plus All, For You,
+  // Expiring soon and Archive. My Profile and For You are signed-in
+  // only (Kenneth, 29 Dec 2026), so guests never see that tab. In
+  // both cases a tab with no deals in it is not shown at all until
+  // something is added there.
   const visibleTabs = useMemo(
     () =>
       TABS.filter((t) => {
         if ((counts.get(t.id) ?? 0) === 0) return false;
+        if (t.id === "for-you") return signedIn;
         if (
           t.id === "all" ||
-          t.id === "for-you" ||
           t.id === "expiring" ||
           t.id === "archive"
         )
@@ -1161,13 +1163,15 @@ export default function Home() {
             </span>
           </a>
           <div className="ml-auto flex items-center gap-2 text-xs text-stone-500">
-            <button
-              type="button"
-              onClick={() => setProfileOpen(true)}
-              className="rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:border-stone-400"
-            >
-              My Profile
-            </button>
+            {signedIn ? (
+              <button
+                type="button"
+                onClick={() => setProfileOpen(true)}
+                className="rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:border-stone-400"
+              >
+                My Profile
+              </button>
+            ) : null}
             <button
               type="button"
               onClick={() => openFeedback()}
@@ -1206,6 +1210,8 @@ export default function Home() {
                     setSubChoices({});
                     setPrefsLoaded(false);
                     setPickerOpen(false);
+                    setProfileOpen(false);
+                    if (tab === "for-you") setTab("all");
                   }}
                   className="rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-600 hover:border-stone-400"
                 >
@@ -1756,7 +1762,7 @@ export default function Home() {
             <>
               {showAllSections && allSections.length > 0 ? (
                 <>
-                  {profileThin ? (
+                  {!signedIn ? null : profileThin ? (
                     <section
                       aria-label="For You"
                       className="mt-4 rounded-lg border border-green-800/30 bg-green-50 p-4"
@@ -2092,7 +2098,7 @@ export default function Home() {
         )}
 
         <ProfilePanel
-          open={profileOpen}
+          open={profileOpen && signedIn}
           initial={profile}
           signedIn={signedIn}
           onClose={() => setProfileOpen(false)}
