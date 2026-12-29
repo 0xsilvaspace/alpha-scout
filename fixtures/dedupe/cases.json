@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16",
+  "updated": "2026-12-29",
   "about": "Shared dedupe fixture for the app (lib/classify.ts dedupeDeals), the sync (sync-feed.py) and the pipeline (pipeline/dedupe.ts, store, Guardian). Each case lists rows and the expected partition: every inner list is one opportunity, shown exactly once; a list of one id must stay visible on its own. Which row of a group is kept is not asserted (it depends on today's date via expiry). Add a case whenever a dedupe bug is fixed.",
   "cases": [
     {
@@ -461,6 +461,74 @@
         ],
         [
           252
+        ]
+      ]
+    },
+    {
+      "name": "Same role, different state, words in the open: both visible (batch 2 title convention)",
+      "rows": [
+        {
+          "id": 90001,
+          "title": "Moniepoint, Business Relationship Manager, Borno, Nigeria",
+          "sourceUrl": "https://job-boards.greenhouse.io/moniepoint/jobs/90001"
+        },
+        {
+          "id": 90002,
+          "title": "Moniepoint, Business Relationship Manager, Edo, Nigeria",
+          "sourceUrl": "https://job-boards.greenhouse.io/moniepoint/jobs/90002"
+        }
+      ],
+      "partition": [
+        [
+          90001
+        ],
+        [
+          90002
+        ]
+      ]
+    },
+    {
+      "name": "Distinguishing words in parentheses are not read, so titles must carry them in the open (documents the rule)",
+      "rows": [
+        {
+          "id": 90003,
+          "title": "Helium Health, Growth Analyst (Delta State)",
+          "sourceUrl": "https://apply.workable.com/helium-health/j/AAA111/"
+        },
+        {
+          "id": 90004,
+          "title": "Helium Health, Growth Analyst (Oyo State)",
+          "sourceUrl": "https://apply.workable.com/helium-health/j/BBB222/"
+        }
+      ],
+      "partition": [
+        [
+          90003,
+          90004
+        ]
+      ]
+    },
+    {
+      "name": "Same hiring host, two posting ids, identical titles: two roles (Muse's batch 2 lesson)",
+      "todo": "Site rule not yet in lib/classify.ts on main: today these merge by title. Muse to confirm the rule, then drop this todo.",
+      "rows": [
+        {
+          "id": 90005,
+          "title": "Canonical, Senior Software Engineer, Remote Worldwide",
+          "sourceUrl": "https://job-boards.greenhouse.io/canonical/jobs/90005"
+        },
+        {
+          "id": 90006,
+          "title": "Canonical, Senior Software Engineer, Remote Worldwide",
+          "sourceUrl": "https://job-boards.greenhouse.io/canonical/jobs/90006"
+        }
+      ],
+      "partition": [
+        [
+          90005
+        ],
+        [
+          90006
         ]
       ]
     }

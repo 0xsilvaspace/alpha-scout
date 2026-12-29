@@ -135,9 +135,11 @@ const BOARDS: Board[] = [
     ["dropboxinc", "Dropbox"], ["chainlinklabs", "Chainlink Labs"], ["uniswaplabs", "Uniswap Labs"], ["aptoslabs", "Aptos Labs"], ["mysten", "Mysten Labs"],
     ["wintermute", "Wintermute"], ["anchorage", "Anchorage Digital"], ["fireblocks", "Fireblocks"], ["ledn", "Ledn"], ["bitso", "Bitso"],
     ["paxos", "Paxos"], ["moonpay", "MoonPay"], ["ramp", "Ramp Network"], ["transak", "Transak"], ["onafriqcareers", "Onafriq"],
+    ["canonical_managed_posts", "Canonical"], ["beaconpowerservices", "Beacon Power Services"],
     ["tradedepot", "TradeDepot"], ["wasokocareers", "Wasoko"], ["moniepointinc", "Moniepoint"], ["sterlingbankng", "Sterling Bank"],
   ].map(([token, employer]) => ({ ats: "greenhouse" as Ats, token, employer })),
   ...[
+    ["Yassir", "Yassir"], ["tokenmetrics", "Token Metrics"], ["aleph", "Aleph"],
     ["chess", "Chess.com"], ["bybit", "Bybit"], ["blockchain", "Blockchain.com"], ["chainsafe", "ChainSafe"], ["tradedepot", "TradeDepot"],
     ["ehealthafrica", "eHealth Africa"], ["bboxx", "BBOXX"], ["crossboundary", "CrossBoundary"], ["altschool", "AltSchool Africa"],
     ["stears", "Stears"], ["mpost", "mPost"], ["omnibiz", "Omnibiz"], ["kudi", "Nomba"], ["nomba", "Nomba"], ["credpal", "CredPal"],
@@ -147,6 +149,7 @@ const BOARDS: Board[] = [
     ["animoca-brands", "Animoca Brands"], ["okx", "OKX"], ["kucoin", "KuCoin"], ["crypto", "Crypto.com"], ["ripple", "Ripple"],
   ].map(([token, employer]) => ({ ats: "lever" as Ats, token, employer })),
   ...[
+    ["m-kopa", "M-KOPA"], ["lemfi", "LemFi"],
     ["chess", "Chess.com"], ["zama", "Zama"], ["lightdash", "Lightdash"], ["mintlify", "Mintlify"], ["dagster", "Dagster Labs"], ["prefect", "Prefect"],
     ["infisical", "Infisical"], ["cal-com", "Cal.com"], ["documenso", "Documenso"], ["twenty", "Twenty"], ["appsmith", "Appsmith"], ["plane", "Plane"],
     ["tldraw", "tldraw"], ["warp", "Warp"], ["coder", "Coder"], ["gitpod", "Gitpod"], ["ollama", "Ollama"], ["trigger", "Trigger.dev"], ["inngest", "Inngest"],
@@ -186,7 +189,7 @@ const WHERE_TALK =
  * "We hire globally", "open to candidates in EMEA", "based in Nigeria".
  */
 const NG_PLACE = "(nigeria|lagos|abuja|ibadan|minna|lafia|port harcourt|kano|kaduna|asaba|benin city|enugu|owerri|oshogbo|osogbo|ilorin|jos|calabar|uyo|warri|abeokuta|akure|maiduguri|sokoto|yola|makurdi|ikeja|lekki|victoria island)";
-const PLACE_YES = `(worldwide|world-wide|globally|global|anywhere|any country|all countries|emea|africa|${NG_PLACE.slice(1, -1)})`;
+const PLACE_YES = `(worldwide|world-wide|globally|global|anywhere(?! in (?!the world))|any country|all countries|emea|africa|${NG_PLACE.slice(1, -1)})`;
 const BODY_YES = new RegExp(
   [
     `\\blocation\\s*:\\s*[^.:]{0,140}\\b${PLACE_YES}\\b`,
@@ -196,7 +199,7 @@ const BODY_YES = new RegExp(
     `\\b(we|you can|you may|you could) (hire|recruit|work|be based|be located|live|apply)( from)? (globally|worldwide|internationally|anywhere)\\b`,
     `\\bopen to (candidates|applicants|people|talent) (based |located |living )?(in|from|across) (any|all|africa|nigeria|emea|the emea)`,
     `\\b(must be|should be|ideally|you are|you're|candidates?|applicants?)[^.]{0,30}\\b(based|located|resident|living) in (nigeria|africa|lagos|abuja|emea|sub-saharan africa|west africa)\\b`,
-    `\\bwork from anywhere\\b`,
+    `\\bwork from anywhere(?! in (?!the world))\\b`,
     // A workplace stated in Nigeria: "Based in Abuja, you will ...", "This role is based in Lagos", "Locations: Lagos | Oshogbo".
     `(?:^|[.!?:]\\s+|\\b(?:role|position|job|you will be|you'll be|will be|is|are)\\s+)(?:primarily |fully )?based (?:in|out of) ${NG_PLACE}\\b`,
     `\\blocations?\\s*:\\s*[^.]{0,60}\\b${NG_PLACE}\\b`,
