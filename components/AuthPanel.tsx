@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { LogOut, X } from "lucide-react";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 
-type Mode = "signin" | "signup" | "check-email";
+type Mode = "signin" | "signup" | "check-email" | "forgot" | "reset";
 
 function friendlyError(message: string): string {
   const m = message.toLowerCase();
@@ -38,6 +38,8 @@ export default function AuthPanel({
   userEmail,
   onSignedOut,
   onSignedUp,
+  startInReset = false,
+  resetLinkExpired = false,
 }: {
   open: boolean;
   onClose: () => void;
@@ -45,6 +47,10 @@ export default function AuthPanel({
   onSignedOut: () => void;
   /** Called when a brand-new account finishes email verification. */
   onSignedUp?: () => void;
+  /** Open straight into set-a-new-password (returning from a reset email). */
+  startInReset?: boolean;
+  /** The reset link could not be exchanged; offer a fresh request. */
+  resetLinkExpired?: boolean;
 }) {
   const [mode, setMode] = useState<Mode>("signin");
   const [email, setEmail] = useState("");
@@ -80,10 +86,23 @@ export default function AuthPanel({
 
   useEffect(() => {
     if (!open) return;
+    if (startInReset) {
+      clearForm();
+      setMode("reset");
+      return;
+    }
+    if (resetLinkExpired) {
+      clearForm();
+      setMode("forgot");
+      setError(
+        "That reset link has expired or was already used. Request a new one below.",
+      );
+      return;
+    }
     // Fresh, empty sign-in form on every open when signed out.
     if (!userEmail) switchMode("signin");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }, [open, startInReset, resetLinkExpired]);
 
   if (!open) return null;
 
@@ -210,6 +229,63 @@ export default function AuthPanel({
     onClose();
   };
 
+  const handleForgotPassword = async () => {
+    if (busy) return;
+    resetMessages();
+    if (!supabase) {
+      setError("Password reset is not set up yet. Try again later.");
+      return;
+    }
+    if (!email) {
+      setError("Enter your email address first.");
+      return;
+    }
+    setBusy(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/auth/reset`,
+    });
+    setBusy(false);
+    if (error) {
+      // Rate limits and provider errors are safe to show; account
+      // existence is never revealed either way.
+      setError(friendlyError(error.message));
+      return;
+    }
+    setNotice(
+      "If an account exists for that email, a password reset link is on its way. Check your inbox and spam folder.",
+    );
+  };
+
+  const handleSetNewPassword = async () => {
+    if (busy) return;
+    resetMessages();
+    if (!supabase) {
+      setError("Password reset is not set up yet. Try again later.");
+      return;
+    }
+    if (password.length < 6) {
+      setError("Use a password of at least 6 characters.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError("Passwords do not match. Enter the same password in both fields.");
+      return;
+    }
+    setBusy(true);
+    const { error } = await supabase.auth.updateUser({ password });
+    setBusy(false);
+    if (error) {
+      setError(
+        "That reset link has expired or was already used. Request a new one from Forgot password on the sign-in form.",
+      );
+      return;
+    }
+    clearForm();
+    setNotice("Your password has been updated. You are signed in.");
+    setMode("signin");
+    onClose();
+  };
+
   const handleSignOut = async () => {
     if (supabase) await supabase.auth.signOut();
     onSignedOut();
@@ -232,13 +308,17 @@ export default function AuthPanel({
       >
         <div className="flex items-center justify-between">
           <h2 className="text-base font-semibold text-stone-900">
-            {userEmail
-              ? "Your account"
-              : mode === "signup"
-                ? "Create an account"
-                : mode === "check-email"
-                ? "Check your email"
-                : "Sign in"}
+            {mode === "reset"
+              ? "Set a new password"
+              : mode === "forgot"
+                ? "Forgot password"
+                : userEmail
+                  ? "Your account"
+                  : mode === "signup"
+                    ? "Create an account"
+                    : mode === "check-email"
+                      ? "Check your email"
+                      : "Sign in"}
           </h2>
           <button
             type="button"
@@ -250,7 +330,102 @@ export default function AuthPanel({
           </button>
         </div>
 
-        {userEmail ? (
+        {mode === "forgot" ? (
+          <form
+            className="mt-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void handleForgotPassword();
+            }}
+          >
+            <p className="text-sm leading-relaxed text-stone-600">
+              Enter the email you signed up with and we will send a
+              link to set a new password.
+            </p>
+            <label className="mt-3 block text-xs font-medium text-stone-600">
+              Email
+              <input
+                className={inputClass + " mt-1"}
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+              />
+            </label>
+            {notice ? (
+              <p className="mt-2 text-sm text-green-800">{notice}</p>
+            ) : null}
+            {error ? (
+              <p className="mt-2 text-sm text-red-700">{error}</p>
+            ) : null}
+            <button
+              type="submit"
+              disabled={busy || !email}
+              className="mt-4 w-full rounded-md bg-green-800 px-4 py-2.5 text-sm font-medium text-white hover:bg-green-900 disabled:opacity-50"
+            >
+              {busy ? "Please wait..." : "Send reset link"}
+            </button>
+            <div className="mt-4 border-t border-stone-200 pt-3 text-center text-sm text-stone-600">
+              Remembered it?{" "}
+              <button
+                type="button"
+                className="font-medium text-green-800 hover:underline"
+                onClick={() => switchMode("signin")}
+              >
+                Sign in
+              </button>
+            </div>
+          </form>
+        ) : mode === "reset" ? (
+          <form
+            className="mt-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void handleSetNewPassword();
+            }}
+          >
+            <p className="text-sm leading-relaxed text-stone-600">
+              Choose a new password for your account. You will stay
+              signed in on this device.
+            </p>
+            <label className="mt-3 block text-xs font-medium text-stone-600">
+              New password
+              <input
+                className={inputClass + " mt-1"}
+                type="password"
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="At least 6 characters"
+              />
+            </label>
+            <label className="mt-3 block text-xs font-medium text-stone-600">
+              Confirm new password
+              <input
+                className={inputClass + " mt-1"}
+                type="password"
+                autoComplete="new-password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Enter the same password again"
+              />
+            </label>
+            {notice ? (
+              <p className="mt-2 text-sm text-green-800">{notice}</p>
+            ) : null}
+            {error ? (
+              <p className="mt-2 text-sm text-red-700">{error}</p>
+            ) : null}
+            <button
+              type="submit"
+              disabled={busy || !password || !confirmPassword}
+              className="mt-4 w-full rounded-md bg-green-800 px-4 py-2.5 text-sm font-medium text-white hover:bg-green-900 disabled:opacity-50"
+            >
+              {busy ? "Please wait..." : "Set new password"}
+            </button>
+          </form>
+        ) : userEmail ? (
           <div className="mt-4">
             <p className="text-sm text-stone-600">
               Signed in as{" "}
@@ -397,7 +572,24 @@ export default function AuthPanel({
               <p className="mt-2 text-center text-xs leading-relaxed text-stone-500">
                 Proceeding sends a 6-digit verification code to your email.
               </p>
-            ) : null}
+            ) : (
+              <div className="mt-2 text-right">
+                <button
+                  type="button"
+                  className="text-xs font-medium text-green-800 hover:underline"
+                  onClick={() => {
+                    // Keep the email already typed; clear the rest.
+                    setPassword("");
+                    setConfirmPassword("");
+                    setError("");
+                    setNotice("");
+                    setMode("forgot");
+                  }}
+                >
+                  Forgot password?
+                </button>
+              </div>
+            )}
             <div className="mt-4 border-t border-stone-200 pt-3 text-center text-sm text-stone-600">
               {mode === "signup" ? (
                 <>

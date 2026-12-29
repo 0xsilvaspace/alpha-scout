@@ -427,6 +427,23 @@ export default function Home() {
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
+  // Returning from a password reset email: open the auth panel
+  // straight into set-a-new-password, or the expired-link notice.
+  const [authReset, setAuthReset] = useState<"none" | "set" | "expired">(
+    "none",
+  );
+  useEffect(() => {
+    const marker = new URLSearchParams(window.location.search).get(
+      "reset-password",
+    );
+    if (marker === "1" || marker === "expired") {
+      setAuthReset(marker === "1" ? "set" : "expired");
+      setAuthOpen(true);
+      const url = new URL(window.location.href);
+      url.searchParams.delete("reset-password");
+      window.history.replaceState(null, "", url);
+    }
+  }, []);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [feedbackPrefill, setFeedbackPrefill] =
     useState<FeedbackPrefill | null>(null);
@@ -444,7 +461,11 @@ export default function Home() {
       setUserId(u?.id ?? null);
     });
     const { data: sub } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
+      (event, session) => {
+        if (event === "PASSWORD_RECOVERY") {
+          setAuthReset("set");
+          setAuthOpen(true);
+        }
         const u = session?.user ?? null;
         setUserEmail(u?.email ?? null);
         setUserId(u?.id ?? null);
@@ -1934,7 +1955,12 @@ export default function Home() {
 
       <AuthPanel
         open={authOpen}
-        onClose={() => setAuthOpen(false)}
+        startInReset={authReset === "set"}
+        resetLinkExpired={authReset === "expired"}
+        onClose={() => {
+          setAuthOpen(false);
+          setAuthReset("none");
+        }}
         userEmail={userEmail}
         onSignedOut={() => {
           setUserEmail(null);

@@ -15,8 +15,8 @@ function component(name: string): string {
 
 test("auth panel sign-in, sign-up and code entry are real forms", () => {
   const auth = component("AuthPanel.tsx");
-  assert.equal((auth.match(/<form/g) ?? []).length, 2);
-  assert.equal((auth.match(/type="submit"/g) ?? []).length, 2);
+  assert.equal((auth.match(/<form/g) ?? []).length, 4);
+  assert.equal((auth.match(/type="submit"/g) ?? []).length, 4);
   assert.match(auth, /onSubmit=\{\(e\) => \{\s*e\.preventDefault\(\);/);
   // Double-submit guard while a request is in flight.
   assert.match(auth, /if \(busy\) return;/);
@@ -34,4 +34,13 @@ test("search filters live and Enter only dismisses the keyboard", () => {
   const filterBar = component("FilterBar.tsx");
   assert.match(filterBar, /onChange=\{\(e\) => onSearchChange\(e\.target\.value\)\}/);
   assert.match(filterBar, /e\.key === "Enter"/);
+});
+
+test("forgot password uses Supabase reset flow without revealing accounts", () => {
+  const auth = component("AuthPanel.tsx");
+  assert.match(auth, /Forgot password\?/);
+  assert.match(auth, /resetPasswordForEmail\(email/);
+  assert.match(auth, /\/auth\/reset/);
+  assert.match(auth, /If an account exists for that email/);
+  assert.match(auth, /updateUser\(\{ password \}\)/);
 });
