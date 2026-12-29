@@ -141,7 +141,12 @@ function judge(b: Board, raw: { title: string; url: string; location: string; wo
   if (EXCLUDING_LOCATION.test(loc)) return { reject: `location excludes Nigeria: ${loc}` };
   let eligibility = "";
   let source: IntakeJob["eligibilitySource"] = "location field";
-  if (ELIGIBLE_LOCATION.test(loc)) eligibility = loc;
+  // "South Africa" alone does not include Nigeria; a location naming only
+  // other regions (AMER, APAC, Europe, a country) overrides "we hire globally".
+  const locForElig = loc.replace(/south africa/gi, "");
+  const otherRegionOnly = !ELIGIBLE_LOCATION.test(locForElig) && /\b(amer|americas|north america|latam|apac|apj|asia|europe|eu\b|united states|usa|us\b|canada|united kingdom|uk\b|ireland|japan|india|australia|brazil|germany|france|spain|portugal|poland|kenya|singapore)/i.test(loc);
+  if (ELIGIBLE_LOCATION.test(locForElig)) eligibility = loc;
+  else if (otherRegionOnly) return { reject: `location limited to other regions: ${loc}` };
   else {
     const m = desc.match(ELIGIBLE_SENTENCE);
     if (m && remote) {
