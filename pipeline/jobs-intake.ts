@@ -124,20 +124,52 @@ const BOARDS: Board[] = [
 /** Sentences in the body that talk about where the hire can be. */
 const WHERE_TALK =
   /\b(based in|located in|locat(ed|ion)|resid(e|ent|ency|ing)|time ?zones?|work from|right to work|authori[sz]ed to work|work permit|visa|sponsor|countr(y|ies)|regions?|anywhere|worldwide|global(ly)?|remote|emea|africa|nigeria|lagos|united states|u\.s\.|\busa?\b|americas|europe|united kingdom|\buk\b|eligib)/i;
-/** Body wording that includes Nigeria. */
-const BODY_YES =
-  /\b(work from anywhere|from anywhere in the world|anywhere in the world|(located|based|live|reside) anywhere|any country|all countries|worldwide|globally[- ]remote|global(ly)? distributed|fully[- ]remote,? (global|worldwide)|(hire|hiring|recruit) (globally|worldwide|internationally|from anywhere)|open to (candidates|applicants|people) (from|in|across) (any|all|africa|nigeria|emea)|(based|located|reside|living) in (africa|nigeria|lagos|emea|sub-saharan)|across (africa|emea)|(africa|nigeria)[- ]based|nigeria|emea)\b/i;
-/** Body wording that excludes Nigeria. */
+/**
+ * Body wording about where the HIRE may be (not the company's reach or
+ * its customers): "Location: This role will be based remotely worldwide",
+ * "This is a globally remote role", "available anywhere in the world",
+ * "We hire globally", "open to candidates in EMEA", "based in Nigeria".
+ */
+const PLACE_YES = "(worldwide|world-wide|globally|global|anywhere|any country|all countries|emea|africa|nigeria|lagos|abuja|ibadan|minna|port harcourt|kano|asaba)";
+const BODY_YES = new RegExp(
+  [
+    `\\blocation\\s*:\\s*[^.:]{0,140}\\b${PLACE_YES}\\b`,
+    `\\b(this|the) (role|position|job|opportunity) (is|will be|can be|may be)( a)?( fully| globally| 100%)? (remote|based remotely|home[- ]based)[^.]{0,80}\\b${PLACE_YES}\\b`,
+    `\\bglobally[- ]remote (role|position|job)\\b`,
+    `\\b(remote )?(position|role|job) (is )?available anywhere in the world\\b`,
+    `\\b(we|you can|you may|you could) (hire|recruit|work|be based|be located|live|apply)( from)? (globally|worldwide|internationally|anywhere)\\b`,
+    `\\bopen to (candidates|applicants|people|talent) (based |located |living )?(in|from|across) (any|all|africa|nigeria|emea|the emea)`,
+    `\\b(must be|should be|ideally|you are|you're|candidates?|applicants?)[^.]{0,30}\\b(based|located|resident|living) in (nigeria|africa|lagos|abuja|emea|sub-saharan africa|west africa)\\b`,
+    `\\bwork from anywhere\\b`,
+  ].join("|"),
+  "i",
+);
+/** Body wording that limits the hire to places that exclude Nigeria. */
 const BODY_NO =
-  /\b(must (be|reside|live)( (based|located))? in (the )?(us|u\.s\.|united states|usa|uk|united kingdom|europe|eu|canada|americas|south africa|kenya|india)|(us|u\.s\.|united states|uk|eu|europe|canada)[- ]based (role|position|candidates|applicants)?|authori[sz]ed to work in the (us|u\.s\.|united states|uk|united kingdom|eu)|right to work in the (uk|us|eu)|(americas|north america|us|usa|europe|eu|apac|latam) only|european time ?zones?|(within|in) (the )?(us|americas|european|pacific|eastern|central european) time ?zones?|\b(est|pst|cet|cst)\b (hours|time ?zone)|re ?1\b|re ?5\b|fsca|sarb|cannot sponsor|unable to sponsor|not able to sponsor|no (visa )?sponsorship)/i;
-const splitSentences = (t: string) => t.split(/(?<=[.!?])\s+|\s+[•·]\s+|\s{2,}/).map((s) => s.trim()).filter((s) => s.length > 15 && s.length < 400);
-export function bodyEligibility(body: string): { verdict: "yes" | "no" | "silent"; quote: string; sentences: string[] } {
-  const sentences = splitSentences(body).filter((s) => WHERE_TALK.test(s)).slice(0, 12);
-  const no = sentences.find((s) => BODY_NO.test(s));
-  if (no) return { verdict: "no", quote: no, sentences };
-  const yes = sentences.find((s) => BODY_YES.test(s));
-  if (yes) return { verdict: "yes", quote: yes, sentences };
-  return { verdict: "silent", quote: "", sentences };
+  /\b(must (be|reside|live)( (based|located))? in (the )?(us|u\.s\.|united states|usa|uk|united kingdom|europe|eu|canada|americas|south africa|kenya|india)|(require|requires|required)[^.]{0,40}(to be )?(located|based|resident) in (the )?(united states|us|usa|uk|united kingdom|europe|eu|canada|americas|south africa)|(us|u\.s\.|united states|uk|eu|europe|canada)[- ]based (role|position|candidates|applicants|employees)|authori[sz]ed to work in the (us|u\.s\.|united states|uk|united kingdom|eu)|right to work in the (uk|us|eu)|(americas|north america|us|usa|europe|eu|apac|latam) only|preferred location: (usa|us|united states|europe|uk)|european time ?zones?|(within|in) (the )?(us|americas|european|pacific|eastern|central european) time ?zones?|\b(est|pst|cet|cst)\b (hours|time ?zone)|\bre ?1\b|\bre ?5\b|fsca|sarb|cannot sponsor|unable to sponsor|not able to sponsor|no (visa )?sponsorship)/i;
+/** The sentence around a match. */
+function around(text: string, index: number, length: number): string {
+  const dot = text.lastIndexOf(". ", index);
+  const start = Math.max(dot === -1 ? 0 : dot + 2, index - 200, 0);
+  const endDot = text.indexOf(". ", index + length);
+  const end = Math.min(endDot === -1 ? text.length : endDot + 1, index + length + 200);
+  return text.slice(start, end).trim();
+}
+export function bodyEligibility(body: string): { verdict: "yes" | "no" | "conflict" | "silent"; quote: string; against: string; sentences: string[] } {
+  const yes = BODY_YES.exec(body);
+  const no = BODY_NO.exec(body);
+  const sentences: string[] = [];
+  const talk = new RegExp(WHERE_TALK.source, "gi");
+  let m: RegExpExecArray | null;
+  while ((m = talk.exec(body)) && sentences.length < 8) {
+    const s = around(body, m.index, m[0].length);
+    if (!sentences.includes(s)) sentences.push(s);
+  }
+  const q = (x: RegExpExecArray | null) => (x ? around(body, x.index, x[0].length) : "");
+  if (yes && no) return { verdict: "conflict", quote: q(yes), against: q(no), sentences };
+  if (no) return { verdict: "no", quote: "", against: q(no), sentences };
+  if (yes) return { verdict: "yes", quote: q(yes), against: "", sentences };
+  return { verdict: "silent", quote: "", against: "", sentences };
 }
 const PAY_SENTENCE = /[^.]*\b(salary|compensation|pay range|base pay|pay band|remuneration|per (annum|year|month|hour))\b[^.]*[$€£₦]\s?\d[^.]*\.|[^.]*[$€£₦]\s?\d[\d,.]*\s?[kK]?\s?(-|–|to)\s?[$€£₦]?\s?\d[^.]*\b(salary|year|annum|month|hour|base)\b[^.]*\./i;
 
@@ -157,8 +189,9 @@ export interface IntakeJob {
   posted: string | null;
   excerpt: string;
   checkedAt: string;
-  bodyVerdict: "yes" | "no" | "silent";
+  bodyVerdict: "yes" | "no" | "conflict" | "silent";
   bodyQuote: string;
+  bodyAgainst: string;
   bodySentences: string[];
   payInBody: string | null;
   body: string;
@@ -220,7 +253,7 @@ function judge(b: Board, raw: { title: string; url: string; location: string; wo
   const pay = raw.pay ?? null;
   const be = bodyEligibility(desc);
   return {
-    bodyVerdict: be.verdict, bodyQuote: be.quote, bodySentences: be.sentences,
+    bodyVerdict: be.verdict, bodyQuote: be.quote, bodyAgainst: be.against, bodySentences: be.sentences,
     payInBody: desc.match(PAY_SENTENCE)?.[0]?.trim().slice(0, 240) ?? null, body: desc.slice(0, 2500),
     employer: b.employer, ats: b.ats, title: raw.title.trim(), url: raw.url, location: loc, remote, nigeriaBased,
     eligibility, eligibilitySource: source, team: raw.team ?? "", pay: pay ? String(pay).trim() : null,
