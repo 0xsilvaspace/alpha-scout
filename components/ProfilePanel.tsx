@@ -406,7 +406,11 @@ export default function ProfilePanel({
                 : "Without an account they stay in this browser on this device."}{" "}
               They are never shown publicly, never added to listings,
               and never shared. The profile is optional, browsing never
-              requires it, and you can edit or delete it at any time.
+              requires it, and you can edit or delete it at any time.{" "}
+              <a href="/privacy" className="font-medium text-emerald-800 hover:underline">
+                Read the privacy note
+              </a>
+              .
             </p>
           </div>
 

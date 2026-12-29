@@ -2148,6 +2148,11 @@ export default function Home() {
             application, deposit or activation fee for a listing marked
             free.
           </p>
+          <p className="mt-3">
+            <a href="/privacy" className="font-medium text-emerald-800 hover:underline">
+              Privacy, in plain words
+            </a>
+          </p>
         </footer>
       </main>
 

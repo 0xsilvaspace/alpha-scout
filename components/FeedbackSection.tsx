@@ -287,7 +287,11 @@ export default function FeedbackPanel({
               {userEmail
                 ? "You are signed in, so this feedback is attached to your account."
                 : "No account needed. Sign in if you want your feedback attached to your account and your saved archive synced."}{" "}
-              {message.length}/{FEEDBACK_MESSAGE_MAX} characters.
+              {message.length}/{FEEDBACK_MESSAGE_MAX} characters.{" "}
+              <a href="/privacy" className="font-medium text-emerald-800 hover:underline">
+                How feedback is handled
+              </a>
+              .
             </p>
             {state === "error" && error ? (
               <p role="alert" className="mt-2 text-sm font-medium text-red-800">
