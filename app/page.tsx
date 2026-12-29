@@ -1347,7 +1347,7 @@ export default function Home() {
                     setForYouPrompt(false);
                     setProfileLoaded(false);
                   }}
-                  className="min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-medium text-stone-600 hover:border-stone-400 sm:px-2.5 sm:text-xs"
+                  className="order-last ml-auto min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-medium text-stone-600 hover:border-stone-400 sm:px-2.5 sm:text-xs"
                 >
                   Sign out
                 </button>
