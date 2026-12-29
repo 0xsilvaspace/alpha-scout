@@ -26,6 +26,7 @@ import {
   DISPLAY_LABELS,
   GRANT_KIND_LABELS,
   HACKATHON_KIND_LABELS,
+  JOB_KIND_LABELS,
   type ResolvedDeal,
 } from "@/lib/classify";
 
@@ -50,7 +51,34 @@ function formatDate(iso: string): string {
 
 export default function DealCard({ deal, saved = false, onToggleSave }: DealCardProps) {
   const [open, setOpen] = useState(false);
-  const [reported, setReported] = useState(false);
+  const [reportState, setReportState] = useState<
+    "idle" | "sending" | "sent" | "error"
+  >("idle");
+
+  // Report expired / suspicious: sends a real broken-link feedback
+  // record with this listing attached (app/api/feedback). If
+  // feedback storage is not set up yet, the card says so plainly
+  // instead of pretending the report was received.
+  const reportListing = async () => {
+    if (reportState === "sending" || reportState === "sent") return;
+    setReportState("sending");
+    try {
+      const res = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          category: "broken-link",
+          message: `Report from listing card: expired, suspicious or broken link. Listing: ${deal.title}`,
+          dealId: deal.id,
+          dealTitle: deal.title,
+          pagePath: window.location.pathname,
+        }),
+      });
+      setReportState(res.ok ? "sent" : "error");
+    } catch {
+      setReportState("error");
+    }
+  };
   // Feed text can contain em dashes; render them as commas instead.
   const clean = (text: string) =>
     text.replace(/\s*\u2014\s*/g, ", ").replace(/^, /, "");
@@ -120,6 +148,23 @@ export default function DealCard({ deal, saved = false, onToggleSave }: DealCard
         <span className="rounded border border-stone-200 bg-stone-100 px-2 py-0.5 text-[11px] font-medium text-stone-600">
           {trackBadge}
         </span>
+        {deal.track === "jobs" && deal.jobKind ? (
+          <span
+            className={
+              "rounded px-2 py-0.5 text-[11px] font-medium " +
+              (deal.jobKind === "direct"
+                ? "bg-green-800 text-white"
+                : "border border-stone-300 bg-white text-stone-500")
+            }
+            title={
+              deal.jobKind === "direct"
+                ? "A named employer hiring for its own role."
+                : "Contract work through an AI training or annotation platform."
+            }
+          >
+            {JOB_KIND_LABELS[deal.jobKind]}
+          </span>
+        ) : null}
         <span
           className={
             "inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium " +
@@ -293,22 +338,31 @@ export default function DealCard({ deal, saved = false, onToggleSave }: DealCard
         </a>
         <button
           type="button"
-          onClick={() => setReported(true)}
-          disabled={reported}
+          onClick={reportListing}
+          disabled={reportState === "sending" || reportState === "sent"}
           className={
             "inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs " +
-            (reported
+            (reportState === "sent"
               ? "border-green-800/40 bg-green-50 text-green-800"
               : "border-stone-300 text-stone-600 hover:border-stone-400")
           }
         >
           <Flag className="h-3.5 w-3.5" />
-          {reported ? "Report noted, thanks" : "Report expired / suspicious"}
+          {reportState === "sent"
+            ? "Report sent, thanks"
+            : reportState === "sending"
+              ? "Sending report..."
+              : "Report expired / suspicious"}
         </button>
       </div>
-      {reported ? (
+      {reportState === "sent" ? (
         <p className="mt-2 text-[11px] text-stone-500">
-          Flagged locally on this device only. No data is sent anywhere.
+          Report received with this listing attached. Thank you.
+        </p>
+      ) : reportState === "error" ? (
+        <p className="mt-2 text-[11px] font-medium text-red-800">
+          The report could not be sent. Please use the feedback section
+          at the top of the page instead.
         </p>
       ) : null}
     </article>

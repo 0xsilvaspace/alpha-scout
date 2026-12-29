@@ -155,6 +155,22 @@ export const JOB_SCOPE_LABELS: Record<JobScope, string> = {
 };
 
 /**
+ * Job kind: who is actually hiring. Direct means a named employer or
+ * organisation hiring for its own role, with an application page for
+ * that role. AI training platform means a marketplace or contractor
+ * platform (Mercor, micro1, Turing, Meridial and similar) recruiting
+ * people to train, annotate or evaluate AI models. Kenneth's call,
+ * 29 Dec 2026: direct professional roles surface first, platform
+ * listings stay listed but clearly separated and labelled.
+ */
+export type JobKind = "direct" | "ai-training";
+
+export const JOB_KIND_LABELS: Record<JobKind, string> = {
+  direct: "Direct employer role",
+  "ai-training": "AI training platform",
+};
+
+/**
  * Scholarship scope: where the study happens. Nigerian means study
  * at a Nigerian institution or on a Nigerian programme; a scholarship
  * for Nigerians to study abroad stays International. "Open to
@@ -214,6 +230,7 @@ export interface ResolvedDeal extends Omit<Deal, "track"> {
   internshipScope?: InternshipScope;
   internshipIndustry?: InternshipIndustry;
   jobScope?: JobScope;
+  jobKind?: JobKind;
   scholarshipScope?: ScholarshipScope;
   /** Funder / provider name, derived from the title or source domain. */
   funder: string;
@@ -450,6 +467,27 @@ export function jobScopeFor(deal: Deal): JobScope {
 }
 
 /**
+ * AI training and annotation platforms, by brand name in the title
+ * or by source host. A listing from one of these is platform work,
+ * however senior the role title sounds.
+ */
+const AI_TRAINING_PLATFORM_RE =
+  /\b(mercor|micro1|turing|meridial|invisible|appen|crowdgen|clickworker|datalens|corpshore|jwuma|nouvells|odixcity|sabirecruit|welo data|remotasks|taskly|opentrain|braintrust|ethos|begun|remoexperts|alignerr|labelbox|surge ai|ypai|priberry|productive playhouse|handshake ai|dataannotation|outlier|scale ai)\b/i;
+const AI_TRAINING_HOST_RE =
+  /(mercor\.com|micro1\.ai|turing\.com|inv\.tech|appen\.com|clickworker\.com|datalens\.africa|corpshore\.ai|nouvells\.com|remotasks|opentrain\.ai|usebraintrust\.com|askethos\.com|begun\.com|rex\.zone|alignerr\.com|ypai\.ai|insiderone\.in|applytojob\.com|joinhandshake\.com|aitraining\.jobs|aitrainer\.work)/i;
+/** Title wording that marks model training, annotation or evaluation work. */
+const AI_TRAINING_TITLE_RE =
+  /ai trainer|ai training|annotat|data labell|rlhf|red.?team|rubrics expert|model evaluator|prompt (&|and) verifier|llm (trainer|reviewer)|ai evaluation|ai data curator/i;
+
+export function jobKindFor(deal: Deal): JobKind {
+  const hay = `${deal.title} ${deal.sourceUrl}`;
+  if (AI_TRAINING_PLATFORM_RE.test(hay)) return "ai-training";
+  if (AI_TRAINING_HOST_RE.test(deal.sourceUrl)) return "ai-training";
+  if (AI_TRAINING_TITLE_RE.test(deal.title)) return "ai-training";
+  return "direct";
+}
+
+/**
  * Nigerian study, not a Nigerian applicant: a scholarship for
  * Nigerians to study abroad names its foreign destination in the
  * title or eligibility ("Nigerian students at Southampton",
@@ -561,7 +599,9 @@ export function resolveDeal(deal: Deal): ResolvedDeal {
   return {
     ...base,
     track: deal.track as DisplayTrack,
-    ...(deal.track === "jobs" ? { jobScope: jobScopeFor(deal) } : null),
+    ...(deal.track === "jobs"
+      ? { jobScope: jobScopeFor(deal), jobKind: jobKindFor(deal) }
+      : null),
     ...(deal.track === "scholarships"
       ? { scholarshipScope: scholarshipScopeFor(deal) }
       : null),

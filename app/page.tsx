@@ -36,6 +36,7 @@ import {
   HACKATHON_KIND_LABELS,
   INTERNSHIP_INDUSTRY_LABELS,
   INTERNSHIP_SCOPE_LABELS,
+  JOB_KIND_LABELS,
   JOB_SCOPE_LABELS,
   SCHOLARSHIP_SCOPE_LABELS,
   prepareDeals,
@@ -45,6 +46,7 @@ import {
   type HackathonKind,
   type InternshipIndustry,
   type InternshipScope,
+  type JobKind,
   type JobScope,
   type ResolvedDeal,
   type ScholarshipScope,
@@ -62,6 +64,8 @@ import InterestPicker from "@/components/InterestPicker";
 import StatsBar from "@/components/StatsBar";
 import FilterBar, { EMPTY_FILTERS, type Filters } from "@/components/FilterBar";
 import DealCard from "@/components/DealCard";
+import FeedbackSection from "@/components/FeedbackSection";
+import Pagination from "@/components/Pagination";
 
 // The 3D globe renders only in the browser, after the page loads.
 const Hero3D = dynamic(() => import("@/components/Hero3D"), { ssr: false });
@@ -172,7 +176,7 @@ const HOW_IT_WORKS: { title: string; text: string }[] = [
   },
   {
     title: "2. Checked",
-    text: "Each listing is checked for eligibility, cost and deadline before it appears here. Nothing listed requires payment to take part.",
+    text: "Listings marked Source vetted were checked for eligibility, cost and deadline on the official page. Listings marked Not yet vetted are still being checked, so confirm the details on the official source. A small number of free trials ask for a card, and those cards say so.",
   },
   {
     title: "3. Updated",
@@ -180,8 +184,9 @@ const HOW_IT_WORKS: { title: string; text: string }[] = [
   },
 ];
 
-// Infinite scroll page size: only this many cards render at first;
-// more load as the sentinel at the bottom scrolls into view (like X).
+// Proper pagination (Kenneth, 29 Dec 2026): this many cards per
+// page, with Previous / Next and numbered page controls, instead
+// of loading everything as the user scrolls.
 const PAGE_SIZE = 24;
 
 export default function Home() {
@@ -218,16 +223,19 @@ export default function Home() {
   // Nigeria vs International. Both follow the Internships pattern:
   // the Nigeria subsection stays hidden until it has items.
   const [jobScope, setJobScope] = useState<"all" | JobScope>("all");
+  // Jobs tab: direct employer roles vs AI training platforms.
+  // Direct roles always sort first; this filter separates them fully.
+  const [jobKind, setJobKind] = useState<"all" | JobKind>("all");
   const [scholarshipScope, setScholarshipScope] =
     useState<"all" | ScholarshipScope>("all");
   // Deals start as the baked-in snapshot; the GitHub live feed replaces
   // them in place when it loads. Any feed failure keeps the snapshot.
   const [deals, setDeals] = useState<Deal[]>(ALL_DEALS);
-  // Infinite scroll: only the first PAGE_SIZE cards render; more load
-  // as the sentinel at the bottom scrolls into view. The count resets
-  // whenever the filtered list changes (tab, search, filters, new feed).
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  // Pagination: current page of the filtered list. Resets to page 1
+  // whenever the tab, search or filters change, and is mirrored in
+  // the URL (?page=N) so a page can be shared or refreshed.
+  const [page, setPage] = useState(1);
+  const opportunitiesRef = useRef<HTMLElement | null>(null);
   // "checking" until the live fetch settles, so the first render (and
   // search engines) never show "Offline snapshot" while the feed is fine.
   const [feedSource, setFeedSource] = useState<"live" | "snapshot" | "checking">(
@@ -661,11 +669,15 @@ export default function Home() {
     const list = filteredActive.filter((d) => d.track === "jobs");
     const countScope = (scope: JobScope) =>
       list.filter((d) => d.jobScope === scope).length;
+    const countKind = (kind: JobKind) =>
+      list.filter((d) => d.jobKind === kind).length;
     return {
       all: list.length,
       remote: countScope("remote"),
       nigerian: countScope("nigerian"),
       international: countScope("international"),
+      direct: countKind("direct"),
+      aiTraining: countKind("ai-training"),
     };
   }, [filteredActive]);
 
@@ -761,6 +773,9 @@ export default function Home() {
     if (tab === "jobs" && jobScope !== "all") {
       base = base.filter((d) => d.jobScope === jobScope);
     }
+    if (tab === "jobs" && jobKind !== "all") {
+      base = base.filter((d) => d.jobKind === jobKind);
+    }
     if (tab === "scholarships" && scholarshipScope !== "all") {
       base = base.filter((d) => d.scholarshipScope === scholarshipScope);
     }
@@ -779,30 +794,50 @@ export default function Home() {
     if (filters.freeNoCard) base = base.filter((d) => d.costType === "truly-free");
     if (filters.expiringSoon) base = base.filter(isExpiringSoon);
     if (filters.vettedOnly) base = base.filter((d) => d.verification === "verified");
-    return base;
-  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, scholarshipScope, search, filters, filteredActive, savedDeals]);
+    // Direct employer roles first, AI training platform listings
+    // after them, on the Jobs tab and in the general list alike.
+    // Everything else keeps its existing order (stable sort).
+    const rank = (d: ResolvedDeal) =>
+      (tab === "all" || tab === "jobs") &&
+      d.track === "jobs" &&
+      d.jobKind === "ai-training"
+        ? 1
+        : 0;
+    return [...base].sort((a, b) => rank(a) - rank(b));
+  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, search, filters, filteredActive, savedDeals]);
 
-  const shown = visible.slice(0, visibleCount);
+  const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const rangeStart = visible.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
+  const rangeEnd = Math.min(currentPage * PAGE_SIZE, visible.length);
+  const shown = visible.slice(rangeStart === 0 ? 0 : rangeStart - 1, rangeEnd);
 
+  // Back to page 1 whenever the view changes. The live feed loading
+  // in also changes the list, which is fine: page 1 is the start.
   useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
-  }, [visible]);
+    setPage(1);
+  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, search, filters]);
 
+  // Read ?page=N once on load, then keep it in step without a reload.
+  const pageFromUrlRead = useRef(false);
   useEffect(() => {
-    if (visibleCount >= visible.length) return;
-    const el = loadMoreRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisibleCount((c) => Math.min(c + PAGE_SIZE, visible.length));
-        }
-      },
-      { rootMargin: "600px" },
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [visibleCount, visible.length]);
+    if (pageFromUrlRead.current) return;
+    pageFromUrlRead.current = true;
+    const fromUrl = Number(new URLSearchParams(window.location.search).get("page"));
+    if (Number.isInteger(fromUrl) && fromUrl > 1) setPage(fromUrl);
+  }, []);
+  useEffect(() => {
+    if (!pageFromUrlRead.current) return;
+    const url = new URL(window.location.href);
+    if (currentPage > 1) url.searchParams.set("page", String(currentPage));
+    else url.searchParams.delete("page");
+    window.history.replaceState(null, "", url);
+  }, [currentPage]);
+
+  const goToPage = (next: number) => {
+    setPage(Math.min(Math.max(1, next), pageCount));
+    opportunitiesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const toggleFilter = (key: keyof Filters) =>
     setFilters((f) => ({ ...f, [key]: !f[key] }));
@@ -820,6 +855,12 @@ export default function Home() {
             </span>
           </a>
           <div className="ml-auto flex items-center gap-2 text-xs text-stone-500">
+            <a
+              href="#feedback"
+              className="rounded-md border border-green-800/40 bg-green-50 px-2.5 py-1.5 text-xs font-medium text-green-800 hover:border-green-800"
+            >
+              Give feedback
+            </a>
             {userEmail ? (
               <>
                 {interests !== null ? (
@@ -893,12 +934,14 @@ export default function Home() {
               Free opportunities, open to Nigerians
             </p>
             <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight text-stone-900 md:text-5xl">
-              Free opportunities, verified and up to date.
+              Free opportunities, checked against official sources.
             </h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-stone-600">
               Scholarships, grants, internships, hackathons,
-              competitions, remote jobs and free tools, checked against
-              official sources and updated every 24 hours.
+              competitions, remote jobs and free tools, open to
+              Nigerians and updated every 24 hours. Most listings are
+              vetted against the official source, and every card shows
+              whether it is vetted or not yet vetted.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
@@ -931,6 +974,10 @@ export default function Home() {
           </div>
         </section>
 
+        <div className="pb-8">
+          <FeedbackSection userEmail={userEmail} />
+        </div>
+
         {/* The opportunities are public: anyone visiting sees the
             general list. Signing in only adds the personal
             dashboard: the category picker, filtered counts, the
@@ -962,7 +1009,11 @@ export default function Home() {
             />
 
             {/* Opportunities */}
-            <section id="opportunities" className="scroll-mt-20 pt-8">
+            <section
+              id="opportunities"
+              ref={opportunitiesRef}
+              className="scroll-mt-20 pt-8"
+            >
           <nav
             aria-label="Categories"
             className="flex flex-wrap gap-1 border-b border-stone-200 max-sm:flex-nowrap max-sm:overflow-x-auto"
@@ -983,7 +1034,10 @@ export default function Home() {
                       setInternshipScope("all");
                       setInternshipIndustry("all");
                     }
-                    if (id !== "jobs") setJobScope("all");
+                    if (id !== "jobs") {
+                      setJobScope("all");
+                      setJobKind("all");
+                    }
                     if (id !== "scholarships") setScholarshipScope("all");
                   }}
                   aria-pressed={active}
@@ -1147,6 +1201,51 @@ export default function Home() {
               <div
                 className="flex flex-wrap gap-2"
                 role="group"
+                aria-label="Job type"
+              >
+                {(
+                  [
+                    { id: "all", label: "All Jobs", count: jobCounts.all },
+                    {
+                      id: "direct",
+                      label: JOB_KIND_LABELS.direct + "s",
+                      count: jobCounts.direct,
+                    },
+                    {
+                      id: "ai-training",
+                      label: JOB_KIND_LABELS["ai-training"] + "s",
+                      count: jobCounts.aiTraining,
+                    },
+                  ] as const
+                ).map(({ id, label, count }) => {
+                  const active = jobKind === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setJobKind(id)}
+                      className={
+                        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium " +
+                        (active
+                          ? "border-green-800 bg-green-800 text-white"
+                          : "border-stone-300 bg-white text-stone-600 hover:border-stone-400")
+                      }
+                    >
+                      {label}
+                      <span className="text-[11px] opacity-70">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-2 text-xs text-stone-500">
+                Direct employer roles are listed first. AI training
+                platform listings are contract work training, annotating
+                or evaluating AI models through a marketplace.
+              </p>
+              <div
+                className="mt-3 flex flex-wrap gap-2"
+                role="group"
                 aria-label="Job location"
               >
                 {(
@@ -1251,7 +1350,8 @@ export default function Home() {
               filters={filters}
               onToggle={toggleFilter}
               resultCount={visible.length}
-              shownCount={shown.length}
+              rangeStart={rangeStart}
+              rangeEnd={rangeEnd}
             />
           </div>
 
@@ -1312,19 +1412,14 @@ export default function Home() {
                       />
                     ))}
                   </div>
-                  {visible.length > shown.length ? (
-                    <div
-                      ref={loadMoreRef}
-                      className="mt-6 flex justify-center py-4 text-sm text-stone-500"
-                    >
-                      Showing {shown.length} of {visible.length} opportunities
-                      · Loading more as you scroll
-                    </div>
-                  ) : visible.length > PAGE_SIZE ? (
-                    <p className="mt-6 text-center text-sm text-stone-500">
-                      Showing all {visible.length} opportunities
-                    </p>
-                  ) : null}
+                  <Pagination
+                    page={currentPage}
+                    pageCount={pageCount}
+                    total={visible.length}
+                    rangeStart={rangeStart}
+                    rangeEnd={rangeEnd}
+                    onPageChange={goToPage}
+                  />
                 </>
               ) : null}
               {archivedVisible.length > 0 ? (
@@ -1380,9 +1475,11 @@ export default function Home() {
           <p className="mx-auto mt-1 max-w-2xl">
             Always check eligibility, deadlines and terms on the official
             source before you apply. Listings change, and some sources are
-            roundups, not the official page. Nothing on Alpha Scout asks
-            you to pay to take part. Never pay an application, deposit or
-            activation fee for a listing marked free.
+            roundups, not the official page. Alpha Scout never asks you
+            to pay to apply through this site. A small number of free
+            trials ask for a card, and those cards say so. Never pay an
+            application, deposit or activation fee for a listing marked
+            free.
           </p>
         </footer>
       </main>
