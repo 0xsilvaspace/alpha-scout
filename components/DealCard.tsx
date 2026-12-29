@@ -162,12 +162,16 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
               "rounded px-2 py-0.5 text-[10px] font-medium sm:text-[11px] " +
               (deal.jobKind === "direct"
                 ? "bg-green-800 text-white"
-                : "border border-stone-300 bg-white text-stone-500")
+                : deal.jobKind === "marketplace"
+                  ? "border border-amber-300 bg-amber-50 text-amber-800"
+                  : "border border-stone-300 bg-white text-stone-500")
             }
             title={
               deal.jobKind === "direct"
                 ? "A named employer hiring for its own role."
-                : "Contract work through an AI training or annotation platform."
+                : deal.jobKind === "marketplace"
+                  ? "Marketplace gig: you set your own rate and find clients. Not an employer job."
+                  : "Contract work through an AI training or annotation platform."
             }
           >
             {JOB_KIND_LABELS[deal.jobKind]}
@@ -256,7 +260,7 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
         ) : null}
       </div>
 
-      <h3 className="mt-2.5 line-clamp-3 text-sm font-semibold leading-snug text-stone-900 sm:mt-3 sm:text-[15px]">
+      <h3 className="mt-2.5 line-clamp-4 text-sm font-semibold leading-snug text-stone-900 min-[560px]:line-clamp-3 sm:mt-3 sm:text-[15px]">
         {title}
       </h3>
 
@@ -310,7 +314,7 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
         <p className="text-xs font-semibold text-stone-900">Summary</p>
         <ul className="mt-1.5 space-y-1.5 text-xs leading-relaxed text-stone-600 sm:text-[13px]">
           {summaryRows.map((row) => (
-            <li key={row.label} className="line-clamp-3 sm:line-clamp-none">
+            <li key={row.label} className="min-[560px]:line-clamp-3 sm:line-clamp-none">
               <span className="font-semibold text-stone-900">
                 {row.label}:{" "}
               </span>
@@ -331,7 +335,7 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="flex w-full items-center justify-between rounded border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-medium text-stone-700 hover:border-stone-300"
+          className="flex min-h-9 w-full items-center justify-between rounded border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-medium text-stone-700 hover:border-stone-300"
         >
           <span>How to apply ({steps.length} steps)</span>
           <ChevronDown
@@ -357,7 +361,7 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
           href={deal.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md bg-green-800 px-3 py-2 text-[13px] font-semibold text-white hover:bg-green-900 sm:text-sm"
+          className="inline-flex min-h-9 flex-1 items-center justify-center gap-1.5 rounded-md bg-green-800 px-3 py-2 text-[13px] font-semibold text-white hover:bg-green-900 sm:text-sm"
         >
           <ExternalLink className="h-4 w-4" />
           Official source
@@ -365,7 +369,7 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
         <button
           type="button"
           onClick={onReport}
-          className="inline-flex items-center justify-center gap-1.5 rounded-md border border-stone-300 px-2 py-2 text-[11px] text-stone-600 hover:border-stone-400 sm:px-3 sm:text-xs"
+          className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-md border border-stone-300 px-2 py-2 text-[11px] text-stone-600 hover:border-stone-400 sm:px-3 sm:text-xs"
         >
           <Flag className="h-3.5 w-3.5" />
           Report expired / suspicious

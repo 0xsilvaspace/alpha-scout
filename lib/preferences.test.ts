@@ -4,6 +4,7 @@ import {
   decodePreferences,
   encodePreferences,
   matchesSubChoices,
+  SUB_OPTION_GROUPS,
 } from "./preferences";
 import { resolveDeal } from "./classify";
 import type { Deal, Track } from "./deals";
@@ -107,4 +108,24 @@ test("across dimensions choices combine", () => {
     matchesSubChoices(lawJob, { jobs: ["field:health-medicine"] }),
     false,
   );
+});
+
+test("marketplace gigs are a selectable Jobs type", () => {
+  const kindGroup = SUB_OPTION_GROUPS.jobs?.find(
+    (group) => group.dimension === "kind",
+  );
+  assert.deepEqual(
+    kindGroup?.options.map((option) => option.id),
+    ["kind:direct", "kind:ai-training", "kind:marketplace"],
+  );
+  const gig = resolveDeal({
+    ...deal("Superprof Nigeria Tutor, Physics and Maths"),
+    sourceUrl: "http://www.superprof.ng/tutor/",
+  });
+  assert.equal(gig.jobKind, "marketplace");
+  assert.equal(
+    matchesSubChoices(gig, { jobs: ["kind:marketplace"] }),
+    true,
+  );
+  assert.equal(matchesSubChoices(gig, { jobs: ["kind:direct"] }), false);
 });

@@ -291,8 +291,9 @@ export default function Home() {
   // Nigeria vs International. Both follow the Internships pattern:
   // the Nigeria subsection stays hidden until it has items.
   const [jobScope, setJobScope] = useState<"all" | JobScope>("all");
-  // Jobs tab: direct employer roles vs AI training platforms.
-  // Direct roles always sort first; this filter separates them fully.
+  // Jobs tab: direct employer roles, AI training platforms and
+  // marketplace gigs. Direct roles always sort first; this filter
+  // separates the three sections fully.
   const [jobKind, setJobKind] = useState<"all" | JobKind>("all");
   const [scholarshipScope, setScholarshipScope] =
     useState<"all" | ScholarshipScope>("all");
@@ -312,8 +313,10 @@ export default function Home() {
   // Jobs tab only: the AI training subsection paginates on its own,
   // below the direct employer roles section.
   const [aiPage, setAiPage] = useState(1);
+  const [marketplacePage, setMarketplacePage] = useState(1);
   const opportunitiesRef = useRef<HTMLElement | null>(null);
   const aiTrainingRef = useRef<HTMLElement | null>(null);
+  const marketplaceRef = useRef<HTMLElement | null>(null);
   // "checking" until the live fetch settles, so the first render (and
   // search engines) never show "Offline snapshot" while the feed is fine.
   const [feedSource, setFeedSource] = useState<"live" | "snapshot" | "checking">(
@@ -925,6 +928,7 @@ export default function Home() {
       international: countScope("international"),
       direct: countKind("direct"),
       aiTraining: countKind("ai-training"),
+      marketplace: countKind("marketplace"),
     };
   }, [displayActive]);
 
@@ -1058,9 +1062,9 @@ export default function Home() {
     if (tab === "jobs" && jobScope !== "all") {
       base = base.filter((d) => d.jobScope === jobScope);
     }
-    // Jobs tab: jobKind does not filter here. Direct employer roles
-    // and AI training platform listings render as two separate
-    // sections below, and jobKind only chooses which sections show.
+    // Jobs tab: jobKind does not filter here. Direct employer roles,
+    // AI training platform listings and marketplace gigs render as
+    // separate sections below, and jobKind only chooses which show.
     if (tab === "scholarships" && scholarshipScope !== "all") {
       base = base.filter((d) => d.scholarshipScope === scholarshipScope);
     }
@@ -1086,17 +1090,19 @@ export default function Home() {
     if (filters.expiringSoon) base = base.filter(isExpiringSoon);
     if (filters.vettedOnly) base = base.filter((d) => d.verification === "verified");
     // Direct employer roles first, AI training platform listings
-    // after them, on the Jobs tab and in the general list alike.
-    // Everything else keeps its existing order (stable sort).
+    // next, marketplace gigs last, on the Jobs tab and in the
+    // general list alike. Everything else keeps its order.
     const rank = (d: ResolvedDeal) =>
-      (tab === "all" || tab === "jobs") &&
-      d.track === "jobs" &&
-      d.jobKind === "ai-training"
-        ? 1
+      (tab === "all" || tab === "jobs") && d.track === "jobs"
+        ? d.jobKind === "marketplace"
+          ? 2
+          : d.jobKind === "ai-training"
+            ? 1
+            : 0
         : 0;
     if (forYouActive) {
-      // Best profile fit first in every tab. Direct employer
-      // roles still lead AI training listings in Jobs and All.
+      // Best profile fit first in every tab. Direct employer roles
+      // still lead platform and marketplace listings in Jobs and All.
       // Archive keeps every saved deal, matched ones ranked
       // first, so nothing the user saved is hidden by the mode.
       return [...base].sort((a, b) => {
@@ -1124,11 +1130,24 @@ export default function Home() {
     tab === "jobs"
       ? visible.filter((d) => d.jobKind === "ai-training")
       : [];
-  const showDirectSection = tab === "jobs" && jobKind !== "ai-training";
-  const showAiSection = tab === "jobs" && jobKind !== "direct";
+  const jobsMarketplace =
+    tab === "jobs"
+      ? visible.filter((d) => d.jobKind === "marketplace")
+      : [];
+  const showDirectSection =
+    tab === "jobs" && (jobKind === "all" || jobKind === "direct");
+  const showAiSection =
+    tab === "jobs" && (jobKind === "all" || jobKind === "ai-training");
+  const showMarketplaceSection =
+    tab === "jobs" && (jobKind === "all" || jobKind === "marketplace");
   const jobsShownTotal =
     (showDirectSection ? jobsDirect.length : 0) +
-    (showAiSection ? jobsAiTraining.length : 0);
+    (showAiSection ? jobsAiTraining.length : 0) +
+    (showMarketplaceSection ? jobsMarketplace.length : 0);
+  const jobsSectionCount =
+    (showDirectSection ? 1 : 0) +
+    (showAiSection ? 1 : 0) +
+    (showMarketplaceSection ? 1 : 0);
   const directPageCount = Math.max(
     1,
     Math.ceil(jobsDirect.length / PAGE_SIZE),
@@ -1159,6 +1178,26 @@ export default function Home() {
     aiRangeStart === 0 ? 0 : aiRangeStart - 1,
     aiRangeEnd,
   );
+  const marketplacePageCount = Math.max(
+    1,
+    Math.ceil(jobsMarketplace.length / PAGE_SIZE),
+  );
+  const marketplaceCurrentPage = Math.min(
+    marketplacePage,
+    marketplacePageCount,
+  );
+  const marketplaceRangeStart =
+    jobsMarketplace.length === 0
+      ? 0
+      : (marketplaceCurrentPage - 1) * PAGE_SIZE + 1;
+  const marketplaceRangeEnd = Math.min(
+    marketplaceCurrentPage * PAGE_SIZE,
+    jobsMarketplace.length,
+  );
+  const shownMarketplace = jobsMarketplace.slice(
+    marketplaceRangeStart === 0 ? 0 : marketplaceRangeStart - 1,
+    marketplaceRangeEnd,
+  );
 
   // All tab as a sectioned landing (Kenneth, 29 Dec 2026): each
   // category its own headed section, Scholarships first, a small
@@ -1176,7 +1215,11 @@ export default function Home() {
     if (!showAllSections) return [];
     const byClosing = (a: ResolvedDeal, b: ResolvedDeal) => {
       const rank = (d: ResolvedDeal) =>
-        d.track === "jobs" && d.jobKind === "ai-training" ? 1 : 0;
+        d.track === "jobs" && d.jobKind === "marketplace"
+          ? 2
+          : d.track === "jobs" && d.jobKind === "ai-training"
+            ? 1
+            : 0;
       if (rank(a) !== rank(b)) return rank(a) - rank(b);
       const verified = (d: ResolvedDeal) =>
         d.verification === "verified" ? 0 : 1;
@@ -1192,7 +1235,11 @@ export default function Home() {
           forYouActive
             ? (a, b) => {
                 const rank = (d: ResolvedDeal) =>
-                  d.track === "jobs" && d.jobKind === "ai-training" ? 1 : 0;
+                  d.track === "jobs" && d.jobKind === "marketplace"
+                    ? 2
+                    : d.track === "jobs" && d.jobKind === "ai-training"
+                      ? 1
+                      : 0;
                 if (rank(a) !== rank(b)) return rank(a) - rank(b);
                 return (
                   (matchById.get(b.id)?.score ?? -1) -
@@ -1210,6 +1257,7 @@ export default function Home() {
   useEffect(() => {
     setPage(1);
     setAiPage(1);
+    setMarketplacePage(1);
   }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, fieldFilter, web3Filter, search, filters, forYouActive]);
 
   // Read ?page=N once on load, then keep it in step without a reload.
@@ -1236,6 +1284,16 @@ export default function Home() {
   const goToAiPage = (next: number) => {
     setAiPage(Math.min(Math.max(1, next), aiPageCount));
     aiTrainingRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
+  const goToMarketplacePage = (next: number) => {
+    setMarketplacePage(
+      Math.min(Math.max(1, next), marketplacePageCount),
+    );
+    marketplaceRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "start",
     });
@@ -1762,7 +1820,7 @@ export default function Home() {
               >
                 {(
                   [
-                    { id: "all", label: "Both sections", count: jobCounts.all },
+                    { id: "all", label: "All sections", count: jobCounts.all },
                     {
                       id: "direct",
                       label: JOB_KIND_LABELS.direct + "s",
@@ -1772,6 +1830,11 @@ export default function Home() {
                       id: "ai-training",
                       label: JOB_KIND_LABELS["ai-training"] + "s",
                       count: jobCounts.aiTraining,
+                    },
+                    {
+                      id: "marketplace",
+                      label: JOB_KIND_LABELS.marketplace + "s",
+                      count: jobCounts.marketplace,
                     },
                   ] as const
                 ).map(({ id, label, count }) => {
@@ -1796,11 +1859,12 @@ export default function Home() {
                 })}
               </div>
               <p className="mt-2 text-xs text-stone-500">
-                Jobs has two separate sections. Direct employer roles
-                come first, in their own section. AI training platform
-                listings sit in a labelled subsection below them: contract
-                work training, annotating or evaluating AI models through
-                a platform, not direct employer jobs.
+                Jobs has separate sections. Direct employer roles come
+                first. AI training platform listings sit below them:
+                contract work training, annotating or evaluating AI
+                models through a platform. Marketplace gigs come last:
+                you set your own rate and find clients. Neither is a
+                direct employer job.
               </p>
               <div
                 className="mt-3 flex flex-wrap gap-2"
@@ -1944,7 +2008,19 @@ export default function Home() {
                   : showAllSections
                   ? `${displayActive.length} ${forYouActive ? "matched opportunities" : "active opportunities"} across ${allSections.length} categories, Scholarships first. Open a category tab, or search, to see everything in one list.`
                   : tab === "jobs"
-                  ? `${jobsShownTotal} jobs in ${showDirectSection && showAiSection ? "two sections" : "this section"}: ${showDirectSection ? `${jobsDirect.length} direct employer roles` : ""}${showDirectSection && showAiSection ? ", " : ""}${showAiSection ? `${jobsAiTraining.length} AI training platform listings` : ""}`
+                  ? `${jobsShownTotal} jobs in ${jobsSectionCount > 1 ? `${jobsSectionCount} sections` : "this section"}: ${[
+                      showDirectSection
+                        ? `${jobsDirect.length} direct employer roles`
+                        : null,
+                      showAiSection
+                        ? `${jobsAiTraining.length} AI training platform listings`
+                        : null,
+                      showMarketplaceSection
+                        ? `${jobsMarketplace.length} marketplace gigs`
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}`
                   : forYouActive
                   ? "Matched to your profile, best fit first."
                   : undefined
@@ -2137,6 +2213,47 @@ export default function Home() {
                         <p className="mt-4 rounded-lg border border-dashed border-stone-300 bg-white p-6 text-center text-sm text-stone-500">
                           No AI training platform listings match this search
                           or these filters.
+                        </p>
+                      )}
+                    </section>
+                  ) : null}
+                  {showMarketplaceSection ? (
+                    <section
+                      ref={marketplaceRef}
+                      aria-label="Marketplace gigs"
+                      className="mt-10 scroll-mt-24 border-t border-stone-200 pt-6"
+                    >
+                      <h2 className="text-base font-semibold tracking-tight text-stone-900">
+                        Marketplace gigs · {jobsMarketplace.length}
+                      </h2>
+                      <p className="mt-1 max-w-3xl text-sm text-stone-500">
+                        You set your own rate and find clients on a
+                        marketplace like Superprof. Not employer jobs, and
+                        income is not guaranteed.
+                      </p>
+                      {jobsMarketplace.length > 0 ? (
+                        <>
+                          <div className="mx-auto mt-4 grid w-full grid-cols-1 justify-items-stretch gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+                            {shownMarketplace.map((deal) =>
+                              renderDealCard(deal),
+                            )}
+                          </div>
+                          <Pagination
+                            page={marketplaceCurrentPage}
+                            pageCount={marketplacePageCount}
+                            total={jobsMarketplace.length}
+                            rangeStart={marketplaceRangeStart}
+                            rangeEnd={marketplaceRangeEnd}
+                            onPageChange={goToMarketplacePage}
+                            noun="marketplace gigs"
+                            nounSingular="marketplace gig"
+                            ariaLabel="Marketplace gig pages"
+                          />
+                        </>
+                      ) : (
+                        <p className="mt-4 rounded-lg border border-dashed border-stone-300 bg-white p-6 text-center text-sm text-stone-500">
+                          No marketplace gigs match this search or these
+                          filters.
                         </p>
                       )}
                     </section>

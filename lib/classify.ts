@@ -157,17 +157,21 @@ export const JOB_SCOPE_LABELS: Record<JobScope, string> = {
 /**
  * Job kind: who is actually hiring. Direct means a named employer or
  * organisation hiring for its own role, with an application page for
- * that role. AI training platform means a marketplace or contractor
- * platform (Mercor, micro1, Turing, Meridial and similar) recruiting
- * people to train, annotate or evaluate AI models. Kenneth's call,
- * 29 Dec 2026: direct professional roles surface first, platform
- * listings stay listed but clearly separated and labelled.
+ * that role. AI training platform means a contractor platform
+ * (Mercor, micro1, Turing, Meridial and similar) recruiting people
+ * to train, annotate or evaluate AI models. Marketplace gig means
+ * a marketplace where the worker sets their own rate and finds
+ * clients (Superprof and similar), so nobody is hiring them.
+ * Kenneth's call, 29 Dec 2026: direct professional roles surface
+ * first, platform and marketplace listings stay listed but clearly
+ * separated and labelled.
  */
-export type JobKind = "direct" | "ai-training";
+export type JobKind = "direct" | "ai-training" | "marketplace";
 
 export const JOB_KIND_LABELS: Record<JobKind, string> = {
   direct: "Direct employer role",
   "ai-training": "AI training platform",
+  marketplace: "Marketplace gig",
 };
 
 /**
@@ -613,9 +617,8 @@ const AI_TRAINING_TITLE_RE =
 /**
  * Marketplace gig platforms where the worker sets their own rate
  * and finds clients, rather than being hired by an employer.
- * Flagged separately: these are not direct employer roles, and
- * they are not AI training either, so they need their own label
- * and section before jobKindFor can stop calling them direct.
+ * These are not direct employer roles, and they are not AI
+ * training either, so they carry their own label and section.
  */
 const MARKETPLACE_PLATFORM_RE = /\b(superprof|preply|italki|upwork|fiverr)\b/i;
 
@@ -625,6 +628,7 @@ export function isMarketplaceJob(deal: Deal): boolean {
 
 export function jobKindFor(deal: Deal): JobKind {
   const hay = `${deal.title} ${deal.sourceUrl}`;
+  if (isMarketplaceJob(deal)) return "marketplace";
   if (AI_TRAINING_PLATFORM_RE.test(hay)) return "ai-training";
   if (AI_TRAINING_HOST_RE.test(deal.sourceUrl)) return "ai-training";
   if (AI_TRAINING_TITLE_RE.test(deal.title)) return "ai-training";

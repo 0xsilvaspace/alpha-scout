@@ -109,6 +109,7 @@ export const SUB_OPTION_GROUPS: Partial<
       options: [
         { id: "kind:direct", label: "Direct employer roles" },
         { id: "kind:ai-training", label: "AI training platforms" },
+        { id: "kind:marketplace", label: "Marketplace gigs" },
       ],
     },
     {
