@@ -138,28 +138,28 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
   return (
     <article
       className={
-        "flex flex-col rounded-lg border bg-white p-4 shadow-sm transition-shadow hover:shadow-md " +
+        "flex min-w-0 flex-col rounded-lg border bg-white p-3 shadow-sm transition-shadow hover:shadow-md sm:p-4 " +
         (closingSoon ? "border-amber-300" : "border-stone-200")
       }
     >
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="rounded border border-stone-200 bg-stone-100 px-2 py-0.5 text-[11px] font-medium text-stone-600">
+        <span className="rounded border border-stone-200 bg-stone-100 px-2 py-0.5 text-[10px] font-medium sm:text-[11px] text-stone-600">
           {trackBadge}
         </span>
         {deal.field && deal.field !== "all-fields" ? (
-          <span className="rounded border border-stone-200 bg-white px-2 py-0.5 text-[11px] font-medium text-stone-600">
+          <span className="rounded border border-stone-200 bg-white px-2 py-0.5 text-[10px] font-medium sm:text-[11px] text-stone-600">
             {FIELD_LABELS[deal.field]}
           </span>
         ) : null}
         {deal.track === "crypto" && deal.web3Kind ? (
-          <span className="rounded border border-stone-200 bg-white px-2 py-0.5 text-[11px] font-medium text-stone-600">
+          <span className="rounded border border-stone-200 bg-white px-2 py-0.5 text-[10px] font-medium sm:text-[11px] text-stone-600">
             {WEB3_KIND_LABELS[deal.web3Kind]}
           </span>
         ) : null}
         {deal.track === "jobs" && deal.jobKind ? (
           <span
             className={
-              "rounded px-2 py-0.5 text-[11px] font-medium " +
+              "rounded px-2 py-0.5 text-[10px] font-medium sm:text-[11px] " +
               (deal.jobKind === "direct"
                 ? "bg-green-800 text-white"
                 : "border border-stone-300 bg-white text-stone-500")
@@ -175,7 +175,7 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
         ) : null}
         <span
           className={
-            "inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium " +
+            "inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-medium sm:text-[11px] " +
             (deal.costType === "truly-free"
               ? "bg-green-50 text-green-800"
               : deal.costType === "free-tier"
@@ -199,7 +199,7 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
         </span>
         <span
           className={
-            "ml-auto inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium " +
+            "ml-auto inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-medium sm:text-[11px] " +
             (deal.verification === "verified"
               ? "bg-green-50 text-green-800"
               : deal.unconfirmed
@@ -233,7 +233,7 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
           aria-label={saved ? "Remove from archive" : "Save to archive"}
           title={saved ? "Saved to archive" : "Save to archive"}
           className={
-            "inline-flex shrink-0 items-center gap-1 rounded px-2 py-0.5 text-[11px] font-medium " +
+            "inline-flex shrink-0 items-center gap-1 rounded px-2 py-0.5 text-[10px] font-medium sm:text-[11px] " +
             (saved
               ? "bg-green-800 text-white"
               : "border border-stone-300 text-stone-600 hover:border-stone-400")
@@ -248,7 +248,7 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
             target="_blank"
             rel="noopener noreferrer"
             title="Add the closing date to your Google Calendar"
-            className="inline-flex shrink-0 items-center gap-1 rounded border border-stone-300 px-2 py-0.5 text-[11px] font-medium text-stone-600 hover:border-stone-400"
+            className="inline-flex shrink-0 items-center gap-1 rounded border border-stone-300 px-2 py-0.5 text-[10px] font-medium sm:text-[11px] text-stone-600 hover:border-stone-400"
           >
             <CalendarClock className="h-3 w-3" />
             Calendar
@@ -256,7 +256,7 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
         ) : null}
       </div>
 
-      <h3 className="mt-3 text-[15px] font-semibold leading-snug text-stone-900">
+      <h3 className="mt-2.5 line-clamp-3 text-sm font-semibold leading-snug text-stone-900 sm:mt-3 sm:text-[15px]">
         {title}
       </h3>
 
@@ -265,7 +265,7 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
           {matchReasons.map((reason) => (
             <li
               key={reason}
-              className="rounded-full bg-green-50 px-2 py-0.5 text-[11px] font-medium text-green-800"
+              className="rounded-full bg-green-50 px-2 py-0.5 text-[10px] font-medium sm:text-[11px] text-green-800"
             >
               {reason}
             </li>
@@ -278,7 +278,7 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
         </p>
       ) : null}
 
-      <div className="mt-3 space-y-1.5 text-[13px] leading-relaxed">
+      <div className="mt-2.5 space-y-1 text-xs leading-relaxed sm:mt-3 sm:space-y-1.5 sm:text-[13px]">
         <p>
           <span className="text-xs font-medium text-stone-500">
             Value ·{" "}
@@ -289,7 +289,7 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
         </p>
         <p
           className={
-            "flex items-center gap-1.5 text-[13px] " +
+            "flex items-center gap-1.5 text-xs sm:text-[13px] " +
             (closingSoon
               ? "font-semibold text-amber-800"
               : dLeft === null
@@ -306,11 +306,11 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
         </p>
       </div>
 
-      <div className="mt-3 rounded-r-lg border-l-[3px] border-green-800 bg-stone-50 p-3">
+      <div className="mt-2.5 rounded-r-lg border-l-[3px] border-green-800 bg-stone-50 p-2.5 sm:mt-3 sm:p-3">
         <p className="text-xs font-semibold text-stone-900">Summary</p>
-        <ul className="mt-1.5 space-y-1.5 text-[13px] leading-relaxed text-stone-600">
+        <ul className="mt-1.5 space-y-1.5 text-xs leading-relaxed text-stone-600 sm:text-[13px]">
           {summaryRows.map((row) => (
-            <li key={row.label}>
+            <li key={row.label} className="line-clamp-3 sm:line-clamp-none">
               <span className="font-semibold text-stone-900">
                 {row.label}:{" "}
               </span>
@@ -352,12 +352,12 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
         ) : null}
       </div>
 
-      <div className="mt-4 flex items-center gap-2 border-t border-stone-200 pt-3">
+      <div className="mt-3 flex flex-col gap-2 border-t border-stone-200 pt-3 min-[560px]:flex-row min-[560px]:items-center sm:mt-4">
         <a
           href={deal.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md bg-green-800 px-3 py-2 text-sm font-semibold text-white hover:bg-green-900"
+          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md bg-green-800 px-3 py-2 text-[13px] font-semibold text-white hover:bg-green-900 sm:text-sm"
         >
           <ExternalLink className="h-4 w-4" />
           Official source
@@ -365,7 +365,7 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
         <button
           type="button"
           onClick={onReport}
-          className="inline-flex items-center gap-1.5 rounded-md border border-stone-300 px-3 py-2 text-xs text-stone-600 hover:border-stone-400"
+          className="inline-flex items-center justify-center gap-1.5 rounded-md border border-stone-300 px-2 py-2 text-[11px] text-stone-600 hover:border-stone-400 sm:px-3 sm:text-xs"
         >
           <Flag className="h-3.5 w-3.5" />
           Report expired / suspicious

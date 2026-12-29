@@ -368,7 +368,7 @@ export default function AuthPanel({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-stone-900/40 p-4 pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-stone-900/40 p-4 pt-10 sm:pt-24"
       role="dialog"
       aria-label="Account"
       onClick={onClose}

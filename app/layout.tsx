@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
@@ -6,6 +6,11 @@ const SITE_URL = "https://alphascout.silvaspace.me";
 const TITLE = "Alpha Scout: Free Opportunities, Open to Nigerians";
 const DESCRIPTION =
   "Free scholarships, jobs, internships, fellowships and tools, open to Nigerians and verified against official sources. Updated every 24 hours, with every listing showing its verification status.";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -1153,21 +1153,21 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-stone-50">
       <header className="sticky top-0 z-10 border-b border-stone-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3">
+        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-2 gap-y-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
           <a href="#top" className="flex items-center gap-2">
             <span className="block h-9 w-9 shrink-0" aria-hidden="true">
               <Hero3D compact />
             </span>
-            <span className="text-lg font-semibold tracking-tight text-stone-900">
+            <span className="whitespace-nowrap text-base font-semibold tracking-tight text-stone-900 sm:text-lg">
               Alpha Scout
             </span>
           </a>
-          <div className="ml-auto flex items-center gap-2 text-xs text-stone-500">
+          <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1.5 text-xs text-stone-500 sm:gap-2">
             {signedIn ? (
               <button
                 type="button"
                 onClick={() => setProfileOpen(true)}
-                className="rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:border-stone-400"
+                className="whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-xs font-medium text-stone-700 hover:border-stone-400 sm:px-2.5"
               >
                 My Profile
               </button>
@@ -1175,7 +1175,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => openFeedback()}
-              className="rounded-md border border-green-800/40 bg-green-50 px-2.5 py-1.5 text-xs font-medium text-green-800 hover:border-green-800"
+              className="whitespace-nowrap rounded-md border border-green-800/40 bg-green-50 px-2 py-1.5 text-xs font-medium text-green-800 hover:border-green-800 sm:px-2.5"
             >
               Give feedback
             </button>
@@ -1185,7 +1185,7 @@ export default function Home() {
                   <button
                     type="button"
                     onClick={() => setPickerOpen(true)}
-                    className="rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:border-stone-400"
+                    className="whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-xs font-medium text-stone-700 hover:border-stone-400 sm:px-2.5"
                   >
                     Edit my choices
                   </button>
@@ -1194,7 +1194,7 @@ export default function Home() {
                   type="button"
                   onClick={() => setAuthOpen(true)}
                   title={userEmail}
-                  className="max-w-44 truncate font-medium text-stone-700 hover:text-stone-900"
+                  className="hidden max-w-44 truncate font-medium text-stone-700 hover:text-stone-900 md:block"
                 >
                   {userEmail}
                 </button>
@@ -1213,7 +1213,7 @@ export default function Home() {
                     setProfileOpen(false);
                     if (tab === "for-you") setTab("all");
                   }}
-                  className="rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-600 hover:border-stone-400"
+                  className="whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-xs font-medium text-stone-600 hover:border-stone-400 sm:px-2.5"
                 >
                   Sign out
                 </button>
@@ -1222,7 +1222,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setAuthOpen(true)}
-                className="rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 hover:border-stone-400"
+                className="whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-xs font-medium text-stone-700 hover:border-stone-400 sm:px-2.5"
               >
                 Sign in
               </button>
@@ -1233,11 +1233,13 @@ export default function Home() {
                 (feedSource === "live" ? "bg-green-700" : "bg-stone-400")
               }
             />
-            {feedSource === "live"
-              ? "Live feed"
-              : feedSource === "checking"
-                ? "Checking feed"
-                : "Offline snapshot"}
+            <span className="hidden whitespace-nowrap sm:inline">
+              {feedSource === "live"
+                ? "Live feed"
+                : feedSource === "checking"
+                  ? "Checking feed"
+                  : "Offline snapshot"}
+            </span>
             {lastSync ? (
               <span className="hidden text-stone-400 sm:inline">
                 · Updated {lastSync}
@@ -1247,40 +1249,40 @@ export default function Home() {
         </div>
       </header>
 
-      <main id="top" className="mx-auto max-w-7xl px-4">
+      <main id="top" className="mx-auto w-full max-w-7xl px-3 sm:px-4">
         {/* Hero */}
-        <section className="grid items-center gap-6 py-10 md:grid-cols-2 md:py-14">
+        <section className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 py-6 sm:gap-6 md:grid-cols-2 md:items-center md:py-14">
           <div>
-            <p className="text-sm font-medium text-green-800">
+            <p className="text-xs font-medium text-green-800 sm:text-sm">
               Free opportunities, open to Nigerians
             </p>
-            <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight text-stone-900 md:text-5xl">
+            <h1 className="mt-2 text-[26px] font-semibold leading-tight tracking-tight text-stone-900 sm:mt-3 sm:text-4xl md:text-5xl">
               Free opportunities, checked against official sources.
             </h1>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-stone-600">
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-stone-600 sm:mt-4 sm:text-base">
               Scholarships, grants, internships, hackathons,
               competitions, remote jobs and free tools, open to
               Nigerians and updated every 24 hours. Most listings are
               verified against the official source, and every card shows
               whether it is verified or not yet verified.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
               <a
                 href="#opportunities"
-                className="inline-flex items-center gap-2 rounded-md bg-green-800 px-4 py-2.5 text-sm font-medium text-white hover:bg-green-900"
+                className="inline-flex items-center gap-2 rounded-md bg-green-800 px-3 py-2 text-[13px] font-medium text-white hover:bg-green-900 sm:px-4 sm:py-2.5 sm:text-sm"
               >
                 Browse opportunities
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
                 href="#how-it-works"
-                className="inline-flex items-center gap-2 rounded-md border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-700 hover:border-stone-400"
+                className="inline-flex items-center gap-2 rounded-md border border-stone-300 bg-white px-3 py-2 text-[13px] font-medium text-stone-700 hover:border-stone-400 sm:px-4 sm:py-2.5 sm:text-sm"
               >
                 How it works
               </a>
             </div>
             {signedIn && interests === null ? null : (
-              <p className="mt-4 text-sm text-stone-500">
+              <p className="mt-3 text-[13px] text-stone-500 sm:mt-4 sm:text-sm">
                 {filteredActive.length} active opportunities
                 {signedIn ? " in your categories" : ""} ·{" "}
                 <span className="inline-flex items-center gap-1 font-semibold text-amber-800">
@@ -1290,8 +1292,8 @@ export default function Home() {
               </p>
             )}
           </div>
-          <div>
-            <Hero3D />
+          <div className="justify-self-end md:justify-self-stretch">
+            <Hero3D className="h-28 w-28 sm:h-44 sm:w-44 md:h-80 md:w-full lg:h-96" />
           </div>
         </section>
 
@@ -1334,7 +1336,7 @@ export default function Home() {
             >
           <nav
             aria-label="Categories"
-            className="flex flex-wrap gap-1 border-b border-stone-200 max-sm:flex-nowrap max-sm:overflow-x-auto"
+            className="-mx-3 flex gap-0.5 overflow-x-auto border-b border-stone-200 px-3 sm:mx-0 sm:flex-wrap sm:gap-1 sm:px-0"
           >
             {visibleTabs.map(({ id, label, icon: Icon }) => {
               const active = tab === id;
@@ -1362,7 +1364,7 @@ export default function Home() {
                   }}
                   aria-pressed={active}
                   className={
-                    "flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-sm " +
+                    "flex shrink-0 items-center gap-1 whitespace-nowrap border-b-2 px-2 py-2 text-[13px] sm:gap-1.5 sm:px-3 sm:py-2.5 sm:text-sm " +
                     (active
                       ? "border-green-800 font-semibold text-stone-900"
                       : "border-transparent font-normal text-stone-500 hover:text-stone-800")
@@ -1788,7 +1790,7 @@ export default function Home() {
                   ) : (
                     <section aria-label="For You" className="mt-4">
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <h2 className="text-lg font-semibold tracking-tight text-stone-900">
+                        <h2 className="text-base font-semibold tracking-tight text-stone-900 sm:text-lg">
                           For You
                         </h2>
                         <button
@@ -1810,7 +1812,7 @@ export default function Home() {
                       <p className="mt-1 text-sm text-stone-500">
                         Ranked for your profile, best fit first.
                       </p>
-                      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                      <div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
                         {forYouMatches.slice(0, ALL_SECTION_CARDS).map((match) => (
                           <DealCard
                             key={match.deal.id}
@@ -1838,7 +1840,7 @@ export default function Home() {
                       className="mt-8 first:mt-4"
                     >
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <h2 className="text-lg font-semibold tracking-tight text-stone-900">
+                        <h2 className="text-base font-semibold tracking-tight text-stone-900 sm:text-lg">
                           {DISPLAY_LABELS[section.track]} · {section.total}
                         </h2>
                         <button
@@ -1859,7 +1861,7 @@ export default function Home() {
                           <ArrowRight className="h-3.5 w-3.5" />
                         </button>
                       </div>
-                      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                      <div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
                         {section.cards.map((deal) => (
                           <DealCard
                             key={deal.id}
@@ -1895,7 +1897,7 @@ export default function Home() {
                       {profileThin ? "Set up My Profile" : "Edit My Profile"}
                     </button>
                   </div>
-                  <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  <div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
                     {shown.map((deal) => (
                       <DealCard
                         key={deal.id}
@@ -1940,7 +1942,7 @@ export default function Home() {
                       </p>
                       {jobsDirect.length > 0 ? (
                         <>
-                          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                          <div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
                             {shownDirect.map((deal) => (
                               <DealCard
                                 key={deal.id}
@@ -1995,7 +1997,7 @@ export default function Home() {
                       </p>
                       {jobsAiTraining.length > 0 ? (
                         <>
-                          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                          <div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
                             {shownAiTraining.map((deal) => (
                               <DealCard
                                 key={deal.id}
@@ -2035,7 +2037,7 @@ export default function Home() {
                 </>
               ) : visible.length > 0 ? (
                 <>
-                  <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  <div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
                     {shown.map((deal) => (
                       <DealCard
                         key={deal.id}
@@ -2072,7 +2074,7 @@ export default function Home() {
                     These closing dates have passed, so the deals left the
                     board. They stay here because you saved them.
                   </p>
-                  <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  <div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
                     {archivedVisible.map((deal) => (
                       <DealCard
                         key={deal.id}
