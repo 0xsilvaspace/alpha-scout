@@ -9,6 +9,10 @@ interface PaginationProps {
   rangeStart: number;
   rangeEnd: number;
   onPageChange: (page: number) => void;
+  /** What is being paged, for the count line. Defaults to opportunities. */
+  noun?: string;
+  nounSingular?: string;
+  ariaLabel?: string;
 }
 
 /** Page numbers to show: first, last, current and neighbours, with gaps. */
@@ -33,18 +37,21 @@ export default function Pagination({
   rangeStart,
   rangeEnd,
   onPageChange,
+  noun = "opportunities",
+  nounSingular = "opportunity",
+  ariaLabel = "Opportunity pages",
 }: PaginationProps) {
   if (total === 0) return null;
   const buttonClass =
     "inline-flex min-w-9 items-center justify-center rounded-md border px-2.5 py-1.5 text-sm font-medium ";
   return (
     <nav
-      aria-label="Opportunity pages"
+      aria-label={ariaLabel}
       className="mt-6 flex flex-col items-center gap-3"
     >
       <p className="text-sm text-stone-500">
         Showing {rangeStart} to {rangeEnd} of {total}{" "}
-        {total === 1 ? "opportunity" : "opportunities"}
+        {total === 1 ? nounSingular : noun}
         {pageCount > 1 ? ` · Page ${page} of ${pageCount}` : ""}
       </p>
       {pageCount > 1 ? (

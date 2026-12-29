@@ -235,7 +235,11 @@ export default function Home() {
   // whenever the tab, search or filters change, and is mirrored in
   // the URL (?page=N) so a page can be shared or refreshed.
   const [page, setPage] = useState(1);
+  // Jobs tab only: the AI training subsection paginates on its own,
+  // below the direct employer roles section.
+  const [aiPage, setAiPage] = useState(1);
   const opportunitiesRef = useRef<HTMLElement | null>(null);
+  const aiTrainingRef = useRef<HTMLElement | null>(null);
   // "checking" until the live fetch settles, so the first render (and
   // search engines) never show "Offline snapshot" while the feed is fine.
   const [feedSource, setFeedSource] = useState<"live" | "snapshot" | "checking">(
@@ -773,9 +777,9 @@ export default function Home() {
     if (tab === "jobs" && jobScope !== "all") {
       base = base.filter((d) => d.jobScope === jobScope);
     }
-    if (tab === "jobs" && jobKind !== "all") {
-      base = base.filter((d) => d.jobKind === jobKind);
-    }
+    // Jobs tab: jobKind does not filter here. Direct employer roles
+    // and AI training platform listings render as two separate
+    // sections below, and jobKind only chooses which sections show.
     if (tab === "scholarships" && scholarshipScope !== "all") {
       base = base.filter((d) => d.scholarshipScope === scholarshipScope);
     }
@@ -812,10 +816,55 @@ export default function Home() {
   const rangeEnd = Math.min(currentPage * PAGE_SIZE, visible.length);
   const shown = visible.slice(rangeStart === 0 ? 0 : rangeStart - 1, rangeEnd);
 
+  // Jobs tab sections. Search, location pills and filters have
+  // already applied to `visible`, so both sections honour them.
+  const jobsDirect =
+    tab === "jobs" ? visible.filter((d) => d.jobKind === "direct") : [];
+  const jobsAiTraining =
+    tab === "jobs"
+      ? visible.filter((d) => d.jobKind === "ai-training")
+      : [];
+  const showDirectSection = tab === "jobs" && jobKind !== "ai-training";
+  const showAiSection = tab === "jobs" && jobKind !== "direct";
+  const jobsShownTotal =
+    (showDirectSection ? jobsDirect.length : 0) +
+    (showAiSection ? jobsAiTraining.length : 0);
+  const directPageCount = Math.max(
+    1,
+    Math.ceil(jobsDirect.length / PAGE_SIZE),
+  );
+  const directPage = Math.min(page, directPageCount);
+  const directRangeStart =
+    jobsDirect.length === 0 ? 0 : (directPage - 1) * PAGE_SIZE + 1;
+  const directRangeEnd = Math.min(
+    directPage * PAGE_SIZE,
+    jobsDirect.length,
+  );
+  const shownDirect = jobsDirect.slice(
+    directRangeStart === 0 ? 0 : directRangeStart - 1,
+    directRangeEnd,
+  );
+  const aiPageCount = Math.max(
+    1,
+    Math.ceil(jobsAiTraining.length / PAGE_SIZE),
+  );
+  const aiCurrentPage = Math.min(aiPage, aiPageCount);
+  const aiRangeStart =
+    jobsAiTraining.length === 0 ? 0 : (aiCurrentPage - 1) * PAGE_SIZE + 1;
+  const aiRangeEnd = Math.min(
+    aiCurrentPage * PAGE_SIZE,
+    jobsAiTraining.length,
+  );
+  const shownAiTraining = jobsAiTraining.slice(
+    aiRangeStart === 0 ? 0 : aiRangeStart - 1,
+    aiRangeEnd,
+  );
+
   // Back to page 1 whenever the view changes. The live feed loading
   // in also changes the list, which is fine: page 1 is the start.
   useEffect(() => {
     setPage(1);
+    setAiPage(1);
   }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, search, filters]);
 
   // Read ?page=N once on load, then keep it in step without a reload.
@@ -837,6 +886,14 @@ export default function Home() {
   const goToPage = (next: number) => {
     setPage(Math.min(Math.max(1, next), pageCount));
     opportunitiesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const goToAiPage = (next: number) => {
+    setAiPage(Math.min(Math.max(1, next), aiPageCount));
+    aiTrainingRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   };
 
   const toggleFilter = (key: keyof Filters) =>
@@ -1205,7 +1262,7 @@ export default function Home() {
               >
                 {(
                   [
-                    { id: "all", label: "All Jobs", count: jobCounts.all },
+                    { id: "all", label: "Both sections", count: jobCounts.all },
                     {
                       id: "direct",
                       label: JOB_KIND_LABELS.direct + "s",
@@ -1239,9 +1296,11 @@ export default function Home() {
                 })}
               </div>
               <p className="mt-2 text-xs text-stone-500">
-                Direct employer roles are listed first. AI training
-                platform listings are contract work training, annotating
-                or evaluating AI models through a marketplace.
+                Jobs has two separate sections. Direct employer roles
+                come first, in their own section. AI training platform
+                listings sit in a labelled subsection below them: contract
+                work training, annotating or evaluating AI models through
+                a platform, not direct employer jobs.
               </p>
               <div
                 className="mt-3 flex flex-wrap gap-2"
@@ -1349,9 +1408,14 @@ export default function Home() {
               onSearchChange={setSearch}
               filters={filters}
               onToggle={toggleFilter}
-              resultCount={visible.length}
+              resultCount={tab === "jobs" ? jobsShownTotal : visible.length}
               rangeStart={rangeStart}
               rangeEnd={rangeEnd}
+              summary={
+                tab === "jobs"
+                  ? `${jobsShownTotal} jobs in ${showDirectSection && showAiSection ? "two sections" : "this section"}: ${showDirectSection ? `${jobsDirect.length} direct employer roles` : ""}${showDirectSection && showAiSection ? ", " : ""}${showAiSection ? `${jobsAiTraining.length} AI training platform listings` : ""}`
+                  : undefined
+              }
             />
           </div>
 
@@ -1400,7 +1464,100 @@ export default function Home() {
             </div>
           ) : (
             <>
-              {visible.length > 0 ? (
+              {visible.length > 0 && tab === "jobs" ? (
+                <>
+                  {showDirectSection ? (
+                    <section aria-label="Direct employer roles">
+                      <h2 className="mt-6 text-base font-semibold tracking-tight text-stone-900">
+                        Direct employer roles · {jobsDirect.length}
+                      </h2>
+                      <p className="mt-1 max-w-3xl text-sm text-stone-500">
+                        Professional roles you apply for directly with the
+                        employer, through that employer&apos;s own
+                        application page.
+                      </p>
+                      {jobsDirect.length > 0 ? (
+                        <>
+                          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                            {shownDirect.map((deal) => (
+                              <DealCard
+                                key={deal.id}
+                                deal={deal}
+                                saved={savedIds.includes(deal.id)}
+                                onToggleSave={() => toggleSave(deal)}
+                              />
+                            ))}
+                          </div>
+                          <Pagination
+                            page={directPage}
+                            pageCount={directPageCount}
+                            total={jobsDirect.length}
+                            rangeStart={directRangeStart}
+                            rangeEnd={directRangeEnd}
+                            onPageChange={goToPage}
+                            noun="direct employer roles"
+                            nounSingular="direct employer role"
+                            ariaLabel="Direct employer role pages"
+                          />
+                        </>
+                      ) : (
+                        <p className="mt-4 rounded-lg border border-dashed border-stone-300 bg-white p-6 text-center text-sm text-stone-500">
+                          No direct employer roles match this search or
+                          these filters.
+                        </p>
+                      )}
+                    </section>
+                  ) : null}
+                  {showAiSection ? (
+                    <section
+                      ref={aiTrainingRef}
+                      aria-label="AI training platforms"
+                      className="mt-10 scroll-mt-24 border-t border-stone-200 pt-6"
+                    >
+                      <h2 className="text-base font-semibold tracking-tight text-stone-900">
+                        AI training platforms · {jobsAiTraining.length}
+                      </h2>
+                      <p className="mt-1 max-w-3xl text-sm text-stone-500">
+                        Contract work training, annotating or evaluating AI
+                        models, taken on through a platform such as Mercor,
+                        micro1 or Turing. These are not direct employer
+                        jobs, and the platform, not an employer, is who you
+                        contract with.
+                      </p>
+                      {jobsAiTraining.length > 0 ? (
+                        <>
+                          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                            {shownAiTraining.map((deal) => (
+                              <DealCard
+                                key={deal.id}
+                                deal={deal}
+                                saved={savedIds.includes(deal.id)}
+                                onToggleSave={() => toggleSave(deal)}
+                              />
+                            ))}
+                          </div>
+                          <Pagination
+                            page={aiCurrentPage}
+                            pageCount={aiPageCount}
+                            total={jobsAiTraining.length}
+                            rangeStart={aiRangeStart}
+                            rangeEnd={aiRangeEnd}
+                            onPageChange={goToAiPage}
+                            noun="AI training platform listings"
+                            nounSingular="AI training platform listing"
+                            ariaLabel="AI training platform pages"
+                          />
+                        </>
+                      ) : (
+                        <p className="mt-4 rounded-lg border border-dashed border-stone-300 bg-white p-6 text-center text-sm text-stone-500">
+                          No AI training platform listings match this search
+                          or these filters.
+                        </p>
+                      )}
+                    </section>
+                  ) : null}
+                </>
+              ) : visible.length > 0 ? (
                 <>
                   <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                     {shown.map((deal) => (
