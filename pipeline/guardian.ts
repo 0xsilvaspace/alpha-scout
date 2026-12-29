@@ -28,8 +28,10 @@ import {
 } from "./config";
 import { db, finishRun, selectAll, startRun, type OpportunityRow } from "./db";
 import { categoryFixes, duplicateGroups, metrics } from "./quality";
-import { hasEligibilityEvidence, hostOf, isValidDeal, lintDeal, rowToDeal } from "./normalize";
+import { hasEligibilityEvidence, hostOf, isBoardHome, isValidDeal, lintDeal, rowToDeal } from "./normalize";
 import { isRepostHost } from "./verify";
+import { compatibleNearMatch, sameOpportunity } from "./dedupe";
+import { platformIntake, quotaState, type JobLike } from "./quotas";
 import { sendReport } from "./report";
 
 const LIVE_FEED_PATH = "deals.json";
@@ -168,7 +170,11 @@ function readPrevious(): Deal[] {
  * a blog), who-can-apply settled with the page's words (or it happens in
  * Nigeria), and every field the card needs filled. Otherwise the reason.
  */
-export function readiness(d: Deal, row: OpportunityRow | undefined): { readyToAdd: boolean; notReadyBecause: string[] } {
+export function readiness(
+  d: Deal,
+  row: OpportunityRow | undefined,
+  ctx: { today?: string; live?: Deal[]; liveJobs?: JobLike[] } = {},
+): { readyToAdd: boolean; notReadyBecause: string[] } {
   const why: string[] = [];
   if (d.verification !== "verified") why.push("not yet confirmed on the organiser's page");
   if (isRepostHost(hostOf(d.sourceUrl))) why.push("link is a blog or aggregator, not the funder's page");
@@ -176,7 +182,27 @@ export function readiness(d: Deal, row: OpportunityRow | undefined): { readyToAd
   if (!placedHere && !hasEligibilityEvidence(d.eligibility)) why.push("who can apply not settled (no words naming Nigeria, Africa, developing countries or worldwide)");
   if (!d.estimatedValue?.trim() || !d.actionSteps?.trim() || !d.eligibility?.trim()) why.push("a card field is empty");
   if (/not confirmed on the official page/i.test(String((row as any)?.check_note ?? ""))) why.push("deadline not confirmed on the official page");
+  // Pre-share checks (29 Dec 2026).
+  if ((d.track === "jobs" || d.track === "internships") && isBoardHome(d.sourceUrl)) why.push("links to a board or careers home page, not the role's own posting");
+  if (UMBRELLA_TITLE.test(d.title)) why.push("an umbrella page covering several programmes: split it into one row per university or role");
+  const today = ctx.today ?? new Date().toISOString().slice(0, 10);
+  if (d.expiresOn && d.expiresOn < today) why.push("expired");
+  const lastOk = row?.last_verified_at ? String(row.last_verified_at).slice(0, 10) : null;
+  if (d.verification === "verified" && lastOk && daysApart(lastOk, today) > 3) why.push(`last confirmed open on ${lastOk}: re-check before sending`);
+  if (d.track === "jobs" && ctx.liveJobs) {
+    const q = platformIntake(d, ctx.liveJobs);
+    if (!q.allowed) why.push(q.reason ?? "platform cap");
+  }
+  if (ctx.live) {
+    const dupe = ctx.live.find((l) => l.id !== d.id && (sameOpportunity(d, l).same || compatibleNearMatch(d, l)));
+    if (dupe) why.push(`possible duplicate of live #${dupe.id} (${dupe.title.slice(0, 60)})`);
+  }
   return { readyToAdd: why.length === 0, notReadyBecause: why };
+}
+
+const UMBRELLA_TITLE = /\b(\d{2,}|several|multiple|various)\s+(uk\s+|us\s+)?(universities|institutions|programmes|programs|roles|positions|vacancies)\b|\bGREAT Scholarships\b(?!.*\b(university|college|school)\b)/i;
+function daysApart(a: string, b: string): number {
+  return Math.round((new Date(b).getTime() - new Date(a).getTime()) / 86_400_000);
 }
 
 export function newFindsFile(
@@ -185,7 +211,9 @@ export function newFindsFile(
   sourceNames: Map<number, string>,
   today: string,
   nowIso = new Date().toISOString(),
+  live: Deal[] = [],
 ) {
+  const liveJobs = live.filter((d) => d.track === "jobs");
   const recent = new Date(new Date(nowIso).getTime() - 36 * 3_600_000).toISOString();
   // Closing within 3 days: too late to add by the next sync.
   const soon = new Date(new Date(today).getTime() + 3 * 86_400_000).toISOString().slice(0, 10);
@@ -198,7 +226,7 @@ export function newFindsFile(
       firstSeen: firstSeen?.slice(0, 10) ?? null,
       foundBy: row?.source_id ? sourceNames.get(Number(row.source_id)) ?? null : null,
       leadUrl: row?.lead_url ?? null,
-      ...readiness(d, row),
+      ...readiness(d, row, { today, live, liveJobs }),
       checkNote: (row as any)?.check_note ?? null,
       lastVerifiedAt: row?.last_verified_at ? String(row.last_verified_at).slice(0, 10) : null,
       ...d,
@@ -231,9 +259,9 @@ export function newFindsFile(
   };
 }
 
-function writeNewFinds(finds: Deal[], rowById: Map<number, OpportunityRow>, sourceNames: Map<number, string>, today: string) {
+function writeNewFinds(finds: Deal[], rowById: Map<number, OpportunityRow>, sourceNames: Map<number, string>, today: string, live: Deal[]) {
   fs.mkdirSync("finds", { recursive: true });
-  const body = newFindsFile(finds, rowById, sourceNames, today);
+  const body = newFindsFile(finds, rowById, sourceNames, today, new Date().toISOString(), live);
   fs.writeFileSync("finds/new-finds.json", JSON.stringify(body, null, 2) + "\n");
   fs.writeFileSync("pipeline-output/new-finds.json", JSON.stringify(body, null, 2));
 }
@@ -313,6 +341,7 @@ async function main() {
     alreadyFoundByPipeline: seed?.alreadyFound?.length ?? null,
     museOnly: seed?.museOnly?.length ?? null,
     pipelineOnlyLive: pipelineOnly.length,
+    jobsBalance: quotaState(previous.filter((d) => d.track === "jobs")),
     pipelineOnlyByTrack: pipelineOnly.reduce((m: Record<string, number>, d) => ((m[d.track] = (m[d.track] ?? 0) + 1), m), {}),
   };
   fs.mkdirSync("pipeline-output", { recursive: true });
@@ -327,7 +356,7 @@ async function main() {
   const sourceNames = new Map(
     (await selectAll<{ id: number; name: string }>("sources", "id,name")).map((s) => [Number(s.id), s.name]),
   );
-  writeNewFinds(pipelineOnly, rowById, sourceNames, today);
+  writeNewFinds(pipelineOnly, rowById, sourceNames, today, previous);
 
   // Disagreements with the live feed (Muse's, while in shadow mode) are
   // listed for review, never applied to it.

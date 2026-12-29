@@ -96,6 +96,13 @@ export function formatReport(r: GuardianResult, harvest: any, verify: any = null
           : ""),
     );
   }
+  const jb = sc?.jobsBalance;
+  if (jb) {
+    lines.push(
+      `Jobs balance: ${jb.platformTotal} of ${jb.jobs} Jobs listings are AI-training or annotation platforms (cap ${jb.totalCap}, 30%; per platform ${jb.perPlatformCap}).` +
+        (jb.overCap.length ? ` Over cap: ${jb.overCap.map((o: any) => `${o.platform} ${o.count}/${o.cap}`).join(", ")}. New platform intake is held.` : ""),
+    );
+  }
   const dis = (r as any).disagreements;
   if (dis && (dis.removedByPipeline || dis.verifiedByPipelineOnly || dis.pendingInPipelineOnly)) {
     lines.push(

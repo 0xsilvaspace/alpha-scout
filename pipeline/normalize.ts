@@ -201,6 +201,26 @@ const MONEY_TRACKS = new Set(["grants", "scholarships", "fellowships", "competit
 const MONEY_SIGNAL =
   /[$€£₦]|\b(usd|eur|gbp|ngn|chf|cad|kes|zar|aud)\b|\d[\d,.]*\s*(k|m|million|bn)\b|fully[- ]funded|\bfunded\b|stipend|scholarships?|tuition|\bgrants?\b|prizes?|\bawards?\b|funding|allowance|fellowships?|salary|\bpaid\b|travel|accommodation|cash|bursar/i;
 
+/** Board home pages and generic careers pages: never a role's own link. */
+export function isBoardHome(url: string): boolean {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return true;
+  }
+  const p = u.pathname.replace(/\/+$/, "");
+  const host = u.hostname.replace(/^www\./, "");
+  if (/(^|\.)greenhouse\.io$/.test(host)) return !/\/jobs\/\d+/.test(p) && !u.searchParams.get("gh_jid");
+  if (host === "jobs.lever.co") return p.split("/").filter(Boolean).length < 2;
+  if (host === "jobs.ashbyhq.com") return p.split("/").filter(Boolean).length < 2;
+  if (host === "apply.workable.com") return !/\/j\/[A-Z0-9]+/i.test(p);
+  if (host === "jobs.smartrecruiters.com") return p.split("/").filter(Boolean).length < 2;
+  if (/\.recruitee\.com$/.test(host)) return !/\/o\//.test(p);
+  if (u.searchParams.get("gh_jid")) return false;
+  return p === "" || /^\/?(careers?|jobs|join(-us)?|work-with-us|open-positions|vacancies|opportunities|hiring|explore)$/i.test(p);
+}
+
 export function decide(
   exIn: Extracted,
   ctx: {
@@ -214,6 +234,8 @@ export function decide(
     citeAllowed?: boolean;
     /** Source is an internship board: keep internships only, not other jobs. */
     internshipsOnly?: boolean;
+    /** The feed item's own publish date, when the source is a feed. */
+    published?: string | null;
   },
 ): Decision {
   let ex = exIn;
@@ -258,7 +280,13 @@ export function decide(
     if (expires < ctx.today) return { keep: false, status: "quarantined", reason: "deadline passed" };
   }
 
-  const posted = ex.postedOn && DATE_RE.test(ex.postedOn) && ex.postedOn <= ctx.today ? ex.postedOn : null;
+  const feedDate = ctx.published ? String(ctx.published).slice(0, 10) : "";
+  const posted =
+    ex.postedOn && DATE_RE.test(ex.postedOn) && ex.postedOn <= ctx.today
+      ? ex.postedOn
+      : DATE_RE.test(feedDate) && feedDate <= ctx.today
+        ? feedDate
+        : null;
 
   // The official link must be one we actually saw in the content; this
   // stops the AI from making a URL up.
@@ -283,6 +311,16 @@ export function decide(
     isJobBoardInternship({ track: ex.track, source_url: sourceUrl, lead_url: ctx.itemUrl })
   )
     return { keep: false, status: "quarantined", reason: `job-board internship posted ${posted} with no deadline (30-day rule)` };
+  // 29 Dec 2026 (Moniepoint, 26 Dec): a job or internship links to that
+  // one role's posting, never a board home page or a generic careers page.
+  if ((ex.track === "jobs" || ex.track === "internships") && isBoardHome(sourceUrl))
+    return { keep: false, status: "quarantined", reason: "links to a board or careers home page, not the role's own posting" };
+  // 29 Dec 2026: months-old job-board postings were coming in as new
+  // because the board showed no date. A job-board job or internship with
+  // neither a deadline nor a posting date is held until the official page
+  // confirms it is still open.
+  if (!expires && !posted && isJobBoardInternship({ track: ex.track, source_url: sourceUrl, lead_url: ctx.itemUrl }))
+    return { keep: false, status: "quarantined", reason: "job-board posting with no date and no deadline (could be months old)" };
   const confirmedOfficial = ctx.sourceRole === "official" || Boolean(official);
   // A homepage is never the place to apply.
   if (isSiteRoot(sourceUrl)) return { keep: false, status: "quarantined", reason: "no programme page (only a homepage)" };
