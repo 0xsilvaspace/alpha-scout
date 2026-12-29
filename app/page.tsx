@@ -1285,7 +1285,7 @@ export default function Home() {
                 type="button"
                 onClick={() => setAuthOpen(true)}
                 title={userEmail}
-                className="min-w-0 truncate text-right text-[11px] font-medium text-stone-500 hover:text-stone-900 sm:text-xs"
+                className="ml-auto min-w-0 max-w-[52%] truncate text-right text-[11px] font-medium text-stone-500 hover:text-stone-900 sm:max-w-md sm:text-xs"
               >
                 {userEmail}
               </button>
@@ -1293,7 +1293,7 @@ export default function Home() {
           </div>
           <div
             className={
-              "flex w-full min-w-0 flex-nowrap items-center justify-between gap-1 text-xs text-stone-500 sm:justify-end sm:gap-2" +
+              "flex w-full min-w-0 flex-nowrap items-center justify-start gap-1.5 text-xs text-stone-500 sm:justify-end sm:gap-2" +
               (userEmail ? "" : " sm:ml-auto sm:w-auto")
             }
           >
@@ -1302,7 +1302,7 @@ export default function Home() {
                 type="button"
                 onClick={() => setProfileOpen(true)}
                 aria-label="My Profile"
-                className="min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-1.5 py-1.5 text-[11px] font-medium text-stone-700 hover:border-stone-400 sm:px-2.5 sm:text-xs"
+                className="min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-medium text-stone-700 hover:border-stone-400 sm:px-2.5 sm:text-xs"
               >
                 <span className="sm:hidden">Profile</span>
                 <span className="hidden sm:inline">My Profile</span>
@@ -1312,7 +1312,7 @@ export default function Home() {
               type="button"
               onClick={() => openFeedback()}
               aria-label="Give feedback"
-              className="min-h-9 whitespace-nowrap rounded-md border border-green-800/40 bg-green-50 px-1.5 py-1.5 text-[11px] font-medium text-green-800 hover:border-green-800 sm:px-2.5 sm:text-xs"
+              className="min-h-9 whitespace-nowrap rounded-md border border-green-800/40 bg-green-50 px-2 py-1.5 text-[11px] font-medium text-green-800 hover:border-green-800 sm:px-2.5 sm:text-xs"
             >
               <span className="sm:hidden">Feedback</span>
               <span className="hidden sm:inline">Give feedback</span>
@@ -1324,7 +1324,7 @@ export default function Home() {
                     type="button"
                     onClick={() => setPickerOpen(true)}
                     aria-label="Edit my choices"
-                    className="min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-1.5 py-1.5 text-[11px] font-medium text-stone-700 hover:border-stone-400 sm:px-2.5 sm:text-xs"
+                    className="min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-medium text-stone-700 hover:border-stone-400 sm:px-2.5 sm:text-xs"
                   >
                     <span className="sm:hidden">Choices</span>
                     <span className="hidden sm:inline">Edit my choices</span>
@@ -1347,7 +1347,7 @@ export default function Home() {
                     setForYouPrompt(false);
                     setProfileLoaded(false);
                   }}
-                  className="min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-1.5 py-1.5 text-[11px] font-medium text-stone-600 hover:border-stone-400 sm:px-2.5 sm:text-xs"
+                  className="min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-medium text-stone-600 hover:border-stone-400 sm:px-2.5 sm:text-xs"
                 >
                   Sign out
                 </button>
@@ -1356,7 +1356,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setAuthOpen(true)}
-                className="min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-1.5 py-1.5 text-[11px] font-medium text-stone-700 hover:border-stone-400 sm:px-2.5 sm:text-xs"
+                className="min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-medium text-stone-700 hover:border-stone-400 sm:px-2.5 sm:text-xs"
               >
                 Sign in
               </button>
