@@ -95,6 +95,7 @@ export default function AuthPanel({
   };
 
   const handleSignUp = async () => {
+    if (busy) return;
     resetMessages();
     if (!supabase) {
       setError("Sign up is not set up yet. Try again later.");
@@ -140,6 +141,7 @@ export default function AuthPanel({
   };
 
   const handleVerifyCode = async () => {
+    if (busy) return;
     resetMessages();
     if (!supabase) return;
     if (code.trim().length !== 6) {
@@ -178,6 +180,7 @@ export default function AuthPanel({
   };
 
   const handleSignIn = async () => {
+    if (busy) return;
     resetMessages();
     if (!supabase) {
       setError("Sign in is not set up yet. Try again later.");
@@ -268,7 +271,13 @@ export default function AuthPanel({
             </button>
           </div>
         ) : mode === "check-email" ? (
-          <div className="mt-4">
+          <form
+            className="mt-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!busy && code.length === 6) void handleVerifyCode();
+            }}
+          >
             {notice ? (
               <p className="text-sm leading-relaxed text-stone-600">{notice}</p>
             ) : null}
@@ -291,8 +300,7 @@ export default function AuthPanel({
               <p className="mt-2 text-sm text-red-700">{error}</p>
             ) : null}
             <button
-              type="button"
-              onClick={handleVerifyCode}
+              type="submit"
               disabled={busy || code.length !== 6}
               className="mt-4 w-full rounded-md bg-green-800 px-4 py-2.5 text-sm font-medium text-white hover:bg-green-900 disabled:opacity-50"
             >
@@ -313,9 +321,17 @@ export default function AuthPanel({
             >
               Done
             </button>
-          </div>
+          </form>
         ) : (
-          <div className="mt-4">
+          <form
+            className="mt-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (busy || !email || !password) return;
+              if (mode === "signup" && !confirmPassword) return;
+              void (mode === "signup" ? handleSignUp() : handleSignIn());
+            }}
+          >
             <p className="text-sm leading-relaxed text-stone-600">
               {mode === "signup"
                 ? "Create a free account to browse opportunities, choose the categories you want to see, and save opportunities to your archive."
@@ -362,8 +378,7 @@ export default function AuthPanel({
               <p className="mt-2 text-sm text-red-700">{error}</p>
             ) : null}
             <button
-              type="button"
-              onClick={mode === "signup" ? handleSignUp : handleSignIn}
+              type="submit"
               disabled={
                 busy ||
                 !email ||
@@ -408,7 +423,7 @@ export default function AuthPanel({
                 </>
               )}
             </div>
-          </div>
+          </form>
         )}
       </div>
     </div>

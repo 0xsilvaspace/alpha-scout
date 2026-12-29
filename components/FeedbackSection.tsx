@@ -94,7 +94,7 @@ export default function FeedbackPanel({
   if (!open) return null;
 
   const submit = async () => {
-    if (state === "sending") return;
+    if (state === "sending" || message.trim().length === 0) return;
     setState("sending");
     setError("");
     try {
@@ -182,7 +182,13 @@ export default function FeedbackPanel({
             </button>
           </div>
         ) : (
-          <div className="mt-4">
+          <form
+            className="mt-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void submit();
+            }}
+          >
             <div
               className="flex flex-wrap gap-2"
               role="group"
@@ -268,8 +274,7 @@ export default function FeedbackPanel({
                 />
               </label>
               <button
-                type="button"
-                onClick={submit}
+                type="submit"
                 disabled={state === "sending" || message.trim().length === 0}
                 className="inline-flex items-center justify-center gap-2 rounded-md bg-green-800 px-4 py-2.5 text-sm font-medium text-white hover:bg-green-900 disabled:cursor-not-allowed disabled:opacity-50"
               >
@@ -289,7 +294,7 @@ export default function FeedbackPanel({
                 {error}
               </p>
             ) : null}
-          </div>
+          </form>
         )}
       </div>
     </div>
