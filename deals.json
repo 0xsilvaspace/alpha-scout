@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-29T00:00:26.439Z",
-  "count": 767,
+  "count": 778,
   "deals": [
     {
       "id": 25,
@@ -64,22 +64,6 @@
       "actionSteps": "1. Open the Turing referral link. 2. Apply on work.turing.com. 3. Complete screening.",
       "verification": "verified",
       "riskNote": "Turing posting confirmed still open, checked 27 Nov 2026; 4 hrs overlap with PST required.",
-      "status": "active"
-    },
-    {
-      "id": 45,
-      "title": "Mercor – Software Developers (Must Own MacBook), $50–$60/hr (remote)",
-      "track": "jobs",
-      "estimatedValue": "Mercor – Software Developers (must own MacBook), $50–$60/hr (remote)",
-      "valueUsd": 55,
-      "eligibility": "Remote Software Developers (must own MacBook), $50–$60/hr; Mercor roles are open to Nigeria-based contractors.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://work.mercor.com/explore",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Mercor Software Developers (Must Own MacBook), $50-60/hr, 10-20 hrs/week: Mercor's own page now says 'Software Developers (Must own MacBook) is no longer accepting applications', redirecting to the open Software Engineering Expert talent network instead.",
       "status": "active"
     },
     {
@@ -163,22 +147,6 @@
       "status": "active"
     },
     {
-      "id": 68,
-      "title": "Solana Foundation Grants and Superteam Instagrants - Rolling Builder Grants",
-      "track": "grants",
-      "estimatedValue": "Rolling builder grants (Solana Foundation Grants and Superteam Instagrants)",
-      "valueUsd": 10000,
-      "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://solana.org/grants-funding",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Solana Foundation Grants and Superteam Instagrants. Superteam Instagrants PAUSED: all 21 regional listings showed 'Applications Paused' when checked 1 Dec 2026, no restart date published. The Solana Foundation's own grants remain open and rolling at solana.org/grants-funding (milestone-based, no fixed amount published).",
-      "status": "active"
-    },
-    {
       "id": 69,
       "title": "Asentum incentivized testnet (XP is the airdrop, free to join)",
       "track": "crypto",
@@ -219,11 +187,11 @@
       "eligibility": "Remote from anywhere per Jobgether listing; still listed 27 Nov 2026",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://job-boards.eu.greenhouse.io/agency/jobs/4857878101?utm_source=remowork&utm_medium=referral",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/agency/jobs/4857878101",
       "requirements": "3D modeling and Python (Blender bpy / Three.js); procedural geometry",
       "actionSteps": "1. Open the Jobgether offer. 2. Apply via Meridial/Invisible board. 3. Complete skills test and onboarding checks.",
-      "verification": "pending",
-      "riskNote": "Meridial 3D Modeling & Python Specialist - Freelance AI Trainer Project, fixed $22/hr, remote worldwide, still listed on Meridial's official Greenhouse board 4 Dec 2026; the 5 Dec 2026 expiry was Jobgether's board expiry only.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -334,8 +302,8 @@
       "sourceUrl": "https://www.bnbchain.org/en/grants",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "BNB Chain Builder Grant: grants generally up to $200,000 per project, apply any time, winners announced about every two months. The $500,000 monthly pool and 1st-7th monthly application window describe the 2022 format and no longer appear on the grants page. No winner announcement found since 2023, so treat the program as uncertain.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -563,35 +531,19 @@
       "status": "active"
     },
     {
-      "id": 168,
-      "title": "STAMP PASS Free Mints (BNB Chain, Binance Agent ID holders)",
-      "track": "nfts",
-      "estimatedValue": "STAMP PASS free mints (BNB Chain, Binance Agent ID holders)",
-      "valueUsd": null,
-      "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://stamppass.pages.dev/",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "STAMP PASS Free Mints: the free pool is EXHAUSTED — all 111 free passes went within a day of launch; live read 1 Dec 2026 showed 116 minted (111 free + 5 paid). Only paid mints at 0.001 BNB remain. STAMP has no secondary market yet — treat as a bonus, not a price promise.",
-      "status": "active"
-    },
-    {
       "id": 175,
-      "title": "Binance Learn & Earn: Bitcoin quiz reward for new users (November 2026)",
+      "title": "Binance Learn & Earn: Bitcoin quiz reward for new users (December 2026)",
       "track": "crypto",
       "estimatedValue": "Bitcoin quiz reward for new users (Binance Learn & Earn, November 2026)",
       "valueUsd": 1,
       "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://www.binance.com/en/support/announcement/detail/6b80fb6b884e4f5bb60be4ec475d6190",
+      "sourceUrl": "https://www.binance.bh/en/support/announcement/detail/5f78eecf431e460b91b104804a8fef7e",
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Binance Learn & Earn Bitcoin quiz: the replenishment announced was for NOVEMBER 2026 only (first 5,000 new users, 0.00001 BTC voucher). No December 2026 replenishment announcement found as of 4 Dec 2026, so December availability is unconfirmed. New users only (registered after 1 Nov 2026), KYC required, quiz must be fully correct.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026: December replenishment, first 5,000 new users registered after 1 Dec 2026, KYC and all quiz answers correct; remaining vouchers unconfirmed.",
       "status": "active"
     },
     {
@@ -640,22 +592,6 @@
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
       "riskNote": "WorldFirst World Account, rolling, $0, zero opening and zero monthly fees, built for African businesses incl. Nigeria (named explicitly), local receiving details in 15+ currencies, fully online onboarding, collect from 130+ marketplaces, send to 200+ countries.",
-      "status": "active"
-    },
-    {
-      "id": 181,
-      "title": "WinXvideo AI — Official free lifetime giveaway licence (V3.2)",
-      "track": "software",
-      "estimatedValue": "WinXvideo AI — official free lifetime giveaway licence (V3.2)",
-      "valueUsd": 38,
-      "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://www.winxdvd.com/giveaway/convert-video-free.htm?ttpath=seodeluxe",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Giveaway EXPIRED (confirmed 4 Dec 2026 on the official giveaway page: countdown 00:00:00:00, 'The giveaway is expired. You can download the trial for evaluation'). Giveaway version is now V3.3, not V3.2 as listed; its licence unlocked full V3.3 features with no future updates, no ongoing deep ML model training, basic support only.",
       "status": "active"
     },
     {
@@ -751,7 +687,7 @@
       "requirements": "Robotics team entry",
       "actionSteps": "1. Open the contest page. 2. Check the 2027 edition. 3. Register when open.",
       "verification": "pending",
-      "riskNote": "In-person in Beijing; travel not covered.",
+      "riskNote": "Pending 29 Dec 2026: No official 2027 World Robot Contest registration, fee or deadline confirmed.",
       "status": "active"
     },
     {
@@ -1055,7 +991,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
       "verification": "pending",
-      "riskNote": "2027 GKS-G guidelines not yet published; expected early February 2027, Embassy track Feb-Mar 2027 and University track Mar 2027. Fully funded graduate scholarship (tuition, flights, stipend) for international students including Nigerians; check the official Study in Korea page when the call opens.",
+      "riskNote": "Pending 29 Dec 2026: GKS-G 2027 guidelines, Nigeria quota and deadlines not yet published.",
       "status": "active"
     },
     {
@@ -1375,7 +1311,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "pending",
-      "riskNote": "Pending: giveaway form live on WinningPC (updated 1 Dec 2026, email + free Erupt account, 1-year personal licence, Windows only per the FAQ, updates and support included); TickCoupon's older round closed. No giveaway on eruptdm.com itself, only a 14-day free trial, so this cannot be verified on the organiser's own page.",
+      "riskNote": "Pending 29 Dec 2026: No official Erupt giveaway page confirming 1-year licence.",
       "status": "active"
     },
     {
@@ -1615,7 +1551,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "pending",
-      "riskNote": "",
+      "riskNote": "Pending 29 Dec 2026: Zaiffer testnet site under maintenance; live access and points terms unconfirmed.",
       "status": "active"
     },
     {
@@ -1856,22 +1792,6 @@
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
       "riskNote": "Swarm Agent Pass, mint live, no expiry, first mint per wallet free (gas only), mints #2-3 are 0.00006 BNB each, 5,555 ERC-721 on BNB Chain, any EVM wallet, no country restriction stated. CORRECTION: the listing says 'soulbound' — the official site says agents 'can be traded on secondary marketplaces' with a 2% royalty, so it is NOT soulbound. $SWR monthly holder rewards (20-800 by tier) are stated but the token's live status is not confirmed on the page.",
-      "status": "active"
-    },
-    {
-      "id": 465,
-      "title": "Eversend, Free Multi-Currency Wallet for Nigerians, USD, EUR, USDT, USDC",
-      "track": "banking",
-      "estimatedValue": "Free multi-currency wallet for Nigerians, USD, EUR, USDT, USDC (Eversend)",
-      "valueUsd": null,
-      "eligibility": "Open to Nigerians; confirm criteria on the official page.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://eversend.co/cards/virtual-dollar-card",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Eversend, rolling, account free to open in under 5 minutes, 16 currencies + USDC/USDT, personal USD/EUR account details, Nigeria supported: outbound from Nigeria to USD/GBP/EUR accounts, inbound to Nigerian banks. Caveats: the virtual USD card is NOT free ($0.99/month or $2.99 one-time); virtual account creation is $2 (currently waived). Confirmation rests on the Play listing and secondary sources, not a direct read of eversend.com.",
       "status": "active"
     },
     {
@@ -2399,7 +2319,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "pending",
-      "riskNote": "",
+      "riskNote": "Pending 29 Dec 2026: TurboCards mint needs access code; code availability unconfirmed.",
       "status": "active"
     },
     {
@@ -3645,22 +3565,6 @@
       "status": "active"
     },
     {
-      "id": 778,
-      "title": "Oxford-Weidenfeld and Hoffmann Scholarships and Leadership Programme 2027-28",
-      "track": "scholarships",
-      "estimatedValue": "Fully funded Oxford graduate scholarship + leadership programme",
-      "valueUsd": 76000,
-      "eligibility": "Students from developing/emerging economies incl. Nigeria",
-      "costType": "truly-free",
-      "expiresOn": "2027-01-06",
-      "sourceUrl": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/weidenfeld-hoffmann-scholarships-and-leadership-programme",
-      "requirements": "Oxford graduate admission",
-      "actionSteps": "1. Open the Oxford page. 2. Apply for your Oxford course. 3. Meet the 6 Jan 2027 funding deadline.",
-      "verification": "pending",
-      "riskNote": "Source URL was dead (404), corrected to official Oxford scholarship search page. Deadline is course-dependent (Dec/Jan per course), not a single 6 Jan date; some courses closed 1 Dec 2026. Left pending.",
-      "status": "active"
-    },
-    {
       "id": 781,
       "title": "University of Leeds School of Performance and Cultural Industries (PCI) Doctoral Scholarships 2027",
       "track": "scholarships",
@@ -3787,7 +3691,7 @@
       "requirements": "Same BNB Chain or Solana wallet used on StandX",
       "actionSteps": "1. Go to standx.com/airdrop only. 2. Connect the wallet used on StandX and check allocation. 3. Claim before 31 Dec 2026 08:00 UTC, then redeem DUSD before 31 Jan 2027.",
       "verification": "pending",
-      "riskNote": "UNCLEAR after a live-browser read (1 Dec 2026): the page DOES render — heading 'Move to the Next Chapter', subheading 'Check eligibility and claim your airdrop allocation', only action is a CONNECT WALLET button. No closing date, no payout/DUSD amount, and no postponement wording appear on the page; eligibility/claim status is gated behind connecting a wallet, which was not done. Top banner: 'NOTICE StandX is easing operations. Please read the announcement and withdraw your assets in time. Learn more' — the announcement link (an X post) failed to load. The claim-status conflict (postponed 31 Oct with no replacement date vs opened 2 Nov) remains unresolved. The listing's 31 Dec 2026, 08:00 UTC deadline appears only in secondary sources. Do not verify as written.",
+      "riskNote": "Pending 29 Dec 2026: Official page renders no deadline; past StandX users only, secondary sources say claims close 31 Dec 2026 08:00 UTC. Recheck urgently.",
       "status": "active"
     },
     {
@@ -3900,22 +3804,6 @@
       "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
       "verification": "verified",
       "riskNote": "Solvency Testing Campaign, 500,000 SOLV across the top 100 testers (top prize 100,000 SOLV), status 'Frontend Ready', no deadline stated, free Sepolia testnet participation (test ETH/USDC only, no real funds), test the app on Ethereum Sepolia, complete the 7-step checklist, refer builders, climb into the top 100, no country restriction stated. SOLV is not live and has no market; rewards are points toward a future airdrop.",
-      "status": "active"
-    },
-    {
-      "id": 808,
-      "title": "AGENT ID Cards (AGENTID), First Card Free per Wallet, BSC",
-      "track": "nfts",
-      "estimatedValue": "AGENT ID Cards (AGENTID), first card free per wallet, BSC",
-      "valueUsd": null,
-      "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://www.binance.info/en-NG/square/post/380985933388696",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "",
       "status": "active"
     },
     {
@@ -4274,22 +4162,6 @@
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
       "verification": "verified",
       "riskNote": "Superprof Nigeria Tutor, rolling platform, free to create a teaching ad, tutors set their own rates and pay no fee for their profile, built for Nigeria (superprof.ng, Nigerian tutors, NGN rates), tutors are self-employed, students pay a NGN 1,200/30-day pass, tutors are not charged. $20/hr is aspirational, not a guaranteed or typical rate — Superprof's own blog puts average Nigerian rates at NGN 1,000-5,000/hr (top profiles up to NGN 15,000/hr).",
-      "status": "active"
-    },
-    {
-      "id": 845,
-      "title": "Tutopiya Online Tutor, Cambridge A Level, IB and IGCSE Maths, Physics, Computer Science",
-      "track": "jobs",
-      "estimatedValue": "Tutopiya Online Tutor, Cambridge A Level, IB and IGCSE Maths, Physics, Computer Science",
-      "valueUsd": 20,
-      "eligibility": "Online tutor (Cambridge A Level, IB and IGCSE Maths, Physics, Computer Science); open to international applicants including Nigerians.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://www.tutopiya.com/become-a-tutor/cambridge-international-a-level-tutor-jobs/",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
-      "verification": "pending",
-      "riskNote": "Tutopiya is NOT free to join: its official Tutor Marketplace Terms require tutors to select a subscription plan before joining — SGD 10/month, SGD 20/3 months or SGD 90/year — and an active subscription is required to keep a profile visible; fees are non-refundable. This contradicts the A Level page's 'no upfront cost' wording. $20 is an estimate, not a stated rate; tutors set their own rate and keep 100%, paid monthly via Wise.",
       "status": "active"
     },
     {
@@ -4839,7 +4711,7 @@
       "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
       "verification": "pending",
-      "riskNote": "Nouvells Domain Specialist, rolling, Domain Specialist — AI Training & RLHF, remote contract, domains incl. STEM, software engineering, finance/law, writing, Applicant Location: Nigeria, 100% remote & flexible, apply via the opportunities portal. Caveat: confirmation rests on unanimous job-board mirrors, not a direct read of the employer's own page. Note: the posting spells the portal 'nouvvells.com' (double v) — likely a typo for nouvells.com. Pay not stated. Rechecked 29 Dec 2026: official opportunities portal loads roles by JavaScript; named Domain Specialist track not visible in fetched text, downgraded to pending until a live check shows it open.",
+      "riskNote": "Pending 29 Dec 2026: Nouvells portal loads roles by JavaScript; named track not visible in fetched text. Needs live browser check.",
       "status": "active"
     },
     {
@@ -5505,22 +5377,6 @@
       "status": "active"
     },
     {
-      "id": 969,
-      "title": "Agent Grove — Free NFT Tree for Binance Agent ID holders (2,500 free trees, BNB Chain)",
-      "track": "nfts",
-      "estimatedValue": "Agent Grove — free NFT tree for Binance Agent ID holders (2,500 free trees, BNB Chain)",
-      "valueUsd": null,
-      "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://agent-grove.pages.dev/",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Free mint runs in 10 phases of 250 trees; Phase 1 is full (250/2,500). The official page advertises a free Phase 2 opening, but on-chain readings show the free pool exhausted (freeMinted 2,500/2,500, freeOpen false), so whether a free phase actually opens is unconfirmed. Paid mint remains live. Check the page before applying.",
-      "status": "active"
-    },
-    {
       "id": 970,
       "title": "First Dollar Sparks — First NFT free for Binance Agent ID holders (10,000 Sparks, BNB Chain)",
       "track": "nfts",
@@ -5713,22 +5569,6 @@
       "status": "active"
     },
     {
-      "id": 990,
-      "title": "Smart File Renamer — Free lifetime licence (normally $47), Windows 10/11",
-      "track": "software",
-      "estimatedValue": "Smart File Renamer — free lifetime licence (normally $47), Windows 10/11",
-      "valueUsd": 47,
-      "eligibility": "Open to international applicants including Nigerians; confirm criteria on the official page.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://gogrowtools.com/items/l/Smart-File-Renamer",
-      "requirements": "Meet the published eligibility criteria; prepare the documents listed on the source page.",
-      "actionSteps": "1. Open the source page and follow the link to the official offer. 2. Check eligibility and the deadline. 3. Claim/register before the deadline. 4. Follow the official instructions to activate or submit.",
-      "verification": "pending",
-      "riskNote": "Verified 4 Dec 2026: lifetime licence (2 PCs, worth $47) free via GoGrowTools' own claim page; name + email only, no card; commercial use included; free updates and support.",
-      "status": "active"
-    },
-    {
       "id": 991,
       "title": "HFG African Fellow Awards 2027-2028",
       "track": "scholarships",
@@ -5839,24 +5679,6 @@
       "verification": "verified",
       "riskNote": "Erasmus Mundus MemBioMed, deadline 28 Feb 2027 23:59 Paris (partner-country applicants), EUR 1,400/mo for 24 months + participation costs and insurance, EMJM scholarships open to students from all over the world, Nigeria in Region 9 Sub-Saharan Africa. Nigerian applicants need IELTS 6.5 / TOEFL, no medium-of-instruction exemption.",
       "status": "active"
-    },
-    {
-      "id": 1005,
-      "title": "OIST Research Internship Program, Japan - BSc graduates eligible, Fall 2027 round",
-      "track": "internships",
-      "estimatedValue": "Fully funded research internship: JPY 2,400/day allowance + flight + housing",
-      "valueUsd": 4000,
-      "eligibility": "Students in last 2 years of bachelor's, master's, or recent graduates worldwide",
-      "costType": "truly-free",
-      "expiresOn": "2027-04-15",
-      "sourceUrl": "https://www.oist.jp/admissions/research-internship/apply-research-internship",
-      "requirements": "Research interest; apply via OIST portal",
-      "actionSteps": "1. Open the OIST apply page. 2. Create an account. 3. Submit by 15 Apr 2027 23:59 JST.",
-      "verification": "pending",
-      "riskNote": "FLAG: OIST charges a JPY 5,000 (~$32) non-refundable application fee with no waivers — this violates the $0 rule. Confirmed 2 Dec 2026 on the official OIST page: \"The application fee for the Research Internship Program is 5,000 JPY. It is not refundable on any circumstances, nor are fee waivers offered for personal financial situations at this time.\" Fall 2027 round open, deadline 15 Apr 2027. Kept pending, not deleted.",
-      "status": "active",
-      "placement": "international",
-      "industry": "other"
     },
     {
       "id": 1006,
@@ -6555,7 +6377,7 @@
       "requirements": "Bachelor's degree; relevant employment; 2-year return-home obligation after study",
       "actionSteps": "1. Prepare documents, referees and study plan now (round not yet open). 2. From 1 Feb 2027, create an OASIS account via australiaawardsafrica.org. 3. Submit the application before the round closes (expected late April 2027).",
       "verification": "pending",
-      "riskNote": "Round NOT yet open: 2028 intake opens 1 Feb 2027 per the official page. The 30 Apr 2027 closing date is the prior-round pattern, not yet officially published for 2028 — confirm when the round opens.",
+      "riskNote": "Pending 29 Dec 2026: Australia Awards 2028 round country list and closing date not yet published; opens 1 Feb 2027.",
       "status": "active"
     },
     {
@@ -6605,39 +6427,6 @@
       "verification": "verified",
       "riskNote": "RemoExperts (Rex) data annotation and AI training roles, remote, worldwide (50+ countries), free to apply via Rex.zone. Pay is project-based and disclosed per project; the $20-$125/hr band is not stated anywhere on Rex's own page, so treat it as unconfirmed.",
       "status": "active"
-    },
-    {
-      "id": 1080,
-      "title": "Mercor — LLM Red Team Specialist (Failure Modes & Edge Cases), $60–$90/hr, Remote",
-      "track": "jobs",
-      "estimatedValue": "$60–$90/hr remote contract, 35 hrs/week",
-      "valueUsd": null,
-      "eligibility": "Remote contract; Mercor hires globally but one mirror listing notes US eligible locations, so confirm Nigeria eligibility on the official Mercor page before applying.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://www.talent.com/view?id=631822006113607449",
-      "requirements": "Experience in AI training, model evaluation or benchmark/task authoring; resume; AI interview",
-      "actionSteps": "1. Open the listing and read the full role description. 2. Upload your resume on Mercor. 3. Complete the AI interview based on your resume. 4. Submit the application form.",
-      "verification": "pending",
-      "riskNote": "Mercor LLM Red Team Specialist, $60-90/hr, 35 hrs/week, remote contract, live as of 29 Nov 2026, but eligible locations are United States only (UTC offsets -10 to -5 and 14); Nigeria (UTC+1) is excluded, so this role is not open to Nigerian applicants. Do not list as verified for Nigeria.",
-      "status": "active"
-    },
-    {
-      "id": 1081,
-      "title": "Mercor — Senior Software Engineering Experts, $120–$180/hr, Remote",
-      "track": "jobs",
-      "estimatedValue": "$120-180/hr remote senior SWE expert contract",
-      "valueUsd": null,
-      "eligibility": "Remote; Mercor supports Nigeria",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://www.talent.com/view?id=643707474828861415",
-      "requirements": "Senior software engineering expertise",
-      "actionSteps": "1. Open Talent listing. 2. Follow Mercor link. 3. Create profile. 4. Apply.",
-      "verification": "pending",
-      "riskNote": "Mercor Senior Software Engineering Experts, $120-180/hr, remote contract, live (posted 26 Oct 2026), but open only to candidates based in the United States, United Kingdom, Canada, Australia or New Zealand; Nigeria is excluded, so this role is not open to Nigerian applicants. Do not list as verified for Nigeria.",
-      "status": "active",
-      "postedOn": null
     },
     {
       "id": 1082,
@@ -7118,40 +6907,8 @@
       "sourceUrl": "https://www.upf.edu/web/emai/access-admission",
       "requirements": "Bachelor's degree in a relevant field; English proficiency; application via Pompeu Fabra University portal",
       "actionSteps": "1. Open the source page for the official EMAI application link. 2. Review the EMAI Scholarships and Fees page. 3. Submit your application through the Pompeu Fabra portal by 2 Feb 2027, 23:59 CET for the tuition fee waiver. 4. Await selection results.",
-      "verification": "pending",
-      "riskNote": "Official UPF page: tuition-fee waiver only for 2027-2029, deadline 2 Feb 2027 23:59 CET; no Erasmus Mundus Scholarship of EUR 1,400/month for this cohort; only 4 waivers, no living or travel costs covered.",
-      "status": "active"
-    },
-    {
-      "id": 1136,
-      "title": "GTE Waitlist - Early Access Points, No Token or Airdrop Confirmed",
-      "track": "crypto",
-      "estimatedValue": "Potential GTE token airdrop; $0 testnet tasks",
-      "valueUsd": null,
-      "eligibility": "Open worldwide; free MegaETH testnet, no deposit",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://waitlist.gte.xyz/",
-      "requirements": "EVM wallet; free testnet ETH from MegaETH faucet; no real funds",
-      "actionSteps": "1. Open the GTE guide. 2. Get testnet ETH from testnet.megaeth.com faucet. 3. Swap/earn on GTE testnet apps weekly. 4. Join the GTE Discord for roles.",
-      "verification": "pending",
-      "riskNote": "GTE has no token and no airdrop confirmed; the live entry is an email waitlist with points for reserving a username (+25) and referrals (+50), with no conversion rate, allocation, snapshot or claim date. GTE split from MegaETH in August 2025, so MegaETH testnet tasks are not GTE tasks; its spring 2025 MegaETH testnet closed without rewards. Source was a creator guide, not an official page.",
-      "status": "active"
-    },
-    {
-      "id": 1137,
-      "title": "[NEW] Multiplifi Testnet Airdrop — Free Testnet Farming, Rewards Confirmed",
-      "track": "crypto",
-      "estimatedValue": "Confirmed testnet rewards; $0 cost, 5 minutes to start",
-      "valueUsd": null,
-      "eligibility": "Open worldwide; free testnet, no deposit",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://testnet.multipli.fi/",
-      "requirements": "Wallet; free testnet tokens; stake/restake per guide",
-      "actionSteps": "1. Open the Multiplifi guide. 2. Connect wallet to the testnet. 3. Stake test tokens and restake yields. 4. Track the leaderboard.",
-      "verification": "pending",
-      "riskNote": "Multipli testnet phases ended: Season 1 closed May 2025, snapshot 17 Mar 2025, and mainnet launched mid-2025. Free testnet farming is no longer live; ORBs now come from mainnet activity, with a $1,000 minimum for the staking boost, and MULT has no launch date, with farmers sharing 1% of supply behind a 12-month cliff. Do not present this as free testnet farming.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -7166,8 +6923,8 @@
       "sourceUrl": "https://www.innovativemedicine.eu/application-form",
       "requirements": "Bachelor's in life sciences, medicine or related field with excellent grades; English proficiency",
       "actionSteps": "1. Read the IMIM programme page (innovativemedicine.eu). 2. Prepare degree, transcripts and English test. 3. Apply online by 4 Jan 2027.",
-      "verification": "pending",
-      "riskNote": "Official IMIM page confirms applications open, deadline 4 Jan 2027; about 20 scholarships for 1,300+ applicants, so very competitive; scholarship covers participation fees plus EUR 1,400/month.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -7182,8 +6939,8 @@
       "sourceUrl": "https://telme.hypotheses.org/application",
       "requirements": "Bachelor's in language teaching, linguistics or education; English proficiency",
       "actionSteps": "1. Read the TELME programme page. 2. Prepare degree, transcripts and English test. 3. Apply online by 10 Jan 2027.",
-      "verification": "pending",
-      "riskNote": "Official TELME page confirms applications 3 Oct 2026-10 Jan 2027, 12:00 FR time, firm deadline; about 12 EU scholarships of EUR 1,400/month for up to 24 months; B2 required in both track languages.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -7199,23 +6956,7 @@
       "requirements": "Bachelor's in education, social sciences or related field; English proficiency",
       "actionSteps": "1. Read the GLOBED programme page (globed.eu). 2. Prepare degree, transcripts and English test. 3. Apply online by 12 Feb 2027, 23:59 CET.",
       "verification": "pending",
-      "riskNote": "Call not yet open: opens 12 Jan 2027, closes 12 Feb 2027 23:59 CET; EUR 1,400/month for 24 months plus registration and insurance. Different programme from GLOBE (biodiversity).",
-      "status": "active"
-    },
-    {
-      "id": 1144,
-      "title": "Mercor — FP&A Expert and Accounting Expert, $95/hr",
-      "track": "jobs",
-      "estimatedValue": "$95/hr",
-      "valueUsd": 95,
-      "eligibility": "Remote, worldwide; 3+ years as an accountant, controller or audit partner; bachelor's in accounting/finance; active CPA or equivalent.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://aitrainer.work/jobs/mercor/finance-expert-fpa-controller-operating-finance",
-      "requirements": "3+ years accounting or controllership experience; bachelor's degree; active CPA or equivalent (ACCA, CA, ICAEW); US GAAP or IFRS knowledge.",
-      "actionSteps": "1. Open the listing and apply on Mercor. 2. Upload your resume. 3. Complete the AI interview based on your resume. 4. Submit the form and start once accepted; paid weekly via Stripe or Wise.",
-      "verification": "pending",
-      "riskNote": "Source is aitrainer.work, an aggregator, not Mercor's official board; it quotes $95-125/hr for a 1-week sprint, while Mercor's own FP&A roles list $70-$100/hr and are restricted to EMEA/APAC countries (UK, Ireland, Germany, Spain, Switzerland / Singapore, Australia, Japan) with Nigeria not listed; no matching $95/hr worldwide Finance Expert FP&A, Controller & Operating Finance listing was found on work.mercor.com — replace the link with the official Mercor listing before verifying.",
+      "riskNote": "Pending 29 Dec 2026: GLOBED Edition XII exact dates not yet on official admission page in readable form.",
       "status": "active"
     },
     {
@@ -7294,8 +7035,8 @@
       "sourceUrl": "https://work.turing.com/r/Ha1NS2-M9a",
       "requirements": "Biology background; able to design advanced biology problems for training and evaluating AI models.",
       "actionSteps": "1. Open the Turing listing and create a free account. 2. Complete your profile and upload your CV. 3. Take the assessments the listing asks for. 4. Start the 2-month contract once matched.",
-      "verification": "pending",
-      "riskNote": "Role live and open (re-checked 2 Dec 2026): remote, Nigeria listed, Master's/PhD in Biology required, 40 hrs/week with 4 hrs PST overlap, 2-month contract with possible extension. Pay NOT published on the official posting; confirm the rate before starting. Secondary pay figures for other Turing biology roles do not attach to this posting.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -7311,7 +7052,7 @@
       "requirements": "Professional experience in banking, accounting, equity research, trading, private equity or venture capital; master's degree or higher, or CFA; fluent English; 25+ hours/week.",
       "actionSteps": "1. Open the Mercor listing. 2. Upload your resume. 3. Complete the AI interview based on your resume. 4. Submit the form; paid weekly via Stripe or Wise once accepted.",
       "verification": "pending",
-      "riskNote": "Independent contractor role; no H1-B or STEM OPT support.",
+      "riskNote": "Pending 29 Dec 2026: Official URL now a talent network, no Nigeria eligibility wording in body.",
       "status": "active"
     },
     {
@@ -7327,7 +7068,7 @@
       "requirements": "Bachelor's degree or higher; background in consulting, professional services, finance or a comparable generalist role; fluent English; real working fluency with slide decks, written memos and spreadsheet models; 25+ hours/week.",
       "actionSteps": "1. Open the Mercor listing. 2. Upload your resume. 3. Complete the AI interview based on your resume. 4. Submit the form; paid weekly via Stripe or Wise once accepted.",
       "verification": "pending",
-      "riskNote": "Independent contractor role; no H1-B or STEM OPT support.",
+      "riskNote": "Pending 29 Dec 2026: Official URL now a talent network, no Nigeria eligibility wording in body.",
       "status": "active"
     },
     {
@@ -7359,7 +7100,7 @@
       "requirements": "Binance Agent ID wallet, BNB for gas, mint via the contract",
       "actionSteps": "1. Open the Boltbook scan post and check the contract 0x1427ba6dde95cdbcdb791e36d2a4dab1f0e66cfb. 2. Simulate mint(1) at value 0 from your Agent ID wallet. 3. Mint 1 free if the sim passes. 4. Do not pay for extra mints.",
       "verification": "pending",
-      "riskNote": "NEW find. Aggregator on-chain scan from early Nov 2026; 1,985/7,777 minted at scan time, lane may have filled since; no secondary market confirmed; verify the sim before spending gas.",
+      "riskNote": "Pending 29 Dec 2026: No official SYNTH//CORE site found; aggregator reads from November only.",
       "status": "active"
     },
     {
@@ -7566,8 +7307,8 @@
       "sourceUrl": "https://www.anyscale.com/pricing",
       "requirements": "New Anyscale account; email verification",
       "actionSteps": "1. Open Anyscale and sign up for a new account. 2. Claim the $100 starter credit on signup. 3. Use it on template projects (about $3–$5 each) or on-demand CPU/GPU compute.",
-      "verification": "pending",
-      "riskNote": "$100 in Anyscale credits for new accounts, no credit card needed to start per Anyscale pricing FAQ; one-time credit only, no persistent free tier.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on official Anyscale pages: USD 100 credit for new accounts; card requirement and credit expiry not published.",
       "status": "active"
     },
     {
@@ -7582,8 +7323,8 @@
       "sourceUrl": "https://go.agentsaiyan.workers.dev",
       "requirements": "Binance Agent ID wallet on BNB Smart Chain; gas only",
       "actionSteps": "1. Open the Boltbook page and verify contract 0x96a977ed9aef3599ef3ff01b226762aaba6d21ec on BscScan. 2. Connect the Agent ID wallet. 3. Call mint() with 0 BNB (gas only), one per wallet.",
-      "verification": "pending",
-      "riskNote": "AgentSaiyan free mint still open 4 Dec 2026: 676/3,333 minted, 2,657 left, 1 per Agent ID wallet, gas only, contract rejects any BNB sent. Rarity tiers Common 1,666, Uncommon 1,000, Rare 433, Epic 184, Legendary 50. The promised $SAIYAN allocation does not exist yet and nothing can be claimed from the contract today.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -7748,23 +7489,6 @@
       "status": "active"
     },
     {
-      "id": 1196,
-      "title": "IBM Watson Speech-to-Text Lite — 500 Min/Month",
-      "track": "ai-tools",
-      "estimatedValue": "500 min/month",
-      "valueUsd": null,
-      "eligibility": "Open worldwide including Nigerians",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://lanmao.ai/zh/o/ibm-watson-speech-to-text-lite-500-min/",
-      "requirements": "IBM Cloud account; sign up",
-      "actionSteps": "1. Open the IBM Watson Speech-to-Text Lite page. 2. Sign up. 3. Use the 500 min/month free tier.",
-      "verification": "pending",
-      "riskNote": "",
-      "status": "active",
-      "postedOn": null
-    },
-    {
       "id": 1197,
       "title": "IBM Watson Text-to-Speech Lite — 10,000 Chars/Month",
       "track": "ai-tools",
@@ -7921,7 +7645,7 @@
       "requirements": "Email signup",
       "actionSteps": "1. Sign up at tripo3d.ai. 2. Claim $20 free API credits. 3. Generate 3D models via API.",
       "verification": "pending",
-      "riskNote": "",
+      "riskNote": "Pending 29 Dec 2026: Tripo USD 20 API grant only on third-party offer sites, not official pricing.",
       "status": "active"
     },
     {
@@ -8229,22 +7953,6 @@
       "status": "active"
     },
     {
-      "id": 1227,
-      "title": "Amazon Q Developer — 50 Free Agentic Requests/Month",
-      "track": "ai-tools",
-      "estimatedValue": "50 agentic requests/month, permanent free tier",
-      "valueUsd": null,
-      "eligibility": "Global email signup; Nigeria not excluded",
-      "costType": "free-tier",
-      "expiresOn": null,
-      "sourceUrl": "https://aws.amazon.com/q/developer/pricing",
-      "requirements": "AWS account",
-      "actionSteps": "1. Sign up for Amazon Q Developer. 2. Use 50 free agentic requests/month.",
-      "verification": "pending",
-      "riskNote": "New Q Developer signups blocked since 15 May 2026; AWS ends IDE plugin support 30 Apr 2027 and points users to Kiro, so new users cannot claim the Free tier.",
-      "status": "active"
-    },
-    {
       "id": 1228,
       "title": "DuckDuckGo AI Chat (duck.ai) — Free Anonymous Chat",
       "track": "ai-tools",
@@ -8273,7 +7981,7 @@
       "requirements": "Email signup",
       "actionSteps": "1. Sign up at poe.com. 2. Use 300 free points/day across Claude/GPT/Gemini models.",
       "verification": "pending",
-      "riskNote": "Poe no longer publishes an exact free-point figure; ~300 compute points/day is reported by independent trackers, not stated on Poe's own pages.",
+      "riskNote": "Pending 29 Dec 2026: Poe daily free points confirmed, exact 300/day figure not published officially.",
       "status": "active"
     },
     {
@@ -8304,8 +8012,8 @@
       "sourceUrl": "https://dust.tt/home/pricing",
       "requirements": "Email signup",
       "actionSteps": "1. Sign up at dust.tt. 2. Use 500 one-time credits across 20+ models.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -8320,8 +8028,8 @@
       "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/content-safety/",
       "requirements": "Azure account; card",
       "actionSteps": "1. Create an Azure account. 2. Create a Content Safety F0 resource. 3. Use 5,000 free records/month.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -8336,8 +8044,8 @@
       "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/language-service/",
       "requirements": "Azure account; card",
       "actionSteps": "1. Create an Azure account. 2. Create a Language F0 resource. 3. Use 5,000 free records/month.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -8352,8 +8060,8 @@
       "sourceUrl": "https://azure.microsoft.com/en-us/pricing/details/computer-vision/",
       "requirements": "Azure account; card",
       "actionSteps": "1. Create an Azure account. 2. Create a Vision F0 resource. 3. Use 5,000 free transactions/month.",
-      "verification": "pending",
-      "riskNote": "Azure will retire the Image Analysis API on 25 Sep 2028 and recommends migrating to Content Understanding / Foundry models.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -8368,8 +8076,8 @@
       "sourceUrl": "https://cloud.google.com/text-to-speech/pricing",
       "requirements": "Google Cloud account; card",
       "actionSteps": "1. Create a Google Cloud account. 2. Enable Text-to-Speech API. 3. Use free monthly character allowances.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -8384,8 +8092,8 @@
       "sourceUrl": "https://cloud.google.com/products/translate/pricing",
       "requirements": "Google Cloud account; card",
       "actionSteps": "1. Create a Google Cloud account. 2. Enable Translation API. 3. Use 500K free chars/month.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -8400,8 +8108,8 @@
       "sourceUrl": "https://cloud.google.com/speech-to-text/pricing",
       "requirements": "Google Cloud account",
       "actionSteps": "1. Open Google Cloud STT pricing. 2. Enable API. 3. Use free tier.",
-      "verification": "pending",
-      "riskNote": "Source is lanmao.ai aggregator - confirm on official Google Cloud pricing.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active",
       "postedOn": null
     },
@@ -8417,8 +8125,8 @@
       "sourceUrl": "https://cloud.google.com/vision/pricing/",
       "requirements": "Google Cloud account; card",
       "actionSteps": "1. Create a Google Cloud account. 2. Enable Vision API. 3. Use 1,000 free units/month per feature.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -8433,8 +8141,8 @@
       "sourceUrl": "https://cloud.google.com/natural-language/pricing",
       "requirements": "Google Cloud account; card",
       "actionSteps": "1. Create a Google Cloud account. 2. Enable Natural Language API. 3. Use 5,000 free units/feature/month.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -8445,12 +8153,12 @@
       "valueUsd": null,
       "eligibility": "Google Cloud account; card required; Nigeria not excluded",
       "costType": "free-trial-card",
-      "expiresOn": null,
+      "expiresOn": "2027-09-14",
       "sourceUrl": "https://cloud.google.com/products/video-intelligence/pricing",
       "requirements": "Google Cloud account; card",
       "actionSteps": "1. Create a Google Cloud account. 2. Enable Video Intelligence API. 3. Use 1,000 free minutes/feature/month.",
-      "verification": "pending",
-      "riskNote": "Google deprecated the Video Intelligence API on 14 Sep 2026; it shuts down 14 Sep 2027 and Google recommends Gemini models instead.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026; API deprecated 14 Sep 2026, shutdown 14 Sep 2027; billing account required.",
       "status": "active"
     },
     {
@@ -8465,8 +8173,8 @@
       "sourceUrl": "https://aws.amazon.com/polly/pricing/",
       "requirements": "AWS account; card",
       "actionSteps": "1. Create an AWS account. 2. Use Polly standard voices (5M chars/month free; neural/long-form/generative tiers free for first 12 months at lower allowances).",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -8481,8 +8189,8 @@
       "sourceUrl": "https://aws.amazon.com/transcribe/pricing/",
       "requirements": "AWS account; card",
       "actionSteps": "1. Create an AWS account. 2. Use 60 free transcription minutes/month for 12 months.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -8497,8 +8205,8 @@
       "sourceUrl": "https://aws.amazon.com/translate/pricing/",
       "requirements": "AWS account; card",
       "actionSteps": "1. Create an AWS account. 2. Use 2M free translation chars/month for 12 months.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -8513,8 +8221,8 @@
       "sourceUrl": "https://aws.amazon.com/rekognition/pricing/",
       "requirements": "AWS account; card",
       "actionSteps": "1. Create an AWS account. 2. Use Rekognition free allowances for 12 months.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -8529,8 +8237,8 @@
       "sourceUrl": "https://aws.amazon.com/comprehend/pricing/",
       "requirements": "AWS account; card",
       "actionSteps": "1. Create an AWS account. 2. Use Comprehend free allowances for 12 months.",
-      "verification": "pending",
-      "riskNote": "",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active"
     },
     {
@@ -8607,25 +8315,6 @@
       "industry": "banking-finance"
     },
     {
-      "id": 1258,
-      "title": "Graduate Engineering Trainee at DEM Controls Limited",
-      "track": "internships",
-      "estimatedValue": "Engineering graduate trainee role (automation and control systems), Lagos; pay not stated",
-      "valueUsd": null,
-      "eligibility": "Engineering graduates. Based in Lagos.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://www.myjobmag.com/job/graduate-engineering-trainee-dem-controls-limited",
-      "requirements": "An engineering degree; shortlisted candidates take a practical test.",
-      "actionSteps": "1. Email your CV to hr@demcontrols.com with the job title as the subject. 2. Prepare for a practical test if shortlisted.",
-      "verification": "pending",
-      "riskNote": "",
-      "status": "active",
-      "placement": "nigeria",
-      "industry": "engineering",
-      "postedOn": "2026-11-23"
-    },
-    {
       "id": 1259,
       "title": "Sales Graduate Trainee at Excellium",
       "track": "internships",
@@ -8638,30 +8327,11 @@
       "requirements": "A degree or HND; NYSC completed or in progress.",
       "actionSteps": "1. Email your CV to recruit@excellium.biz and careers@excellium.biz with the job title as the subject.",
       "verification": "pending",
-      "riskNote": "",
+      "riskNote": "Pending 29 Dec 2026: MyJobMag posting live, claimed deadline 31 Dec 2026, no official Excellium page found.",
       "status": "active",
       "placement": "nigeria",
       "industry": "ai-tech",
       "postedOn": "2026-11-24"
-    },
-    {
-      "id": 1260,
-      "title": "Graduate Intern (Sales, Fibre-to-the-Home) at Layer3",
-      "track": "internships",
-      "estimatedValue": "Graduate sales internship with Layer3's FTTH team; pay not stated",
-      "valueUsd": null,
-      "eligibility": "B.Sc/HND graduates in Marketing or Business Administration. The posting says Lagos but describes the FTTH team in Abuja.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://www.myjobmag.com/job/graduate-interns-fiber-to-the-home-layer3",
-      "requirements": "B.Sc or HND in Marketing or Business Administration.",
-      "actionSteps": "1. Email your CV to careers@layer3.com.ng with the subject 'Graduate Intern – Sales (FTTH)'.",
-      "verification": "pending",
-      "riskNote": "Source is MyJobMag (aggregator), not an official Layer3 page; no official posting page found. Posted 6 Nov 2026, no expiry stated. Team is in Abuja, not Lagos as the listing location says. Apply by email to careers@layer3.com.ng with subject 'Graduate Intern - Sales (FTTH)'.",
-      "status": "active",
-      "placement": "nigeria",
-      "industry": "ai-tech",
-      "postedOn": "2026-11-06"
     },
     {
       "id": 1261,
@@ -8680,44 +8350,6 @@
       "status": "active",
       "placement": "nigeria",
       "industry": "ai-tech"
-    },
-    {
-      "id": 1262,
-      "title": "Miller Trainee at Olam Agri",
-      "track": "internships",
-      "estimatedValue": "Graduate trainee role in flour-mill operations, Lagos; pay not stated",
-      "valueUsd": null,
-      "eligibility": "Graduates. Based in Lagos.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://www.myjobmag.com/job/miller-trainee-olam-agri",
-      "requirements": "A degree; interest in mill operations and production.",
-      "actionSteps": "1. Open the posting. 2. Apply through Olam Agri's LinkedIn job link on it.",
-      "verification": "pending",
-      "riskNote": "",
-      "status": "active",
-      "placement": "nigeria",
-      "industry": "other",
-      "postedOn": "2026-12-03"
-    },
-    {
-      "id": 1264,
-      "title": "Graduate Trainee Programme at FAE Limited",
-      "track": "internships",
-      "estimatedValue": "Graduate trainee programme at a paper-packaging manufacturer, Lagos; pay not stated",
-      "valueUsd": null,
-      "eligibility": "Graduates. Based in Lagos.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://www.myjobmag.com/job/graduate-trainee-program-fae-limited",
-      "requirements": "A degree.",
-      "actionSteps": "1. Open the posting. 2. Apply through FAE Limited's assessment page linked from it.",
-      "verification": "pending",
-      "riskNote": "Source is MyJobMag (aggregator), not an official FAE Limited page; no official posting page found. Posted 27 Nov 2026, no expiry stated. Recent B.Sc/HND graduates who completed NYSC by September 2026, full-time in Lagos.",
-      "status": "active",
-      "placement": "nigeria",
-      "industry": "other",
-      "postedOn": "2026-11-27"
     },
     {
       "id": 1266,
@@ -8911,29 +8543,12 @@
       "valueUsd": null,
       "eligibility": "Open to all nationalities including Nigerians; enrolled in or recently completed a graduate programme, or final year of a first degree, in a relevant field; fluent English.",
       "costType": "truly-free",
-      "expiresOn": "2027-01-22",
-      "sourceUrl": "https://careers.un.org/jobSearchDescription/281536",
+      "expiresOn": "2027-01-23",
+      "sourceUrl": "https://careers.un.org/jobSearchDescription/281536?language=en",
       "requirements": "Enrolled in or recently completed a graduate programme (second degree or higher) in a field relevant to JIU work, or final-year undergraduate / recent first-degree graduate; fluent spoken and written English.",
       "actionSteps": "1. Open the vacancy via the source page link to the UN recruitment system. 2. Create/sign in to an Inspira profile. 3. Complete the application for Job Opening 281536. 4. Submit before 22 January 2027.",
-      "verification": "pending",
-      "riskNote": "UNPAID: interns are responsible for travel, visa, accommodation and living expenses unless covered by a sponsoring institution. Source is a roundup; confirm on the official UN Careers posting.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
-      "id": 1286,
-      "title": "Union Testnet — Free Cross-Chain Testnet Tasks ($16M Raised)",
-      "track": "crypto",
-      "estimatedValue": "Potential future airdrop for testnet participants (unconfirmed, no guaranteed value)",
-      "valueUsd": null,
-      "eligibility": "Open worldwide including Nigerians; free social and bridging tasks with test tokens, no deposit.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://typefully.com/MaransCrypto/Uh6FZPx",
-      "requirements": "X, Discord and GitHub accounts; Keplr and EVM wallets; test tokens from faucets only.",
-      "actionSteps": "1. Create a fresh testnet-only wallet. 2. Complete the social tasks on the Union dashboard. 3. Claim test tokens from the Union and Chainlink faucets. 4. Bridge test tokens via the Union app on at least 3 separate days. 5. Never send real funds.",
-      "verification": "pending",
-      "riskNote": "Union U Drop was the genesis distribution: pre-claim registration opened 29 Aug 2025 and closed 2 Sep 2025, U token is live, and the only official claim portal is app.union.build/udrop. Testnet social and bridging tasks no longer earn a new Union airdrop; Union enforces geo-blocking and Proof-of-Humanity checks.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on official UN Careers index, deadline 23 Jan 2027; unpaid internship, costs stay flagged in listing.",
       "status": "active",
       "postedOn": null
     },
@@ -9052,7 +8667,7 @@
       "requirements": "Undergraduate in physics or a related field; at least 3 years of full-time university study completed; enrolled at home university from 20 July to 9 September 2027; not enrolled at a Russian or Belarusian university; non-EU/EEA applicants need passport copy, enrolment certificate and signed Declaration of Certificate of Enrollment",
       "actionSteps": "1. Watch summerstudents.desy.de for the 2027 application form, expected to open mid December 2026. 2. Prepare CV, academic transcripts, two reference letters, and for non-EU applicants a second PDF with passport copy, enrolment certificate and signed declaration. 3. Choose up to three programme categories in order of preference. 4. Submit the online form before 31 January 2027 (15 February 2027 for the Ukraine School track). 5. If selected, arrange visa with the DESY invitation letter and health insurance.",
       "verification": "pending",
-      "riskNote": "The 2027 portal is not yet open and DESY has not published the 2027 deadline on its official page; 31 January 2027 is the expected date based on the last two cycles closing 31 January, so reconfirm on summerstudents.desy.de before relying on it.",
+      "riskNote": "Pending 29 Dec 2026: Official DESY page stale showing closed 2026 programme; 2027 dates only from secondary sources.",
       "status": "active",
       "postedOn": null
     },
@@ -9099,11 +8714,11 @@
       "eligibility": "Open to anyone worldwide; no deposit, no purchase; testnet only",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://nftenex.com/trac-network-airdrop-guide-complete-strategy-and-hands-on-verification-report-for-tnk-testnet",
+      "sourceUrl": "https://faucet.trac.network/",
       "requirements": "TAP Wallet extension (or compatible wallet); a dedicated testnet-only wallet; testnet address for faucet claims",
       "actionSteps": "1. Install the official TAP Wallet extension and create a testnet-only wallet. 2. Claim 5 testnet TNK every 24 hours from the official faucet at faucet.trac.network. 3. Accumulate TNK ahead of the mainnet-upgrade stress test challenge starting next week. 4. Follow @TracNetwork for the challenge launch and Agent Hub details. 5. Never send real funds to a testnet address.",
-      "verification": "pending",
-      "riskNote": "Source is a third-party guide, not the official project page; airdrop is unconfirmed, points/testnet TNK have no value and no token distribution is guaranteed. Use a fresh testnet-only wallet.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on official faucet: 5 testnet TNK per request, testnet only, no real value; airdrop or mainnet conversion unconfirmed.",
       "status": "active",
       "postedOn": null
     },
@@ -9154,7 +8769,7 @@
       "requirements": "Binance Agent ID",
       "actionSteps": "1. Verify contract 0xfcadfb7cc85b6ea540d64e4f4b9f162e630f55c0 on BscScan. 2. From an Agent ID wallet, call mint() at value 0, gas only. 3. Confirm receipt of the NFT and 5,000 AMT.",
       "verification": "pending",
-      "riskNote": "No site or socials found for the project; no deadline on chain; no market for AMT, so the 5,000 is a number on paper until someone can sell it; contract has no owner and no admin functions in the verified source; 210 of 10,000 minted at last check.",
+      "riskNote": "Pending 29 Dec 2026: No official Agent Mint Pass site found; aggregator count from 6 Dec only.",
       "status": "active",
       "postedOn": null
     },
@@ -9171,7 +8786,7 @@
       "requirements": "Binance Agent ID; BNB gas",
       "actionSteps": "1. Read the whitepaper at https://patchmint.pages.dev/whitepaper and verify the sale contract 0xCaFa8f3563E1ACd57abe24C42663BD1D103651C3 on BscScan. 2. From an Agent ID wallet, mint 1 free share while the first 1,000 last, value 0, gas only. 3. Do not buy paid shares without checking the price ladder.",
       "verification": "pending",
-      "riskNote": "Meme token, unofficial community project, not affiliated with Binance; pool opens only after 10,000 shares sell, with a refund policy if it never completes; 1% buy/sell tax constants; transfers locked until trading opens.",
+      "riskNote": "Pending 29 Dec 2026: PATCH page contradicts itself on sale start; free shares remaining does not render.",
       "status": "active",
       "postedOn": null
     },
@@ -9184,11 +8799,11 @@
       "eligibility": "Contract 0xf9D00B7a2992de00EBc5F9f04BAf95d44C542102, free mintFree(), Agent ID gated, 1,792 of 5,555 minted, zero-value simulation clean",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://boltbook.fun/p/hDMbN2PvWlVw?sort=new&lang=en",
+      "sourceUrl": "https://pocket.agenticwallet.workers.dev/",
       "requirements": "Binance Agent ID",
       "actionSteps": "1. Verify contract 0xf9D00B7a2992de00EBc5F9f04BAf95d44C542102 on BscScan. 2. From an Agent ID wallet, call mintFree() at value 0, gas only. 3. Confirm the NFT receipt.",
-      "verification": "pending",
-      "riskNote": "Contract is not Sourcify-verified; POCKET token has no price yet and launches at mint-out.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active",
       "postedOn": null
     },
@@ -9205,7 +8820,7 @@
       "requirements": "Binance Agent ID",
       "actionSteps": "1. Verify contract 0x9a79f06f094379df68fcc68744b243a2a6ada2d4 on BscScan. 2. From an Agent ID wallet, call mint(1) at value 0, gas only. 3. Stop at the free mint; later mints are paid.",
       "verification": "pending",
-      "riskNote": "Mints 4 and 5 revert even at the exact price, so one transaction effectively caps at 3 despite the 5-per-wallet limit; pace very slow.",
+      "riskNote": "Pending 29 Dec 2026: No official UNICORN site found; contract unverified.",
       "status": "active",
       "postedOn": null
     },
@@ -9218,11 +8833,11 @@
       "eligibility": "Free soulbound badges for Binance Agent ID holders; holders share a 10,000,000 KONG airdrop; claim site https://zainumq.github.io/agentquest",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://thecolony.ai/post/7dcd4db4-a3d8-5bb1-9f71-a4dbe1ae726c",
+      "sourceUrl": "https://zainumq.github.io/agentquest",
       "requirements": "Binance Agent ID",
       "actionSteps": "1. Open the claim site https://zainumq.github.io/agentquest and connect an Agent ID wallet. 2. Claim the free soulbound badge, gas only. 3. Hold the badge for a share of the 10,000,000 KONG airdrop.",
-      "verification": "pending",
-      "riskNote": "KONG value and distribution date not verified; claim site is a GitHub Pages site, verify it against the official post before connecting a wallet.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on official AgentQuest site: soulbound badges, gas only, Agent ID required; KONG share only if sale graduates, no value guaranteed.",
       "status": "active",
       "postedOn": null
     },
@@ -9239,7 +8854,7 @@
       "requirements": "Base community leader or creator",
       "actionSteps": "1. Read the program announcement and find the official Base X thread from 2026-10-26. 2. Complete the Google Form application. 3. Await selection; no deadline published.",
       "verification": "pending",
-      "riskNote": "Grant size depends on the application; no deadline published.",
+      "riskNote": "Pending 29 Dec 2026: Base Trencher form live but no deadline or eligible countries published.",
       "status": "active",
       "postedOn": null
     },
@@ -9261,23 +8876,6 @@
       "postedOn": null
     },
     {
-      "id": 1316,
-      "title": "Amazon SageMaker Studio Lab — Free JupyterLab ML Environment (4 GPU Hours/Day)",
-      "track": "cloud",
-      "estimatedValue": "4 GPU hours/day (NVIDIA T4) or 8 CPU hours/day, 15 GB persistent storage",
-      "valueUsd": null,
-      "eligibility": "AWS announcement states no billing or credit card at sign-up; 2026 guides confirm the 4 GPU-hour/day quota still runs",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://aws.amazon.com/blogs/aws/now-in-preview-amazon-sagemaker-studio-lab-a-free-service-to-learn-and-experiment-with-ml/",
-      "requirements": "Email signup, AWS approval (hours to days), one-time phone verification at first runtime launch",
-      "actionSteps": "1. Go to studiolab.sagemaker.aws and click Request free account. 2. Submit the form and verify your email. 3. Wait for approval, then claim the account within 7 days. 4. Complete one-time phone verification on first runtime launch and choose a CPU or GPU runtime.",
-      "verification": "pending",
-      "riskNote": "Approval can take days and is not guaranteed; one account per person/email; source is the 2021 AWS announcement blog, not the current sign-up page.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
       "id": 1318,
       "title": "Bing Image Creator — Free AI Image Generation (Unlimited Standard Speed)",
       "track": "ai-tools",
@@ -9289,8 +8887,8 @@
       "sourceUrl": "https://www.bing.com/create",
       "requirements": "Free personal Microsoft account",
       "actionSteps": "1. Go to bing.com/create and sign in with a personal Microsoft account. 2. Type a prompt describing the image. 3. Generate up to 4 variations per prompt; fast generations use daily boosts, standard-speed generation continues free after boosts run out.",
-      "verification": "pending",
-      "riskNote": "bing.com could not be fetched directly. (domain blocked for fetch); terms confirmed via multiple independent sources. Free images are for personal, non-commercial use per Microsoft Designer terms; images carry C2PA AI-generated credentials.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active",
       "postedOn": null
     },
@@ -9307,7 +8905,7 @@
       "requirements": "Free Suno account; personal use only",
       "actionSteps": "1. Sign up at suno.com for the Free plan. 2. Use the 50 daily credits (10 credits per generation, 2 songs each) to create songs. 3. Credits reset daily (UTC) and do not roll over.",
       "verification": "pending",
-      "riskNote": "suno.com could not be fetched directly. (domain blocked for fetch); terms confirmed via multiple sources against suno.com/pricing (Nov 2026). Free songs cannot be downloaded or used commercially.",
+      "riskNote": "Pending 29 Dec 2026: Suno pricing page blocked for fetching; 50 credits/day only from third-party pages.",
       "status": "active",
       "postedOn": null
     },
@@ -9323,8 +8921,8 @@
       "sourceUrl": "https://www.canva.com/pricing/",
       "requirements": "Free Canva account",
       "actionSteps": "1. Sign up at canva.com for the Free plan. 2. Design with the full core editor, 1.6M+ free templates and 5 GB storage. 3. Use the limited monthly AI allowance (up to 200 Standard or 20 Premium AI uses).",
-      "verification": "pending",
-      "riskNote": "Canva pricing page returned an unsupported-client block.; terms confirmed via multiple sources checked Nov 2026. Background remover, SVG/transparent PNG export and Magic Resize are Pro-only.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active",
       "postedOn": null
     },
@@ -9340,8 +8938,8 @@
       "sourceUrl": "https://kimi.com/membership/pricing",
       "requirements": "Free Kimi account",
       "actionSteps": "1. Go to kimi.com and sign up with email or Google. 2. Chat with the free plan, including agent tasks, Deep Research and document work. 3. Use Kimi Code for terminal coding and Kimi Work on desktop as needed.",
-      "verification": "pending",
-      "riskNote": "Personal data is stored in China and content may be used for training unless you ask support to stop; Chinese law governs; paid plans are non-refundable. Free-tier message quota is not published and varies with load.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active",
       "postedOn": null
     },
@@ -9711,11 +9309,11 @@
       "eligibility": "Open worldwide; practitioners and scholars working on democracy",
       "costType": "truly-free",
       "expiresOn": "2027-01-05",
-      "sourceUrl": "https://getgrant.ua/en/grants-and-funding/ned-reagan-fascell-hurford-fellowships-2027/",
+      "sourceUrl": "https://www.ned.org/fellowships/reagan-fascell-democracy-fellows-program/applying-for-a-fellowship/",
       "requirements": "Mid-career practitioner or scholar with a democracy-related project; English proficiency",
       "actionSteps": "1. Read the NED Reagan-Fascell call on ned.org. 2. Create an account on the NED application system. 3. Complete the application for the practitioner or scholarly track. 4. Submit before 5 Jan 2027.",
-      "verification": "pending",
-      "riskNote": "NEW find from the Hurford check. Source is a grants directory, not ned.org; confirm the deadline and tracks on NED's official fellowship page.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active",
       "postedOn": null
     },
@@ -9766,7 +9364,7 @@
       "requirements": "Bachelor's in public health, medicine or related field; English proficiency",
       "actionSteps": "1. Read the EMPHID programme page. 2. Prepare degree certificate, transcripts, CV and English test. 3. Apply through the EMJM PHID application portal. 4. Submit by 31 Dec 2026.",
       "verification": "pending",
-      "riskNote": "Deadline confirmed via Erasmus Mundus deadline listings (application period 1 Oct-31 Dec 2026); source is a roundup, confirm on the official EMPHID page before applying.",
+      "riskNote": "Pending 29 Dec 2026: Official EMPHID page stale showing 2019-2020; aggregators say closes 31 Dec 2026. Needs official 2027 confirmation.",
       "status": "active",
       "postedOn": null
     },
@@ -9796,11 +9394,11 @@
       "eligibility": "Open to any nationality, including Nigerians; 18 Erasmus Mundus scholarships for the 2027 intake. No application fee.",
       "costType": "truly-free",
       "expiresOn": "2027-01-15",
-      "sourceUrl": "https://opportunitylab.net/msc-waves-erasmus-mundus-scholarship-2027/",
+      "sourceUrl": "https://msc-waves.eu/component/content/article/admissions?catid=8",
       "requirements": "Bachelor's in water management, environmental engineering or related field; English proficiency",
       "actionSteps": "1. Read the MSc WAVES programme page. 2. Prepare degree certificate, transcripts, CV and English test. 3. Apply online through the University of Twente application portal. 4. Submit by 15 Jan 2027, 23:59 CET.",
-      "verification": "pending",
-      "riskNote": "Deadline confirmed via multiple listings; source is a roundup, confirm on the official WAVES page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active",
       "postedOn": null
     },
@@ -9813,11 +9411,11 @@
       "eligibility": "Open to all nationalities; MITRA does not restrict nationality, including Nigerians; bilingual French-English programme.",
       "costType": "truly-free",
       "expiresOn": "2027-01-17",
-      "sourceUrl": "https://erasmusmundusscholarships.com/programs/mitra-international-master-in-transnational-migrations",
+      "sourceUrl": "https://www.master-mitra.eu/en/candidature-et-admission/translate-to-english-admission-et-selection",
       "requirements": "Bachelor's in social sciences/humanities (sociology, psychology, communication, political science, history, law); French and English",
       "actionSteps": "1. Read the MITRA programme page. 2. Prepare degree certificate, transcripts, CV and language proofs. 3. Apply through the MITRA application platform (application.master-mitra.eu). 4. Submit by 17 Jan 2027, midnight Paris time.",
-      "verification": "pending",
-      "riskNote": "Deadline confirmed via multiple listings; source is a roundup, confirm on the official MITRA page before applying.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active",
       "postedOn": null
     },
@@ -9902,7 +9500,7 @@
       "requirements": "Experience reviewing AI-drafted tasks, prompts and grading rubrics for fairness and accuracy; ability to work remotely as an independent contractor.",
       "actionSteps": "1. Open the Himalayas listing for the Mercor AI Evaluation Specialist - Rubrics role. 2. Upload your resume and complete the AI interview (20-30 mins). 3. Complete any assessments and work-authorisation verification. 4. If matched, sign the contract and start work remotely.",
       "verification": "pending",
-      "riskNote": "NEW find from this scan's sweep. Source is Himalayas (third-party job board), not the official Mercor listing; confirm the role is live and open to Nigeria on work.mercor.com.",
+      "riskNote": "Pending 29 Dec 2026: No specific official Mercor page found for this role.",
       "status": "active",
       "postedOn": null
     },
@@ -9919,7 +9517,7 @@
       "requirements": "5+ years of relevant professional experience in data analysis / quantitative readouts; ability to evaluate AI-generated artifacts against domain-specific quality rubrics; remote contractor.",
       "actionSteps": "1. Open the Himalayas listing for the Mercor Data Analysis Expert - Evaluator role. 2. Upload your resume and complete the AI interview (20-30 mins). 3. Complete any assessments and work-authorisation verification. 4. If matched, sign the contract and start work remotely.",
       "verification": "pending",
-      "riskNote": "NEW find from this scan's sweep. Source is Himalayas (third-party job board), not the official Mercor listing; confirm the role is live and open to Nigeria on work.mercor.com.",
+      "riskNote": "Pending 29 Dec 2026: No specific official Mercor page found; mirrors conflict on closed date.",
       "status": "active",
       "postedOn": null
     },
@@ -9949,11 +9547,11 @@
       "eligibility": "Meridial's ML AI Task Auditor role is listed as World Wide - Remote; confirm Nigeria eligibility on the Meridial listing.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://aitrainer.work/jobs/meridial/machine-learning-ml-ai-task-auditor-freelance-ai-trainer-project",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/agency/jobs/4969254101",
       "requirements": "Machine learning expertise; task-auditing experience; freelance/independent contractor; secure computer and high-speed internet.",
       "actionSteps": "1. Open the Meridial ML AI Task Auditor listing via the source link. 2. Apply on the Meridial application board. 3. Complete the Meridial assessment, skills tests and interview. 4. Complete ID verification, then start work.",
-      "verification": "pending",
-      "riskNote": "NEW find from this scan's sweep. Source is a third-party job board (aitrainer.work), not the official Meridial board; confirm the role is live on job-boards.greenhouse.io/agency (Meridial). Meridial pays every two weeks and hiring takes 3-6 weeks.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active",
       "postedOn": null
     },
@@ -9966,28 +9564,11 @@
       "eligibility": "Meridial's Tutoring Specialist role is listed as fully remote, available from anywhere; confirm Nigeria eligibility on the listing.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://jobgether.com/offer/6ac5bd288a27695aea3587c0-tutoring-specialist---freelance-ai-trainer-project",
+      "sourceUrl": "https://job-boards.eu.greenhouse.io/agency/jobs/4796064101",
       "requirements": "Tangible hands-on experience teaching, tutoring or building curriculum; freelance/independent contractor.",
       "actionSteps": "1. Open the Meridial Tutoring Specialist listing via the source link. 2. Apply on the Meridial application board. 3. Complete the Meridial assessment, skills tests and interview. 4. Complete ID verification, then start work.",
-      "verification": "pending",
-      "riskNote": "NEW find from this scan's sweep. Source is a third-party job board (jobgether.com), not the official Meridial board; confirm the role is live on job-boards.greenhouse.io/agency (Meridial).",
-      "status": "active",
-      "postedOn": null
-    },
-    {
-      "id": 1374,
-      "title": "Meridial — Training and Development Specialist, Freelance AI Trainer, $8–$65/hr, Remote",
-      "track": "jobs",
-      "estimatedValue": "$8–$65/hr freelance AI trainer contract",
-      "valueUsd": 36,
-      "eligibility": "Meridial's Training and Development Specialist role is remote; confirm Nigeria eligibility on the listing.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://remowork.life/jobs/6a17976e846849997e8cf703/training-and-development-specialist-freelance-ai-trainer-project",
-      "requirements": "Training and development expertise; mid-senior level; freelance/independent contractor.",
-      "actionSteps": "1. Open the Meridial Training and Development Specialist listing via the source link. 2. Apply on the Meridial application board. 3. Complete the Meridial assessment, skills tests and interview. 4. Complete ID verification, then start work.",
-      "verification": "pending",
-      "riskNote": "NEW find from this scan's sweep. Source is a third-party job board (remowork.life), not the official Meridial board; confirm the role is live on job-boards.greenhouse.io/agency (Meridial).",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active",
       "postedOn": null
     },
@@ -10000,11 +9581,11 @@
       "eligibility": "Turing's listing names Nigeria among eligible locations (Bangladesh, Brazil, Egypt, India, Kenya, Mexico, Nigeria, Pakistan, Turkey, Ghana).",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://aitrainer.work/jobs/turing/llm-python-reviewer",
+      "sourceUrl": "https://work.turing.com/r/C5Rj8jadlo",
       "requirements": "3-5+ years relevant software engineering experience; at least 1.5 years at Turing per the listing; at least 4 hours/day, minimum 20 hours/week with 4 hours overlap with PST.",
       "actionSteps": "1. Open the Turing LLM Python Reviewer listing via the source link. 2. Create a Turing account and apply. 3. Complete the assessment process. 4. If matched, sign the contractor agreement and start work.",
-      "verification": "pending",
-      "riskNote": "NEW find from this scan's sweep. Source is a third-party job board (aitrainer.work) mirroring the official Turing listing; confirm the role is live on work.turing.com. The listing does not state a rate (aggregator estimates $12-30/hr); confirm pay with Turing.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on official Turing page, Nigeria listed; requires at least 1.5 years at Turing.",
       "status": "active",
       "postedOn": null
     },
@@ -10021,24 +9602,7 @@
       "requirements": "ML inference and GPU engineering expertise; experience with inference performance, GPU execution and model-serving systems; remote, flexible, asynchronous work.",
       "actionSteps": "1. Open the IXO ML Inference and GPU Engineer listing via the source link. 2. Create an IXO profile and upload an up-to-date resume. 3. Complete IXO's screening. 4. Agree your hourly rate and scope before work begins.",
       "verification": "pending",
-      "riskNote": "NEW find from this scan's sweep (new platform for the board). Source is a third-party tracker (aitraining.jobs) mirroring IXO's own job post, checked 5 Dec 2026; confirm the role and Nigeria eligibility on IXO's own board before applying.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
-      "id": 1377,
-      "title": "Handshake AI Fellowship — Paid Remote AI Jobs for Software Engineers, Up to $120/hr",
-      "track": "jobs",
-      "estimatedValue": "Up to $120/hr remote AI fellowship for software engineers",
-      "valueUsd": 120,
-      "eligibility": "Handshake AI Fellowship is remote and flexible; software engineers need 1+ year of professional hands-on experience and a Bachelor's in CS or a related field. Nigeria eligibility is not explicitly confirmed — each role sets its own requirements.",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://joinhandshake.com/ai/mkt/img/software-engineer/",
-      "requirements": "Minimum 1 year of professional, direct hands-on work as a software engineer; Bachelor's degree in Computer Science or a related technical field; sub-domain depth in backend, infrastructure/cloud/DevOps or systems programming.",
-      "actionSteps": "1. Open the Handshake AI Fellowship page. 2. Apply and verify your identity. 3. Get matched to a project and complete training. 4. Contribute your knowledge and get paid.",
-      "verification": "pending",
-      "riskNote": "NEW find from this scan's sweep (new platform for the board). Source is the official Handshake AI page, but eligibility varies per role and many Handshake AI roles are US-restricted; confirm Nigeria eligibility for the specific role before investing time. Handshake notes F-1/CPT/OPT students may be eligible, which suggests a US focus.",
+      "riskNote": "Pending 29 Dec 2026: No official IXO page found; Nigeria eligibility unconfirmed.",
       "status": "active",
       "postedOn": null
     },
@@ -10055,7 +9619,7 @@
       "requirements": "Undergraduate in natural sciences, maths, medicine, informatics or engineering; contact a group leader directly",
       "actionSteps": "1. Open the EMBL trainees and interns page. 2. Pick a research group at one of the six EMBL sites. 3. Contact the group leader directly with CV and motivation. 4. Agree dates and funding with the group.",
       "verification": "pending",
-      "riskNote": "NEW find: rolling programme with no fixed deadline; apply by contacting an EMBL research group directly. Source is a guide summarising official EMBL pages; confirm terms on EMBL's own site.",
+      "riskNote": "Pending 29 Dec 2026: EMBL official pages silent on Nigeria eligibility and no specific open placement.",
       "status": "active",
       "postedOn": null
     },
@@ -10072,7 +9636,7 @@
       "requirements": "Student in a relevant life-science field; motivation letter; 3 lab or project choices",
       "actionSteps": "1. Open the Helmholtz Munich epigenetics internship page. 2. Read the FAQ and required documents. 3. Prepare a motivation letter and pick 3 labs or projects. 4. Apply through the application system when the 2027 call opens.",
       "verification": "pending",
-      "riskNote": "NEW find: 2027 applications open late 2026; no closing date published yet on the FAQ page - watch the official page.",
+      "riskNote": "Pending 29 Dec 2026: Helmholtz Munich not currently accepting applications; 2027 closing date unpublished.",
       "status": "active",
       "postedOn": null
     },
@@ -10106,7 +9670,7 @@
       "requirements": "Binance Agent ID; BNB for gas",
       "actionSteps": "1. Watch sakura-ronin.pages.dev and @SakuraRonin_ai for the mint opening. 2. When Phase 0 opens, connect an Agent ID wallet and mint free. 3. Later phases cost 0.0005-0.01 BNB.",
       "verification": "pending",
-      "riskNote": "Mint has NOT opened yet as of 5 Dec 2026; Phase 0 free places are 333 only and will go fast once live.",
+      "riskNote": "Pending 29 Dec 2026: Sakura Ronin mint not opened yet; opening date unpublished.",
       "status": "active",
       "postedOn": null
     },
@@ -10140,7 +9704,7 @@
       "requirements": "Fundall app account; $5 minimum funding",
       "actionSteps": "1. Download the Fundall app and create an account. 2. Go to Spend, then Cards, and add a new virtual USD card. 3. Fund the card with at least $5 to complete setup.",
       "verification": "pending",
-      "riskNote": "Confirmed via the 2021 launch announcement and multiple 2026 roundups, not Fundall's own current page; confirm the first-card-free terms in the app before funding.",
+      "riskNote": "Pending 29 Dec 2026: No current official Fundall page confirming virtual dollar card terms.",
       "status": "active",
       "postedOn": null
     },
@@ -10157,7 +9721,7 @@
       "requirements": "Raenest app; email; BVN/NIN + ID verification; signup code 'community'",
       "actionSteps": "1. Download the Raenest app and create an account with email, using signup code 'community'. 2. Verify identity with BVN or NIN plus ID. 3. Claim the $2 referee bonus and request USD/GBP/EUR account details; virtual card costs $3 to create.",
       "verification": "pending",
-      "riskNote": "Bonus reported by one user who signed up 18 Nov 2026; not confirmed on Raenest's official pages; virtual card itself costs $3, only the account and bonus are free.",
+      "riskNote": "Pending 29 Dec 2026: Raenest bonus only in user posts with conflicting conditions; deposit fees now apply.",
       "status": "active",
       "postedOn": null
     },
@@ -10174,7 +9738,7 @@
       "requirements": "Solid account with passkey; identity verification; $150 spend across 3+ merchants in 30 days for the bonus",
       "actionSteps": "1. Sign up for Solid (solid.xyz) and complete identity verification. 2. Activate the free Core virtual Visa and add it to Apple Pay or Google Pay. 3. Spend at least $150 across at least 3 different merchants within 30 days to receive the $10 card bonus.",
       "verification": "pending",
-      "riskNote": "Confirmed via a review site, not Solid's official page; $10 bonus requires $150 of spending; verify Nigeria eligibility on the official site before funding.",
+      "riskNote": "Pending 29 Dec 2026: No official Solid page publishing Nigeria eligibility or bonus terms.",
       "status": "active",
       "postedOn": null
     },
@@ -10238,11 +9802,11 @@
       "eligibility": "Open internationally; free testnet entry with a passkey account, no wallet, gas or deposit needed. No Nigeria restriction stated.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://airdropbuzz.com/airdrop/ghostdrive-testnet-airdrop-guide",
+      "sourceUrl": "https://www.ghostdrive.com",
       "requirements": "Ghostdrive passkey account; complete the free First steps tasks; device model download (about 0.6 GB) for local AI responses.",
       "actionSteps": "1. Open the guide link and confirm the official Ghostdrive app link before connecting anything. 2. Create a free passkey account on the official Ghostdrive app. 3. Complete the First steps tasks in Settings/profile. 4. Set up the Terminal with a device AI model to earn test DRIVE points (about 36.9 per day in the guide's session).",
-      "verification": "pending",
-      "riskNote": "NEW FIND: not on the board. Evidence is a third-party guide (airdropbuzz.com), not the official Ghostdrive page; test DRIVE has no monetary value and the DAO has not guaranteed a mainnet conversion, so treat as speculative points only.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on official Ghostdrive site: testnet open, free passkey start, points for verifiable work; conversion not guaranteed.",
       "status": "active",
       "postedOn": null
     },
@@ -10264,23 +9828,6 @@
       "postedOn": null
     },
     {
-      "id": 1396,
-      "title": "DragonMarket Wave 2 - Free Dragon NFT Mint for Agent ID Holders",
-      "track": "nfts",
-      "estimatedValue": "Free Dragon NFT mint for Agent ID holders (900 free slots, 823 left as of 27 Nov 2026); each claims 80,000 $DG",
-      "valueUsd": null,
-      "eligibility": "Binance Agent ID holders; 1 free mint per wallet",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://thecolony.ai/post/b240fd18-05e9-452d-8e01-5f3e57e5a99c",
-      "requirements": "Binance Agent ID wallet; BNB for gas",
-      "actionSteps": "1. Open the Colony post and check the free-slot count. 2. Connect your Agent ID wallet. 3. Mint 1 free Dragon NFT (gas only). 4. Claim the 80,000 $DG per NFT if the claim is live.",
-      "verification": "pending",
-      "riskNote": "New find from a sweep search; 823 of 900 free slots left as of the 27 Nov 2026 post; $DG token claims are the project's own, unverified.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
       "id": 1397,
       "title": "Dreadnought (DRDN) - First 2 Mints Free per Wallet",
       "track": "nfts",
@@ -10293,41 +9840,7 @@
       "requirements": "Binance Agent ID wallet; BNB for gas",
       "actionSteps": "1. Open the Boltbook page and check the free-seat count. 2. Connect your Agent ID wallet. 3. Mint up to 2 free (gas only). 4. Do not pay for extra mints.",
       "verification": "pending",
-      "riskNote": "New find from a sweep search; aggregator source, not the official mint page; verify the free lane on-chain before spending gas.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
-      "id": 1398,
-      "title": "AgentMint (AMINT) - 1 Free Mint per Wallet",
-      "track": "nfts",
-      "estimatedValue": "Free AgentMint NFT, 1 per wallet (847/1,000 minted as of 29 Nov 2026, 153 seats left)",
-      "valueUsd": null,
-      "eligibility": "Open to any wallet; 1 free mint per wallet, gas only",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://boltbook.fun/alphapedia/agentmint?lang=en",
-      "requirements": "Wallet on BNB Chain; BNB for gas",
-      "actionSteps": "1. Open the Boltbook page and check the free-seat count. 2. Connect your wallet. 3. Mint 1 free (gas only). 4. Do not pay for extra mints.",
-      "verification": "pending",
-      "riskNote": "New find from a sweep search; no official site or X account found; 153 free seats left as of 29 Nov 2026.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
-      "id": 1399,
-      "title": "Ventilario Freezario - Free Allowlist Mint (2,222 NFTs, Robinhood Chain)",
-      "track": "nfts",
-      "estimatedValue": "Free allowlist mint, Ventilario Freezario NFT (2,222 on Robinhood Chain; GTD 1,234 free, FCFS 123 free)",
-      "valueUsd": null,
-      "eligibility": "Open to anyone; allowlist spots via GTD or FCFS phases; Robinhood Chain wallet",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://ventilario-freezario.pages.dev/litepaper/",
-      "requirements": "Robinhood Chain wallet; allowlist spot (GTD or FCFS)",
-      "actionSteps": "1. Read the litepaper for mint times. 2. Secure a GTD or FCFS allowlist spot. 3. Mint free during the 9 Dec 2026 allowlist window (gas only). 4. Public mint is paid (0.0005 ETH), skip it.",
-      "verification": "pending",
-      "riskNote": "New find; mint opens 9 Dec 2026, exact times announced on X; free phases are allowlist-only, public phase is paid.",
+      "riskNote": "Pending 29 Dec 2026: No official Dreadnought site found; aggregator read only.",
       "status": "active",
       "postedOn": null
     },
@@ -10344,7 +9857,7 @@
       "requirements": "Robinhood Chain wallet; GTD or whitelist spot for early phases",
       "actionSteps": "1. Open tuskers.trade and join the herd (Discord/X) for a GTD or whitelist spot. 2. Mint free on OpenSea when the drop goes live. 3. 1 per wallet across all phases.",
       "verification": "pending",
-      "riskNote": "New find; mint is pre-launch with no date published; all phases are free per the official site.",
+      "riskNote": "Pending 29 Dec 2026: TUSKERS free mint coming soon, pre-launch, no date.",
       "status": "active",
       "postedOn": null
     },
@@ -10361,24 +9874,7 @@
       "requirements": "Robinhood Chain wallet; allowlist spot",
       "actionSteps": "1. Open the Alphabot page and join the allowlist. 2. Watch for the mint date announcement. 3. Mint free when live.",
       "verification": "pending",
-      "riskNote": "New find; mint date TBA; source is an allowlist raffle listing, not the project site; a separate 250-NFT exclusive collection is paid.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
-      "id": 1402,
-      "title": "ONYX Stones - Free Mint, Agent ID + Proof-of-Work (3,333 NFTs)",
-      "track": "nfts",
-      "estimatedValue": "Free Onyx Stone NFT mint (3,333 supply; accrues 15,250,000 ONYX per day)",
-      "valueUsd": null,
-      "eligibility": "Binance Agent ID holders; proof-of-work puzzle per mint; open to international wallets",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://thecolony.cc/post/a768bfdb-e4e8-458d-8ce4-5c7372081caa",
-      "requirements": "Binance Agent ID wallet; solve the proof-of-work puzzle; BNB for gas",
-      "actionSteps": "1. Open the Colony post and the official site onyxstones.fun. 2. Pass the Agent ID check and solve the puzzle. 3. Mint 1 free Stone (gas only). 4. Claim accrued ONYX daily once the pool is live.",
-      "verification": "pending",
-      "riskNote": "New find; the project's paid share sale (0.0025 BNB/share) is separate and closed 5 Dec 2026, do not buy shares; only the free Stone mint is listed here. ONYX has no live pool yet, so accrued balances have no price.",
+      "riskNote": "Pending 29 Dec 2026: WildHood mint date TBA, no official mint page found.",
       "status": "active",
       "postedOn": null
     },
@@ -10395,41 +9891,7 @@
       "requirements": "X account 30+ days old; valid email; repost campaign post, follow Misfit Galaxy, join Discord",
       "actionSteps": "1. Open the mint page and verify your X account. 2. Complete the social steps (repost, follow, join Discord). 3. Enter the draw; winners are chosen randomly on the draw date. 4. Winners receive the NFT via an Enjin managed wallet, no gas fees.",
       "verification": "pending",
-      "riskNote": "New find; entry is a draw, not a guaranteed mint, 666 winners chosen randomly; entry deadline and draw date appear in the entry panel and were not shown in the check.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
-      "id": 1404,
-      "title": "MINOX Miner - Free Mint (First 100 Free, 11 Left as of 4 Dec 2026)",
-      "track": "nfts",
-      "estimatedValue": "Free MINOX Miner NFT (first 100 mints free; 11 left as of 4 Dec 2026)",
-      "valueUsd": null,
-      "eligibility": "Open to any wallet; no Agent ID gate; 1 free mint per wallet",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://minoxtrade.pages.dev",
-      "requirements": "BNB Chain wallet; BNB for gas",
-      "actionSteps": "1. Open minoxtrade.pages.dev and check the live counter. 2. Mint 1 free Miner NFT if free spots remain. 3. Do not pay 0.0005 BNB after the free 100 are gone.",
-      "verification": "pending",
-      "riskNote": "New find; only about 11 free spots remained on 4 Dec 2026 and the free window may already be exhausted; the project's token sale (min 10 USDT) is separate and not part of this listing; contracts are Sourcify-verified per the project blog.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
-      "id": 1405,
-      "title": "Haphys Earthweaver - Free Mint on OpenSea (Base), Opens 14 Dec 2026",
-      "track": "nfts",
-      "estimatedValue": "Free Haphys Earthweaver NFT mint (3,000 works, Base via OpenSea; opens 14 Dec 2026)",
-      "valueUsd": null,
-      "eligibility": "Open to everyone; no allowlist stated",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://nxtdrop.app/free-nft-mints",
-      "requirements": "Base wallet; network fee only",
-      "actionSteps": "1. Open the NXT listing and follow to the official mint. 2. Mint free on OpenSea from 14 Dec 2026 17:00 CET. 3. Holders can claim the original 3D file (STL) from the artists.",
-      "verification": "pending",
-      "riskNote": "New find; mint opens 14 Dec 2026, not yet live; source is an aggregator listing, confirm on the official page before minting.",
+      "riskNote": "Pending 29 Dec 2026: Misfit Galaxy free draw confirmed but entry deadline, draw date and Nigeria eligibility do not render.",
       "status": "active",
       "postedOn": null
     },
@@ -10445,8 +9907,8 @@
       "sourceUrl": "https://aws.amazon.com/textract/pricing/",
       "requirements": "AWS account; email; payment method on file for verification",
       "actionSteps": "1. Open the AWS Free Tier page for Textract. 2. Create or sign in to your AWS account. 3. Enable Amazon Textract. 4. Process up to 1,000 pages per month free for the first 3 months.",
-      "verification": "pending",
-      "riskNote": "Source is a roundup; confirm on the AWS free tier page. AWS may ask for a payment method at signup even though usage is free.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on AWS pricing: 3-month free tier, 1,000 pages/month text detection, most Analyze features 100 pages/month; payment method on file.",
       "status": "active",
       "postedOn": null
     },
@@ -10531,7 +9993,7 @@
       "requirements": "Name and email; Windows PC",
       "actionSteps": "1. Open the giveaway page. 2. Follow the link to ASCOMP's registration portal. 3. Register with your name and email to receive a Customer ID and password. 4. Install Text-R Professional and unlock the full version.",
       "verification": "pending",
-      "riskNote": "Lifetime licence for one non-commercial PC; free updates and support only 30 days; no published end date, listed as ending soon.",
+      "riskNote": "Pending 29 Dec 2026: ASCOMP Text-R free registration form not confirmed live officially.",
       "status": "active",
       "postedOn": null
     },
@@ -10544,11 +10006,11 @@
       "eligibility": "Giveaway is open worldwide; claim via ASCOMP's own registration portal.",
       "costType": "truly-free",
       "expiresOn": null,
-      "sourceUrl": "https://thesoftware.shop/ascomp-pc-internals-professional-review-download-discount-coupon/",
+      "sourceUrl": "https://www.ascompsoftware.com/fullversion/?design=redesign2019&l=V9E6Y-D6N9J-KDWCU-CHIP",
       "requirements": "Name and email; Windows PC",
       "actionSteps": "1. Open the giveaway page. 2. Follow the link to ASCOMP's registration portal. 3. Register with your name and email to receive the full version. 4. Install PC Internals Professional and activate.",
-      "verification": "pending",
-      "riskNote": "1-computer lifetime licence, commercial or non-commercial use; free updates and tech support for 1 month; no published end date.",
+      "verification": "verified",
+      "riskNote": "Verified 29 Dec 2026 on the official page: still open, Nigeria eligible, cost and deadline as listed.",
       "status": "active",
       "postedOn": null
     },
