@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16",
+  "updated": "2026-12-29",
   "about": "Shared dedupe fixture for the app (lib/classify.ts dedupeDeals), the sync (sync-feed.py) and the pipeline (pipeline/dedupe.ts, store, Guardian). Each case lists rows and the expected partition: every inner list is one opportunity, shown exactly once; a list of one id must stay visible on its own. Which row of a group is kept is not asserted (it depends on today's date via expiry). Add a case whenever a dedupe bug is fixed.",
   "cases": [
     {
@@ -461,6 +461,52 @@
         ],
         [
           252
+        ]
+      ]
+    },
+    {
+      "name": "GiveDirectly Senior Software Engineer Fundraising separate from general Senior Software Engineer (team in title, not parentheses)",
+      "rows": [
+        {
+          "id": 1520,
+          "title": "GiveDirectly Senior Software Engineer, Fundraising (Remote, Nigeria Eligible)",
+          "sourceUrl": "https://job-boards.greenhouse.io/givedirectly/jobs/4738257005"
+        },
+        {
+          "id": 1521,
+          "title": "GiveDirectly Senior Software Engineer (Remote, Nigeria Eligible)",
+          "sourceUrl": "https://job-boards.greenhouse.io/givedirectly/jobs/4558349005"
+        }
+      ],
+      "partition": [
+        [
+          1520
+        ],
+        [
+          1521
+        ]
+      ]
+    },
+    {
+      "name": "Helium Health Growth Analyst Delta State separate from Growth Associate Oyo State (state residency)",
+      "rows": [
+        {
+          "id": 1534,
+          "title": "Helium Health Growth Analyst, Delta State (On-site, Nigeria)",
+          "sourceUrl": "https://apply.workable.com/j/80C8729AA5"
+        },
+        {
+          "id": 1535,
+          "title": "Helium Health Growth Associate, Oyo State (On-site, Nigeria)",
+          "sourceUrl": "https://apply.workable.com/j/4F8E919A66"
+        }
+      ],
+      "partition": [
+        [
+          1534
+        ],
+        [
+          1535
         ]
       ]
     }

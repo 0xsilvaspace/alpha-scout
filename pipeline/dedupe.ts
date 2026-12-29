@@ -81,6 +81,22 @@ export function compatibleNearMatch(a: Listing, b: Listing): boolean {
   if (hasDistinguishingConflict(a.title, b.title)) return false;
   if (aa !== null && aa === ab) return true;
   if (!titlesCompatible(a.title, b.title)) return false;
+  // Two different posting URLs on the same hiring host are two distinct
+  // roles, even when one title sits inside the other: GiveDirectly's
+  // Senior Software Engineer, Fundraising (job 4738257005) is not its
+  // general Senior Software Engineer (job 4558349005). A repost under a
+  // new id is a human call, not a near-match merge. The site already
+  // keeps both visible; the pipeline must agree (shared fixture,
+  // 29 Dec 2026).
+  const urlA = siteUrlKey(a.sourceUrl);
+  const urlB = siteUrlKey(b.sourceUrl);
+  const HIRING_HOST = /(greenhouse\.io|ashbyhq\.com|lever\.co|workable\.com|smartrecruiters\.com|workdayjobs\.com|bamboohr\.com|recruitee\.com|teamtailor\.com)$/;
+  if (
+    urlA !== urlB &&
+    urlA.split("/")[0] === urlB.split("/")[0] &&
+    HIRING_HOST.test(urlA.split("/")[0])
+  )
+    return false;
   // Without a shared site key, one title's words must sit inside the
   // other's: "Turing SWE Bench Engineer - C++" and "- Java" each have a
   // word the other lacks, so they stay apart; "GSMA Innovation Fund for
