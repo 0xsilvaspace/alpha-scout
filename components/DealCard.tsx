@@ -41,6 +41,10 @@ interface DealCardProps {
   onToggleSave?: () => void;
   /** Opens the feedback panel prefilled for this listing. */
   onReport?: () => void;
+  /** For You view: plain reasons this listing matches the profile. */
+  matchReasons?: string[];
+  /** For You view: a possible misfit worth checking. */
+  matchNote?: string | null;
 }
 
 /** "2026-11-27" -> "27 Nov 2026". */
@@ -54,7 +58,7 @@ function formatDate(iso: string): string {
   });
 }
 
-export default function DealCard({ deal, saved = false, onToggleSave, onReport }: DealCardProps) {
+export default function DealCard({ deal, saved = false, onToggleSave, onReport, matchReasons, matchNote }: DealCardProps) {
   const [open, setOpen] = useState(false);
   // Feed text can contain em dashes; render them as commas instead.
   const clean = (text: string) =>
@@ -255,6 +259,24 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport }
       <h3 className="mt-3 text-[15px] font-semibold leading-snug text-stone-900">
         {title}
       </h3>
+
+      {matchReasons && matchReasons.length > 0 ? (
+        <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Why this matches you">
+          {matchReasons.map((reason) => (
+            <li
+              key={reason}
+              className="rounded-full bg-green-50 px-2 py-0.5 text-[11px] font-medium text-green-800"
+            >
+              {reason}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {matchNote ? (
+        <p className="mt-2 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs leading-relaxed text-amber-900">
+          Check fit: {matchNote}
+        </p>
+      ) : null}
 
       <div className="mt-3 space-y-1.5 text-[13px] leading-relaxed">
         <p>
