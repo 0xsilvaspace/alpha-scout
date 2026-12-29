@@ -13,6 +13,7 @@ import {
   rankForProfile,
   sanitizeProfile,
   scoreDeal,
+  toggleLocationPreference,
   type UserProfile,
 } from "./profile";
 import { resolveDeal, type ResolvedDeal } from "./classify";
@@ -91,7 +92,7 @@ test("location preference: remote profile lifts remote jobs", () => {
   });
   const ranked = rankForProfile(
     [onsite, remote],
-    profile({ locationPreference: "remote", status: "job-seeker" }),
+    profile({ locationPreferences: ["remote"], status: "job-seeker" }),
     NOW,
   );
   assert.equal(ranked[0].deal.id, remote.id);
@@ -291,5 +292,111 @@ test("For You mode state: signed-in and profile gates", () => {
   assert.equal(
     resolveForYouMode({ signedIn: true, profile: ready, requested: true }),
     "on",
+  );
+});
+
+test("location preferences: multi-select combinations and Anywhere exclusivity", () => {
+  assert.deepEqual(toggleLocationPreference([], "remote"), ["remote"]);
+  assert.deepEqual(toggleLocationPreference(["remote"], "nigeria"), [
+    "remote",
+    "nigeria",
+  ]);
+  assert.deepEqual(
+    toggleLocationPreference(["remote", "nigeria"], "relocate"),
+    ["remote", "nigeria", "relocate"],
+  );
+  // Tapping a selected option removes only it.
+  assert.deepEqual(toggleLocationPreference(["remote", "nigeria"], "remote"), [
+    "nigeria",
+  ]);
+  // Anywhere clears the others.
+  assert.deepEqual(toggleLocationPreference(["remote", "nigeria"], "any"), [
+    "any",
+  ]);
+  // Selecting any other clears Anywhere.
+  assert.deepEqual(toggleLocationPreference(["any"], "remote"), ["remote"]);
+  // Tapping Anywhere when selected clears to no preference.
+  assert.deepEqual(toggleLocationPreference(["any"], "any"), []);
+});
+
+test("location preferences: saved single value migrates, anywhere stays anywhere", () => {
+  assert.deepEqual(
+    sanitizeProfile({ locationPreference: "remote" }).locationPreferences,
+    ["remote"],
+  );
+  assert.deepEqual(
+    sanitizeProfile({ locationPreference: "any" }).locationPreferences,
+    ["any"],
+  );
+  assert.deepEqual(
+    sanitizeProfile({ locationPreference: "" }).locationPreferences,
+    [],
+  );
+  assert.deepEqual(
+    sanitizeProfile({
+      locationPreferences: ["nigeria", "remote", "junk", "remote"],
+    }).locationPreferences,
+    ["remote", "nigeria"],
+  );
+  // Stored mixes with Anywhere normalise to Anywhere alone.
+  assert.deepEqual(
+    sanitizeProfile({ locationPreferences: ["remote", "any"] })
+      .locationPreferences,
+    ["any"],
+  );
+  // Completeness counts the group once however many are picked.
+  assert.equal(
+    profileCompleteness(
+      profile({ locationPreferences: ["remote", "nigeria", "relocate"] }),
+    ).filled,
+    1,
+  );
+});
+
+test("location matching: any selected preference matches, note only when none fit", () => {
+  const remote = deal("Remote Data Analyst, worldwide", "jobs");
+  const nigeria = deal("Data Analyst, Ikeja office", "jobs", {
+    placement: "nigeria",
+  });
+  const abroad = deal("Data Analyst, Berlin office", "jobs", {
+    placement: "international",
+  });
+  const p = profile({
+    locationPreferences: ["remote", "nigeria"],
+    status: "job-seeker",
+  });
+  const remoteMatch = scoreDeal(remote, p, NOW);
+  assert.ok(remoteMatch.reasons.includes("Remote"));
+  assert.equal(remoteMatch.note, null);
+  const nigeriaMatch = scoreDeal(nigeria, p, NOW);
+  assert.ok(nigeriaMatch.reasons.includes("Based in Nigeria"));
+  assert.equal(nigeriaMatch.note, null);
+  const abroadMatch = scoreDeal(abroad, p, NOW);
+  assert.ok(abroadMatch.note?.includes("outside your location choices"));
+  assert.ok(abroadMatch.note?.includes("Remote, In Nigeria"));
+  // Adding relocate makes the abroad listing fit, with its reason.
+  const relocateMatch = scoreDeal(
+    abroad,
+    profile({ locationPreferences: ["remote", "relocate"] }),
+    NOW,
+  );
+  assert.ok(relocateMatch.reasons.includes("Abroad, for relocation"));
+  assert.equal(relocateMatch.note, null);
+  // Anywhere and no preference never earn a location note.
+  assert.equal(
+    scoreDeal(abroad, profile({ locationPreferences: ["any"] }), NOW).note,
+    null,
+  );
+  assert.equal(scoreDeal(abroad, profile(), NOW).note, null);
+  // For You pool uses any-of logic: remote and Nigeria in, abroad out
+  // on location alone.
+  const matched = matchedForProfile(
+    [abroad, nigeria, remote],
+    profile({ locationPreferences: ["remote", "nigeria"] }),
+    NOW,
+  );
+  assert.deepEqual(
+    matched.map((m) => m.deal.id).sort(),
+    [nigeria.id, remote.id].sort(),
   );
 });

@@ -59,7 +59,8 @@ export interface UserProfile {
   experience: ExperienceBand | "";
   residenceCountry: string;
   nationality: string;
-  locationPreference: LocationPreference | "";
+  /** Multi-select. "any" is exclusive and stands alone. */
+  locationPreferences: LocationPreference[];
   opportunityTypes: DisplayTrack[];
   /** Free text skills or keywords, comma separated. */
   skills: string;
@@ -74,7 +75,7 @@ export const EMPTY_PROFILE: UserProfile = {
   experience: "",
   residenceCountry: "",
   nationality: "",
-  locationPreference: "",
+  locationPreferences: [],
   opportunityTypes: [],
   skills: "",
   interests: [],
@@ -112,6 +113,35 @@ export const LOCATION_OPTIONS: { id: LocationPreference; label: string }[] =
     { id: "relocate", label: "Willing to relocate abroad" },
     { id: "any", label: "Anywhere" },
   ];
+
+/**
+ * Toggle one location preference (Kenneth, 29 Dec 2026: multiple
+ * options selectable). Remote, In Nigeria and Willing to relocate
+ * abroad combine freely. Anywhere is exclusive: selecting it
+ * clears the others, selecting any other clears Anywhere.
+ * Tapping a selected option removes it. None selected means no
+ * location preference.
+ */
+export function toggleLocationPreference(
+  current: LocationPreference[],
+  id: LocationPreference,
+): LocationPreference[] {
+  if (current.includes(id)) return current.filter((x) => x !== id);
+  if (id === "any") return ["any"];
+  return LOCATION_OPTIONS.map((o) => o.id).filter(
+    (option) => option !== "any" && (current.includes(option) || option === id),
+  );
+}
+
+/** Normalise stored location values, enforcing Anywhere exclusivity. */
+function normalizeLocationPreferences(
+  values: unknown[],
+): LocationPreference[] {
+  const picked = LOCATION_OPTIONS.map((o) => o.id).filter((id) =>
+    values.includes(id),
+  );
+  return picked.includes("any") ? ["any"] : picked;
+}
 
 export const COUNTRY_OPTIONS: string[] = [
   "Nigeria",
@@ -246,7 +276,7 @@ export function profileCompleteness(profile: UserProfile): {
     profile.graduationYear !== null,
     profile.experience !== "",
     profile.residenceCountry !== "" || profile.nationality !== "",
-    profile.locationPreference !== "",
+    profile.locationPreferences.length > 0,
     profile.opportunityTypes.length > 0,
     profile.skills.trim() !== "",
     profile.interests.length > 0,
@@ -288,9 +318,18 @@ export function sanitizeProfile(raw: unknown): UserProfile {
     experience: pick(r.experience, EXPERIENCE_OPTIONS.map((o) => o.id)),
     residenceCountry: text(r.residenceCountry, 60),
     nationality: text(r.nationality, 60),
-    locationPreference: pick(
-      r.locationPreference,
-      LOCATION_OPTIONS.map((o) => o.id),
+    // Backward compatibility: profiles saved before multi-select
+    // hold a single string in locationPreference. It migrates to a
+    // one-item selection, and "any" stays anywhere.
+    locationPreferences: normalizeLocationPreferences(
+      Array.isArray(r.locationPreferences)
+        ? r.locationPreferences
+        : Array.isArray(r.locationPreference)
+          ? r.locationPreference
+          : typeof r.locationPreference === "string" &&
+              r.locationPreference !== ""
+            ? [r.locationPreference]
+            : [],
     ),
     opportunityTypes: Array.isArray(r.opportunityTypes)
       ? OPPORTUNITY_TYPE_OPTIONS.map((o) => o.id).filter((id) =>
@@ -532,25 +571,53 @@ export function scoreDeal(
     reasons.push("A job you can apply for now");
   }
 
-  // Location preference.
+  // Location preferences, multi-select: a listing matches if it
+  // fits any selected preference, and the reason names the match.
   const location = locationOf(deal);
-  if (profile.locationPreference === "remote" && location === "remote") {
+  const locationPrefs = profile.locationPreferences;
+  let locationFit = false;
+  if (locationPrefs.includes("remote") && location === "remote") {
     score += 18;
     reasons.push("Remote");
+    locationFit = true;
   }
-  if (profile.locationPreference === "nigeria" && location === "nigeria") {
+  if (locationPrefs.includes("nigeria") && location === "nigeria") {
     score += 18;
     reasons.push("Based in Nigeria");
+    locationFit = true;
   }
-  if (
-    profile.locationPreference === "relocate" &&
-    location === "international"
-  ) {
+  if (locationPrefs.includes("relocate") && location === "international") {
     score += 14;
     reasons.push("Abroad, for relocation");
+    locationFit = true;
   }
-  if (profile.locationPreference === "any" && location) {
+  if (locationPrefs.includes("any") && location) {
     score += 4;
+    locationFit = true;
+  }
+  // Check-fit note only when a known location fits none of the
+  // selected preferences. Unknown location is weak evidence, so
+  // it earns no note, and Anywhere or no preference never notes.
+  if (
+    location &&
+    locationPrefs.length > 0 &&
+    !locationPrefs.includes("any") &&
+    !locationFit
+  ) {
+    const where =
+      location === "remote"
+        ? "remote"
+        : location === "nigeria"
+          ? "based in Nigeria"
+          : "based abroad";
+    const wanted = locationPrefs
+      .map((id) => LOCATION_OPTIONS.find((o) => o.id === id)?.label)
+      .filter(Boolean)
+      .join(", ");
+    note =
+      note ??
+      `This listing is ${where}, outside your location choices (${wanted}). Check the official page.`;
+    score -= 10;
   }
 
   // Nigeria eligibility is feed-wide; name it when it is explicit

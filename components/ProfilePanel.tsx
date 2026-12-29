@@ -13,6 +13,7 @@ import {
   PROFILE_INTERESTS,
   STATUS_OPTIONS,
   profileCompleteness,
+  toggleLocationPreference,
   type UserProfile,
 } from "@/lib/profile";
 
@@ -315,12 +316,43 @@ export default function ProfilePanel({
             </label>
           </div>
 
-          <ChipGroup
-            label="Where do you want opportunities?"
-            options={LOCATION_OPTIONS}
-            value={profile.locationPreference}
-            onSelect={(locationPreference) => set({ locationPreference })}
-          />
+          <fieldset>
+            <legend className="text-sm font-semibold text-stone-900">
+              Where do you want opportunities?{" "}
+              <span className="font-normal text-stone-400">(optional)</span>
+            </legend>
+            <p className="mt-1 text-xs text-stone-500">
+              Pick any that apply. Anywhere clears the others.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {LOCATION_OPTIONS.map((option) => {
+                const active = profile.locationPreferences.includes(option.id);
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() =>
+                      set({
+                        locationPreferences: toggleLocationPreference(
+                          profile.locationPreferences,
+                          option.id,
+                        ),
+                      })
+                    }
+                    className={
+                      "rounded-full border px-3 py-1.5 text-xs font-medium " +
+                      (active
+                        ? "border-green-800 bg-green-800 text-white"
+                        : "border-stone-300 bg-white text-stone-600 hover:border-stone-400")
+                    }
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
 
           <fieldset>
             <legend className="text-sm font-semibold text-stone-900">
