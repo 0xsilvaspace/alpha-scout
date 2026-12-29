@@ -613,8 +613,8 @@ export default function AuthPanel({
           >
             <p className="text-sm leading-relaxed text-stone-600">
               {mode === "signup"
-                ? "Free account. Save listings and get personalised matches."
-                : "Your saved listings and personalised matches."}
+                ? "Free account. Save listings, get personalised matches and Ask Scout."
+                : "Your saved listings, personalised matches and Ask Scout."}
             </p>
             <label className="mt-3 block text-xs font-medium text-stone-600">
               Email
