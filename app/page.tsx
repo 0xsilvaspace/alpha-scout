@@ -32,6 +32,8 @@ import {
 import {
   COMPETITION_KIND_LABELS,
   DISPLAY_LABELS,
+  FIELD_LABELS,
+  FIELD_TRACKS,
   GRANT_KIND_LABELS,
   HACKATHON_KIND_LABELS,
   INTERNSHIP_INDUSTRY_LABELS,
@@ -39,9 +41,11 @@ import {
   JOB_KIND_LABELS,
   JOB_SCOPE_LABELS,
   SCHOLARSHIP_SCOPE_LABELS,
+  WEB3_KIND_LABELS,
   prepareDeals,
   type CompetitionKind,
   type DisplayTrack,
+  type FieldKind,
   type GrantKind,
   type HackathonKind,
   type InternshipIndustry,
@@ -50,6 +54,7 @@ import {
   type JobScope,
   type ResolvedDeal,
   type ScholarshipScope,
+  type Web3Kind,
 } from "@/lib/classify";
 import { fetchLiveFeed } from "@/lib/feed";
 import {
@@ -76,24 +81,49 @@ type Tab = "all" | DisplayTrack | "expiring" | "archive";
 type GrantFilter = "all" | GrantKind;
 type HackathonFilter = "all" | HackathonKind;
 type CompetitionFilter = "all" | CompetitionKind;
+type FieldFilter = "all" | FieldKind;
+type Web3Filter = "all" | Web3Kind;
 
+// Tab order (Kenneth, 29 Dec 2026): the existing order stands,
+// Jobs stays after Competitions, and AI Tools moves to sit
+// immediately after Jobs: Competitions, Jobs, AI Tools.
 const TABS: { id: Tab; label: string; icon: typeof LayoutGrid }[] = [
   { id: "all", label: "All", icon: LayoutGrid },
   { id: "scholarships", label: "Scholarships", icon: GraduationCap },
   { id: "fellowships", label: "Fellowships", icon: Award },
   { id: "grants", label: "Grants", icon: HandCoins },
   { id: "internships", label: "Internships", icon: Globe },
-  { id: "ai-tools", label: "AI Tools", icon: Bot },
   { id: "hackathons", label: "Hackathons", icon: Trophy },
   { id: "competitions", label: "Competitions", icon: Medal },
   { id: "jobs", label: "Jobs", icon: Briefcase },
+  { id: "ai-tools", label: "AI Tools", icon: Bot },
   { id: "cloud", label: "Cloud", icon: Cloud },
   { id: "software", label: "Software", icon: AppWindow },
   { id: "banking", label: "Banking", icon: Banknote },
-  { id: "crypto", label: "Crypto", icon: Coins },
+  { id: "crypto", label: "Crypto & Web3", icon: Coins },
   { id: "expiring", label: "Expiring soon", icon: CalendarClock },
   { id: "archive", label: "Archive", icon: Archive },
 ];
+
+/**
+ * Sections on the All tab: Scholarships leads the page (Kenneth,
+ * 29 Dec 2026), then the remaining categories in tab order.
+ */
+const ALL_SECTION_ORDER: DisplayTrack[] = [
+  "scholarships",
+  "fellowships",
+  "grants",
+  "internships",
+  "hackathons",
+  "competitions",
+  "jobs",
+  "ai-tools",
+  "cloud",
+  "software",
+  "banking",
+  "crypto",
+];
+const ALL_SECTION_CARDS = 6;
 
 /** Subsection pills for one tab. Labels come from classify.ts, so the
  * filter names and the card badges can never drift apart. */
@@ -110,6 +140,25 @@ const HACKATHON_FILTERS: { id: HackathonFilter; label: string }[] = [
   ...(Object.keys(HACKATHON_KIND_LABELS) as HackathonKind[]).map((kind) => ({
     id: kind as HackathonFilter,
     label: HACKATHON_KIND_LABELS[kind],
+  })),
+];
+
+const FIELD_FILTERS: { id: FieldFilter; label: string }[] = [
+  { id: "all", label: "All fields" },
+  ...(Object.keys(FIELD_LABELS) as FieldKind[])
+    .filter((kind) => kind !== "all-fields")
+    .map((kind) => ({
+      id: kind as FieldFilter,
+      label: FIELD_LABELS[kind],
+    })),
+  { id: "all-fields", label: "Open to all fields" },
+];
+
+const WEB3_FILTERS: { id: Web3Filter; label: string }[] = [
+  { id: "all", label: "All Crypto & Web3" },
+  ...(Object.keys(WEB3_KIND_LABELS) as Web3Kind[]).map((kind) => ({
+    id: kind as Web3Filter,
+    label: WEB3_KIND_LABELS[kind],
   })),
 ];
 
@@ -230,6 +279,10 @@ export default function Home() {
   const [jobKind, setJobKind] = useState<"all" | JobKind>("all");
   const [scholarshipScope, setScholarshipScope] =
     useState<"all" | ScholarshipScope>("all");
+  // Field sub-headings inside Jobs, Scholarships, Internships and
+  // Fellowships, and Crypto & Web3 sub-filters (Kenneth, 29 Dec 2026).
+  const [fieldFilter, setFieldFilter] = useState<FieldFilter>("all");
+  const [web3Filter, setWeb3Filter] = useState<Web3Filter>("all");
   // Deals start as the baked-in snapshot; this deployment's GitHub feed
   // replaces them in place when it loads (production: main branch,
   // preview: the previewed commit, see lib/feed.ts). Any feed failure,
@@ -755,6 +808,32 @@ export default function Home() {
     };
   }, [filteredActive]);
 
+  const fieldCounts = useMemo(() => {
+    const counts = { all: 0 } as Record<FieldFilter, number>;
+    (Object.keys(FIELD_LABELS) as FieldKind[]).forEach((k) => {
+      counts[k] = 0;
+    });
+    if (FIELD_TRACKS.includes(tab as DisplayTrack)) {
+      for (const d of filteredActive.filter((x) => x.track === tab)) {
+        counts.all += 1;
+        if (d.field) counts[d.field] += 1;
+      }
+    }
+    return counts;
+  }, [filteredActive, tab]);
+
+  const web3Counts = useMemo(() => {
+    const counts = { all: 0 } as Record<Web3Filter, number>;
+    (Object.keys(WEB3_KIND_LABELS) as Web3Kind[]).forEach((k) => {
+      counts[k] = 0;
+    });
+    for (const d of filteredActive.filter((x) => x.track === "crypto")) {
+      counts.all += 1;
+      if (d.web3Kind) counts[d.web3Kind] += 1;
+    }
+    return counts;
+  }, [filteredActive]);
+
   const visible = useMemo(() => {
     let base =
       tab === "all"
@@ -794,6 +873,12 @@ export default function Home() {
     if (tab === "scholarships" && scholarshipScope !== "all") {
       base = base.filter((d) => d.scholarshipScope === scholarshipScope);
     }
+    if (FIELD_TRACKS.includes(tab as DisplayTrack) && fieldFilter !== "all") {
+      base = base.filter((d) => d.field === fieldFilter);
+    }
+    if (tab === "crypto" && web3Filter !== "all") {
+      base = base.filter((d) => d.web3Kind === web3Filter);
+    }
 
     const q = search.trim().toLowerCase();
     if (q) {
@@ -819,7 +904,7 @@ export default function Home() {
         ? 1
         : 0;
     return [...base].sort((a, b) => rank(a) - rank(b));
-  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, search, filters, filteredActive, savedDeals]);
+  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, fieldFilter, web3Filter, search, filters, filteredActive, savedDeals]);
 
   const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
@@ -871,12 +956,45 @@ export default function Home() {
     aiRangeEnd,
   );
 
+  // All tab as a sectioned landing (Kenneth, 29 Dec 2026): each
+  // category its own headed section, Scholarships first, a small
+  // set of cards closing soonest first, and a View all control into
+  // that tab. Searching or filtering from All shows flat results.
+  const filtersActive =
+    filters.nigeria ||
+    filters.worldwide ||
+    filters.freeNoCard ||
+    filters.expiringSoon ||
+    filters.vettedOnly;
+  const showAllSections =
+    tab === "all" && search.trim() === "" && !filtersActive;
+  const allSections = useMemo(() => {
+    if (!showAllSections) return [];
+    const byClosing = (a: ResolvedDeal, b: ResolvedDeal) => {
+      const rank = (d: ResolvedDeal) =>
+        d.track === "jobs" && d.jobKind === "ai-training" ? 1 : 0;
+      if (rank(a) !== rank(b)) return rank(a) - rank(b);
+      const verified = (d: ResolvedDeal) =>
+        d.verification === "verified" ? 0 : 1;
+      const ax = a.expiresOn ?? "9999-12-31";
+      const bx = b.expiresOn ?? "9999-12-31";
+      if (ax !== bx) return ax < bx ? -1 : 1;
+      return verified(a) - verified(b);
+    };
+    return ALL_SECTION_ORDER.map((track) => {
+      const list = filteredActive
+        .filter((d) => d.track === track)
+        .sort(byClosing);
+      return { track, total: list.length, cards: list.slice(0, ALL_SECTION_CARDS) };
+    }).filter((section) => section.total > 0);
+  }, [showAllSections, filteredActive]);
+
   // Back to page 1 whenever the view changes. The live feed loading
   // in also changes the list, which is fine: page 1 is the start.
   useEffect(() => {
     setPage(1);
     setAiPage(1);
-  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, search, filters]);
+  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, fieldFilter, web3Filter, search, filters]);
 
   // Read ?page=N once on load, then keep it in step without a reload.
   const pageFromUrlRead = useRef(false);
@@ -1104,6 +1222,8 @@ export default function Home() {
                       setJobKind("all");
                     }
                     if (id !== "scholarships") setScholarshipScope("all");
+                    setFieldFilter("all");
+                    if (id !== "crypto") setWeb3Filter("all");
                   }}
                   aria-pressed={active}
                   className={
@@ -1410,6 +1530,33 @@ export default function Home() {
             </div>
           ) : null}
 
+          {FIELD_TRACKS.includes(tab as DisplayTrack) ? (
+            <div className="mt-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
+                By field
+              </p>
+              <SubFilters
+                filters={FIELD_FILTERS}
+                counts={fieldCounts}
+                active={fieldFilter}
+                onSelect={setFieldFilter}
+                label="Fields"
+              />
+            </div>
+          ) : null}
+
+          {tab === "crypto" ? (
+            <div className="mt-4">
+              <SubFilters
+                filters={WEB3_FILTERS}
+                counts={web3Counts}
+                active={web3Filter}
+                onSelect={setWeb3Filter}
+                label="Crypto and Web3 types"
+              />
+            </div>
+          ) : null}
+
           <div className="mt-4">
             <FilterBar
               search={search}
@@ -1420,7 +1567,9 @@ export default function Home() {
               rangeStart={rangeStart}
               rangeEnd={rangeEnd}
               summary={
-                tab === "jobs"
+                showAllSections
+                  ? `${filteredActive.length} active opportunities across ${allSections.length} categories, Scholarships first. Open a category tab, or search, to see everything in one list.`
+                  : tab === "jobs"
                   ? `${jobsShownTotal} jobs in ${showDirectSection && showAiSection ? "two sections" : "this section"}: ${showDirectSection ? `${jobsDirect.length} direct employer roles` : ""}${showDirectSection && showAiSection ? ", " : ""}${showAiSection ? `${jobsAiTraining.length} AI training platform listings` : ""}`
                   : undefined
               }
@@ -1472,7 +1621,57 @@ export default function Home() {
             </div>
           ) : (
             <>
-              {visible.length > 0 && tab === "jobs" ? (
+              {showAllSections && allSections.length > 0 ? (
+                <>
+                  {allSections.map((section) => (
+                    <section
+                      key={section.track}
+                      aria-label={DISPLAY_LABELS[section.track]}
+                      className="mt-8 first:mt-4"
+                    >
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <h2 className="text-lg font-semibold tracking-tight text-stone-900">
+                          {DISPLAY_LABELS[section.track]} · {section.total}
+                        </h2>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setTab(section.track);
+                            setFieldFilter("all");
+                            setWeb3Filter("all");
+                            opportunitiesRef.current?.scrollIntoView({
+                              behavior: "smooth",
+                              block: "start",
+                            });
+                          }}
+                          className="inline-flex items-center gap-1 text-sm font-medium text-green-800 hover:text-green-900"
+                        >
+                          View all {section.total}{" "}
+                          {DISPLAY_LABELS[section.track].toLowerCase()}
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                        {section.cards.map((deal) => (
+                          <DealCard
+                            key={deal.id}
+                            deal={deal}
+                            saved={savedIds.includes(deal.id)}
+                            onToggleSave={() => toggleSave(deal)}
+                            onReport={() =>
+                              openFeedback({
+                                category: "broken-link",
+                                dealId: deal.id,
+                                dealTitle: deal.title,
+                              })
+                            }
+                          />
+                        ))}
+                      </div>
+                    </section>
+                  ))}
+                </>
+              ) : visible.length > 0 && tab === "jobs" ? (
                 <>
                   {showDirectSection ? (
                     <section aria-label="Direct employer roles">

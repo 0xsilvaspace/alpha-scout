@@ -42,7 +42,7 @@ export const INTEREST_OPTIONS: InterestOption[] = [
   { id: "cloud", label: "Cloud", description: "Free cloud credits and hosting" },
   { id: "software", label: "Software", description: "Free software, licences and student packs" },
   { id: "banking", label: "Banking", description: "Free accounts, cards and money tools" },
-  { id: "crypto", label: "Crypto", description: "Airdrops, testnets and builder funding" },
+  { id: "crypto", label: "Crypto & Web3", description: "NFT mints, testnets, airdrops and builder funding" },
 ];
 
 export const ALL_INTEREST_IDS: DisplayTrack[] = INTEREST_OPTIONS.map(

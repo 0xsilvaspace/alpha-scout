@@ -24,9 +24,12 @@ import { googleCalendarUrl } from "@/lib/calendar";
 import {
   COMPETITION_KIND_LABELS,
   DISPLAY_LABELS,
+  FIELD_LABELS,
   GRANT_KIND_LABELS,
   HACKATHON_KIND_LABELS,
   JOB_KIND_LABELS,
+  WEB3_KIND_LABELS,
+  summaryLabelsFor,
   type ResolvedDeal,
 } from "@/lib/classify";
 
@@ -105,10 +108,27 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport }
   // fits, and what is needed, before opening the official source.
   // New listings write requirements as "Not for: ..." then "You need: ...".
   // No new data fields: the pipeline carries these three fields unchanged.
+  // Per-track labels (Kenneth, 29 Dec 2026): a job, a scholarship
+  // and a mint each name their rows in their own language.
+  const [offerLabel, whoLabel, needLabel] = summaryLabelsFor(deal.track);
+  // Generic feed boilerplate reads as filler on a card. Where the
+  // requirements are still the boilerplate sentence, say plainly
+  // where the real criteria live instead of repeating it.
+  const requirementsText = requirements.includes(
+    "Meet the published eligibility criteria",
+  )
+    ? deal.track === "jobs" || deal.track === "internships"
+      ? "Apply through the official posting. Confirm the exact requirements, location and closing date there before applying."
+      : deal.track === "ai-tools" ||
+          deal.track === "software" ||
+          deal.track === "cloud"
+        ? "Free plan limits and eligibility are on the official page. Check them before you sign up, and watch for card requirements on trials."
+        : "Confirm the exact eligibility criteria, documents and deadline on the official page before applying."
+    : requirements;
   const summaryRows = [
-    { label: "What you get", text: estimatedValue },
-    { label: "Who fits", text: eligibility },
-    { label: "What you need", text: requirements },
+    { label: offerLabel, text: estimatedValue },
+    { label: whoLabel, text: eligibility },
+    { label: needLabel, text: requirementsText },
   ].filter((row) => Boolean(row.text));
 
   return (
@@ -122,6 +142,16 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport }
         <span className="rounded border border-stone-200 bg-stone-100 px-2 py-0.5 text-[11px] font-medium text-stone-600">
           {trackBadge}
         </span>
+        {deal.field && deal.field !== "all-fields" ? (
+          <span className="rounded border border-stone-200 bg-white px-2 py-0.5 text-[11px] font-medium text-stone-600">
+            {FIELD_LABELS[deal.field]}
+          </span>
+        ) : null}
+        {deal.track === "crypto" && deal.web3Kind ? (
+          <span className="rounded border border-stone-200 bg-white px-2 py-0.5 text-[11px] font-medium text-stone-600">
+            {WEB3_KIND_LABELS[deal.web3Kind]}
+          </span>
+        ) : null}
         {deal.track === "jobs" && deal.jobKind ? (
           <span
             className={

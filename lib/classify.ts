@@ -86,7 +86,7 @@ export const DISPLAY_LABELS: Record<DisplayTrack, string> = {
   cloud: "Cloud",
   software: "Software",
   banking: "Banking",
-  crypto: "Crypto",
+  crypto: "Crypto & Web3",
 };
 
 export type GrantKind =
@@ -220,6 +220,100 @@ export const COMPETITION_KIND_LABELS: Record<CompetitionKind, string> = {
   other: "Other Competitions",
 };
 
+/**
+ * Field of study or work, for the Jobs, Scholarships, Internships and
+ * Fellowships tabs. Kenneth, 29 Dec 2026: Alpha Scout serves people
+ * from many domains, not only technology, so those tabs carry field
+ * sub-headings. "all-fields" means the opportunity is open across
+ * disciplines and names no single field.
+ */
+export type FieldKind =
+  | "tech-engineering"
+  | "health-medicine"
+  | "business-finance"
+  | "law"
+  | "education"
+  | "agriculture-environment"
+  | "arts-media"
+  | "social-sciences"
+  | "public-ngo"
+  | "all-fields";
+
+export const FIELD_LABELS: Record<FieldKind, string> = {
+  "tech-engineering": "Technology and Engineering",
+  "health-medicine": "Health and Medicine",
+  "business-finance": "Business and Finance",
+  law: "Law",
+  education: "Education",
+  "agriculture-environment": "Agriculture and Environment",
+  "arts-media": "Arts and Media",
+  "social-sciences": "Social Sciences",
+  "public-ngo": "Public Sector and NGO",
+  "all-fields": "All fields",
+};
+
+/** Tracks that carry field sub-headings. */
+export const FIELD_TRACKS: DisplayTrack[] = [
+  "jobs",
+  "scholarships",
+  "internships",
+  "fellowships",
+];
+
+/**
+ * Crypto & Web3 sub-kinds (Kenneth, 29 Dec 2026: everything Web3 in
+ * one tab, NFT mints included, with sub-filters inside the tab).
+ */
+export type Web3Kind =
+  | "mints"
+  | "testnets"
+  | "airdrops"
+  | "grants"
+  | "wallets"
+  | "other";
+
+export const WEB3_KIND_LABELS: Record<Web3Kind, string> = {
+  mints: "NFT Mints",
+  testnets: "Testnets",
+  airdrops: "Airdrops and Points",
+  grants: "Grants",
+  wallets: "Wallets and Accounts",
+  other: "Other Web3",
+};
+
+/**
+ * Per-track Summary labels (Kenneth, 29 Dec 2026). One universal
+ * "What you get / Who fits / What you need" did not read well on a
+ * job, a scholarship and a mint alike, so each track names its
+ * three rows in its own language.
+ */
+export function summaryLabelsFor(track: DisplayTrack): [string, string, string] {
+  switch (track) {
+    case "scholarships":
+    case "fellowships":
+      return ["What it covers", "Who can apply", "What you need"];
+    case "jobs":
+      return ["The role", "Who can apply", "Requirements"];
+    case "internships":
+      return ["What you will do", "Who can apply", "Requirements"];
+    case "competitions":
+    case "hackathons":
+      return ["The prize", "Who can enter", "What you need"];
+    case "ai-tools":
+    case "software":
+    case "cloud":
+      return ["What is free", "Who can use it", "Limits"];
+    case "crypto":
+      return ["What you can claim", "Who can join", "What you need"];
+    case "banking":
+      return ["What you get", "Who can open it", "What you need"];
+    case "grants":
+      return ["What it funds", "Who can apply", "What you need"];
+    default:
+      return ["The offer", "Eligibility", "Requirements"];
+  }
+}
+
 export interface ResolvedDeal extends Omit<Deal, "track"> {
   /** Display track after re-classification (never "nfts"). */
   track: DisplayTrack;
@@ -232,6 +326,8 @@ export interface ResolvedDeal extends Omit<Deal, "track"> {
   jobScope?: JobScope;
   jobKind?: JobKind;
   scholarshipScope?: ScholarshipScope;
+  field?: FieldKind;
+  web3Kind?: Web3Kind;
   /** Funder / provider name, derived from the title or source domain. */
   funder: string;
 }
@@ -356,7 +452,7 @@ export function funderName(deal: Deal): string {
 
 /** Hackathon kinds, matched on the title only, first match wins. */
 const HACKATHON_WEB3_RE =
-  /web3|blockchain|\bnear\b|solana|ethereum|\bbnb\b|okx|x layer|arbitrum|polygon|crypto|bitcoin|defi|\bnft\b|token|coin|wallet|onchain|on-chain/i;
+  /web3|blockchain|\bnear\b|solana|ethereum|\bbnb\b|okx|x layer|arbitrum|polygon|crypto|bitcoin|defi|\bnft\b|token|coin|wallet|onchain|on-chain|bittensor|usdt|pi network/i;
 const HACKATHON_AI_RE =
   /ai(?![a-z])|artificial intelligence|machine learning|\bml\b|llm|generative|neural|deep learning|openai|anthropic|gemini|chatgpt|computer vision|data science/i;
 const HACKATHON_ROBOTICS_RE =
@@ -532,7 +628,67 @@ export function internshipIndustryFor(deal: Deal): InternshipIndustry {
   return "other";
 }
 
-export function resolveDeal(deal: Deal): ResolvedDeal {
+
+/**
+ * Field classification from the listing's own words. Title first,
+ * then the offer and requirements text. Order is the taxonomy:
+ * specific professional fields win over the broad technology and
+ * business buckets, so a health-data role is Health, not Technology,
+ * and a law-and-AI fellowship is Law. No field signal at all means
+ * the opportunity is open across disciplines: All fields.
+ */
+const FIELD_RULES: [RegExp, FieldKind][] = [
+  [/\b(law|legal|lawyer|attorney|jurisprudence|human rights law|paralegal|court|justice system)\b/i, "law"],
+  [/\b(health|medical|medicine|nurse|nursing|doctor|clinical|hospital|public health|epidemiolog|pharma|biomedical|life science|genomic|vaccine|disease|nutrition|midwif|dentist|physiotherap|mental health|one health|veterinary)\b/i, "health-medicine"],
+  [/\b(agricultur|agritech|farming|farmers?|food security|climate|environment|conservation|forestry|fisheries|livestock|agro|ecosystem|sustainab|renewable energy|water and sanitation|wash)\b/i, "agriculture-environment"],
+  [/\b(education|teaching|teacher|teachers|classroom|pedagog|literacy|early childhood|curriculum|tutoring)\b/i, "education"],
+  [/\b(journalis|media|film|communications|content (writer|creator|strategist)|copywrit|editorial|cinema|arts?|artist|(graphic|fashion|interior|game|product) design|creative|music|photograph|writing|writer|poetry|theatre|theater|animation|fashion|architecture|heritage|museum|broadcast|publishing)\b/i, "arts-media"],
+  [/\b(social science|sociolog|psycholog|economics|political science|anthropolog|development studies|gender|migration|refugee|forced migration|demograph|geograph|history|philosophy|linguistic|language expert|public policy|international relations|peace|conflict)\b/i, "social-sciences"],
+  [/\b(public sector|government|civil service|ngo|nonprofit|non-profit|humanitarian|united nations|\bun\b|undp|unicef|wfp|who\b|world bank|development programme|community development|social impact|youth development|governance)\b/i, "public-ngo"],
+  [/\b(business|finance|financial|banking|accounting|audit|marketing|sales|entrepreneur|mba|commerce|insurance|investment|fintech|human resources|operations|supply chain|procurement|compliance|risk management|product manager|program(me)? manager|project manager|recruit|talent acquisition|customer (support|success|experience)|growth (associate|manager|lead)|business development|market research|account (manager|executive)|people partner|workforce|internal control|treasury|payroll|credit|underwriting|economics and finance)\b/i, "business-finance"],
+  [/\b(software|engineer|engineering|developer|data scien|machine learning|artificial intelligence|\bai\b|computer|robotics|electronics|electrical|mechanical|civil engineering|chemical engineering|physics|mathematics|stem|technology|cyber|cloud|devops|programming|solutions architect|infrastructure|site reliability|quality assurance|\bqa\b|technical support|systems administrator|network engineer|security engineer|support engineer|programmer|\bllm\b|annotat|open-source|open source|\bchip\b|\brtl\b|\bnlp\b|field operator|flight operator|aviation|physics|chemistry|biology|biotech|space|aerospace|energy engineering|telecom)\b/i, "tech-engineering"],
+];
+
+export function fieldFor(deal: Deal): FieldKind {
+  const title = deal.title;
+  for (const [re, field] of FIELD_RULES) {
+    if (re.test(title)) return field;
+  }
+  // Jobs and internships carry their field in the requirements text
+  // (a Growth Associate title says little); scholarships and
+  // fellowships carry it in the offer text, and their requirements
+  // mention every field a programme touches, so they stay out.
+  const body = (
+    deal.track === "jobs" || deal.track === "internships"
+      ? `${deal.estimatedValue} ${deal.requirements}`
+      : deal.estimatedValue
+  ).replace(/health insurance|medical insurance|travel insurance/gi, "");
+  for (const [re, field] of FIELD_RULES) {
+    if (re.test(body)) return field;
+  }
+  return "all-fields";
+}
+
+/** Crypto & Web3 sub-kind from the title, first match wins. */
+export function web3KindFor(deal: Deal): Web3Kind {
+  const t = deal.title;
+  if (/grant|subsidy|builder funding|ecosystem support/i.test(t)) return "grants";
+  if (/\bmint|nft|whitelist|agent id|first-share|first share/i.test(t)) return "mints";
+  if (/testnet|faucet/i.test(t)) return "testnets";
+  if (/wallet|virtual account|usd\/eur account/i.test(t)) return "wallets";
+  if (/airdrop|points|learn (&|and) earn|claim|rewards|season \d|tasks|missions|sign-up rewards|validator/i.test(t))
+    return "airdrops";
+  return "other";
+}
+
+/** Web3 offer wording that belongs in Crypto & Web3 whatever raw track it arrived in. */
+const WEB3_OFFER_RE =
+  /\b(testnet|airdrop|faucet|nft mint|free mint|learn (&|and) earn|agent id)\b/i;
+/** Crypto-exchange wallets and accounts are Web3, not Banking. Fiat multi-currency wallets stay Banking. */
+const CRYPTO_WALLET_RE =
+  /\b(bitget|binance|okx|bybit|metamask|trust wallet|phantom|coinbase)\b.*\b(wallet|account)\b|\b(wallet|account)\b.*\b(bitget|binance|okx|bybit|metamask|trust wallet|phantom|coinbase)\b/i;
+
+function resolveDealInner(deal: Deal): ResolvedDeal {
   const base = { ...deal, rawTrack: deal.track, funder: funderName(deal) };
 
   // Raw tracks set by the autonomous pipeline (pipeline/) were chosen by
@@ -572,17 +728,36 @@ export function resolveDeal(deal: Deal): ResolvedDeal {
     };
   }
 
+  // Web3 testnets and airdrops named as challenges are Web3 first.
+  if (
+    deal.track !== "jobs" &&
+    deal.track !== "scholarships" &&
+    WEB3_OFFER_RE.test(deal.title)
+  ) {
+    return { ...base, track: "crypto" };
+  }
+
   // Competitions beat every other tab except Hackathons.
   if (COMPETITION_RE.test(deal.title)) {
     return { ...base, track: "competitions", competitionKind: competitionKindFor(deal) };
   }
 
   if (deal.track === "nfts") {
-    // Minting tools/platforms go to Software; mint events, whitelists
-    // and passes go to Crypto (on-chain mint opportunities).
-    if (/rarible|opensea/i.test(deal.title) && /mint/i.test(deal.title)) {
-      return { ...base, track: "software" };
-    }
+    // Everything NFT lives in Crypto & Web3 (Kenneth, 29 Dec 2026),
+    // minting platforms included.
+    return { ...base, track: "crypto" };
+  }
+
+  // Web3 offers (testnets, airdrops, faucets, mints, Learn and Earn)
+  // belong in Crypto & Web3 even when the title also says challenge
+  // or competition, and crypto-exchange wallets leave Banking.
+  // Jobs and hackathons keep their own tabs: a Web3 employer role is
+  // a job, and a Web3 hackathon is a hackathon with a Web3 kind.
+  if (
+    deal.track !== "jobs" &&
+    deal.track !== "scholarships" &&
+    (WEB3_OFFER_RE.test(deal.title) || CRYPTO_WALLET_RE.test(deal.title))
+  ) {
     return { ...base, track: "crypto" };
   }
 
@@ -604,6 +779,20 @@ export function resolveDeal(deal: Deal): ResolvedDeal {
       : null),
     ...(deal.track === "scholarships"
       ? { scholarshipScope: scholarshipScopeFor(deal) }
+      : null),
+  };
+}
+
+
+export function resolveDeal(deal: Deal): ResolvedDeal {
+  const resolved = resolveDealInner(deal);
+  return {
+    ...resolved,
+    ...(FIELD_TRACKS.includes(resolved.track)
+      ? { field: fieldFor(deal) }
+      : null),
+    ...(resolved.track === "crypto"
+      ? { web3Kind: web3KindFor(deal) }
       : null),
   };
 }
