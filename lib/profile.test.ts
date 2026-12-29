@@ -2,7 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   EMPTY_PROFILE,
+  countMatchesByTrack,
+  isProfileMatch,
   isThinProfile,
+  matchedForProfile,
+  matchesForTrack,
+  resolveForYouMode,
   popularVerified,
   profileCompleteness,
   rankForProfile,
@@ -207,4 +212,84 @@ test("completeness counts filled groups and sanitize drops junk", () => {
   assert.deepEqual(clean.interests, ["web3"]);
   assert.deepEqual(clean.opportunityTypes, ["jobs"]);
   assert.equal(clean.skills.length, 300);
+});
+
+test("For You mode keeps only substantive matches, ranked per tab", () => {
+  const healthScholarship = deal("Nursing Scholarship, Lagos", "scholarships", {
+    eligibility: "For nursing and health students in Nigeria.",
+  });
+  const lawScholarship = deal("Law Scholarship, Oxford", "scholarships", {
+    eligibility: "For law graduates.",
+  });
+  const healthJob = deal("Nursing Officer, Lagos hospital", "jobs", {
+    eligibility: "Registered nurse role based in Nigeria.",
+  });
+  const genericJob = deal("Operations Assistant, Abuja", "jobs", {
+    eligibility: "Open to international applicants including Nigerians.",
+  });
+  const p = profile({ field: "health-medicine", status: "working" });
+  const matched = matchedForProfile(
+    [lawScholarship, genericJob, healthJob, healthScholarship],
+    p,
+    NOW,
+  );
+  assert.ok(matched.every(isProfileMatch));
+  assert.deepEqual(
+    matchesForTrack(matched, "scholarships").map((m) => m.deal.id),
+    [healthScholarship.id],
+  );
+  assert.deepEqual(
+    matchesForTrack(matched, "jobs").map((m) => m.deal.id),
+    [healthJob.id],
+  );
+  const counts = countMatchesByTrack(matched);
+  assert.equal(counts.scholarships, 1);
+  assert.equal(counts.jobs, 1);
+  assert.equal(counts.internships ?? 0, 0);
+});
+
+test("weak eligibility reasons alone are not a profile match", () => {
+  const allFields = deal("General Scholarship for all disciplines", "scholarships", {
+    eligibility: "Open to Nigerians from any field of study.",
+  });
+  const p = profile({ field: "health-medicine", nationality: "Nigeria" });
+  const match = scoreDeal(allFields, p, NOW);
+  assert.equal(isProfileMatch(match), false);
+  assert.equal(matchedForProfile([allFields], p, NOW).length, 0);
+});
+
+test("interest-only beginner profile matches in mode", () => {
+  const mint = deal("Free NFT Mint, open edition", "nfts");
+  const p = profile({ interests: ["no-experience", "web3"] });
+  const matched = matchedForProfile([mint], p, NOW);
+  assert.equal(matched.length, 1);
+  assert.equal(matched[0].deal.id, mint.id);
+});
+
+test("For You mode state: signed-in and profile gates", () => {
+  const ready = profile({ status: "student", field: "law" });
+  assert.equal(
+    resolveForYouMode({ signedIn: false, profile: ready, requested: true }),
+    "off",
+  );
+  assert.equal(
+    resolveForYouMode({ signedIn: true, profile: ready, requested: false }),
+    "off",
+  );
+  assert.equal(
+    resolveForYouMode({ signedIn: true, profile: null, requested: true }),
+    "needs-profile",
+  );
+  assert.equal(
+    resolveForYouMode({
+      signedIn: true,
+      profile: profile({ status: "student" }),
+      requested: true,
+    }),
+    "needs-profile",
+  );
+  assert.equal(
+    resolveForYouMode({ signedIn: true, profile: ready, requested: true }),
+    "on",
+  );
 });

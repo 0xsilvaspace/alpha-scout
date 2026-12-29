@@ -70,10 +70,9 @@ import {
   deleteProfile,
   isThinProfile,
   loadProfile,
-  popularVerified,
-  rankForProfile,
+  matchedForProfile,
+  resolveForYouMode,
   saveProfile,
-  type ProfileMatch,
   type UserProfile,
 } from "@/lib/profile";
 import AuthPanel from "@/components/AuthPanel";
@@ -91,7 +90,7 @@ import Pagination from "@/components/Pagination";
 // The 3D globe renders only in the browser, after the page loads.
 const Hero3D = dynamic(() => import("@/components/Hero3D"), { ssr: false });
 
-type Tab = "all" | "for-you" | DisplayTrack | "expiring" | "archive";
+type Tab = "all" | DisplayTrack | "expiring" | "archive";
 type GrantFilter = "all" | GrantKind;
 type HackathonFilter = "all" | HackathonKind;
 type CompetitionFilter = "all" | CompetitionKind;
@@ -103,7 +102,6 @@ type Web3Filter = "all" | Web3Kind;
 // immediately after Jobs: Competitions, Jobs, AI Tools.
 const TABS: { id: Tab; label: string; icon: typeof LayoutGrid }[] = [
   { id: "all", label: "All", icon: LayoutGrid },
-  { id: "for-you", label: "For You", icon: Sparkles },
   { id: "scholarships", label: "Scholarships", icon: GraduationCap },
   { id: "fellowships", label: "Fellowships", icon: Award },
   { id: "grants", label: "Grants", icon: HandCoins },
@@ -468,6 +466,12 @@ export default function Home() {
   // separate from Edit your choices, powering the For You ranking.
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [profileLoaded, setProfileLoaded] = useState(false);
+  // For You is a standalone mode, not a tab (Kenneth, 29 Dec 2026):
+  // a switch outside the tab row that turns the whole catalogue
+  // into the profile-matched version, same tabs, matched counts.
+  const [forYouRequested, setForYouRequested] = useState(false);
+  const [forYouPrompt, setForYouPrompt] = useState(false);
   const [cloudReady, setCloudReady] = useState(false);
   useEffect(() => {
     const supabase = getBrowserSupabase();
@@ -496,24 +500,74 @@ export default function Home() {
   // on this device. Runs again on sign-in and sign-out.
   useEffect(() => {
     let cancelled = false;
+    setProfileLoaded(false);
     loadProfile(getBrowserSupabase(), userId).then((loaded) => {
-      if (!cancelled) setProfile(loaded);
+      if (!cancelled) {
+        setProfile(loaded);
+        setProfileLoaded(true);
+      }
     });
     return () => {
       cancelled = true;
     };
   }, [userId]);
 
+  // For You mode choice persists per account on this device.
+  // Default off, so a new user's first impression is the full
+  // catalogue. Signed out, the mode never shows.
+  useEffect(() => {
+    if (!userId) {
+      setForYouRequested(false);
+      return;
+    }
+    try {
+      setForYouRequested(
+        window.localStorage.getItem(`alpha-scout-for-you-mode:${userId}`) ===
+          "1",
+      );
+    } catch {
+      setForYouRequested(false);
+    }
+  }, [userId]);
+
+  const persistForYouMode = (on: boolean) => {
+    if (!userId) return;
+    try {
+      window.localStorage.setItem(
+        `alpha-scout-for-you-mode:${userId}`,
+        on ? "1" : "0",
+      );
+    } catch {
+      // Storage unavailable: the mode still works for this visit.
+    }
+  };
+
+  const setForYouMode = (on: boolean) => {
+    setForYouRequested(on);
+    persistForYouMode(on);
+    if (on) setForYouPrompt(false);
+  };
+
   const handleSaveProfile = (next: UserProfile) => {
     setProfile(next);
     setProfileOpen(false);
-    setTab("for-you");
     void saveProfile(getBrowserSupabase(), userId, next);
+    if (!isThinProfile(next)) {
+      // Saving a usable profile turns For You mode on and shows
+      // the matched tabs, starting from All.
+      setForYouMode(true);
+      setTab("all");
+    } else {
+      setForYouMode(false);
+      setForYouPrompt(true);
+    }
   };
 
   const handleDeleteProfile = () => {
     setProfile(null);
     setProfileOpen(false);
+    setForYouMode(false);
+    setForYouPrompt(false);
     void deleteProfile(getBrowserSupabase(), userId);
   };
 
@@ -570,7 +624,6 @@ export default function Home() {
     // Do not leave the user on a tab they just unselected.
     if (
       tab !== "all" &&
-      tab !== "for-you" &&
       tab !== "expiring" &&
       tab !== "archive" &&
       !selected.includes(tab as DisplayTrack)
@@ -709,22 +762,34 @@ export default function Home() {
             ),
     [activeDeals, interests, subChoices, signedIn],
   );
-  // For You ranking: profile matches best first, or verified
-  // listings closing soonest while the profile is empty or thin.
-  // Built from every active listing, not only the chosen
-  // categories, so the profile is never trapped by Edit your
-  // choices. Search still reaches everything as before.
+  // For You mode: Edit your choices applies first (categories and
+  // sub-options the user picked), then profile matching filters
+  // and ranks within that pool. Every tab, count and section in
+  // the mode draws from the matched pool. Search in the mode
+  // searches matches, with a Search everything path that turns
+  // the mode off, so nobody is trapped.
   const profileThin = isThinProfile(profile);
-  const forYouMatches: ProfileMatch[] = useMemo(
+  const forYouModeState = resolveForYouMode({
+    signedIn,
+    profile,
+    requested: forYouRequested,
+  });
+  const forYouActive = forYouModeState === "on";
+  const matchedMatches = useMemo(
     () =>
-      profile && !profileThin
-        ? rankForProfile(activeDeals, profile)
-        : popularVerified(activeDeals),
-    [activeDeals, profile, profileThin],
+      forYouActive && profile
+        ? matchedForProfile(filteredActive, profile)
+        : [],
+    [forYouActive, filteredActive, profile],
   );
+  const matchedDeals = useMemo(
+    () => matchedMatches.map((m) => m.deal),
+    [matchedMatches],
+  );
+  const displayActive = forYouActive ? matchedDeals : filteredActive;
   const matchById = useMemo(
-    () => new Map(forYouMatches.map((m) => [m.deal.id, m])),
-    [forYouMatches],
+    () => new Map(matchedMatches.map((m) => [m.deal.id, m])),
+    [matchedMatches],
   );
   // The Archive is the user's saved list, not expired deals. Expired
   // deals simply leave the active list; saved ones stay here even after
@@ -760,37 +825,36 @@ export default function Home() {
     );
   }, [tab, search, archivedDeals]);
   const expiringCount = useMemo(
-    () => filteredActive.filter(isExpiringSoon).length,
-    [filteredActive],
+    () => displayActive.filter(isExpiringSoon).length,
+    [displayActive],
   );
   const verifiedCount = useMemo(
-    () => filteredActive.filter((d) => d.verification === "verified").length,
-    [filteredActive],
+    () => displayActive.filter((d) => d.verification === "verified").length,
+    [displayActive],
   );
 
   const counts = useMemo(() => {
     const map = new Map<Tab, number>();
-    map.set("all", filteredActive.length);
-    map.set("for-you", forYouMatches.length);
+    map.set("all", displayActive.length);
     map.set("expiring", expiringCount);
     map.set("archive", savedDeals.length + archivedDeals.length);
     (Object.keys(DISPLAY_LABELS) as DisplayTrack[]).forEach((t) => {
-      map.set(t, filteredActive.filter((d) => d.track === t).length);
+      map.set(t, displayActive.filter((d) => d.track === t).length);
     });
     return map;
-  }, [filteredActive, forYouMatches, savedDeals, archivedDeals, expiringCount]);
+  }, [displayActive, savedDeals, archivedDeals, expiringCount]);
 
   // Tabs the user actually sees. Signed out: every category.
-  // Signed in: only their selected categories, plus All, For You,
-  // Expiring soon and Archive. My Profile and For You are signed-in
-  // only (Kenneth, 29 Dec 2026), so guests never see that tab. In
-  // both cases a tab with no deals in it is not shown at all until
-  // something is added there.
+  // Signed in: only their selected categories, plus All, Expiring
+  // soon and Archive. For You is not a tab; it is the mode switch
+  // above this row, signed-in only. In both cases a tab with no
+  // deals in it is not shown at all until something is added
+  // there, so in For You mode a tab with no matches disappears
+  // until the mode is turned off.
   const visibleTabs = useMemo(
     () =>
       TABS.filter((t) => {
         if ((counts.get(t.id) ?? 0) === 0) return false;
-        if (t.id === "for-you") return signedIn;
         if (
           t.id === "all" ||
           t.id === "expiring" ||
@@ -811,7 +875,7 @@ export default function Home() {
   }, [visibleTabs, tab]);
 
   const internshipCounts = useMemo(() => {
-    const list = filteredActive.filter((d) => d.track === "internships");
+    const list = displayActive.filter((d) => d.track === "internships");
     const countScope = (scope: InternshipScope) =>
       list.filter((d) => d.internshipScope === scope).length;
     const countIndustry = (
@@ -839,10 +903,10 @@ export default function Home() {
       international: countScope("international"),
       industries,
     };
-  }, [filteredActive]);
+  }, [displayActive]);
 
   const jobCounts = useMemo(() => {
-    const list = filteredActive.filter((d) => d.track === "jobs");
+    const list = displayActive.filter((d) => d.track === "jobs");
     const countScope = (scope: JobScope) =>
       list.filter((d) => d.jobScope === scope).length;
     const countKind = (kind: JobKind) =>
@@ -855,10 +919,10 @@ export default function Home() {
       direct: countKind("direct"),
       aiTraining: countKind("ai-training"),
     };
-  }, [filteredActive]);
+  }, [displayActive]);
 
   const scholarshipCounts = useMemo(() => {
-    const list = filteredActive.filter((d) => d.track === "scholarships");
+    const list = displayActive.filter((d) => d.track === "scholarships");
     const countScope = (scope: ScholarshipScope) =>
       list.filter((d) => d.scholarshipScope === scope).length;
     return {
@@ -866,10 +930,10 @@ export default function Home() {
       nigerian: countScope("nigerian"),
       international: countScope("international"),
     };
-  }, [filteredActive]);
+  }, [displayActive]);
 
   const grantCounts = useMemo(() => {
-    const grants = filteredActive.filter((d) => d.track === "grants");
+    const grants = displayActive.filter((d) => d.track === "grants");
     const count = (kind: GrantKind) =>
       grants.filter((d) => d.grantKind === kind).length;
     return {
@@ -883,10 +947,10 @@ export default function Home() {
       development: count("development"),
       other: count("other"),
     };
-  }, [filteredActive]);
+  }, [displayActive]);
 
   const hackathonCounts = useMemo(() => {
-    const hackathons = filteredActive.filter((d) => d.track === "hackathons");
+    const hackathons = displayActive.filter((d) => d.track === "hackathons");
     const count = (kind: HackathonKind) =>
       hackathons.filter((d) => d.hackathonKind === kind).length;
     return {
@@ -898,10 +962,10 @@ export default function Home() {
       software: count("software"),
       other: count("other"),
     };
-  }, [filteredActive]);
+  }, [displayActive]);
 
   const competitionCounts = useMemo(() => {
-    const competitions = filteredActive.filter(
+    const competitions = displayActive.filter(
       (d) => d.track === "competitions",
     );
     const count = (kind: CompetitionKind) =>
@@ -914,7 +978,7 @@ export default function Home() {
       research: count("research"),
       other: count("other"),
     };
-  }, [filteredActive]);
+  }, [displayActive]);
 
   const fieldCounts = useMemo(() => {
     const counts = { all: 0 } as Record<FieldFilter, number>;
@@ -922,42 +986,47 @@ export default function Home() {
       counts[k] = 0;
     });
     if (FIELD_TRACKS.includes(tab as DisplayTrack)) {
-      for (const d of filteredActive.filter((x) => x.track === tab)) {
+      for (const d of displayActive.filter((x) => x.track === tab)) {
         counts.all += 1;
         if (d.field) counts[d.field] += 1;
       }
     }
     return counts;
-  }, [filteredActive, tab]);
+  }, [displayActive, tab]);
 
   const web3Counts = useMemo(() => {
     const counts = { all: 0 } as Record<Web3Filter, number>;
     (Object.keys(WEB3_KIND_LABELS) as Web3Kind[]).forEach((k) => {
       counts[k] = 0;
     });
-    for (const d of filteredActive.filter((x) => x.track === "crypto")) {
+    for (const d of displayActive.filter((x) => x.track === "crypto")) {
       counts.all += 1;
       if (d.web3Kind) counts[d.web3Kind] += 1;
     }
     return counts;
-  }, [filteredActive]);
+  }, [displayActive]);
 
   const visible = useMemo(() => {
     // Searching reaches everything, even categories and
     // sub-options the user did not select, so choices never trap
-    // anyone. Browsing respects the dashboard selection.
+    // anyone. In For You mode search stays inside the matched
+    // pool, and the Search everything button turns the mode off
+    // to reach the full catalogue. Browsing respects the
+    // dashboard selection and, in the mode, the profile match.
     const searching = search.trim() !== "";
-    const pool = searching ? activeDeals : filteredActive;
+    const pool = searching
+      ? forYouActive
+        ? matchedDeals
+        : activeDeals
+      : displayActive;
     let base =
-      tab === "for-you"
-        ? forYouMatches.map((m) => m.deal)
-        : tab === "all"
-          ? pool
-          : tab === "expiring"
-            ? pool.filter(isExpiringSoon)
-            : tab === "archive"
-              ? savedDeals
-              : pool.filter((d) => d.track === tab);
+      tab === "all"
+        ? pool
+        : tab === "expiring"
+          ? pool.filter(isExpiringSoon)
+          : tab === "archive"
+            ? savedDeals
+            : pool.filter((d) => d.track === tab);
 
     if (tab === "grants" && grantFilter !== "all") {
       base = base.filter((d) => d.grantKind === grantFilter);
@@ -1012,21 +1081,27 @@ export default function Home() {
     // Direct employer roles first, AI training platform listings
     // after them, on the Jobs tab and in the general list alike.
     // Everything else keeps its existing order (stable sort).
-    if (tab === "for-you") {
-      return [...base].sort(
-        (a, b) =>
-          (matchById.get(b.id)?.score ?? 0) -
-          (matchById.get(a.id)?.score ?? 0),
-      );
-    }
     const rank = (d: ResolvedDeal) =>
       (tab === "all" || tab === "jobs") &&
       d.track === "jobs" &&
       d.jobKind === "ai-training"
         ? 1
         : 0;
+    if (forYouActive) {
+      // Best profile fit first in every tab. Direct employer
+      // roles still lead AI training listings in Jobs and All.
+      // Archive keeps every saved deal, matched ones ranked
+      // first, so nothing the user saved is hidden by the mode.
+      return [...base].sort((a, b) => {
+        if (rank(a) !== rank(b)) return rank(a) - rank(b);
+        return (
+          (matchById.get(b.id)?.score ?? -1) -
+          (matchById.get(a.id)?.score ?? -1)
+        );
+      });
+    }
     return [...base].sort((a, b) => rank(a) - rank(b));
-  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, fieldFilter, web3Filter, search, filters, filteredActive, activeDeals, savedDeals, forYouMatches, matchById]);
+  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, fieldFilter, web3Filter, search, filters, displayActive, matchedDeals, forYouActive, activeDeals, savedDeals, matchById]);
 
   const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
@@ -1104,19 +1179,31 @@ export default function Home() {
       return verified(a) - verified(b);
     };
     return ALL_SECTION_ORDER.map((track) => {
-      const list = filteredActive
+      const list = displayActive
         .filter((d) => d.track === track)
-        .sort(byClosing);
+        .sort(
+          forYouActive
+            ? (a, b) => {
+                const rank = (d: ResolvedDeal) =>
+                  d.track === "jobs" && d.jobKind === "ai-training" ? 1 : 0;
+                if (rank(a) !== rank(b)) return rank(a) - rank(b);
+                return (
+                  (matchById.get(b.id)?.score ?? -1) -
+                  (matchById.get(a.id)?.score ?? -1)
+                );
+              }
+            : byClosing,
+        );
       return { track, total: list.length, cards: list.slice(0, ALL_SECTION_CARDS) };
     }).filter((section) => section.total > 0);
-  }, [showAllSections, filteredActive]);
+  }, [showAllSections, displayActive, forYouActive, matchById]);
 
   // Back to page 1 whenever the view changes. The live feed loading
   // in also changes the list, which is fine: page 1 is the start.
   useEffect(() => {
     setPage(1);
     setAiPage(1);
-  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, fieldFilter, web3Filter, search, filters]);
+  }, [tab, grantFilter, hackathonFilter, competitionFilter, internshipScope, internshipIndustry, jobScope, jobKind, scholarshipScope, fieldFilter, web3Filter, search, filters, forYouActive]);
 
   // Read ?page=N once on load, then keep it in step without a reload.
   const pageFromUrlRead = useRef(false);
@@ -1149,6 +1236,26 @@ export default function Home() {
 
   const toggleFilter = (key: keyof Filters) =>
     setFilters((f) => ({ ...f, [key]: !f[key] }));
+
+  const renderDealCard = (deal: ResolvedDeal) => (
+    <DealCard
+      key={deal.id}
+      deal={deal}
+      saved={savedIds.includes(deal.id)}
+      onToggleSave={() => toggleSave(deal)}
+      onReport={() =>
+        openFeedback({
+          category: "broken-link",
+          dealId: deal.id,
+          dealTitle: deal.title,
+        })
+      }
+      matchReasons={
+        forYouActive ? matchById.get(deal.id)?.reasons : undefined
+      }
+      matchNote={forYouActive ? (matchById.get(deal.id)?.note ?? null) : null}
+    />
+  );
 
   return (
     <div className="min-h-screen bg-stone-50">
@@ -1211,7 +1318,9 @@ export default function Home() {
                     setPrefsLoaded(false);
                     setPickerOpen(false);
                     setProfileOpen(false);
-                    if (tab === "for-you") setTab("all");
+                    setForYouRequested(false);
+                    setForYouPrompt(false);
+                    setProfileLoaded(false);
                   }}
                   className="whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-xs font-medium text-stone-600 hover:border-stone-400 sm:px-2.5"
                 >
@@ -1251,15 +1360,15 @@ export default function Home() {
 
       <main id="top" className="mx-auto w-full max-w-7xl px-3 sm:px-4">
         {/* Hero */}
-        <section className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 py-6 sm:gap-6 md:grid-cols-2 md:items-center md:py-14">
+        <section className="flex flex-col py-5 sm:py-8 md:grid md:grid-cols-2 md:items-center md:gap-6 md:py-14">
           <div>
-            <p className="text-xs font-medium text-green-800 sm:text-sm">
+            <p className="text-[11px] font-medium text-green-800 sm:text-sm">
               Free opportunities, open to Nigerians
             </p>
-            <h1 className="mt-2 text-[26px] font-semibold leading-tight tracking-tight text-stone-900 sm:mt-3 sm:text-4xl md:text-5xl">
+            <h1 className="mt-2 text-[23px] font-semibold leading-snug tracking-tight text-stone-900 sm:mt-3 sm:text-4xl md:text-5xl">
               Free opportunities, checked against official sources.
             </h1>
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-stone-600 sm:mt-4 sm:text-base">
+            <p className="mt-2.5 max-w-lg text-[13px] leading-relaxed text-stone-600 sm:mt-4 sm:text-base">
               Scholarships, grants, internships, hackathons,
               competitions, remote jobs and free tools, open to
               Nigerians and updated every 24 hours. Most listings are
@@ -1269,22 +1378,25 @@ export default function Home() {
             <div className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
               <a
                 href="#opportunities"
-                className="inline-flex items-center gap-2 rounded-md bg-green-800 px-3 py-2 text-[13px] font-medium text-white hover:bg-green-900 sm:px-4 sm:py-2.5 sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-md bg-green-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-green-900 sm:px-4 sm:py-2.5 sm:text-sm"
               >
                 Browse opportunities
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
                 href="#how-it-works"
-                className="inline-flex items-center gap-2 rounded-md border border-stone-300 bg-white px-3 py-2 text-[13px] font-medium text-stone-700 hover:border-stone-400 sm:px-4 sm:py-2.5 sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-md border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 hover:border-stone-400 sm:px-4 sm:py-2.5 sm:text-sm"
               >
                 How it works
               </a>
             </div>
             {signedIn && interests === null ? null : (
-              <p className="mt-3 text-[13px] text-stone-500 sm:mt-4 sm:text-sm">
-                {filteredActive.length} active opportunities
-                {signedIn ? " in your categories" : ""} ·{" "}
+              <p className="mt-2.5 text-xs text-stone-500 sm:mt-4 sm:text-sm">
+                {displayActive.length}{" "}
+                {forYouActive
+                  ? "matched opportunities for you"
+                  : "active opportunities"}
+                {signedIn && !forYouActive ? " in your categories" : ""} ·{" "}
                 <span className="inline-flex items-center gap-1 font-semibold text-amber-800">
                   <Timer className="h-3.5 w-3.5" />
                   {expiringCount} closing soon
@@ -1292,8 +1404,11 @@ export default function Home() {
               </p>
             )}
           </div>
-          <div className="justify-self-end md:justify-self-stretch">
-            <Hero3D className="h-28 w-28 sm:h-44 sm:w-44 md:h-80 md:w-full lg:h-96" />
+          {/* Globe back below the hero text on mobile, centred
+              (Kenneth reversed the top-right placement after
+              seeing it, 29 Dec 2026). Desktop keeps its column. */}
+          <div className="mx-auto mt-4 flex w-full justify-center md:mt-0 md:justify-self-stretch">
+            <Hero3D className="h-44 w-44 sm:h-52 sm:w-52 md:h-80 md:w-full lg:h-96" />
           </div>
         </section>
 
@@ -1320,7 +1435,8 @@ export default function Home() {
           <>
             {/* Stats: totals count only the selected categories. */}
             <StatsBar
-              activeCount={filteredActive.length}
+              activeCount={displayActive.length}
+              activeLabel={forYouActive ? "Matched for you" : undefined}
               expiringCount={expiringCount}
               savedCount={savedDeals.length + archivedDeals.length}
               verifiedCount={verifiedCount}
@@ -1334,6 +1450,96 @@ export default function Home() {
               ref={opportunitiesRef}
               className="scroll-mt-20 pt-8"
             >
+          {signedIn ? (
+            <div
+              className={
+                "mb-4 flex flex-wrap items-center gap-3 rounded-lg border p-3 sm:p-4 " +
+                (forYouActive
+                  ? "border-green-800/40 bg-green-50"
+                  : "border-stone-200 bg-white")
+              }
+            >
+              <Sparkles
+                className={
+                  "h-5 w-5 shrink-0 " +
+                  (forYouActive ? "text-green-800" : "text-stone-400")
+                }
+                aria-hidden="true"
+              />
+              <div className="min-w-0 flex-1 basis-48">
+                <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-stone-900">
+                  For You
+                  {forYouActive ? (
+                    <span className="rounded-full bg-green-800 px-2 py-0.5 text-[11px] font-medium text-white">
+                      On
+                    </span>
+                  ) : null}
+                </p>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-stone-600">
+                  {!profileLoaded
+                    ? "Loading your profile."
+                    : forYouActive
+                      ? "Every tab now shows listings matched to your profile, best fit first, within your chosen categories. Turn it off to see the full catalogue."
+                      : profileThin
+                        ? "Switch to a version of Alpha Scout matched to your profile. Set up My Profile first, with at least two answers."
+                        : "Switch to a version of Alpha Scout matched to your profile: every tab shows your best fits first."}
+                </p>
+                {forYouPrompt && profileThin && profileLoaded ? (
+                  <p className="mt-1 text-[13px] font-medium text-amber-800">
+                    Add at least two answers to My Profile and For You
+                    turns on with your matched tabs.
+                  </p>
+                ) : null}
+              </div>
+              {profileLoaded && profileThin ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setForYouPrompt(true);
+                    setProfileOpen(true);
+                  }}
+                  className="shrink-0 rounded-md bg-green-800 px-3 py-2 text-[13px] font-medium text-white hover:bg-green-900"
+                >
+                  Set up My Profile
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={forYouActive}
+                  aria-label="For You mode"
+                  disabled={!profileLoaded}
+                  onClick={() => setForYouMode(!forYouActive)}
+                  className="flex shrink-0 items-center gap-2 rounded-full border border-stone-300 bg-white py-1 pl-1 pr-2.5 text-[13px] font-medium text-stone-700 disabled:opacity-50"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={
+                      "relative h-6 w-11 rounded-full transition-colors " +
+                      (forYouActive ? "bg-green-800" : "bg-stone-300")
+                    }
+                  >
+                    <span
+                      className={
+                        "absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all " +
+                        (forYouActive ? "left-[22px]" : "left-0.5")
+                      }
+                    />
+                  </span>
+                  {forYouActive ? "On" : "Off"}
+                </button>
+              )}
+              {forYouActive ? (
+                <button
+                  type="button"
+                  onClick={() => setProfileOpen(true)}
+                  className="shrink-0 text-[13px] font-medium text-green-800 hover:text-green-900"
+                >
+                  Edit profile
+                </button>
+              ) : null}
+            </div>
+          ) : null}
           <nav
             aria-label="Categories"
             className="-mx-3 flex gap-0.5 overflow-x-auto border-b border-stone-200 px-3 sm:mx-0 sm:flex-wrap sm:gap-1 sm:px-0"
@@ -1704,17 +1910,32 @@ export default function Home() {
               rangeStart={rangeStart}
               rangeEnd={rangeEnd}
               summary={
-                tab === "for-you"
-                  ? profileThin
-                    ? "Add a few answers to My Profile and this view ranks listings by how well they fit you. For now, verified listings closing soonest."
-                    : "Ranked for your profile, best fit first. Nothing is hidden: weaker matches sink, and search still reaches everything."
+                forYouActive && search.trim() !== ""
+                  ? "Searching your matched listings only. Use Search everything to look across the full catalogue."
                   : showAllSections
-                  ? `${filteredActive.length} active opportunities across ${allSections.length} categories, Scholarships first. Open a category tab, or search, to see everything in one list.`
+                  ? `${displayActive.length} ${forYouActive ? "matched opportunities" : "active opportunities"} across ${allSections.length} categories, Scholarships first. Open a category tab, or search, to see everything in one list.`
                   : tab === "jobs"
                   ? `${jobsShownTotal} jobs in ${showDirectSection && showAiSection ? "two sections" : "this section"}: ${showDirectSection ? `${jobsDirect.length} direct employer roles` : ""}${showDirectSection && showAiSection ? ", " : ""}${showAiSection ? `${jobsAiTraining.length} AI training platform listings` : ""}`
+                  : forYouActive
+                  ? "Matched to your profile, best fit first. Reasons on each card say why, and a check-fit note flags a requirement to confirm on the official page."
                   : undefined
               }
             />
+            {forYouActive && search.trim() !== "" ? (
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-[13px] text-stone-600">
+                <span>Not finding it in your matches?</span>
+                <button
+                  type="button"
+                  onClick={() => setForYouMode(false)}
+                  className="font-medium text-green-800 hover:text-green-900"
+                >
+                  Search everything
+                </button>
+                <span className="text-stone-400">
+                  turns For You off and keeps your search.
+                </span>
+              </div>
+            ) : null}
           </div>
 
           {tab === "archive" &&
@@ -1731,7 +1952,35 @@ export default function Home() {
             </div>
           ) : visible.length === 0 && archivedVisible.length === 0 ? (
             <div className="mt-4 rounded-lg border border-dashed border-stone-300 bg-white p-8 text-center">
-              {interests !== null && interests.length === 0 ? (
+              {forYouActive ? (
+                <>
+                  <h2 className="text-sm font-semibold text-stone-900">
+                    No matches in this view yet
+                  </h2>
+                  <p className="mx-auto mt-1 max-w-md text-sm text-stone-500">
+                    Nothing here fits your profile and chosen
+                    categories yet. Add more answers to My Profile,
+                    widen Edit my choices, or turn For You off to see
+                    the full catalogue.
+                  </p>
+                  <div className="mt-4 flex flex-wrap justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setProfileOpen(true)}
+                      className="rounded-md bg-green-800 px-4 py-2 text-sm font-medium text-white hover:bg-green-900"
+                    >
+                      Edit My Profile
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setForYouMode(false)}
+                      className="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:border-stone-400"
+                    >
+                      Turn off For You
+                    </button>
+                  </div>
+                </>
+              ) : interests !== null && interests.length === 0 ? (
                 <>
                   <h2 className="text-sm font-semibold text-stone-900">
                     You have not selected any categories yet
@@ -1764,75 +2013,6 @@ export default function Home() {
             <>
               {showAllSections && allSections.length > 0 ? (
                 <>
-                  {!signedIn ? null : profileThin ? (
-                    <section
-                      aria-label="For You"
-                      className="mt-4 rounded-lg border border-green-800/30 bg-green-50 p-4"
-                    >
-                      <h2 className="text-base font-semibold tracking-tight text-stone-900">
-                        For You
-                      </h2>
-                      <p className="mt-1 max-w-2xl text-sm leading-relaxed text-stone-600">
-                        Tell Alpha Scout a little about yourself, your
-                        field, your status, what you are interested in,
-                        and listings that fit you rank first. Optional,
-                        editable, deletable, and separate from Edit your
-                        choices.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setProfileOpen(true)}
-                        className="mt-3 rounded-md bg-green-800 px-4 py-2 text-sm font-medium text-white hover:bg-green-900"
-                      >
-                        Set up My Profile
-                      </button>
-                    </section>
-                  ) : (
-                    <section aria-label="For You" className="mt-4">
-                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <h2 className="text-base font-semibold tracking-tight text-stone-900 sm:text-lg">
-                          For You
-                        </h2>
-                        <button
-                          type="button"
-                          onClick={() => setTab("for-you")}
-                          className="inline-flex items-center gap-1 text-sm font-medium text-green-800 hover:text-green-900"
-                        >
-                          See all your matches
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setProfileOpen(true)}
-                          className="text-sm font-medium text-stone-500 hover:text-stone-800"
-                        >
-                          Edit profile
-                        </button>
-                      </div>
-                      <p className="mt-1 text-sm text-stone-500">
-                        Ranked for your profile, best fit first.
-                      </p>
-                      <div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
-                        {forYouMatches.slice(0, ALL_SECTION_CARDS).map((match) => (
-                          <DealCard
-                            key={match.deal.id}
-                            deal={match.deal}
-                            saved={savedIds.includes(match.deal.id)}
-                            onToggleSave={() => toggleSave(match.deal)}
-                            onReport={() =>
-                              openFeedback({
-                                category: "broken-link",
-                                dealId: match.deal.id,
-                                dealTitle: match.deal.title,
-                              })
-                            }
-                            matchReasons={match.reasons}
-                            matchNote={match.note}
-                          />
-                        ))}
-                      </div>
-                    </section>
-                  )}
                   {allSections.map((section) => (
                     <section
                       key={section.track}
@@ -1861,72 +2041,11 @@ export default function Home() {
                           <ArrowRight className="h-3.5 w-3.5" />
                         </button>
                       </div>
-                      <div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
-                        {section.cards.map((deal) => (
-                          <DealCard
-                            key={deal.id}
-                            deal={deal}
-                            saved={savedIds.includes(deal.id)}
-                            onToggleSave={() => toggleSave(deal)}
-                            onReport={() =>
-                              openFeedback({
-                                category: "broken-link",
-                                dealId: deal.id,
-                                dealTitle: deal.title,
-                              })
-                            }
-                          />
-                        ))}
+                      <div className="mx-auto mt-4 grid w-full grid-cols-1 justify-items-stretch gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+                        {section.cards.map((deal) => renderDealCard(deal))}
                       </div>
                     </section>
                   ))}
-                </>
-              ) : visible.length > 0 && tab === "for-you" ? (
-                <>
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
-                    <p className="max-w-2xl text-sm leading-relaxed text-stone-600">
-                      {profileThin
-                        ? "Your profile is empty or nearly empty, so these are verified listings closing soonest. Add a few answers and this view ranks by fit."
-                        : "Ranked for your profile, best fit first. Reasons on each card say why. A check-fit note means a requirement may not match your answers, so confirm on the official page."}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setProfileOpen(true)}
-                      className="rounded-md bg-green-800 px-4 py-2 text-sm font-medium text-white hover:bg-green-900"
-                    >
-                      {profileThin ? "Set up My Profile" : "Edit My Profile"}
-                    </button>
-                  </div>
-                  <div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
-                    {shown.map((deal) => (
-                      <DealCard
-                        key={deal.id}
-                        deal={deal}
-                        saved={savedIds.includes(deal.id)}
-                        onToggleSave={() => toggleSave(deal)}
-                        onReport={() =>
-                          openFeedback({
-                            category: "broken-link",
-                            dealId: deal.id,
-                            dealTitle: deal.title,
-                          })
-                        }
-                        matchReasons={matchById.get(deal.id)?.reasons}
-                        matchNote={matchById.get(deal.id)?.note}
-                      />
-                    ))}
-                  </div>
-                  <Pagination
-                    page={currentPage}
-                    pageCount={pageCount}
-                    total={visible.length}
-                    rangeStart={rangeStart}
-                    rangeEnd={rangeEnd}
-                    onPageChange={goToPage}
-                    noun="matches"
-                    nounSingular="match"
-                    ariaLabel="For You pages"
-                  />
                 </>
               ) : visible.length > 0 && tab === "jobs" ? (
                 <>
@@ -1942,22 +2061,8 @@ export default function Home() {
                       </p>
                       {jobsDirect.length > 0 ? (
                         <>
-                          <div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
-                            {shownDirect.map((deal) => (
-                              <DealCard
-                                key={deal.id}
-                                deal={deal}
-                                saved={savedIds.includes(deal.id)}
-                                onToggleSave={() => toggleSave(deal)}
-                                onReport={() =>
-                                  openFeedback({
-                                    category: "broken-link",
-                                    dealId: deal.id,
-                                    dealTitle: deal.title,
-                                  })
-                                }
-                              />
-                            ))}
+                          <div className="mx-auto mt-4 grid w-full grid-cols-1 justify-items-stretch gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+                            {shownDirect.map((deal) => renderDealCard(deal))}
                           </div>
                           <Pagination
                             page={directPage}
@@ -1997,22 +2102,8 @@ export default function Home() {
                       </p>
                       {jobsAiTraining.length > 0 ? (
                         <>
-                          <div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
-                            {shownAiTraining.map((deal) => (
-                              <DealCard
-                                key={deal.id}
-                                deal={deal}
-                                saved={savedIds.includes(deal.id)}
-                                onToggleSave={() => toggleSave(deal)}
-                                onReport={() =>
-                                  openFeedback({
-                                    category: "broken-link",
-                                    dealId: deal.id,
-                                    dealTitle: deal.title,
-                                  })
-                                }
-                              />
-                            ))}
+                          <div className="mx-auto mt-4 grid w-full grid-cols-1 justify-items-stretch gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+                            {shownAiTraining.map((deal) => renderDealCard(deal))}
                           </div>
                           <Pagination
                             page={aiCurrentPage}
@@ -2037,22 +2128,8 @@ export default function Home() {
                 </>
               ) : visible.length > 0 ? (
                 <>
-                  <div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
-                    {shown.map((deal) => (
-                      <DealCard
-                        key={deal.id}
-                        deal={deal}
-                        saved={savedIds.includes(deal.id)}
-                        onToggleSave={() => toggleSave(deal)}
-                        onReport={() =>
-                          openFeedback({
-                            category: "broken-link",
-                            dealId: deal.id,
-                            dealTitle: deal.title,
-                          })
-                        }
-                      />
-                    ))}
+                  <div className="mx-auto mt-4 grid w-full grid-cols-1 justify-items-stretch gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+                    {shown.map((deal) => renderDealCard(deal))}
                   </div>
                   <Pagination
                     page={currentPage}
@@ -2074,22 +2151,8 @@ export default function Home() {
                     These closing dates have passed, so the deals left the
                     board. They stay here because you saved them.
                   </p>
-                  <div className="mt-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
-                    {archivedVisible.map((deal) => (
-                      <DealCard
-                        key={deal.id}
-                        deal={deal}
-                        saved
-                        onToggleSave={() => toggleSave(deal)}
-                        onReport={() =>
-                          openFeedback({
-                            category: "broken-link",
-                            dealId: deal.id,
-                            dealTitle: deal.title,
-                          })
-                        }
-                      />
-                    ))}
+                  <div className="mx-auto mt-4 grid w-full grid-cols-1 justify-items-stretch gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
+                    {archivedVisible.map((deal) => renderDealCard(deal))}
                   </div>
                 </div>
               ) : null}
@@ -2173,7 +2236,7 @@ export default function Home() {
               initial={interests}
               initialSubChoices={subChoices}
               heading="Edit my choices"
-              intro="Choose the categories you want to see on your dashboard. Select as many as you like, or none at all. Your dashboard, including the total and the number closing soon, will only count the categories you select here."
+              intro="Choose the categories you want to see on your dashboard. Select as many as you like, or none at all. Your dashboard, including the total and the number closing soon, will only count the categories you select here. For You mode matches within these categories."
               onSave={handleSaveInterests}
               onClose={() => setPickerOpen(false)}
             />
@@ -2198,6 +2261,10 @@ export default function Home() {
           setSubChoices({});
           setPrefsLoaded(false);
           setPickerOpen(false);
+          setProfileOpen(false);
+          setForYouRequested(false);
+          setForYouPrompt(false);
+          setProfileLoaded(false);
         }}
         onSignedUp={() => setJustSignedUp(true)}
       />

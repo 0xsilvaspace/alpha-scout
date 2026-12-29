@@ -2,6 +2,8 @@ import { Timer } from "lucide-react";
 
 interface StatsBarProps {
   activeCount: number;
+  /** Label for the first stat, for example Matched for you in For You mode. */
+  activeLabel?: string;
   expiringCount: number;
   savedCount: number;
   verifiedCount: number;
@@ -12,6 +14,7 @@ interface StatsBarProps {
 
 export default function StatsBar({
   activeCount,
+  activeLabel = "Active deals",
   expiringCount,
   savedCount,
   verifiedCount,
@@ -21,7 +24,7 @@ export default function StatsBar({
   return (
     <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
       <div className="rounded-lg border border-stone-200 bg-white p-3 sm:p-4">
-        <div className="text-xs font-medium text-stone-500">Active deals</div>
+        <div className="text-xs font-medium text-stone-500">{activeLabel}</div>
         <div className="mt-1 text-2xl font-semibold sm:text-3xl text-stone-900">
           {activeCount}
         </div>

@@ -697,8 +697,82 @@ export function rankForProfile(
 }
 
 /**
- * For an empty or thin profile: verified listings closing soonest,
- * so the For You view is useful before any answers exist.
+ * Reasons that describe general eligibility rather than alignment
+ * with this profile. A listing carrying only these (plus closing
+ * soon) is not a profile match, so For You mode leaves it out
+ * until the mode is turned off.
+ */
+const WEAK_MATCH_REASONS = new Set([
+  "Closes soon",
+  "Open to all fields",
+  "Open to Nigerians",
+  "Source verified",
+]);
+
+/**
+ * A profile match has at least one substantive reason tied to the
+ * user's own answers: field, status, location, opportunity type,
+ * skill or interest. Check-fit notes do not remove a match; they
+ * travel with the card so the user can judge.
+ */
+export function isProfileMatch(match: ProfileMatch): boolean {
+  return match.reasons.some((reason) => !WEAK_MATCH_REASONS.has(reason));
+}
+
+/**
+ * For You mode pool: only profile-matched listings, best first.
+ * Every tab in the mode draws from this pool, so tab counts are
+ * matched counts and weaker listings return when the mode is off.
+ */
+export function matchedForProfile(
+  deals: ResolvedDeal[],
+  profile: UserProfile,
+  now: Date = new Date(),
+): ProfileMatch[] {
+  return rankForProfile(deals, profile, now).filter(isProfileMatch);
+}
+
+/** Matched listings for one display track, rank order kept. */
+export function matchesForTrack(
+  matches: ProfileMatch[],
+  track: DisplayTrack,
+): ProfileMatch[] {
+  return matches.filter((match) => match.deal.track === track);
+}
+
+/** Matched count per display track, for the tab row in For You mode. */
+export function countMatchesByTrack(
+  matches: ProfileMatch[],
+): Record<DisplayTrack, number> {
+  const counts = {} as Record<DisplayTrack, number>;
+  for (const match of matches) {
+    counts[match.deal.track] = (counts[match.deal.track] ?? 0) + 1;
+  }
+  return counts;
+}
+
+export type ForYouModeState = "off" | "needs-profile" | "on";
+
+/**
+ * For You is a mode, not a tab (Kenneth, 29 Dec 2026). It only
+ * runs signed in with a usable profile. Asking for it without
+ * one resolves to needs-profile, so the page prompts profile
+ * setup instead of showing empty matched tabs.
+ */
+export function resolveForYouMode(input: {
+  signedIn: boolean;
+  profile: UserProfile | null;
+  requested: boolean;
+}): ForYouModeState {
+  if (!input.signedIn || !input.requested) return "off";
+  if (isThinProfile(input.profile)) return "needs-profile";
+  return "on";
+}
+
+/**
+ * For an empty or thin profile: verified listings closing soonest.
+ * Kept for callers that need a useful fallback list; For You mode
+ * itself prompts profile setup instead of showing these as matches.
  */
 export function popularVerified(
   deals: ResolvedDeal[],

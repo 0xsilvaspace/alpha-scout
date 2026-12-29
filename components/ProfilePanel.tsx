@@ -19,7 +19,7 @@ import {
 /**
  * My Profile questionnaire (Kenneth, 29 Dec 2026). Separate from
  * Edit your choices: choices pick categories, the profile says who
- * you are, so the For You view can rank listings by fit. Every
+ * you are, so For You mode can match listings to you. Every
  * question is optional, and more answers mean sharper matches.
  */
 
@@ -143,10 +143,11 @@ export default function ProfilePanel({
               My Profile
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-stone-600">
-              Answer what you like and Alpha Scout ranks listings that
-              fit you first, in the For You view. Every question is
-              optional. More answers mean sharper matches. This is
-              separate from Edit your choices, which picks categories.
+              Answer what you like and For You mode switches every
+              tab to listings matched to you, best fit first. Every
+              question is optional. More answers mean sharper
+              matches. This is separate from Edit your choices,
+              which picks categories.
             </p>
           </div>
           <button

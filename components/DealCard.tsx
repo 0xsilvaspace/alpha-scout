@@ -41,9 +41,9 @@ interface DealCardProps {
   onToggleSave?: () => void;
   /** Opens the feedback panel prefilled for this listing. */
   onReport?: () => void;
-  /** For You view: plain reasons this listing matches the profile. */
+  /** For You mode: plain reasons this listing matches the profile. */
   matchReasons?: string[];
-  /** For You view: a possible misfit worth checking. */
+  /** For You mode: a possible misfit worth checking. */
   matchNote?: string | null;
 }
 
@@ -138,7 +138,7 @@ export default function DealCard({ deal, saved = false, onToggleSave, onReport, 
   return (
     <article
       className={
-        "flex min-w-0 flex-col rounded-lg border bg-white p-3 shadow-sm transition-shadow hover:shadow-md sm:p-4 " +
+        "flex w-full min-w-0 flex-col rounded-lg border bg-white p-3 shadow-sm transition-shadow hover:shadow-md sm:p-4 " +
         (closingSoon ? "border-amber-300" : "border-stone-200")
       }
     >
