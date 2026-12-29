@@ -59,16 +59,21 @@ export type ProfileGender =
   | "non-binary"
   | "prefer-not-to-say";
 
-/** Age range band. Ranges only, never an exact age or birth year. */
+/**
+ * Age range band. Ranges only, never an exact age or birth year.
+ * Boundaries follow the age limits actually stated in the
+ * catalogue (checked 29 Dec 2026: 47 of 809 listings state one,
+ * the common cutoffs are 18 minimum, 25, 29 to 30, and 35
+ * maximum, with only 42 and 45 above that) and a student-majority
+ * audience, so bands are finer under 30 and one wide band covers
+ * everything above 35 (Kenneth, 29 Dec 2026).
+ */
 export type AgeRange =
-  | "under-16"
-  | "16-20"
-  | "21-25"
-  | "26-30"
-  | "31-35"
-  | "36-40"
-  | "41-50"
-  | "51-plus";
+  | "under-18"
+  | "18-24"
+  | "25-29"
+  | "30-35"
+  | "36-plus";
 
 export interface UserProfile {
   status: ProfileStatus | "";
@@ -195,15 +200,30 @@ export const AGE_RANGE_OPTIONS: {
   min: number;
   max: number;
 }[] = [
-  { id: "under-16", label: "Under 16", min: 0, max: 15 },
-  { id: "16-20", label: "16 to 20", min: 16, max: 20 },
-  { id: "21-25", label: "21 to 25", min: 21, max: 25 },
-  { id: "26-30", label: "26 to 30", min: 26, max: 30 },
-  { id: "31-35", label: "31 to 35", min: 31, max: 35 },
-  { id: "36-40", label: "36 to 40", min: 36, max: 40 },
-  { id: "41-50", label: "41 to 50", min: 41, max: 50 },
-  { id: "51-plus", label: "51 or over", min: 51, max: Infinity },
+  { id: "under-18", label: "Under 18", min: 0, max: 17 },
+  { id: "18-24", label: "18 to 24", min: 18, max: 24 },
+  { id: "25-29", label: "25 to 29", min: 25, max: 29 },
+  { id: "30-35", label: "30 to 35", min: 30, max: 35 },
+  { id: "36-plus", label: "36 or over", min: 36, max: Infinity },
 ];
+
+/**
+ * Bands from the first, finer scheme (29 Dec 2026, preview only)
+ * mapped to the current bands. Clean subsets map exactly; the
+ * three bands that straddle a new boundary map to the band
+ * holding most of their ages. The mapped band shows in the
+ * profile form, so the user can correct it in one tap.
+ */
+const LEGACY_AGE_RANGES: Record<string, AgeRange> = {
+  "under-16": "under-18",
+  "16-20": "18-24",
+  "21-25": "18-24",
+  "26-30": "25-29",
+  "31-35": "30-35",
+  "36-40": "36-plus",
+  "41-50": "36-plus",
+  "51-plus": "36-plus",
+};
 
 /** Band for an exact age, used only to migrate saved birth years. */
 function ageRangeForAge(age: number): AgeRange | "" {
@@ -423,6 +443,9 @@ export function sanitizeProfile(raw: unknown): UserProfile {
     // the year itself is never stored again.
     ageRange:
       pick(r.ageRange, AGE_RANGE_OPTIONS.map((o) => o.id)) ||
+      (typeof r.ageRange === "string"
+        ? (LEGACY_AGE_RANGES[r.ageRange] ?? "")
+        : "") ||
       (typeof r.birthYear === "number" &&
       Number.isInteger(r.birthYear) &&
       r.birthYear >= 1900 &&
