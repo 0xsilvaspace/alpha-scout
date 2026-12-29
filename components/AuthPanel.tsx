@@ -3,11 +3,29 @@
 import { useEffect, useState } from "react";
 import { Eye, EyeOff, LogOut, X } from "lucide-react";
 import { getBrowserSupabase } from "@/lib/supabase/client";
+import {
+  RESEND_COOLDOWN_SECONDS,
+  formatResendCooldown,
+  isRateLimitMessage,
+  retryAfterSeconds,
+} from "@/lib/codeResend";
 
 type Mode = "signin" | "signup" | "check-email" | "forgot" | "reset";
 
 function friendlyError(message: string): string {
   const m = message.toLowerCase();
+  // Rate limits first: "Email rate limit exceeded" must never fall
+  // through to the generic email branch below and read as a bad
+  // address when the real problem is sending too often.
+  if (isRateLimitMessage(message)) {
+    const wait = retryAfterSeconds(message);
+    return wait
+      ? `Too many code requests. Wait ${wait} seconds, then try again. Check spam too.`
+      : "Too many code requests right now. Wait a few minutes, then try again. Check spam too.";
+  }
+  if (m.includes("already confirmed")) {
+    return "That email is already confirmed. Sign in instead.";
+  }
   if (m.includes("invalid login credentials")) {
     return "That email or password did not match. Try again, or create an account.";
   }
@@ -115,6 +133,23 @@ export default function AuthPanel({
   // successful verification can be told apart from a sign-in
   // that needed the same code screen.
   const [pendingSignup, setPendingSignup] = useState(false);
+  // Seconds left before another code may be requested. Starts at
+  // 120 when a code is first sent and after each successful
+  // resend (Kenneth, 30 Dec 2026). Kept across mode switches and
+  // panel closes so it cannot be bypassed by reopening the panel.
+  const [resendCooldown, setResendCooldown] = useState(0);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = window.setTimeout(() => {
+      setResendCooldown((s) => Math.max(0, s - 1));
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [resendCooldown]);
+
+  const startResendCooldown = (seconds = RESEND_COOLDOWN_SECONDS) => {
+    setResendCooldown((current) => Math.max(current, seconds));
+  };
 
   // Clear every field whenever the panel opens, and whenever the
   // user switches between sign-in and sign-up. On a shared device
@@ -180,7 +215,7 @@ export default function AuthPanel({
       return;
     }
     setBusy(true);
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
@@ -190,6 +225,17 @@ export default function AuthPanel({
     setBusy(false);
     if (error) {
       setError(friendlyError(error.message));
+      return;
+    }
+    // Supabase answers an already-registered email with a fake
+    // success and sends nothing, to avoid revealing accounts. The
+    // returned user has no identities in that case. Sending the
+    // person to the code screen would strand them waiting for an
+    // email that never comes, so say what to do instead.
+    if (data.user && (data.user.identities?.length ?? 0) === 0) {
+      setError(
+        "An account with this email already exists. Sign in instead, or use Forgot password.",
+      );
       return;
     }
     setPendingSignup(true);
@@ -205,8 +251,9 @@ export default function AuthPanel({
     }
     setMode("check-email");
     setCode("");
+    startResendCooldown();
     setNotice(
-      `We sent a 6-digit code to ${email}. Enter it below to verify your account.`,
+      `We sent a 6-digit code to ${email}. It can take a minute to arrive. Check spam too.`,
     );
   };
 
@@ -237,8 +284,12 @@ export default function AuthPanel({
   };
 
   const handleResend = async () => {
+    if (busy || resendCooldown > 0) return;
     resetMessages();
-    if (!supabase) return;
+    if (!supabase) {
+      setError("Code sending is not set up yet. Try again later.");
+      return;
+    }
     setBusy(true);
     const { error } = await supabase.auth.resend({
       type: "signup",
@@ -249,10 +300,17 @@ export default function AuthPanel({
     });
     setBusy(false);
     if (error) {
+      // No success wording on failure. If Supabase is rate
+      // limiting, honour its wait time in the countdown too.
+      const wait = retryAfterSeconds(error.message);
+      if (wait) startResendCooldown(wait);
       setError(friendlyError(error.message));
       return;
     }
-    setNotice(`A new code is on its way to ${email}.`);
+    startResendCooldown();
+    setNotice(
+      `A new code is on its way to ${email}. It can take a minute to arrive. Check spam too. Only the newest code works.`,
+    );
   };
 
   const handleSignIn = async () => {
@@ -284,10 +342,13 @@ export default function AuthPanel({
           },
         });
         if (resendError) {
+          const wait = retryAfterSeconds(resendError.message);
+          if (wait) startResendCooldown(wait);
           setError(friendlyError(resendError.message));
         } else {
+          startResendCooldown();
           setNotice(
-            `That email is not confirmed yet. We sent a code to ${email}. Enter it below to verify your account.`,
+            `That email is not confirmed yet. We sent a code to ${email}. It can take a minute to arrive. Check spam too.`,
           );
         }
         return;
@@ -588,10 +649,12 @@ export default function AuthPanel({
             <button
               type="button"
               onClick={handleResend}
-              disabled={busy}
+              disabled={busy || resendCooldown > 0}
               className="mt-2 w-full rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:border-stone-400 disabled:opacity-50"
             >
-              Send a new code
+              {resendCooldown > 0
+                ? `Send a new code in ${formatResendCooldown(resendCooldown)}`
+                : "Send a new code"}
             </button>
             <button
               type="button"
