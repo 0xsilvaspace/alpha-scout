@@ -21,6 +21,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx tsx pipeline/jobs-intake.ts
+      # The result also goes to the log (gzip + base64) for readers that
+      # cannot download artifacts.
+      - run: |
+          echo "BEGIN-INTAKE"
+          gzip -c pipeline-output/jobs-intake.json | base64 -w 0
+          echo
+          echo "END-INTAKE"
       - uses: actions/upload-artifact@v4
         with:
           name: jobs-intake
