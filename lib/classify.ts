@@ -673,15 +673,15 @@ export function internshipIndustryFor(deal: Deal): InternshipIndustry {
  * the opportunity is open across disciplines: All fields.
  */
 const FIELD_RULES: [RegExp, FieldKind][] = [
-  [/\b(law|legal|lawyer|attorney|jurisprudence|human rights law|paralegal|court|justice system)\b/i, "law"],
-  [/\b(health|medical|medicine|nurse|nursing|doctor|clinical|hospital|public health|epidemiolog|pharma|biomedical|life science|genomic|vaccine|disease|nutrition|midwif|dentist|physiotherap|mental health|one health|veterinary)\b/i, "health-medicine"],
-  [/\b(agricultur|agritech|farming|farmers?|food security|climate|environment|conservation|forestry|fisheries|livestock|agro|ecosystem|sustainab|renewable energy|water and sanitation|wash)\b/i, "agriculture-environment"],
-  [/\b(education|teaching|teacher|teachers|classroom|pedagog|literacy|early childhood|curriculum|tutoring)\b/i, "education"],
-  [/\b(journalis|media|film|communications|content (writer|creator|strategist)|copywrit|editorial|cinema|arts?|artist|(graphic|fashion|interior|game|product) design|creative|music|photograph|writing|writer|poetry|theatre|theater|animation|fashion|architecture|heritage|museum|broadcast|publishing)\b/i, "arts-media"],
-  [/\b(social science|sociolog|psycholog|economics|political science|anthropolog|development studies|gender|migration|refugee|forced migration|demograph|geograph|history|philosophy|linguistic|language expert|public policy|international relations|peace|conflict)\b/i, "social-sciences"],
-  [/\b(public sector|government|civil service|ngo|nonprofit|non-profit|humanitarian|united nations|\bun\b|undp|unicef|wfp|who\b|world bank|development programme|community development|social impact|youth development|governance)\b/i, "public-ngo"],
-  [/\b(business|finance|financial|banking|accounting|audit|marketing|sales|entrepreneur|mba|commerce|insurance|investment|fintech|human resources|operations|supply chain|procurement|compliance|risk management|product manager|program(me)? manager|project manager|recruit|talent acquisition|customer (support|success|experience)|growth (associate|manager|lead)|business development|market research|account (manager|executive)|people partner|workforce|internal control|treasury|payroll|credit|underwriting|economics and finance)\b/i, "business-finance"],
-  [/\b(software|engineer|engineering|developer|data scien|machine learning|artificial intelligence|\bai\b|computer|robotics|electronics|electrical|mechanical|civil engineering|chemical engineering|physics|mathematics|stem|technology|cyber|cloud|devops|programming|solutions architect|infrastructure|site reliability|quality assurance|\bqa\b|technical support|systems administrator|network engineer|security engineer|support engineer|programmer|\bllm\b|annotat|open-source|open source|\bchip\b|\brtl\b|\bnlp\b|field operator|flight operator|aviation|physics|chemistry|biology|biotech|space|aerospace|energy engineering|telecom)\b/i, "tech-engineering"],
+  [/\b(law|legal|lawyer|attorney|jurisprudence|human rights law|paralegal|court|justice system)[a-z]*\b/i, "law"],
+  [/\b(health|medical|medicine|nurse|nursing|doctor|clinical|hospital|public health|epidemiolog|pharma|biomedical|life science|genomic|vaccine|disease|nutritionist|midwif|dentist|physiotherap|mental health|one health|veterinary)[a-z]*\b/i, "health-medicine"],
+  [/\b(agricultur|agritech|farming|farmers?|food security|climate|environment|conservation|forest|fisheries|livestock|agro|ecosystem|sustainab|renewable energy|water and sanitation|wash)[a-z]*\b/i, "agriculture-environment"],
+  [/\b(education|teaching|teacher|teachers|classroom|pedagog|literacy|early childhood|curriculum|tutoring)[a-z]*\b/i, "education"],
+  [/\b(journalis|media|film|content (writer|creator|strategist)|copywrit|editorial|cinema|arts?|artist|(graphic|fashion|interior|game|product) design|creative|music|photograph|writing|writer|poetry|theatre|theater|animation|fashion|architecture|heritage|museum|broadcast|publishing)[a-z]*\b/i, "arts-media"],
+  [/\b(social scien|sociolog|psycholog|economics|political science|anthropolog|development studies|gender|migration|refugee|forced migration|demograph|geograph|history|philosophy|linguistic|language expert|public policy|international relations|peace|conflict)[a-z]*\b/i, "social-sciences"],
+  [/\b(public sector|government|civil service|ngo|nonprofit|non-profit|humanitarian|united nations|\bun\b|undp|unicef|wfp|who\b|world bank|development programme|community development|social impact|youth development|governance)[a-z]*\b/i, "public-ngo"],
+  [/\b(business|finance|financial|banking|accounting|audit|marketing|sales|entrepreneur|mba|commerce|insurance|investment|fintech|human resources|operations|supply chain|procurement|compliance|risk management|product manager|program(me)? manager|project manager|recruit|talent acquisition|customer (support|success|experience)|growth (associate|manager|lead)|business development|market research|account (manager|executive)|people partner|workforce|internal control|treasury|payroll|credit|underwriting|economics and finance)[a-z]*\b/i, "business-finance"],
+  [/\b(software|engineer|engineering|developer|data scien|machine learning|artificial intelligence|\bai\b|computer|robotics|electronics|electrical|mechanical|civil engineering|chemical engineering|physics|mathematics|stem|technology|cyber|cloud|devops|programming|solutions architect|infrastructure|site reliability|quality assurance|\bqa\b|technical support|systems administrator|network engineer|security engineer|support engineer|programmer|\bllm\b|annotat|open-source|open source|\bchip\b|\brtl\b|\bnlp\b|field operator|flight operator|aviation|physics|chemistry|biology|biotech|space|aerospace|energy engineering|telecom)[a-z]*\b/i, "tech-engineering"],
 ];
 
 export function fieldFor(deal: Deal): FieldKind {
@@ -697,7 +697,7 @@ export function fieldFor(deal: Deal): FieldKind {
     deal.track === "jobs" || deal.track === "internships"
       ? `${deal.estimatedValue} ${deal.requirements}`
       : deal.estimatedValue
-  ).replace(/health insurance|medical insurance|travel insurance/gi, "");
+  ).replace(/health insurance|medical insurance|travel insurance|health benefits|medical and life insurance|life insurance|education assistance|education allowance/gi, "");
   for (const [re, field] of FIELD_RULES) {
     if (re.test(body)) return field;
   }
