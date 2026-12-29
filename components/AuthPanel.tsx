@@ -189,7 +189,13 @@ export default function AuthPanel({
     resetMessages();
     if (!supabase) return;
     setBusy(true);
-    const { error } = await supabase.auth.resend({ type: "signup", email });
+    const { error } = await supabase.auth.resend({
+      type: "signup",
+      email,
+      options: {
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
+      },
+    });
     setBusy(false);
     if (error) {
       setError(friendlyError(error.message));
@@ -216,10 +222,24 @@ export default function AuthPanel({
         setPendingSignup(false);
         setMode("check-email");
         setCode("");
-        setNotice(
-          `We sent a code to ${email}. Enter it below to verify your account.`,
-        );
-        setError(friendlyError(error.message));
+        // Actually send a fresh code. The notice used to claim one
+        // was sent without any resend call, stranding the user on
+        // the code screen with nothing in their inbox.
+        const { error: resendError } = await supabase.auth.resend({
+          type: "signup",
+          email,
+          options: {
+            emailRedirectTo: `${window.location.origin}/auth/callback`,
+          },
+        });
+        if (resendError) {
+          setError(friendlyError(resendError.message));
+        } else {
+          setNotice(
+            `We sent a code to ${email}. Enter it below to verify your account.`,
+          );
+          setError(friendlyError(error.message));
+        }
         return;
       }
       setError(friendlyError(error.message));

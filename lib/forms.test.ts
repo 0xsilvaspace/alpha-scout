@@ -44,3 +44,12 @@ test("forgot password uses Supabase reset flow without revealing accounts", () =
   assert.match(auth, /If an account exists for that email/);
   assert.match(auth, /updateUser\(\{ password \}\)/);
 });
+
+test("unconfirmed sign-in actually resends a verification code", () => {
+  const auth = component("AuthPanel.tsx");
+  // The not-confirmed branch must call resend before claiming a
+  // code was sent, and resend must target this origin's callback
+  // so preview sign-ups do not land on the production Site URL.
+  assert.match(auth, /not confirmed[\s\S]*auth\.resend\(/);
+  assert.equal((auth.match(/emailRedirectTo:/g) ?? []).length, 3);
+});
