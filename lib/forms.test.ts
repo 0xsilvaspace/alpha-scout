@@ -53,3 +53,23 @@ test("unconfirmed sign-in actually resends a verification code", () => {
   assert.match(auth, /not confirmed[\s\S]*auth\.resend\(/);
   assert.equal((auth.match(/emailRedirectTo:/g) ?? []).length, 3);
 });
+
+test("every password field has a show/hide eye toggle", () => {
+  const auth = component("AuthPanel.tsx");
+  // Sign in, sign up, sign-up confirm, reset new, reset confirm
+  // render through one shared field component: 4 usages, since
+  // sign in and sign up share the main password field.
+  assert.equal((auth.match(/<PasswordField/g) ?? []).length, 4);
+  // Hidden by default, toggle switches the input type.
+  assert.match(auth, /const \[visible, setVisible\] = useState\(false\)/);
+  assert.match(auth, /type=\{visible \? "text" : "password"\}/);
+  // Accessible label and state, icon changes with visibility.
+  assert.match(auth, /aria-label=\{visible \? "Hide password" : "Show password"\}/);
+  assert.match(auth, /aria-pressed=\{visible\}/);
+  assert.match(auth, /<EyeOff/);
+  assert.match(auth, /<Eye /);
+  // The toggle must never submit the form.
+  assert.match(auth, /type="button"\s*\n\s*onClick=\{\(\) => setVisible/);
+  // No raw password input left outside the shared component.
+  assert.equal((auth.match(/type="password"/g) ?? []).length, 0);
+});

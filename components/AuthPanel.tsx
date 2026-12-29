@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LogOut, X } from "lucide-react";
+import { Eye, EyeOff, LogOut, X } from "lucide-react";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 
 type Mode = "signin" | "signup" | "check-email" | "forgot" | "reset";
@@ -30,6 +30,57 @@ function friendlyError(message: string): string {
     return "Enter a valid email address.";
   }
   return message;
+}
+
+/**
+ * Password input with a show/hide eye toggle (Kenneth, 29 Dec 2026).
+ * Hidden by default; the toggle is a plain button so it never
+ * submits the form, and the typed value is untouched either way.
+ */
+function PasswordField({
+  label,
+  value,
+  onChange,
+  autoComplete,
+  placeholder,
+  inputClass,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  autoComplete: string;
+  placeholder: string;
+  inputClass: string;
+}) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <label className="mt-3 block text-xs font-medium text-stone-600">
+      {label}
+      <span className="relative mt-1 block">
+        <input
+          className={inputClass + " pr-11"}
+          type={visible ? "text" : "password"}
+          autoComplete={autoComplete}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder}
+        />
+        <button
+          type="button"
+          onClick={() => setVisible((v) => !v)}
+          aria-label={visible ? "Hide password" : "Show password"}
+          aria-pressed={visible}
+          className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-stone-500 hover:text-stone-800 focus-visible:outline-2 focus-visible:outline-green-800"
+        >
+          {visible ? (
+            <EyeOff className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Eye className="h-5 w-5" aria-hidden="true" />
+          )}
+        </button>
+      </span>
+    </label>
+  );
 }
 
 export default function AuthPanel({
@@ -409,28 +460,24 @@ export default function AuthPanel({
               Choose a new password for your account. You will stay
               signed in on this device.
             </p>
-            <label className="mt-3 block text-xs font-medium text-stone-600">
-              New password
-              <input
-                className={inputClass + " mt-1"}
-                type="password"
-                autoComplete="new-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="At least 6 characters"
-              />
-            </label>
-            <label className="mt-3 block text-xs font-medium text-stone-600">
-              Confirm new password
-              <input
-                className={inputClass + " mt-1"}
-                type="password"
-                autoComplete="new-password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Enter the same password again"
-              />
-            </label>
+            <PasswordField
+              key="reset-password"
+              label="New password"
+              value={password}
+              onChange={setPassword}
+              autoComplete="new-password"
+              placeholder="At least 6 characters"
+              inputClass={inputClass}
+            />
+            <PasswordField
+              key="reset-confirm"
+              label="Confirm new password"
+              value={confirmPassword}
+              onChange={setConfirmPassword}
+              autoComplete="new-password"
+              placeholder="Enter the same password again"
+              inputClass={inputClass}
+            />
             {notice ? (
               <p className="mt-2 text-sm text-green-800">{notice}</p>
             ) : null}
@@ -543,31 +590,27 @@ export default function AuthPanel({
                 placeholder="you@example.com"
               />
             </label>
-            <label className="mt-3 block text-xs font-medium text-stone-600">
-              Password
-              <input
-                className={inputClass + " mt-1"}
-                type="password"
-                autoComplete={
-                  mode === "signup" ? "new-password" : "current-password"
-                }
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="At least 6 characters"
-              />
-            </label>
+            <PasswordField
+              key={mode + "-password"}
+              label="Password"
+              value={password}
+              onChange={setPassword}
+              autoComplete={
+                mode === "signup" ? "new-password" : "current-password"
+              }
+              placeholder="At least 6 characters"
+              inputClass={inputClass}
+            />
             {mode === "signup" ? (
-              <label className="mt-3 block text-xs font-medium text-stone-600">
-                Confirm password
-                <input
-                  className={inputClass + " mt-1"}
-                  type="password"
-                  autoComplete="new-password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Enter the same password again"
-                />
-              </label>
+              <PasswordField
+                key="signup-confirm"
+                label="Confirm password"
+                value={confirmPassword}
+                onChange={setConfirmPassword}
+                autoComplete="new-password"
+                placeholder="Enter the same password again"
+                inputClass={inputClass}
+              />
             ) : null}
             {error ? (
               <p className="mt-2 text-sm text-red-700">{error}</p>
