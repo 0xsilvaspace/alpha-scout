@@ -410,8 +410,7 @@ export default function AuthPanel({
             }}
           >
             <p className="text-sm leading-relaxed text-stone-600">
-              Enter the email you signed up with and we will send a
-              link to set a new password.
+              We will email you a reset link.
             </p>
             <label className="mt-3 block text-xs font-medium text-stone-600">
               Email
@@ -457,8 +456,7 @@ export default function AuthPanel({
             }}
           >
             <p className="text-sm leading-relaxed text-stone-600">
-              Choose a new password for your account. You will stay
-              signed in on this device.
+              Choose a new password.
             </p>
             <PasswordField
               key="reset-password"
@@ -499,9 +497,7 @@ export default function AuthPanel({
               <span className="font-medium text-stone-900">{userEmail}</span>
             </p>
             <p className="mt-1 text-sm text-stone-500">
-              Your saved archive follows this account across devices.
-              Choose the categories you want to see from “Edit my
-              choices” on the dashboard.
+              Your saved archive follows this account.
             </p>
             <button
               type="button"
@@ -576,8 +572,8 @@ export default function AuthPanel({
           >
             <p className="text-sm leading-relaxed text-stone-600">
               {mode === "signup"
-                ? "Create a free account to browse opportunities, choose the categories you want to see, save opportunities to your archive, and set up My Profile for personalised matches."
-                : "Sign in to browse opportunities, see your saved archive, ask Scout, the site assistant, and get personalised matches from My Profile."}
+                ? "Free account. Save listings and get personalised matches."
+                : "Your saved listings and personalised matches."}
             </p>
             <label className="mt-3 block text-xs font-medium text-stone-600">
               Email

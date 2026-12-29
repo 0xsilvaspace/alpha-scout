@@ -12,49 +12,49 @@ const SECTIONS: { heading: string; body: string[] }[] = [
   {
     heading: "The short version",
     body: [
-      "Alpha Scout is free to browse without an account. If you create an account, we store your email address and the things you choose to save, so they follow you across devices. Your information is never sold and never shown publicly.",
+      "Free to browse without an account. With an account, we store your email and what you save, so they follow you across devices. Never sold, never shown publicly.",
     ],
   },
   {
     heading: "What we store, and where",
     body: [
-      "Account: your email address and a securely hashed password, held by Supabase, our database and sign-in provider. We never see your password itself.",
-      "Saved deals: the listings you save to your Archive, stored in Supabase when you are signed in, and in your browser storage on your device.",
-      "Edit your choices: the categories and sub-options you pick for your dashboard, stored in Supabase and in your browser storage.",
-      "My Profile: the optional questionnaire answers behind your For You matches, such as your status, field, education, interests, the optional profile summary you write in your own words, and, only if you choose to give them, your gender and age range, which are used to screen women-only and age-limited listings in For You. Keywords from that summary are matched against listing text to sharpen your For You results. This is stored in Supabase under your account, with a copy in your browser storage. It is used only to rank listings for you. It is never shown publicly, never added to listings, and never shared.",
-      "Feedback: the message you send, its category, the listing it refers to if you reported one, and the page you sent it from. If you are signed in, it is attached to your account. If you are not, you may leave an optional contact email for a reply. To fight spam we also store a one-way hashed form of your IP address, which cannot be turned back into the address, and your browser type. Feedback is readable only by the Alpha Scout team in our database. It is never published.",
-      "Ask Scout: how many questions you have asked today, so daily limits work fairly. Questions that need a judgement answer are sent to an AI model provider to generate the reply. Do not paste passwords or other secrets into Ask Scout.",
+      "Account: your email and a securely hashed password, held by Supabase. We never see your password.",
+      "Saved deals: your Archive, in Supabase when signed in and in your browser storage.",
+      "Edit your choices: your categories and sub-options, in Supabase and browser storage.",
+      "My Profile: your optional answers, including summary, gender and age range if you give them. Used only to match and screen listings for you in For You. Stored in Supabase under your account, with a copy in browser storage. Never public, never shared.",
+      "Feedback: your message, category, the listing reported if any, and the page sent from. Attached to your account if signed in; otherwise an optional contact email. For spam control, a one-way hashed IP address and browser type. Readable only by the Alpha Scout team. Never published.",
+      "Ask Scout: your daily question count, for fair limits. Questions needing a judgement answer go to an AI model provider. Do not paste passwords or secrets.",
     ],
   },
   {
     heading: "Cookies and browser storage",
     body: [
-      "We use browser storage on your device for your sign-in session, saved deals, choices and profile, so the site remembers you. We use Vercel Analytics for basic, aggregated page-view counts. We do not use advertising cookies and we do not track you across other websites.",
+      "Browser storage holds your session, saved deals, choices and profile. Vercel Analytics gives aggregated page-view counts. No advertising cookies, no tracking across sites.",
     ],
   },
   {
     heading: "What we never do",
     body: [
-      "We never sell your information. We never show your profile, saved deals or feedback to other users. We never ask you to pay to apply for a listing through this site.",
+      "We never sell your information, show it to other users, or ask you to pay to apply.",
     ],
   },
   {
     heading: "Editing and deleting your information",
     body: [
-      "You can edit your choices and your profile at any time after signing in. Delete profile in My Profile removes your questionnaire answers, profile summary, gender and age range from our database and from your device.",
-      "To delete your whole account and everything attached to it, send us a message through the Give feedback button from the email address on the account, saying you want your account deleted. We will confirm and remove it.",
+      "Edit choices and profile anytime after signing in. Delete profile removes your answers from our database and your device.",
+      "To delete your account and everything attached, message us through Give feedback from the account email. We will confirm and remove it.",
     ],
   },
   {
     heading: "Links to official pages",
     body: [
-      "Every listing links to the official page of the organisation offering it. Once you leave Alpha Scout, that organisation's own privacy policy applies to anything you submit there. Always check eligibility, deadlines and terms on the official source before you apply.",
+      "Listings link to official pages. Once you leave Alpha Scout, that organisation's privacy policy applies. Check eligibility, deadlines and terms there before applying.",
     ],
   },
   {
     heading: "Changes to this note",
     body: [
-      "If what we store changes, this page changes with it. Last updated 29 December 2026.",
+      "If what we store changes, this page changes. Last updated 29 December 2026.",
     ],
   },
 ];

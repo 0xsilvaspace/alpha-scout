@@ -240,7 +240,7 @@ export default function Chatbot({ signedIn }: { signedIn: boolean }) {
                 Ask Scout
               </h2>
               <p className="text-xs text-stone-500">
-                Answers come from the opportunities listed on this site.
+                Answers from listings on this site.
               </p>
             </div>
             <button
@@ -260,9 +260,7 @@ export default function Chatbot({ signedIn }: { signedIn: boolean }) {
           >
             {messages.length === 0 ? (
               <p className="text-sm leading-relaxed text-stone-500">
-                Ask for a summary of an opportunity, or a briefing on what
-                it needs: eligibility, deadline, steps and the official
-                source.
+                Ask about any listing: eligibility, deadline, next steps.
               </p>
             ) : (
               <div className="flex flex-col gap-3">

@@ -275,22 +275,22 @@ export interface ProfileInterest {
 
 const FIELD_INTEREST_EXPLANATIONS: Record<string, string> = {
   "tech-engineering":
-    "Software, hardware, data and engineering roles and study. Suits builders and problem solvers.",
+    "Software, hardware, data and engineering.",
   "health-medicine":
-    "Medicine, nursing, public health and lab work. Suits people who want to care for or study health.",
+    "Medicine, nursing, public health and lab work.",
   "business-finance":
-    "Banking, accounting, sales, marketing and startups. Suits people who like numbers, deals and customers.",
-  law: "Legal practice, policy and compliance. Suits careful readers who like rules and argument.",
+    "Banking, accounting, sales, marketing and startups.",
+  law: "Legal practice, policy and compliance.",
   education:
-    "Teaching, training and education programmes. Suits people who like helping others learn.",
+    "Teaching, training and education programmes.",
   "agriculture-environment":
-    "Farming, food, climate and conservation. Suits people who want work that feeds and protects.",
+    "Farming, food, climate and conservation.",
   "arts-media":
-    "Film, journalism, design and writing. Suits storytellers and makers.",
+    "Film, journalism, design and writing.",
   "social-sciences":
-    "Economics, psychology, politics and development studies. Suits people who study how society works.",
+    "Economics, psychology, politics and development.",
   "public-ngo":
-    "Government, UN agencies and charities. Suits people who want public impact work.",
+    "Government, UN agencies and charities.",
 };
 
 export const PROFILE_INTERESTS: ProfileInterest[] = [
@@ -306,7 +306,7 @@ export const PROFILE_INTERESTS: ProfileInterest[] = [
     id: "web3",
     label: "Crypto & Web3",
     explanation:
-      "Blockchains, tokens, NFT mints and testnets. Suits the curious; many listings need only a wallet.",
+      "Blockchains, tokens, NFT mints and testnets.",
     tracks: ["crypto"],
     keywords: ["web3", "blockchain", "crypto", "nft", "testnet", "airdrop"],
   },
@@ -314,7 +314,7 @@ export const PROFILE_INTERESTS: ProfileInterest[] = [
     id: "ai-tools",
     label: "AI tools",
     explanation:
-      "Free AI assistants, credits and student offers. Suits anyone who wants to work faster with AI.",
+      "Free AI assistants, credits and student offers.",
     tracks: ["ai-tools"],
     keywords: ["ai tool", "artificial intelligence", "chatbot", "credits"],
   },
@@ -322,7 +322,7 @@ export const PROFILE_INTERESTS: ProfileInterest[] = [
     id: "research",
     label: "Research",
     explanation:
-      "Labs, studies and academic programmes. Suits people who like questions, data and deep focus.",
+      "Labs, studies and academic programmes.",
     tracks: ["fellowships", "scholarships", "internships"],
     keywords: ["research", "laboratory", "postdoctoral", "researcher"],
   },
@@ -330,7 +330,7 @@ export const PROFILE_INTERESTS: ProfileInterest[] = [
     id: "remote-work",
     label: "Remote work",
     explanation:
-      "Work from home for employers anywhere. Suits people with a laptop and steady internet.",
+      "Work from home, for employers anywhere.",
     tracks: ["jobs"],
     keywords: ["remote", "work from home", "distributed"],
   },
@@ -338,7 +338,7 @@ export const PROFILE_INTERESTS: ProfileInterest[] = [
     id: "no-experience",
     label: "Starting with no experience",
     explanation:
-      "Entry points that welcome beginners: trainee roles, free tools, mints and learning offers. No track record needed.",
+      "Trainee roles, free tools and learning offers for beginners.",
     keywords: [
       "entry level",
       "entry-level",

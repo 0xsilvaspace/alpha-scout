@@ -236,15 +236,15 @@ function SubFilters<T extends string>({
 const HOW_IT_WORKS: { title: string; text: string }[] = [
   {
     title: "1. Sourced",
-    text: "We scan official sources for free scholarships, grants, internships, hackathons, competitions, jobs and tools that are open to Nigerians.",
+    text: "Free opportunities open to Nigerians, from official sources.",
   },
   {
     title: "2. Checked",
-    text: "Listings marked Source verified were checked for eligibility, cost and deadline on the official page. Listings marked Not yet verified are still being checked, so confirm the details on the official source. A small number of free trials ask for a card, and those cards say so.",
+    text: "Source verified means checked on the official page. Not yet verified means still being checked. Card-required trials say so.",
   },
   {
     title: "3. Updated",
-    text: "The list refreshes every 24 hours. Save an opportunity to your archive to keep it for later.",
+    text: "Updated every 24 hours. Save listings to your archive.",
   },
 ];
 
@@ -1347,7 +1347,7 @@ export default function Home() {
                     setForYouPrompt(false);
                     setProfileLoaded(false);
                   }}
-                  className="order-last ml-auto min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-medium text-stone-600 hover:border-stone-400 sm:px-2.5 sm:text-xs"
+                  className="ml-auto min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-medium text-stone-600 hover:border-stone-400 sm:px-2.5 sm:text-xs"
                 >
                   Sign out
                 </button>
@@ -1356,7 +1356,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setAuthOpen(true)}
-                className="min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-medium text-stone-700 hover:border-stone-400 sm:px-2.5 sm:text-xs"
+                className="ml-auto min-h-9 whitespace-nowrap rounded-md border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-medium text-stone-700 hover:border-stone-400 sm:ml-0 sm:px-2.5 sm:text-xs"
               >
                 Sign in
               </button>
@@ -1394,11 +1394,7 @@ export default function Home() {
               Free opportunities, checked against official sources.
             </h1>
             <p className="mt-2.5 max-w-lg text-[13px] leading-relaxed text-stone-600 sm:mt-4 sm:text-base">
-              Scholarships, grants, internships, hackathons,
-              competitions, remote jobs and free tools, open to
-              Nigerians and updated every 24 hours. Most listings are
-              verified against the official source, and every card shows
-              whether it is verified or not yet verified.
+              Scholarships, jobs, internships, grants and free tools, open to Nigerians, updated daily. Cards show if a listing is source verified.
             </p>
             <div className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
               <a
@@ -1451,7 +1447,7 @@ export default function Home() {
               initial={onboardingInitial}
               initialSubChoices={{}}
               heading="What are you interested in?"
-              intro="Choose the categories you want to see on your dashboard. Select as many as you like, or none at all. You can change this at any time from “Edit my choices”."
+              intro="Pick categories for your dashboard. Change anytime."
               saveLabel="Continue to my dashboard"
               onSave={handleSaveInterests}
             />
@@ -1504,15 +1500,14 @@ export default function Home() {
                   {!profileLoaded
                     ? "Loading your profile."
                     : forYouActive
-                      ? "Every tab now shows listings matched to your profile, best fit first, within your chosen categories. Turn it off to see the full catalogue."
+                      ? "Matched to your profile, best fit first. Off shows everything."
                       : profileThin
-                        ? "Switch to a version of Alpha Scout matched to your profile. Set up My Profile first, with at least two answers."
-                        : "Switch to a version of Alpha Scout matched to your profile: every tab shows your best fits first."}
+                        ? "Listings matched to your profile. Set up My Profile with at least two answers."
+                        : "Listings matched to your profile, best fit first."}
                 </p>
                 {forYouPrompt && profileThin && profileLoaded ? (
                   <p className="mt-1 text-[13px] font-medium text-amber-800">
-                    Add at least two answers to My Profile and For You
-                    turns on with your matched tabs.
+                    Add two answers and For You turns on.
                   </p>
                 ) : null}
               </div>
@@ -1936,13 +1931,13 @@ export default function Home() {
               rangeEnd={rangeEnd}
               summary={
                 forYouActive && search.trim() !== ""
-                  ? "Searching your matched listings only. Use Search everything to look across the full catalogue."
+                  ? "Searching your matches only."
                   : showAllSections
                   ? `${displayActive.length} ${forYouActive ? "matched opportunities" : "active opportunities"} across ${allSections.length} categories, Scholarships first. Open a category tab, or search, to see everything in one list.`
                   : tab === "jobs"
                   ? `${jobsShownTotal} jobs in ${showDirectSection && showAiSection ? "two sections" : "this section"}: ${showDirectSection ? `${jobsDirect.length} direct employer roles` : ""}${showDirectSection && showAiSection ? ", " : ""}${showAiSection ? `${jobsAiTraining.length} AI training platform listings` : ""}`
                   : forYouActive
-                  ? "Matched to your profile, best fit first. Reasons on each card say why, and a check-fit note flags a requirement to confirm on the official page."
+                  ? "Matched to your profile, best fit first."
                   : undefined
               }
             />
@@ -1956,9 +1951,7 @@ export default function Home() {
                 >
                   Search everything
                 </button>
-                <span className="text-stone-400">
-                  turns For You off and keeps your search.
-                </span>
+                
               </div>
             ) : null}
           </div>
@@ -1983,10 +1976,7 @@ export default function Home() {
                     No matches in this view yet
                   </h2>
                   <p className="mx-auto mt-1 max-w-md text-sm text-stone-500">
-                    Nothing here fits your profile and chosen
-                    categories yet. Add more answers to My Profile,
-                    widen Edit my choices, or turn For You off to see
-                    the full catalogue.
+                    Add profile answers, widen your choices, or turn For You off.
                   </p>
                   <div className="mt-4 flex flex-wrap justify-center gap-2">
                     <button
@@ -2011,8 +2001,7 @@ export default function Home() {
                     You have not selected any categories yet
                   </h2>
                   <p className="mx-auto mt-1 max-w-md text-sm text-stone-500">
-                    Choose the categories you want to see, and your
-                    dashboard will fill with matching opportunities.
+                    Pick categories to fill your dashboard.
                   </p>
                   <button
                     type="button"
@@ -2028,8 +2017,7 @@ export default function Home() {
                     No opportunities match this view
                   </h2>
                   <p className="mx-auto mt-1 max-w-md text-sm text-stone-500">
-                    Try clearing a filter, switching tabs, or searching
-                    for a different keyword.
+                    Clear a filter or try another search.
                   </p>
                 </>
               )}
@@ -2080,9 +2068,7 @@ export default function Home() {
                         Direct employer roles · {jobsDirect.length}
                       </h2>
                       <p className="mt-1 max-w-3xl text-sm text-stone-500">
-                        Professional roles you apply for directly with the
-                        employer, through that employer&apos;s own
-                        application page.
+                        Apply directly with the employer.
                       </p>
                       {jobsDirect.length > 0 ? (
                         <>
@@ -2119,11 +2105,7 @@ export default function Home() {
                         AI training platforms · {jobsAiTraining.length}
                       </h2>
                       <p className="mt-1 max-w-3xl text-sm text-stone-500">
-                        Contract work training, annotating or evaluating AI
-                        models, taken on through a platform such as Mercor,
-                        micro1 or Turing. These are not direct employer
-                        jobs, and the platform, not an employer, is who you
-                        contract with.
+                        Contract AI training work through platforms like Mercor, micro1 or Turing. Not direct employer jobs.
                       </p>
                       {jobsAiTraining.length > 0 ? (
                         <>
@@ -2173,8 +2155,7 @@ export default function Home() {
                     {archivedVisible.length === 1 ? "deal" : "deals"}
                   </h2>
                   <p className="mt-1 text-xs text-stone-500">
-                    These closing dates have passed, so the deals left the
-                    board. They stay here because you saved them.
+                    Expired. Kept because you saved them.
                   </p>
                   <div className="mx-auto mt-4 grid w-full grid-cols-1 justify-items-stretch gap-3 min-[380px]:grid-cols-2 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
                     {archivedVisible.map((deal) => renderDealCard(deal))}
@@ -2230,13 +2211,7 @@ export default function Home() {
         <footer className="border-t border-stone-200 py-6 text-center text-xs leading-relaxed text-stone-500">
           <p className="text-xs font-medium text-stone-600">A note</p>
           <p className="mx-auto mt-1 max-w-2xl">
-            Always check eligibility, deadlines and terms on the official
-            source before you apply. Listings change, and some sources are
-            roundups, not the official page. Alpha Scout never asks you
-            to pay to apply through this site. A small number of free
-            trials ask for a card, and those cards say so. Never pay an
-            application, deposit or activation fee for a listing marked
-            free.
+            Check eligibility, deadlines and terms on the official source. Some sources are roundups. Never pay to apply for a listing marked free. Card-required trials say so.
           </p>
           <p className="mt-3">
             <a href="/privacy" className="font-medium text-emerald-800 hover:underline">
@@ -2261,7 +2236,7 @@ export default function Home() {
               initial={interests}
               initialSubChoices={subChoices}
               heading="Edit my choices"
-              intro="Choose the categories you want to see on your dashboard. Select as many as you like, or none at all. Your dashboard, including the total and the number closing soon, will only count the categories you select here. For You mode matches within these categories."
+              intro="Pick categories for your dashboard. For You matches within them."
               onSave={handleSaveInterests}
               onClose={() => setPickerOpen(false)}
             />

@@ -146,11 +146,7 @@ export default function ProfilePanel({
               My Profile
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-stone-600">
-              Answer what you like and For You mode switches every
-              tab to listings matched to you, best fit first. Every
-              question is optional. More answers mean sharper
-              matches. This is separate from Edit your choices,
-              which picks categories.
+              Optional. More answers mean sharper For You matches.
             </p>
           </div>
           <button
@@ -178,19 +174,14 @@ export default function ProfilePanel({
             />
           </div>
           <p className="mt-1.5 text-xs text-stone-500">
-            {filled} of {total} answered.{" "}
-            {filled === 0
-              ? "Start anywhere. Even two answers sharpen your matches."
-              : filled < total
-                ? "More answers mean sharper matches."
-                : "Complete. Your matches are as sharp as they get."}
+            {filled} of {total} answered.
+            {filled === total ? " Complete." : ""}
           </p>
         </div>
 
         {!signedIn ? (
           <p className="mt-4 rounded-md border border-stone-200 bg-stone-50 px-3 py-2 text-sm text-stone-600">
-            You can fill this in without an account. It saves on this
-            device only.{" "}
+            Saves on this device only.{" "}
             <button
               type="button"
               onClick={onSignIn}
@@ -198,7 +189,7 @@ export default function ProfilePanel({
             >
               Sign in
             </button>{" "}
-            to save it to your account and use it on other devices.
+            to save it to your account.
           </p>
         ) : null}
 
@@ -267,7 +258,7 @@ export default function ProfilePanel({
                 className="mt-2 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900"
               />
               <span className="mt-1 block text-xs text-stone-500">
-                Separate with commas. Listings mentioning them rank higher.
+                Separate with commas.
               </span>
             </label>
           </div>
@@ -334,12 +325,7 @@ export default function ProfilePanel({
               />
             </div>
             <p className="mt-2 text-xs leading-relaxed text-stone-500">
-              Some opportunities are for women only, and some have age
-              limits. Answering lets For You screen those out when they
-              do not fit you. Age is a range only, no exact age is
-              stored. Both are optional, they do not count toward
-              profile completeness, and deleting your profile removes
-              them.
+              Optional. Helps For You screen women-only and age-limited listings.
             </p>
           </div>
 
@@ -422,11 +408,7 @@ export default function ProfilePanel({
               <span className="font-normal text-stone-400">(optional)</span>
             </span>
             <span className="mt-1 block text-xs leading-relaxed text-stone-500">
-              Tell Alpha Scout about yourself in a few lines: your
-              background, what you have built or studied, what you
-              are looking for. Keywords from your summary help match
-              listings to you, so For You shows what fits your
-              story, not just your categories.
+              Your background and what you are looking for. Keywords help matching.
             </span>
             <textarea
               value={profile.summary}
@@ -447,8 +429,7 @@ export default function ProfilePanel({
               <span className="font-normal text-stone-400">(optional)</span>
             </legend>
             <p className="mt-1 text-sm text-stone-600">
-              No experience needed. Pick what sounds like you, and
-              listings in those areas rank higher for you.
+              Pick what sounds like you.
             </p>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {PROFILE_INTERESTS.map((interest) => {
@@ -485,13 +466,11 @@ export default function ProfilePanel({
           <div className="rounded-md border border-stone-200 bg-stone-50 px-3 py-2.5 text-xs leading-relaxed text-stone-600">
             <p className="font-semibold text-stone-900">Your privacy</p>
             <p className="mt-1">
-              Your answers, including your profile summary, gender and age range if you give them, are used only to match and rank listings for you, including screening women-only and age-limited listings.{" "}
+              Used only to match listings for you.{" "}
               {signedIn
-                ? "They are saved to your account, visible only to you."
-                : "Without an account they stay in this browser on this device."}{" "}
-              They are never shown publicly, never added to listings,
-              and never shared. The profile is optional, browsing never
-              requires it, and you can edit or delete it at any time.{" "}
+                ? "Saved to your account, visible only to you."
+                : "Stays on this device."}{" "}
+              Never public, never shared. Edit or delete anytime.{" "}
               <a href="/privacy" className="font-medium text-emerald-800 hover:underline">
                 Read the privacy note
               </a>

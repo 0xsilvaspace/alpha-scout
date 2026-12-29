@@ -261,10 +261,7 @@ export default function InterestPicker({
       </div>
 
       <p className="mt-4 text-xs leading-relaxed text-stone-500">
-        You can change this at any time from “Edit my choices”. Your
-        dashboard, including the total and the number closing soon,
-        will only count the categories and sub-options you select
-        here. Search still reaches everything.
+        Change anytime in Edit my choices. Search reaches everything.
       </p>
       <button
         type="button"

@@ -152,9 +152,7 @@ export default function FeedbackPanel({
               Tell us what to fix, add or remove
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-stone-600">
-              What is missing? What is wrong? What should be added, and
-              what should come off? Found a broken link? Say it here and
-              it goes straight to the team.
+              Missing, wrong, or broken? Tell us.
             </p>
           </div>
           <button
@@ -233,12 +231,12 @@ export default function FeedbackPanel({
                 rows={4}
                 placeholder={
                   category === "broken-link"
-                    ? "Which listing has a broken link, and what happens when you open it?"
+                    ? "Which listing, and what happens?"
                     : category === "missing"
-                      ? "What opportunity or category is missing from Alpha Scout?"
+                      ? "What is missing?"
                       : category === "remove"
                         ? "Which listing should come off, and why?"
-                        : "Write your feedback here. Specifics help most: name the listing or category."
+                        : "Name the listing or category if you can."
                 }
                 className="w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-green-800 focus:outline-none focus:ring-1 focus:ring-green-800"
               />
@@ -285,8 +283,8 @@ export default function FeedbackPanel({
 
             <p className="mt-2 text-xs text-stone-500">
               {userEmail
-                ? "You are signed in, so this feedback is attached to your account."
-                : "No account needed. Sign in if you want your feedback attached to your account and your saved archive synced."}{" "}
+                ? "Attached to your account."
+                : "No account needed."}{" "}
               {message.length}/{FEEDBACK_MESSAGE_MAX} characters.{" "}
               <a href="/privacy" className="font-medium text-emerald-800 hover:underline">
                 How feedback is handled
