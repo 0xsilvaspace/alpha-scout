@@ -1,0 +1,28 @@
+name: Direct jobs intake (read-only)
+
+# Reads employers' public job APIs (Greenhouse, Lever, Ashby, Workable,
+# SmartRecruiters, Recruitee) and writes pipeline-output/jobs-intake.json
+# as a run artifact. No secrets, no database writes, no commits.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx pipeline/jobs-intake.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jobs-intake
+          path: pipeline-output/jobs-intake.json
+          retention-days: 14
