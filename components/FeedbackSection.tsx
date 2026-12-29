@@ -6,14 +6,15 @@ import {
   FEEDBACK_CATEGORIES,
   FEEDBACK_CATEGORY_LABELS,
   FEEDBACK_MESSAGE_MAX,
-  type FeedbackCategory,
+  closeFeedbackPanel,
+  initialFeedbackPanelState,
+  openFeedbackPanel,
+  resetFeedbackPanel,
+  type FeedbackPanelState,
+  type FeedbackPrefill,
 } from "@/lib/feedback";
 
-export interface FeedbackPrefill {
-  category: FeedbackCategory;
-  dealId?: number;
-  dealTitle?: string;
-}
+export type { FeedbackPrefill };
 
 interface FeedbackPanelProps {
   open: boolean;
@@ -37,18 +38,38 @@ export default function FeedbackPanel({
   userEmail,
   prefill,
 }: FeedbackPanelProps) {
-  const [category, setCategory] = useState<FeedbackCategory>("missing");
-  const [message, setMessage] = useState("");
+  const [panel, setPanel] = useState<FeedbackPanelState>(
+    initialFeedbackPanelState,
+  );
+  const { category, message, deal } = panel;
   const [contactEmail, setContactEmail] = useState("");
   const [website, setWebsite] = useState("");
-  const [deal, setDeal] = useState<{ id: number; title: string } | null>(
-    null,
-  );
   const [state, setState] = useState<
     "idle" | "sending" | "sent" | "error"
   >("idle");
   const [error, setError] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  // Apply the open or close transition as soon as the props change,
+  // during render, so the panel never paints the previous listing.
+  // Each report click passes a fresh prefill object, so opening a
+  // report for listing B after closing listing A always replaces
+  // the prefill. Closing clears the listing context (see
+  // lib/feedback.ts for the exact rules).
+  const [applied, setApplied] = useState<{
+    open: boolean;
+    prefill: FeedbackPrefill | null;
+  }>({ open: false, prefill: null });
+  if (open !== applied.open || (open && (prefill ?? null) !== applied.prefill)) {
+    setApplied({ open, prefill: open ? (prefill ?? null) : null });
+    setPanel((prev) =>
+      open ? openFeedbackPanel(prev, prefill ?? null) : closeFeedbackPanel(prev),
+    );
+    setError("");
+    if (open) setState((prev) => (prev === "sent" ? "idle" : prev));
+  }
 
   useEffect(() => {
     if (userEmail) setContactEmail((prev) => prev || userEmail);
@@ -56,23 +77,8 @@ export default function FeedbackPanel({
 
   useEffect(() => {
     if (!open) return;
-    if (prefill) {
-      setCategory(prefill.category);
-      setDeal(
-        prefill.dealId && prefill.dealTitle
-          ? { id: prefill.dealId, title: prefill.dealTitle }
-          : null,
-      );
-      setMessage((prev) =>
-        prev ||
-        (prefill.dealTitle
-          ? `Report: expired, suspicious or broken link. Listing: ${prefill.dealTitle}. `
-          : ""),
-      );
-    }
-    setState((prev) => (prev === "sent" ? "idle" : prev));
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") onCloseRef.current();
     };
     document.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
@@ -83,7 +89,7 @@ export default function FeedbackPanel({
       document.body.style.overflow = prevOverflow;
       clearTimeout(t);
     };
-  }, [open, prefill, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -116,8 +122,9 @@ export default function FeedbackPanel({
         return;
       }
       setState("sent");
-      setMessage("");
-      setDeal(null);
+      setPanel(resetFeedbackPanel());
+      setWebsite("");
+      setError("");
     } catch {
       setError("Feedback could not be sent. Check your connection and try again.");
       setState("error");
@@ -188,7 +195,13 @@ export default function FeedbackPanel({
                     key={id}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setCategory(id)}
+                    onClick={() =>
+                      setPanel((prev) => ({
+                        ...prev,
+                        category: id,
+                        categoryFromPrefill: false,
+                      }))
+                    }
                     className={
                       "rounded-full border px-3 py-1.5 text-xs font-medium " +
                       (active
@@ -207,7 +220,9 @@ export default function FeedbackPanel({
               <textarea
                 ref={textareaRef}
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                onChange={(e) =>
+                  setPanel((prev) => ({ ...prev, message: e.target.value }))
+                }
                 maxLength={FEEDBACK_MESSAGE_MAX}
                 rows={4}
                 placeholder={

@@ -42,6 +42,103 @@ export type FeedbackParse =
   | { ok: true; value: FeedbackInput; honeypot: boolean }
   | { ok: false; error: string };
 
+/** Set when the panel is opened from a listing card's report button. */
+export interface FeedbackPrefill {
+  category: FeedbackCategory;
+  dealId?: number;
+  dealTitle?: string;
+}
+
+/**
+ * Panel form state and its open, close and reset transitions, kept
+ * pure here so the listing attribution rules are testable without
+ * rendering. The rule that matters (Kenneth, 29 Dec 2026): opening
+ * a report for a listing always shows that listing, never the one
+ * from a previous open, and closing clears the listing context so
+ * a generic open never carries a stale listing or starter message.
+ * Text the user typed themselves survives a close and a generic
+ * reopen, with the auto-generated starter stripped off.
+ */
+export interface FeedbackPanelState {
+  category: FeedbackCategory;
+  message: string;
+  deal: { id: number; title: string } | null;
+  /** Exact starter message the panel generated, if any. */
+  starterMessage: string | null;
+  /** True while the selected category came from a listing prefill. */
+  categoryFromPrefill: boolean;
+}
+
+export const initialFeedbackPanelState: FeedbackPanelState = {
+  category: "missing",
+  message: "",
+  deal: null,
+  starterMessage: null,
+  categoryFromPrefill: false,
+};
+
+export function feedbackStarterMessage(dealTitle: string): string {
+  return `Report: expired, suspicious or broken link. Listing: ${dealTitle}. `;
+}
+
+/** The user's own words: message minus the generated starter. */
+function draftWithoutStarter(state: FeedbackPanelState): string {
+  const { message, starterMessage } = state;
+  if (!starterMessage) return message;
+  if (message === starterMessage) return "";
+  if (message.startsWith(starterMessage)) {
+    return message.slice(starterMessage.length).trimStart();
+  }
+  return message;
+}
+
+export function openFeedbackPanel(
+  state: FeedbackPanelState,
+  prefill: FeedbackPrefill | null,
+): FeedbackPanelState {
+  if (prefill) {
+    // A report open always replaces the prefill wholesale: new
+    // listing, new starter message, nothing carried over.
+    const starterMessage = prefill.dealTitle
+      ? feedbackStarterMessage(prefill.dealTitle)
+      : null;
+    return {
+      category: prefill.category,
+      message: starterMessage ?? "",
+      deal:
+        prefill.dealId && prefill.dealTitle
+          ? { id: prefill.dealId, title: prefill.dealTitle }
+          : null,
+      starterMessage,
+      categoryFromPrefill: true,
+    };
+  }
+  // Generic open: no listing, no starter, keep any user draft.
+  return {
+    category: state.categoryFromPrefill ? "missing" : state.category,
+    message: draftWithoutStarter(state),
+    deal: null,
+    starterMessage: null,
+    categoryFromPrefill: false,
+  };
+}
+
+export function closeFeedbackPanel(
+  state: FeedbackPanelState,
+): FeedbackPanelState {
+  return {
+    category: state.categoryFromPrefill ? "missing" : state.category,
+    message: draftWithoutStarter(state),
+    deal: null,
+    starterMessage: null,
+    categoryFromPrefill: false,
+  };
+}
+
+export function resetFeedbackPanel(): FeedbackPanelState {
+  return { ...initialFeedbackPanelState };
+}
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function cleanText(value: unknown, max: number): string {
