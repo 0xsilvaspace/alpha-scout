@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 730 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-28T22:58:26.532Z): same ids, titles, tracks, estimated values,
+ * The 728 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-29T00:00:26.439Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -574,22 +574,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
     verification: "verified",
     riskNote: "Turing LLM S2 Annotator (Computer-Use Agent Trajectories), rolling, 5-week contract, live role, remote, min 20 hrs/week with 4 hrs PST overlap, 2-5 yrs software dev/tech support, Python/Bash + Linux, 60-min take-home assessment, Nigeria named verbatim in the location list. Pay not stated — 'competitive compensation based on your expertise'.",
-    status: "active",
-  },
-  {
-    id: 153,
-    title: "Inception Mercury 3 — 100M Free Tokens (API closes 28 Dec 2026)",
-    track: "ai-tools",
-    estimatedValue: "100M free tokens",
-    valueUsd: 35,
-    eligibility: "Open worldwide including Nigeria",
-    costType: "truly-free",
-    expiresOn: "2026-12-28",
-    sourceUrl: "https://www.inceptionlabs.ai/models",
-    requirements: "Inception Labs account; API key",
-    actionSteps: "1. Sign up on inceptionlabs.ai. 2. Get an API key. 3. Use tokens before the API closes 28 Dec 2026.",
-    verification: "verified",
-    riskNote: "Inception Mercury 3, 100M free tokens, no payment details, fully available through 28 Dec 2026, then API winds down. Worth $10-35 at list pricing, not $50.",
     status: "active",
   },
   {
@@ -9191,22 +9175,6 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Read the official Stowers Summer Scholars page and FAQ. 2. Open the GradCAS application linked from the official page. 3. Write your lab-experience essay and statement of interest in Stowers labs. 4. Upload unofficial transcripts and request two recommendation letters via GradCAS. 5. Submit before the deadline; offers are made on a rolling basis, so apply early.",
     verification: "verified",
     riskNote: "Official key-dates panel says 16 Jan 2027 but several roundups cite 17 Jan 2027; submit by 16 Jan to be safe. Some eligibility text on the official page still shows stale 2026 dates, confirm cycle-specific details in the GradCAS portal.",
-    status: "active",
-  },
-  {
-    id: 1304,
-    title: "WinXDVD Christmas Mega Giveaway 2026 — 22 Free Software Gifts (Worth $1,029)",
-    track: "software",
-    estimatedValue: "22 free software licences worth $1,029 (WinX MediaTrans lifetime, Ashampoo Backup Pro 26, Driver Booster PRO, Glary Utilities Pro, Donemax Recorder and more)",
-    valueUsd: 1029,
-    eligibility: "Open worldwide; Windows software; no geographic restriction stated",
-    costType: "truly-free",
-    expiresOn: "2026-12-28",
-    sourceUrl: "https://www.winxdvd.com/giveaway/advent-calendar.htm",
-    requirements: "Windows PC; email address for some gifts (Driver Booster code is printed on the gift card itself)",
-    actionSteps: "1. Open the official WinXDVD Advent calendar page on a Windows PC. 2. Pick a gift (Round 1: 1-14 Dec, WinX MediaTrans headline; Round 2: 15-28 Dec, WinX DVD Copy Pro headline). 3. Copy the licence code shown on the gift card or enter your email where required. 4. Download and install the software from the official page. 5. Register/activate with the code before the round ends; claim Round 1 gifts before 14 Dec.",
-    verification: "verified",
-    riskNote: "Most licences are for one version with no free upgrades; some last 6-12 months only; daily copies per gift are limited (1,000/day) and may run out. The paid $39.95 Winxvideo AI deal on the same page is not part of the free giveaway.",
     status: "active",
   },
   {
