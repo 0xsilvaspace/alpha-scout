@@ -140,7 +140,7 @@ export default function FeedbackPanel({
       onClick={onClose}
     >
       <div
-        className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-green-800/30 bg-green-50 p-5 shadow-xl sm:rounded-lg"
+        className="max-h-[92vh] w-full min-w-0 max-w-full sm:max-w-xl overflow-y-auto rounded-t-2xl border border-green-800/30 bg-green-50 p-5 shadow-xl sm:rounded-lg"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start gap-3">

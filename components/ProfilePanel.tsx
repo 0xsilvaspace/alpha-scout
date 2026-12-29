@@ -48,7 +48,7 @@ function ChipGroup<T extends string>({
   onSelect: (value: T | "") => void;
 }) {
   return (
-    <fieldset>
+    <fieldset className="min-w-0">
       <legend className="text-sm font-semibold text-stone-900">
         {label} <span className="font-normal text-stone-400">(optional)</span>
       </legend>
@@ -62,7 +62,7 @@ function ChipGroup<T extends string>({
               aria-pressed={active}
               onClick={() => onSelect(active ? "" : option.id)}
               className={
-                "rounded-full border px-3 py-1.5 text-xs font-medium " +
+                "max-w-full whitespace-normal break-words rounded-full border px-3 py-1.5 text-left text-xs font-medium " +
                 (active
                   ? "border-green-800 bg-green-800 text-white"
                   : "border-stone-300 bg-white text-stone-600 hover:border-stone-400")
@@ -130,14 +130,14 @@ export default function ProfilePanel({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-stone-900/40 p-4 pt-10"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-x-hidden overflow-y-auto bg-stone-900/40 p-3 pt-6 sm:p-4 sm:pt-10"
       role="dialog"
       aria-modal="true"
       aria-label="My Profile"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl rounded-lg bg-white p-5 shadow-xl"
+        className="w-full min-w-0 max-w-full rounded-lg bg-white p-4 shadow-xl sm:max-w-2xl sm:p-5"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
@@ -194,7 +194,7 @@ export default function ProfilePanel({
         ) : null}
 
         <form
-          className="mt-5 space-y-6"
+          className="mt-5 min-w-0 space-y-6"
           onSubmit={(e) => {
             e.preventDefault();
             onSave(profile);
@@ -219,8 +219,8 @@ export default function ProfilePanel({
             onSelect={(field) => set({ field })}
           />
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block">
+          <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+            <label className="block min-w-0">
               <span className="text-sm font-semibold text-stone-900">
                 Graduation year{" "}
                 <span className="font-normal text-stone-400">
@@ -242,10 +242,10 @@ export default function ProfilePanel({
                       value !== "" && Number.isInteger(year) ? year : null,
                   });
                 }}
-                className="mt-2 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900"
+                className="mt-2 block w-full min-w-0 max-w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900"
               />
             </label>
-            <label className="block">
+            <label className="block min-w-0">
               <span className="text-sm font-semibold text-stone-900">
                 Skills or keywords{" "}
                 <span className="font-normal text-stone-400">(optional)</span>
@@ -255,7 +255,7 @@ export default function ProfilePanel({
                 placeholder="python, nursing, video editing"
                 value={profile.skills}
                 onChange={(e) => set({ skills: e.target.value })}
-                className="mt-2 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900"
+                className="mt-2 block w-full min-w-0 max-w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900"
               />
               <span className="mt-1 block text-xs text-stone-500">
                 Separate with commas.
@@ -270,8 +270,8 @@ export default function ProfilePanel({
             onSelect={(experience) => set({ experience })}
           />
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block">
+          <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+            <label className="block min-w-0">
               <span className="text-sm font-semibold text-stone-900">
                 Country you live in{" "}
                 <span className="font-normal text-stone-400">(optional)</span>
@@ -279,7 +279,7 @@ export default function ProfilePanel({
               <select
                 value={profile.residenceCountry}
                 onChange={(e) => set({ residenceCountry: e.target.value })}
-                className="mt-2 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900"
+                className="mt-2 block w-full min-w-0 max-w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900"
               >
                 <option value="">Not set</option>
                 {COUNTRY_OPTIONS.map((country) => (
@@ -289,7 +289,7 @@ export default function ProfilePanel({
                 ))}
               </select>
             </label>
-            <label className="block">
+            <label className="block min-w-0">
               <span className="text-sm font-semibold text-stone-900">
                 Nationality{" "}
                 <span className="font-normal text-stone-400">(optional)</span>
@@ -297,7 +297,7 @@ export default function ProfilePanel({
               <select
                 value={profile.nationality}
                 onChange={(e) => set({ nationality: e.target.value })}
-                className="mt-2 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900"
+                className="mt-2 block w-full min-w-0 max-w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900"
               >
                 <option value="">Not set</option>
                 {COUNTRY_OPTIONS.map((country) => (
@@ -329,7 +329,7 @@ export default function ProfilePanel({
             </p>
           </div>
 
-          <fieldset>
+          <fieldset className="min-w-0">
             <legend className="text-sm font-semibold text-stone-900">
               Where do you want opportunities?{" "}
               <span className="font-normal text-stone-400">(optional)</span>
@@ -354,7 +354,7 @@ export default function ProfilePanel({
                       })
                     }
                     className={
-                      "rounded-full border px-3 py-1.5 text-xs font-medium " +
+                      "max-w-full whitespace-normal break-words rounded-full border px-3 py-1.5 text-left text-xs font-medium " +
                       (active
                         ? "border-green-800 bg-green-800 text-white"
                         : "border-stone-300 bg-white text-stone-600 hover:border-stone-400")
@@ -367,7 +367,7 @@ export default function ProfilePanel({
             </div>
           </fieldset>
 
-          <fieldset>
+          <fieldset className="min-w-0">
             <legend className="text-sm font-semibold text-stone-900">
               Opportunity types you want{" "}
               <span className="font-normal text-stone-400">(optional)</span>
@@ -389,7 +389,7 @@ export default function ProfilePanel({
                       })
                     }
                     className={
-                      "rounded-full border px-3 py-1.5 text-xs font-medium " +
+                      "max-w-full whitespace-normal break-words rounded-full border px-3 py-1.5 text-left text-xs font-medium " +
                       (active
                         ? "border-green-800 bg-green-800 text-white"
                         : "border-stone-300 bg-white text-stone-600 hover:border-stone-400")
@@ -402,7 +402,7 @@ export default function ProfilePanel({
             </div>
           </fieldset>
 
-          <label className="block">
+          <label className="block min-w-0">
             <span className="text-sm font-semibold text-stone-900">
               Profile summary{" "}
               <span className="font-normal text-stone-400">(optional)</span>
@@ -415,15 +415,15 @@ export default function ProfilePanel({
               onChange={(e) => set({ summary: e.target.value })}
               maxLength={1000}
               rows={4}
-              placeholder="Recent Applied Physics graduate. I build robotics and embedded systems with ESP32, and I am looking for scholarships and roles in computer vision and edge AI."
-              className="mt-2 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm leading-relaxed text-stone-900"
+              placeholder="e.g. Final-year nursing student looking for scholarships and hospital internships."
+              className="mt-2 block w-full min-w-0 max-w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm leading-relaxed text-stone-900 [resize:vertical]"
             />
             <span className="mt-1 block text-right text-xs text-stone-400">
               {profile.summary.length}/1000
             </span>
           </label>
 
-          <fieldset>
+          <fieldset className="min-w-0">
             <legend className="text-sm font-semibold text-stone-900">
               Interests{" "}
               <span className="font-normal text-stone-400">(optional)</span>
@@ -431,7 +431,7 @@ export default function ProfilePanel({
             <p className="mt-1 text-sm text-stone-600">
               Pick what sounds like you.
             </p>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            <div className="mt-3 grid min-w-0 gap-2 sm:grid-cols-2">
               {PROFILE_INTERESTS.map((interest) => {
                 const active = profile.interests.includes(interest.id);
                 return (
@@ -445,7 +445,7 @@ export default function ProfilePanel({
                       })
                     }
                     className={
-                      "rounded-lg border p-3 text-left " +
+                      "min-w-0 max-w-full rounded-lg border p-3 text-left " +
                       (active
                         ? "border-green-800 bg-green-50"
                         : "border-stone-200 bg-white hover:border-stone-300")

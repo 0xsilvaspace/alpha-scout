@@ -78,7 +78,7 @@ export default function InterestPicker({
   };
 
   return (
-    <div className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
+    <div className="w-full min-w-0 max-w-full rounded-lg border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold tracking-tight text-stone-900">

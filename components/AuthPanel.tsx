@@ -374,7 +374,7 @@ export default function AuthPanel({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-sm rounded-lg border border-stone-200 bg-white p-5 shadow-lg"
+        className="w-full min-w-0 max-w-full rounded-lg sm:max-w-sm border border-stone-200 bg-white p-5 shadow-lg"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">

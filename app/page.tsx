@@ -2229,7 +2229,7 @@ export default function Home() {
           onClick={() => setPickerOpen(false)}
         >
           <div
-            className="w-full max-w-2xl"
+            className="w-full min-w-0 max-w-full sm:max-w-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <InterestPicker
