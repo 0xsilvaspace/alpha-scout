@@ -575,59 +575,85 @@ test("women-only listings screen by gender, topics do not", () => {
   assert.equal(enc.note, null);
 });
 
-test("age limits screen by year of birth, boundary stays check-fit", () => {
+test("age limits screen by age range band, straddle stays check-fit", () => {
   const youth = deal("Youth Leaders Programme", "fellowships", {
     eligibility: "Young people aged 18-29 in Nigeria.",
   });
-  const older = scoreDeal(youth, profile({ birthYear: 1990 }), NOW);
+  // Whole band outside the limit: excluded, above and below.
+  const older = scoreDeal(youth, profile({ ageRange: "31-35" }), NOW);
   assert.equal(older.excluded, true);
   assert.match(older.exclusionReason ?? "", /aged 18 to 29/);
-  const inside = scoreDeal(youth, profile({ birthYear: 2002 }), NOW);
+  assert.match(older.exclusionReason ?? "", /age range/);
+  assert.equal(
+    scoreDeal(youth, profile({ ageRange: "under-16" }), NOW).excluded,
+    true,
+  );
+  // Whole band inside: reason, no note.
+  const inside = scoreDeal(youth, profile({ ageRange: "21-25" }), NOW);
   assert.equal(inside.excluded, false);
   assert.ok(inside.reasons.includes("Within the age range"));
-  // Age 30 against a 29 cap could be a birthday boundary: note, not out.
-  const boundary = scoreDeal(youth, profile({ birthYear: 1996 }), NOW);
-  assert.equal(boundary.excluded, false);
-  assert.equal(boundary.tier, "check-fit");
-  assert.match(boundary.note ?? "", /close to your age/);
+  // Band straddling the limit: note, not out, either side.
+  for (const band of ["26-30", "16-20"] as const) {
+    const straddle = scoreDeal(youth, profile({ ageRange: band }), NOW);
+    assert.equal(straddle.excluded, false);
+    assert.equal(straddle.tier, "check-fit");
+    assert.match(straddle.note ?? "", /close to your age range/);
+  }
   // Unanswered: no screening at all.
   const unanswered = scoreDeal(youth, profile({}), NOW);
   assert.equal(unanswered.excluded, false);
   assert.equal(unanswered.note, null);
-  // Born-after wording and widest reading of several limits.
+  // Born-after wording converts to a cap the band logic reads:
+  // born after 1992 means aged 34 or younger in 2026.
   const bornAfter = deal("PhD Scholarship", "scholarships", {
     eligibility: "PhD applicants born after 1 Jan 1992.",
   });
   assert.equal(
-    scoreDeal(bornAfter, profile({ birthYear: 1985 }), NOW).excluded,
+    scoreDeal(bornAfter, profile({ ageRange: "36-40" }), NOW).excluded,
     true,
   );
+  assert.equal(
+    scoreDeal(bornAfter, profile({ ageRange: "31-35" }), NOW).excluded,
+    false,
+  );
+  // Widest reading of several limits: max 35 keeps 31 to 35 in.
   const levels = deal("Eiffel-style Scholarship", "scholarships", {
     requirements: "Master's age max 29, PhD max 35.",
   });
-  assert.equal(
-    scoreDeal(levels, profile({ birthYear: 1994 }), NOW).excluded,
-    false,
-  );
+  const levelsResult = scoreDeal(levels, profile({ ageRange: "31-35" }), NOW);
+  assert.equal(levelsResult.excluded, false);
+  assert.ok(levelsResult.reasons.includes("Within the age range"));
 });
 
-test("gender and birth year: backward compat, completeness unpenalised", () => {
+test("gender and age range: migration, backward compat, completeness", () => {
   const old = sanitizeProfile({ status: "student", field: "law" });
   assert.equal(old.gender, "");
-  assert.equal(old.birthYear, null);
-  const junk = sanitizeProfile({ gender: "x", birthYear: 1800 });
+  assert.equal(old.ageRange, "");
+  const junk = sanitizeProfile({ gender: "x", ageRange: "x", birthYear: 1800 });
   assert.equal(junk.gender, "");
-  assert.equal(junk.birthYear, null);
-  const kept = sanitizeProfile({ gender: "female", birthYear: 2001 });
+  assert.equal(junk.ageRange, "");
+  const kept = sanitizeProfile({ gender: "female", ageRange: "21-25" });
   assert.equal(kept.gender, "female");
-  assert.equal(kept.birthYear, 2001);
+  assert.equal(kept.ageRange, "21-25");
+  // A saved year of birth migrates to its band and is not kept.
+  const migrated = sanitizeProfile({
+    birthYear: new Date().getFullYear() - 23,
+  });
+  assert.equal(migrated.ageRange, "21-25");
+  assert.equal("birthYear" in migrated, false);
+  // An explicit band wins over a stale saved birth year.
+  const explicit = sanitizeProfile({
+    ageRange: "31-35",
+    birthYear: new Date().getFullYear() - 23,
+  });
+  assert.equal(explicit.ageRange, "31-35");
   // Sensitive answers do not change completeness either way.
   const base = profile({ status: "student", field: "law" });
   const withSensitive = profile({
     status: "student",
     field: "law",
     gender: "female",
-    birthYear: 2001,
+    ageRange: "21-25",
   });
   assert.deepEqual(
     profileCompleteness(withSensitive),

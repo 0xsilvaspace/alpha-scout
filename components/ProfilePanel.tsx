@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Trash2, X } from "lucide-react";
 import { FIELD_LABELS, type FieldKind } from "@/lib/classify";
 import {
+  AGE_RANGE_OPTIONS,
   COUNTRY_OPTIONS,
   EDUCATION_OPTIONS,
   EMPTY_PROFILE,
@@ -324,37 +325,21 @@ export default function ProfilePanel({
               value={profile.gender}
               onSelect={(gender) => set({ gender })}
             />
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <label className="block">
-                <span className="text-sm font-semibold text-stone-900">
-                  Year of birth{" "}
-                  <span className="font-normal text-stone-400">(optional)</span>
-                </span>
-                <input
-                  type="number"
-                  inputMode="numeric"
-                  min={1900}
-                  max={new Date().getFullYear()}
-                  placeholder="2002"
-                  value={profile.birthYear ?? ""}
-                  onChange={(e) => {
-                    const value = e.target.value.trim();
-                    const year = Number(value);
-                    set({
-                      birthYear:
-                        value !== "" && Number.isInteger(year) ? year : null,
-                    });
-                  }}
-                  className="mt-2 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900"
-                />
-              </label>
+            <div className="mt-4">
+              <ChipGroup
+                label="Age range"
+                options={AGE_RANGE_OPTIONS}
+                value={profile.ageRange}
+                onSelect={(ageRange) => set({ ageRange })}
+              />
             </div>
             <p className="mt-2 text-xs leading-relaxed text-stone-500">
               Some opportunities are for women only, and some have age
               limits. Answering lets For You screen those out when they
-              do not fit you. Both are optional, they do not count
-              toward profile completeness, and deleting your profile
-              removes them.
+              do not fit you. Age is a range only, no exact age is
+              stored. Both are optional, they do not count toward
+              profile completeness, and deleting your profile removes
+              them.
             </p>
           </div>
 
@@ -500,7 +485,7 @@ export default function ProfilePanel({
           <div className="rounded-md border border-stone-200 bg-stone-50 px-3 py-2.5 text-xs leading-relaxed text-stone-600">
             <p className="font-semibold text-stone-900">Your privacy</p>
             <p className="mt-1">
-              Your answers, including your profile summary, gender and year of birth if you give them, are used only to match and rank listings for you, including screening women-only and age-limited listings.{" "}
+              Your answers, including your profile summary, gender and age range if you give them, are used only to match and rank listings for you, including screening women-only and age-limited listings.{" "}
               {signedIn
                 ? "They are saved to your account, visible only to you."
                 : "Without an account they stay in this browser on this device."}{" "}

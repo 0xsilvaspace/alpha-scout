@@ -59,6 +59,17 @@ export type ProfileGender =
   | "non-binary"
   | "prefer-not-to-say";
 
+/** Age range band. Ranges only, never an exact age or birth year. */
+export type AgeRange =
+  | "under-16"
+  | "16-20"
+  | "21-25"
+  | "26-30"
+  | "31-35"
+  | "36-40"
+  | "41-50"
+  | "51-plus";
+
 export interface UserProfile {
   status: ProfileStatus | "";
   education: EducationLevel | "";
@@ -85,10 +96,11 @@ export interface UserProfile {
    */
   gender: ProfileGender | "";
   /**
-   * Optional year of birth, used only to screen clearly stated
-   * age limits in For You. Year only, never a full date of birth.
+   * Optional age range band, used only to screen clearly stated
+   * age limits in For You. A range only: no exact age and no
+   * year of birth is stored (Kenneth, 29 Dec 2026).
    */
-  birthYear: number | null;
+  ageRange: AgeRange | "";
 }
 
 export const EMPTY_PROFILE: UserProfile = {
@@ -105,7 +117,7 @@ export const EMPTY_PROFILE: UserProfile = {
   summary: "",
   interests: [],
   gender: "",
-  birthYear: null,
+  ageRange: "",
 };
 
 export const STATUS_OPTIONS: { id: ProfileStatus; label: string }[] = [
@@ -176,6 +188,29 @@ export const GENDER_OPTIONS: { id: ProfileGender; label: string }[] = [
   { id: "non-binary", label: "Non-binary" },
   { id: "prefer-not-to-say", label: "Prefer not to say" },
 ];
+
+export const AGE_RANGE_OPTIONS: {
+  id: AgeRange;
+  label: string;
+  min: number;
+  max: number;
+}[] = [
+  { id: "under-16", label: "Under 16", min: 0, max: 15 },
+  { id: "16-20", label: "16 to 20", min: 16, max: 20 },
+  { id: "21-25", label: "21 to 25", min: 21, max: 25 },
+  { id: "26-30", label: "26 to 30", min: 26, max: 30 },
+  { id: "31-35", label: "31 to 35", min: 31, max: 35 },
+  { id: "36-40", label: "36 to 40", min: 36, max: 40 },
+  { id: "41-50", label: "41 to 50", min: 41, max: 50 },
+  { id: "51-plus", label: "51 or over", min: 51, max: Infinity },
+];
+
+/** Band for an exact age, used only to migrate saved birth years. */
+function ageRangeForAge(age: number): AgeRange | "" {
+  return (
+    AGE_RANGE_OPTIONS.find((o) => age >= o.min && age <= o.max)?.id ?? ""
+  );
+}
 
 export const COUNTRY_OPTIONS: string[] = [
   "Nigeria",
@@ -300,7 +335,7 @@ const INTEREST_BY_ID = new Map(PROFILE_INTERESTS.map((i) => [i.id, i]));
 
 /**
  * How many answer groups are filled, out of the total groups.
- * Gender and year of birth are deliberately not counted: they are
+ * Gender and age range are deliberately not counted: they are
  * sensitive, optional screening answers, and skipping them must
  * never make a profile look less complete.
  */
@@ -380,16 +415,20 @@ export function sanitizeProfile(raw: unknown): UserProfile {
     // Profiles saved before the summary field have no summary key;
     // they load with an empty summary, nothing else changes.
     summary: text(r.summary, 1000),
-    // Profiles saved before gender and birth year have neither
+    // Profiles saved before gender and age range have neither
     // key; they load unanswered, so nothing is screened.
     gender: pick(r.gender, GENDER_OPTIONS.map((o) => o.id)),
-    birthYear:
-      typeof r.birthYear === "number" &&
+    // Age is a range band only. A saved year of birth from the
+    // brief earlier version migrates to its band on load, and
+    // the year itself is never stored again.
+    ageRange:
+      pick(r.ageRange, AGE_RANGE_OPTIONS.map((o) => o.id)) ||
+      (typeof r.birthYear === "number" &&
       Number.isInteger(r.birthYear) &&
       r.birthYear >= 1900 &&
       r.birthYear <= new Date().getFullYear()
-        ? r.birthYear
-        : null,
+        ? ageRangeForAge(new Date().getFullYear() - r.birthYear)
+        : ""),
     interests: Array.isArray(r.interests)
       ? r.interests.filter(
           (id): id is string =>
@@ -1072,13 +1111,14 @@ export function scoreDeal(
   }
 
   // Age limits clearly stated in the listing, screened only when
-  // the user gave a year of birth. Age from year of birth can be
-  // out by one depending on birthday, so boundary cases stay in
-  // with a check-fit note and only clear misses leave For You.
+  // the user picked an age range band. A listing leaves For You
+  // only when the whole band falls outside the stated limit. A
+  // band that straddles the limit stays in with a check-fit note,
+  // because the exact age inside the band is unknown by design.
   // Several limits in one listing (for example master's max 29,
   // PhD max 35) use the widest reading, never the strictest.
-  if (profile.birthYear) {
-    const age = now.getFullYear() - profile.birthYear;
+  const ageBand = AGE_RANGE_OPTIONS.find((o) => o.id === profile.ageRange);
+  if (ageBand) {
     let minAge: number | null = null;
     let maxAge: number | null = null;
     const widen = (min: number | null, max: number | null) => {
@@ -1140,21 +1180,21 @@ export function scoreDeal(
           : maxAge !== null
             ? `aged ${maxAge} or younger`
             : `aged ${minAge} or older`;
-      const belowBy = minAge !== null ? minAge - age : 0;
-      const aboveBy = maxAge !== null ? age - maxAge : 0;
-      if (belowBy >= 2 || aboveBy >= 2) {
+      const wholeBandBelow = minAge !== null && ageBand.max < minAge;
+      const wholeBandAbove = maxAge !== null && ageBand.min > maxAge;
+      const fullyInside =
+        (minAge === null || ageBand.min >= minAge) &&
+        (maxAge === null || ageBand.max <= maxAge);
+      if (wholeBandBelow || wholeBandAbove) {
         exclude(
-          `This is for people ${limitLabel}. Your year of birth puts you outside that range.`,
+          `This is for people ${limitLabel}. Your age range puts you outside that range.`,
         );
-      } else if (
-        belowBy === 1 ||
-        aboveBy === 1 ||
-        (minAge !== null && age - minAge <= 1) ||
-        (maxAge !== null && maxAge - age <= 1)
-      ) {
+      } else if (!fullyInside) {
+        // The band straddles the limit: some ages in the band
+        // qualify and some do not, so it stays with a note.
         note =
           note ??
-          `This is for people ${limitLabel}, close to your age. Check the exact age rule on the official page.`;
+          `This is for people ${limitLabel}, close to your age range. Check the exact age rule on the official page.`;
         score -= 6;
       } else {
         reasons.push("Within the age range");
