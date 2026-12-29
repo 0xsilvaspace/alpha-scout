@@ -62,6 +62,19 @@ export function sameOpportunity(a: Listing, b: Listing): { same: boolean; via: "
   const ab = aliasKey(b.title);
   if (aa && ab && aa !== ab) return { same: false, via: null };
   if (hasDistinguishingConflict(a.title, b.title)) return { same: false, via: null };
+  // Identical titles at two different posting URLs on the same hiring
+  // host are two distinct roles, matching lib/classify.ts (shared
+  // fixture, 29 Dec 2026).
+  const urlA = siteUrlKey(a.sourceUrl);
+  const urlB = siteUrlKey(b.sourceUrl);
+  const HIRING_HOST = /(greenhouse\.io|ashbyhq\.com|lever\.co|workable\.com|smartrecruiters\.com|workdayjobs\.com|bamboohr\.com|recruitee\.com|teamtailor\.com)$/;
+  if (
+    a.title.trim().toLowerCase() === b.title.trim().toLowerCase() &&
+    urlA !== urlB &&
+    urlA.split("/")[0] === urlB.split("/")[0] &&
+    HIRING_HOST.test(urlA.split("/")[0])
+  )
+    return { same: false, via: null };
   if (aa && aa === ab) return { same: true, via: "alias" };
   const kb = new Set(siteKeys(b).map((k) => k.key));
   const shared = siteKeys(a).find((k) => k.kind !== "alias" && kb.has(k.key));

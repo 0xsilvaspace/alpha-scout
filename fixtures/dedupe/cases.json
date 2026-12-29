@@ -556,7 +556,6 @@
     },
     {
       "name": "Same hiring host, two posting ids, identical titles: two roles (Muse's batch 2 lesson)",
-      "todo": "Site rule not yet in lib/classify.ts on main: today these merge by title. Muse to confirm the rule, then drop this todo.",
       "rows": [
         {
           "id": 90005,

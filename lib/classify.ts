@@ -957,6 +957,26 @@ export function dedupeDeals(deals: Deal[]): Deal[] {
     if (aa && ab && aa !== ab) return;
     // Different variants of one programme never merge either.
     if (hasDistinguishingConflict(deals[a].title, deals[b].title)) return;
+    // Two different posting URLs on the same hiring host with
+    // identical titles are two distinct roles: an employer can hold
+    // two Senior Software Engineer postings at once. A repost under
+    // a new id is a human call, not a title merge. Scoped to
+    // identical titles so the parentheses convention case in the
+    // shared fixture still merges as documented (29 Dec 2026).
+    const urlA = normalizeUrl(deals[a].sourceUrl);
+    const urlB = normalizeUrl(deals[b].sourceUrl);
+    const HIRING_HOST =
+      /(greenhouse\.io|ashbyhq\.com|lever\.co|workable\.com|smartrecruiters\.com|workdayjobs\.com|bamboohr\.com|recruitee\.com|teamtailor\.com)$/;
+    const sameTitle =
+      deals[a].title.trim().toLowerCase() ===
+      deals[b].title.trim().toLowerCase();
+    if (
+      sameTitle &&
+      urlA !== urlB &&
+      urlA.split("/")[0] === urlB.split("/")[0] &&
+      HIRING_HOST.test(urlA.split("/")[0])
+    )
+      return;
     // A shared generic page or title key is not enough on its own:
     // the titles must also name the same opportunity. A shared brand
     // alias is the exception, because aliases name single offers.
