@@ -84,3 +84,19 @@ test("direct employer roles stay direct", () => {
     "direct",
   );
 });
+
+test("marketplace tutor gigs are flagged, not direct employer roles", async () => {
+  const { isMarketplaceJob } = await import("./classify");
+  assert.equal(
+    isMarketplaceJob(
+      deal("Superprof Nigeria Tutor, Physics and Maths, Set Own Rate $20/hr", "http://www.superprof.ng/tutor/"),
+    ),
+    true,
+  );
+  assert.equal(
+    isMarketplaceJob(
+      deal("Canonical, Graduate Software Engineer (Globally Remote)", "https://job-boards.greenhouse.io/canonical/jobs/1"),
+    ),
+    false,
+  );
+});

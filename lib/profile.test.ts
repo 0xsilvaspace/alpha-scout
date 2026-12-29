@@ -680,3 +680,119 @@ test("gender and age range: migration, backward compat, completeness", () => {
     profileCompleteness(base),
   );
 });
+
+test("secondary school profile excludes postgraduate programmes", () => {
+  const cases = [
+    deal("GLOBE Erasmus Mundus Joint Master 2027-2029", "scholarships", {
+      eligibility: "Up to 25 students from all over the world including Nigerians; English B2",
+      requirements: "Bachelor's degree; English B2; motivation video",
+    }),
+    deal("Erasmus Mundus EMLE Scholarship 2027 - European Master in Law and Economics", "scholarships", {
+      eligibility: "International students incl. Nigerians",
+      requirements: "Bachelor's in law/economics; Erasmus Mundus application",
+    }),
+    deal("E-JUST TICAD9 African Scholarship for STI 2027 (MSc & PhD)", "scholarships", {
+      eligibility: "African students incl. Nigeria",
+      requirements: "African nationality; STI field",
+    }),
+    deal("INTERACT-Africa Postgraduate Mobility Scholarships", "scholarships", {
+      eligibility: "Enrolled in an accredited Master's or PhD at an African university",
+      requirements: "Currently enrolled MSc/PhD; transcripts and proof of enrolment",
+    }),
+    deal("UN Internship Programme, New York", "internships", {
+      eligibility: "Enrolled in a university degree programme",
+      requirements: "Currently enrolled in a master's programme",
+    }),
+  ];
+  const secondary = profile({ status: "student", education: "secondary", field: "law" });
+  for (const listing of cases) {
+    const match = scoreDeal(listing, secondary, NOW);
+    assert.equal(match.excluded, true, listing.title);
+    assert.equal(isProfileMatch(match), false, listing.title);
+  }
+  assert.equal(matchedForProfile(cases, secondary, NOW).length, 0);
+});
+
+test("undergraduate in progress sees postgraduate programmes as check-fit", () => {
+  const masters = deal("Joint Master Scholarship 2027", "scholarships", {
+    eligibility: "International students including Nigerians",
+    requirements: "Bachelor's degree; English B2",
+  });
+  const undergrad = profile({ status: "student", education: "undergraduate", field: "law" });
+  const match = scoreDeal(masters, undergrad, NOW);
+  assert.equal(match.excluded, false);
+  assert.equal(match.tier, "check-fit");
+  assert.match(match.note ?? "", /final-year/);
+  // A bare bachelor's requirement outside a postgraduate
+  // programme still excludes an undergraduate.
+  const noDegreeYet = deal("Research Grant for Graduates", "grants", {
+    eligibility: "Open to recent graduates",
+    requirements: "Bachelor's degree; research proposal",
+  });
+  assert.equal(scoreDeal(noDegreeYet, undergrad, NOW).excluded, true);
+  // A postgraduate programme without a stated bachelor's
+  // requirement stays in as check-fit for a final-year student.
+  const openMasters = deal("Master's Scholarship for International Students", "scholarships", {
+    eligibility: "For students starting a master's degree, including Nigerians",
+    requirements: "Transcripts and motivation letter",
+  });
+  const open = scoreDeal(openMasters, undergrad, NOW);
+  assert.equal(open.excluded, false);
+  assert.equal(open.tier, "check-fit");
+  assert.match(open.note ?? "", /postgraduate/);
+});
+
+test("student status needs real student wording, not any mention", () => {
+  const cohort = deal("Global Leaders Programme", "fellowships", {
+    eligibility: "Up to 25 students from all over the world including Nigerians",
+  });
+  const student = profile({ status: "student", education: "undergraduate" });
+  const match = scoreDeal(cohort, student, NOW);
+  assert.ok(!match.reasons.includes("Open to students"));
+  assert.ok(!match.alignments.includes("status"));
+  const real = deal("Student Scholarship Fund", "scholarships", {
+    eligibility: "Open to undergraduate students in Nigeria",
+  });
+  const realMatch = scoreDeal(real, student, NOW);
+  assert.ok(realMatch.reasons.includes("Open to students"));
+  assert.ok(realMatch.alignments.includes("status"));
+});
+
+test("residence outside Nigeria makes Nigeria listings check-fit", () => {
+  const nigeriaRole = deal("Operations Manager, Lagos Nigeria", "jobs", {
+    eligibility: "Nigeria listed, open to Nigerians",
+    placement: "nigeria",
+  });
+  const ghana = profile({
+    status: "working",
+    field: "business-finance",
+    residenceCountry: "Ghana",
+    nationality: "Ghana",
+  });
+  const match = scoreDeal(nigeriaRole, ghana, NOW);
+  assert.equal(match.tier, "check-fit");
+  assert.match(match.note ?? "", /live in Ghana/);
+  const remoteNigeria = deal("Remote Analyst, Nigeria listed", "jobs", {
+    eligibility: "Remote role, open to Nigerians",
+  });
+  const remoteMatch = scoreDeal(remoteNigeria, ghana, NOW);
+  assert.equal(remoteMatch.tier, "check-fit");
+  assert.match(remoteMatch.note ?? "", /listed for Nigeria/);
+});
+
+test("interests alone open For You with two interests", () => {
+  assert.equal(isThinProfile(profile({ interests: ["web3"] })), true);
+  assert.equal(isThinProfile(profile({ interests: ["web3", "ai-tools"] })), false);
+  assert.equal(
+    isThinProfile(profile({ interests: ["web3"], status: "student" })),
+    false,
+  );
+  assert.equal(
+    resolveForYouMode({
+      signedIn: true,
+      profile: profile({ interests: ["web3", "no-experience"] }),
+      requested: true,
+    }),
+    "on",
+  );
+});

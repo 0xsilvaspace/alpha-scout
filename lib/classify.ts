@@ -610,6 +610,19 @@ const AI_TRAINING_HOST_RE =
 const AI_TRAINING_TITLE_RE =
   /ai trainer|ai training|annotat|data labell|rlhf|red.?team|rubrics expert|model evaluator|prompt (&|and) verifier|llm (trainer|reviewer)|ai evaluation|ai data curator/i;
 
+/**
+ * Marketplace gig platforms where the worker sets their own rate
+ * and finds clients, rather than being hired by an employer.
+ * Flagged separately: these are not direct employer roles, and
+ * they are not AI training either, so they need their own label
+ * and section before jobKindFor can stop calling them direct.
+ */
+const MARKETPLACE_PLATFORM_RE = /\b(superprof|preply|italki|upwork|fiverr)\b/i;
+
+export function isMarketplaceJob(deal: Deal): boolean {
+  return MARKETPLACE_PLATFORM_RE.test(`${deal.title} ${deal.sourceUrl}`);
+}
+
 export function jobKindFor(deal: Deal): JobKind {
   const hay = `${deal.title} ${deal.sourceUrl}`;
   if (AI_TRAINING_PLATFORM_RE.test(hay)) return "ai-training";
@@ -674,18 +687,45 @@ export function internshipIndustryFor(deal: Deal): InternshipIndustry {
  */
 const FIELD_RULES: [RegExp, FieldKind][] = [
   [/\b(law|legal|lawyer|attorney|jurisprudence|human rights law|paralegal|court|justice system)[a-z]*\b/i, "law"],
-  [/\b(health|medical|medicine|nurse|nursing|doctor|clinical|hospital|public health|epidemiolog|pharma|biomedical|life science|genomic|vaccine|disease|nutritionist|midwif|dentist|physiotherap|mental health|one health|veterinary)[a-z]*\b/i, "health-medicine"],
+  [/\b(?:health|medical|medicine|nurse|nursing|clinical|hospital|public health|epidemiolog[a-z]*|pharma[a-z]*|biomedical|life science|genomic|vaccine|disease|nutritionist|midwif[a-z]*|dentist|physiotherap[a-z]*|mental health|one health|veterinary|doctors?)\b/i, "health-medicine"],
   [/\b(agricultur|agritech|farming|farmers?|food security|climate|environment|conservation|forest|fisheries|livestock|agro|ecosystem|sustainab|renewable energy|water and sanitation|wash)[a-z]*\b/i, "agriculture-environment"],
-  [/\b(education|teaching|teacher|teachers|classroom|pedagog|literacy|early childhood|curriculum|tutoring)[a-z]*\b/i, "education"],
-  [/\b(journalis|media|film|content (writer|creator|strategist)|copywrit|editorial|cinema|arts?|artist|(graphic|fashion|interior|game|product) design|creative|music|photograph|writing|writer|poetry|theatre|theater|animation|fashion|architecture|heritage|museum|broadcast|publishing)[a-z]*\b/i, "arts-media"],
+  [/\b(education|teaching|teacher|teachers|classroom|pedagog|literacy|early childhood|curriculum|tutoring|tutors?)[a-z]*\b/i, "education"],
+  [/\b(journalis|media|film|content (writer|creator|strategist)|copywrit|editorial|cinema|arts?|artist|(graphic|fashion|interior|game|product|visual|communication) design|designers?|creative|music|photograph|(creative|content|technical) writing|writer|performance and cultural|cultural industries|poetry|theatre|theater|animation|fashion|architecture|heritage|museum|broadcast|publishing)[a-z]*\b/i, "arts-media"],
   [/\b(social scien|sociolog|psycholog|economics|political science|anthropolog|development studies|gender|migration|refugee|forced migration|demograph|geograph|history|philosophy|linguistic|language expert|public policy|international relations|peace|conflict)[a-z]*\b/i, "social-sciences"],
-  [/\b(public sector|government|civil service|ngo|nonprofit|non-profit|humanitarian|united nations|\bun\b|undp|unicef|wfp|who\b|world bank|development programme|community development|social impact|youth development|governance)[a-z]*\b/i, "public-ngo"],
-  [/\b(business|finance|financial|banking|accounting|audit|marketing|sales|entrepreneur|mba|commerce|insurance|investment|fintech|human resources|operations|supply chain|procurement|compliance|risk management|product manager|program(me)? manager|project manager|recruit|talent acquisition|customer (support|success|experience)|growth (associate|manager|lead)|business development|market research|account (manager|executive)|people partner|workforce|internal control|treasury|payroll|credit|underwriting|economics and finance)[a-z]*\b/i, "business-finance"],
-  [/\b(software|engineer|engineering|developer|data scien|machine learning|artificial intelligence|\bai\b|computer|robotics|electronics|electrical|mechanical|civil engineering|chemical engineering|physics|mathematics|stem|technology|cyber|cloud|devops|programming|solutions architect|infrastructure|site reliability|quality assurance|\bqa\b|technical support|systems administrator|network engineer|security engineer|support engineer|programmer|\bllm\b|annotat|open-source|open source|\bchip\b|\brtl\b|\bnlp\b|field operator|flight operator|aviation|physics|chemistry|biology|biotech|space|aerospace|energy engineering|telecom)[a-z]*\b/i, "tech-engineering"],
+  [/\b(public sector|government|civil service|ngo|nonprofit|non-profit|humanitarian|united nations|\bun\b|undp|unicef|wfp|who\b|world bank|development programme|community development|social impact|youth development|governance|global programs?|global programmes?)[a-z]*\b/i, "public-ngo"],
+  [/\b(business|finance|financial|banking|accounting|audit|marketing|sales|entrepreneur|mba|commerce|insurance|investment|fintech|human resources|operations|supply chain|procurement|compliance|risk management|product manager|program(me)? manager|project manager|recruit|talent acquisition|customer (support|success|experience)|growth (associate|manager|lead)|business development|market research|account (manager|executive)|accounts receivable|accountants?|clerks?|card settlement|settlement|organisational development|organizational development|growth (analyst|associate|manager|lead)|revenue operations|sales operations|gtm|strategic planning|people partner|workforce|internal control|treasury|payroll|credit|underwriting|economics and finance)[a-z]*\b/i, "business-finance"],
+  [/\b(software|engineer|engineering|developer|data scien|machine learning|artificial intelligence|\bai\b|computer|robotics|electronics|electrical|mechanical|civil engineering|chemical engineering|physics|mathematics|stem|technology|cyber|cloud|devops|programming|solutions architect|infrastructure|site reliability|quality assurance|\bqa\b|technical support|systems administrator|network engineer|security engineer|support engineer|devsecops|data analysis|data analyst|programmer|\bllm\b|annotat|open-source|open source|\bchip\b|\brtl\b|\bnlp\b|field operator|flight operator|aviation|physics|chemistry|biology|biotech|space|aerospace|energy engineering|telecom)[a-z]*\b/i, "tech-engineering"],
+];
+
+/**
+ * Explicit role phrases in a title beat employer sector words:
+ * a Growth Analyst or DevSecOps Engineer at a health company is
+ * filed by the role, not by the employer.
+ */
+const TITLE_ROLE_RULES: [RegExp, FieldKind][] = [
+  [/\b(growth (analyst|associate|manager|lead)|accounts receivable|accountants?|clerks?|card settlement|organisational development|organizational development|revenue operations|sales operations|gtm|strategic planning)\b/i, "business-finance"],
+  [/\b(devsecops|data analysis|data analyst|software engineer|support engineer|security engineer|network engineer)\b/i, "tech-engineering"],
+  [/\b(visual designer|communication designer|graphic designer|product designer|designers?|performance and cultural|cultural industries)\b/i, "arts-media"],
+  [/\btutors?\b/i, "education"],
 ];
 
 export function fieldFor(deal: Deal): FieldKind {
   const title = deal.title;
+  for (const [re, field] of TITLE_ROLE_RULES) {
+    if (re.test(title)) return field;
+  }
+  // Employer first, role after the first comma: the employer name
+  // must not file the role (a growth role at a health company is
+  // Business, not Health). Classify the part after the comma
+  // first when it carries a field signal, then the whole title.
+  const afterComma = title.includes(",")
+    ? title.slice(title.indexOf(",") + 1)
+    : "";
+  if (afterComma) {
+    for (const [re, field] of FIELD_RULES) {
+      if (re.test(afterComma)) return field;
+    }
+  }
   for (const [re, field] of FIELD_RULES) {
     if (re.test(title)) return field;
   }
@@ -697,7 +737,12 @@ export function fieldFor(deal: Deal): FieldKind {
     deal.track === "jobs" || deal.track === "internships"
       ? `${deal.estimatedValue} ${deal.requirements}`
       : deal.estimatedValue
-  ).replace(/health insurance|medical insurance|travel insurance|health benefits|medical and life insurance|life insurance|education assistance|education allowance/gi, "");
+  )
+    .replace(/health insurance|medical insurance|travel insurance|health benefits|medical and life insurance|life insurance|education assistance|education allowance/gi, "")
+    // "Accounting or Finance education" names a subject studied,
+    // not the Education field. Drop the trailing word so the
+    // subject itself classifies the role.
+    .replace(/\b(accounting|finance|business|engineering|medical|legal|economics) education\b/gi, "$1");
   for (const [re, field] of FIELD_RULES) {
     if (re.test(body)) return field;
   }
@@ -1165,6 +1210,34 @@ export function bestOf(group: Deal[]): Deal {
  * still merge when an incompatible listing claimed the key first
  * (the combined Mercor and micro1 listing behind the Mercor roles).
  */
+/**
+ * Same single-purpose URL, same brand word and same supply
+ * number is one collection even when titles are worded
+ * differently (Pocket Ai 1310 and 1380, 29 Dec 2026).
+ */
+export function sameSupplyDuplicate(
+  a: Pick<Deal, "title" | "sourceUrl"> & { eligibility?: string },
+  b: Pick<Deal, "title" | "sourceUrl"> & { eligibility?: string },
+): boolean {
+  const urlA = normalizeUrl(a.sourceUrl);
+  const urlB = normalizeUrl(b.sourceUrl);
+  if (urlA !== urlB) return false;
+  const supplyOf = (d: typeof a) =>
+    new Set(`${d.title} ${d.eligibility ?? ""}`.match(/\b\d{1,3}(?:,\d{3})+\b/g) ?? []);
+  const brandTokens = (d: typeof a) =>
+    new Set(
+      d.title.toLowerCase().split(/[^a-z0-9]+/).filter(
+        (t) => t.length >= 4 && !["free","mint","supply","nfts","agent","wallet","first","holders","chain","only"].includes(t),
+      ),
+    );
+  const sharedSupply = [...supplyOf(a)].some((x) => supplyOf(b).has(x));
+  const host = urlA.split("/")[0];
+  const sharedBrandOnHost = [...brandTokens(a)].some(
+    (t) => brandTokens(b).has(t) && host.includes(t),
+  );
+  return sharedSupply && sharedBrandOnHost;
+}
+
 export function dedupeDeals(deals: Deal[]): Deal[] {
   const aliases = deals.map((d) => aliasKey(d.title));
   const parent = new Map<number, number>();
@@ -1207,6 +1280,11 @@ export function dedupeDeals(deals: Deal[]): Deal[] {
     // A shared generic page or title key is not enough on its own:
     // the titles must also name the same opportunity. A shared brand
     // alias is the exception, because aliases name single offers.
+    if (kind === "url" && sameSupplyDuplicate(deals[a], deals[b])) {
+      const ra = find(a); const rb = find(b);
+      if (ra !== rb) parent.set(ra, rb);
+      return;
+    }
     if (kind !== "alias" && !titlesCompatible(deals[a].title, deals[b].title)) {
       return;
     }
@@ -1282,7 +1360,26 @@ export function dedupeDeals(deals: Deal[]): Deal[] {
   return splitGroups.map(bestOf).sort((a, b) => a.id - b.id);
 }
 
-/** Full load path: dedupe first, then re-classify each kept deal. */
+/**
+ * Pending listings whose only link is an aggregator, blog or
+ * roundup are held out of public display until an official page
+ * is confirmed (Claude review 29 Dec 2026). They stay in the
+ * feed data, so nothing uncertain is deleted, and a saved copy
+ * still shows in Archive from its snapshot.
+ */
+const UNOFFICIAL_PENDING_HOST =
+  /(^|\.)(jobberman\.com|linkedin\.com|myjobmag\.com|himalayas\.app|aitraining\.jobs|boltbook\.fun|alphabot\.app|airdrops\.io|medium\.com|spendnode\.io|fellowshipsguide\.com|iiserconnect\.com|erasmusmundusscholarships\.com|exchange\.news|winningpc\.com|gganbitan\.com|aifree\.dev|thesoftware\.shop|techcabal\.com)$/i;
+
+export function isPubliclyDisplayable(deal: Deal): boolean {
+  if (deal.verification === "verified") return true;
+  try {
+    return !UNOFFICIAL_PENDING_HOST.test(new URL(deal.sourceUrl).hostname.replace(/^www\./, ""));
+  } catch {
+    return false;
+  }
+}
+
+/** Full load path: hold unofficial pending, dedupe, re-classify. */
 export function prepareDeals(deals: Deal[]): ResolvedDeal[] {
-  return dedupeDeals(deals).map(resolveDeal);
+  return dedupeDeals(deals.filter(isPubliclyDisplayable)).map(resolveDeal);
 }

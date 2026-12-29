@@ -379,9 +379,16 @@ export function profileCompleteness(profile: UserProfile): {
   return { filled: groups.filter(Boolean).length, total: groups.length };
 }
 
-/** A profile with fewer than two answers cannot rank meaningfully. */
+/**
+ * A profile needs enough signal to rank meaningfully. Rule: two
+ * answer groups, or interests alone when at least two interests
+ * are picked, or one interest plus any other answer. Interests
+ * alone were promised as enough, so two interests open For You
+ * without forcing the rest of the questionnaire.
+ */
 export function isThinProfile(profile: UserProfile | null): boolean {
   if (!profile) return true;
+  if (profile.interests.length >= 2) return false;
   return profileCompleteness(profile).filled < 2;
 }
 
@@ -742,7 +749,9 @@ export function scoreDeal(
   // Status wording in the listing.
   if (
     profile.status === "student" &&
-    /\bstudents?\b|undergraduate|currently enrolled|penultimate/.test(text)
+    /\b(open to|for|aimed at) (current |undergraduate |university |college )?students?\b|\bstudent (scholarship|internship|programme|program|opportunit\w*|placement)\b|\bundergraduate students?\b|\bcurrently enrolled\b|\bpenultimate\b|\benrolled (in|at) (a |an )?(university|college|degree|undergraduate)/.test(
+      text,
+    )
   ) {
     score += 20;
     alignments.add("status");
@@ -848,6 +857,23 @@ export function scoreDeal(
     /resident in nigeria|based in nigeria|living in nigeria/.test(text)
   ) {
     note = `This may require living in Nigeria. Your profile says you live in ${profile.residenceCountry}. Check the official page.`;
+    score -= 15;
+  }
+  // Residence outside Nigeria: Nigeria-listed and on-site Nigeria
+  // listings are check-fit, never likely, because eligibility may
+  // turn on residence or nationality the listing text leaves open.
+  if (
+    profile.residenceCountry &&
+    profile.residenceCountry !== "Nigeria" &&
+    (location === "nigeria" ||
+      /\b(open to|for) nigerians?\b|\bnigeria listed\b|\bnigerian nationals?\b|\bnigerian citizens?\b/.test(
+        text,
+      )) &&
+    !/nigerians? (abroad|in the diaspora)|diaspora/.test(text)
+  ) {
+    note =
+      note ??
+      `This is listed for Nigeria. Your profile says you live in ${profile.residenceCountry}. Check residence and nationality rules on the official page.`;
     score -= 15;
   }
 
@@ -968,15 +994,61 @@ export function scoreDeal(
       exclude("This asks applicants to hold a PhD.");
     }
   }
+  const postgraduateListing =
+    /\b(master'?s|masters?|msc|m\.?sc|phd|doctoral|postgraduate|post-graduate|graduate students?|erasmus mundus)\b/.test(
+      `${deal.title} ${deal.eligibility} ${deal.estimatedValue}`.toLowerCase(),
+    ) ||
+    /\b(enrolled in|currently enrolled in) (a |an )?(master|msc|phd|doctoral|postgraduate)/.test(
+      text,
+    );
   if (rank > 0 && rank < 3) {
+    const requirements = deal.requirements.toLowerCase();
     if (
       /(must|required to|applicants? (must )?hold|holders? of|with) (a |an )?(bachelor'?s|bsc|b\.?sc|first degree)/.test(
         text,
       ) ||
-      /bachelor'?s degree (is )?required/.test(text)
+      /bachelor'?s degree (is )?required/.test(text) ||
+      // Requirements lists often state the degree bare, first:
+      // "Bachelor's degree; English B2" or "Bachelor's in law".
+      /(^|[.;]\s*)(a\s+)?(bachelor'?s( degree)?|bsc|b\.?sc|first degree)\b|honours degree|degree in [a-z]|enrolled in or graduated[^.]{0,60}degree|highest degree is an undergraduate degree[^.]{0,30}not eligible/.test(
+        requirements,
+      )
     ) {
-      exclude("This asks applicants to hold a bachelor's degree.");
+      if (profile.education === "undergraduate" && postgraduateListing) {
+        // Final-year undergraduates can often apply for a
+        // postgraduate place before graduating: check-fit.
+        note =
+          note ??
+          "This postgraduate programme asks for a bachelor's degree. Check whether final-year undergraduates can apply on the official page.";
+        score -= 12;
+      } else {
+        exclude("This asks applicants to hold a bachelor's degree.");
+      }
     }
+  }
+  // Postgraduate programmes: a secondary-school profile cannot
+  // take a master's, PhD or postgraduate place, so those leave
+  // For You. An undergraduate in progress may be in the final
+  // year and able to apply, so those stay as check-fit with a
+  // note, never likely.
+  if (postgraduateListing && profile.education === "secondary") {
+    exclude(
+      "This is a postgraduate programme. Your profile says secondary school.",
+    );
+  } else if (postgraduateListing && profile.education === "undergraduate") {
+    note =
+      note ??
+      "This is a postgraduate programme. Check whether final-year undergraduates can apply on the official page.";
+    score -= 12;
+  }
+  // University enrolment requirements exclude secondary school.
+  if (
+    profile.education === "secondary" &&
+    /\b(enrolled in|currently enrolled in|enrolled at) (a |an )?(university|college|degree programme|degree program|bachelor|master|phd|doctoral|postgraduate)/.test(
+      text,
+    )
+  ) {
+    exclude("This asks applicants to be enrolled at a university.");
   }
   // Current enrolment conflicts: a graduate cannot be a current
   // undergraduate, and a bachelor's holder is not a PhD candidate.

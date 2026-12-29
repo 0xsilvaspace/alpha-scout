@@ -98,3 +98,35 @@ test("summary labels fit each track", () => {
   assert.deepEqual(summaryLabelsFor("banking"), ["What you get", "Who can open it", "What you need"]);
   assert.deepEqual(summaryLabelsFor("grants"), ["What it funds", "Who can apply", "What you need"]);
 });
+
+test("employer sector does not file the role", () => {
+  assert.equal(fieldFor(deal("Helium Health Growth Analyst, Delta State (On-site, Nigeria)", "jobs")), "business-finance");
+  assert.equal(fieldFor(deal("Helium Health Growth Associate, Oyo State (On-site, Nigeria)", "jobs")), "business-finance");
+  assert.equal(fieldFor(deal("Helium Health Senior DevSecOps Engineer (On-site, Lagos, Nigeria)", "jobs")), "tech-engineering");
+  assert.equal(fieldFor(deal("Canonical, Accounts Receivable Clerk, Remote EMEA", "jobs", {
+    requirements: "Exceptional Accounting or Finance education, strong spreadsheet skills",
+  })), "business-finance");
+});
+
+test("classifier regressions from Claude review", () => {
+  assert.equal(fieldFor(deal("Supabase, GTM Strategic Planning, Remote Global", "jobs", {
+    requirements: "Revenue Operations experience, comfortable writing SQL",
+  })), "business-finance");
+  assert.equal(fieldFor(deal("Mercor Data Analysis Expert, Evaluator, Remote", "jobs", {
+    requirements: "Evaluate artifacts, writing SQL and quantitative readouts",
+  })), "tech-engineering");
+  assert.equal(fieldFor(deal("Canonical, Visual Designer, Remote EMEA", "jobs")), "arts-media");
+  assert.equal(fieldFor(deal("One Acre Fund Communication Designer Extension, Nigeria Listed", "jobs", {
+    requirements: "Graphic design for farmers and field staff",
+  })), "arts-media");
+  assert.equal(fieldFor(deal("Superprof Nigeria Tutor, Physics and Maths, Set Own Rate", "jobs")), "education");
+  assert.equal(fieldFor(deal("Access Bank, Team Lead Card Settlement, Lagos Nigeria", "jobs")), "business-finance");
+  assert.equal(fieldFor(deal("Canonical Senior Organisational Development Practitioner (Remote, EMEA)", "jobs")), "business-finance");
+  assert.equal(fieldFor(deal("GiveDirectly Flex Senior Manager, Global Programs (Remote, Nigeria Eligible)", "jobs")), "public-ngo");
+  assert.equal(fieldFor(deal("University of Leeds School of Performance and Cultural Industries (PCI) Doctoral Scholarships 2027", "scholarships")), "arts-media");
+  // Bare writing is not Arts; creative writing is.
+  assert.equal(fieldFor(deal("Operations Analyst, Remote", "jobs", {
+    requirements: "Comfortable writing SQL and reports",
+  })), "business-finance");
+  assert.equal(fieldFor(deal("Creative Writing Fellowship", "fellowships")), "arts-media");
+});
