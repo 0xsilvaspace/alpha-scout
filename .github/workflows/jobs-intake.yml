@@ -25,7 +25,7 @@ jobs:
       # cannot download artifacts.
       - run: |
           echo "BEGIN-INTAKE"
-          gzip -c pipeline-output/jobs-intake.json | base64 -w 0
+          gzip -c pipeline-output/jobs-intake.json | base64 -w 4000
           echo
           echo "END-INTAKE"
       - uses: actions/upload-artifact@v4
