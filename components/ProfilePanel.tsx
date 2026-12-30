@@ -30,6 +30,7 @@ interface ProfilePanelProps {
   open: boolean;
   initial: UserProfile | null;
   signedIn: boolean;
+  userEmail?: string | null;
   onClose: () => void;
   onSave: (profile: UserProfile) => void;
   onDelete: () => void;
@@ -81,6 +82,7 @@ export default function ProfilePanel({
   open,
   initial,
   signedIn,
+  userEmail,
   onClose,
   onSave,
   onDelete,
@@ -148,6 +150,11 @@ export default function ProfilePanel({
             <p className="mt-1 text-sm leading-relaxed text-stone-600">
               Optional. More answers mean sharper For You matches.
             </p>
+            {userEmail ? (
+              <p className="mt-1 truncate text-xs text-stone-500">
+                {userEmail}
+              </p>
+            ) : null}
           </div>
           <button
             type="button"

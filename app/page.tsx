@@ -1346,20 +1346,43 @@ export default function Home() {
               (userEmail ? " w-full" : " w-full sm:w-auto")
             }
           >
-            <a href="#top" className="flex shrink-0 items-center gap-2">
-              <span className="block h-9 w-9 shrink-0" aria-hidden="true">
-                <Hero3D compact />
+            <a
+              href="#top"
+              aria-label="Alpha Scout and AI UniPod"
+              className="flex h-12 shrink-0 items-center sm:h-14"
+            >
+              <span className="flex items-center gap-1.5 sm:gap-2">
+                <span
+                  className="block h-7 w-7 shrink-0 sm:h-8 sm:w-8"
+                  aria-hidden="true"
+                >
+                  <Hero3D compact />
+                </span>
+                <span className="whitespace-nowrap text-[15px] font-semibold tracking-tight text-stone-900 sm:text-lg">
+                  Alpha Scout
+                </span>
               </span>
-              <span className="whitespace-nowrap text-base font-semibold tracking-tight text-stone-900 sm:text-lg">
-                Alpha Scout
+              <span
+                aria-hidden="true"
+                className="mx-2 text-[10px] font-semibold leading-none text-green-700 sm:mx-2.5 sm:text-xs"
+              >
+                ×
               </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/ai-unipod-logo.png"
+                alt="AI UniPod"
+                width={88}
+                height={20}
+                className="h-4 w-[70px] -translate-y-[2.5px] object-contain sm:h-5 sm:w-[88px] sm:-translate-y-[3px]"
+              />
             </a>
             {userEmail ? (
               <button
                 type="button"
                 onClick={() => setAuthOpen(true)}
                 title={userEmail}
-                className="ml-auto min-w-0 max-w-[52%] truncate text-right text-[11px] font-medium text-stone-500 hover:text-stone-900 sm:max-w-md sm:text-xs"
+                className="ml-auto hidden min-w-0 max-w-md truncate text-right text-xs font-medium text-stone-500 hover:text-stone-900 sm:block"
               >
                 {userEmail}
               </button>
@@ -2307,6 +2330,7 @@ export default function Home() {
           open={profileOpen && signedIn}
           initial={profile}
           signedIn={signedIn}
+          userEmail={userEmail}
           onClose={() => setProfileOpen(false)}
           onSave={handleSaveProfile}
           onDelete={handleDeleteProfile}
