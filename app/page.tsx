@@ -1351,20 +1351,20 @@ export default function Home() {
               aria-label="Alpha Scout and AI UniPod"
               className="flex h-12 shrink-0 items-center sm:h-14"
             >
-              <span className="flex items-center gap-1.5 sm:gap-2">
+              <span className="flex items-center gap-1.5">
                 <span
-                  className="block h-7 w-7 shrink-0 sm:h-8 sm:w-8"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center sm:h-8 sm:w-8"
                   aria-hidden="true"
                 >
                   <Hero3D compact />
                 </span>
-                <span className="whitespace-nowrap text-[15px] font-semibold tracking-tight text-stone-900 sm:text-lg">
+                <span className="whitespace-nowrap text-[15px] font-semibold leading-none tracking-tight text-stone-900 sm:text-lg">
                   Alpha Scout
                 </span>
               </span>
               <span
                 aria-hidden="true"
-                className="mx-2 text-[10px] font-semibold leading-none text-green-700 sm:mx-2.5 sm:text-xs"
+                className="mx-1 translate-y-[1px] text-sm font-semibold leading-none text-green-700 sm:mx-1.5 sm:text-base"
               >
                 ×
               </span>
@@ -1374,7 +1374,7 @@ export default function Home() {
                 alt="AI UniPod"
                 width={88}
                 height={20}
-                className="h-4 w-[70px] -translate-y-[2.5px] object-contain sm:h-5 sm:w-[88px] sm:-translate-y-[3px]"
+                className="h-4 w-[70px] -translate-y-[1px] object-contain sm:h-5 sm:w-[88px] sm:-translate-y-[1.5px]"
               />
             </a>
             {userEmail ? (
