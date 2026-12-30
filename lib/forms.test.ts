@@ -15,8 +15,11 @@ function component(name: string): string {
 
 test("auth panel sign-in, sign-up and code entry are real forms", () => {
   const auth = component("AuthPanel.tsx");
-  assert.equal((auth.match(/<form/g) ?? []).length, 4);
-  assert.equal((auth.match(/type="submit"/g) ?? []).length, 4);
+  // Sign in/up, signup code, forgot send, forgot code entry and
+  // set new password. Code entry is its own form so Enter there
+  // uses the code instead of sending a fresh email.
+  assert.equal((auth.match(/<form/g) ?? []).length, 5);
+  assert.equal((auth.match(/type="submit"/g) ?? []).length, 5);
   assert.match(auth, /onSubmit=\{\(e\) => \{\s*e\.preventDefault\(\);/);
   // Double-submit guard while a request is in flight.
   assert.match(auth, /if \(busy\) return;/);
@@ -42,7 +45,8 @@ test("forgot password uses Supabase reset flow without revealing accounts", () =
   assert.match(auth, /resetPasswordForEmail\(email/);
   assert.match(auth, /\/auth\/reset/);
   assert.match(auth, /If an account exists for that email/);
-  assert.match(auth, /updateUser\(\{ password \}\)/);
+  assert.match(auth, /updateUser\(/);
+  assert.match(auth, /passwordUpdateErrorMessage\(error\)/);
 });
 
 test("unconfirmed sign-in actually resends a verification code", () => {

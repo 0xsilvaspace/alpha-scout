@@ -17,9 +17,22 @@ import { getServerSupabase } from "@/lib/supabase/server";
 export async function GET(req: NextRequest) {
   const code = req.nextUrl.searchParams.get("code");
   const tokenHash = req.nextUrl.searchParams.get("token_hash");
+  // One response object for both outcomes: session cookies set
+  // during the exchange are written onto it, so the recovery
+  // session survives the redirect to the home page.
+  const response = NextResponse.redirect(
+    new URL("/?reset-password=1", req.url),
+  );
   if (code || tokenHash) {
-    const supabase = await getServerSupabase();
+    const supabase = await getServerSupabase(response);
     if (supabase) {
+      // Clear any existing signed-in session first, so the
+      // exchange creates a true recovery session instead of
+      // leaving an old session behind the reset form.
+      const { data: existing } = await supabase.auth.getSession();
+      if (existing.session) {
+        await supabase.auth.signOut({ scope: "local" });
+      }
       // token_hash links work on any device. Plain code links are
       // PKCE and only work in the browser that requested them.
       const { error } = tokenHash
@@ -29,13 +42,13 @@ export async function GET(req: NextRequest) {
           })
         : await supabase.auth.exchangeCodeForSession(code as string);
       if (!error) {
-        return NextResponse.redirect(
-          new URL("/?reset-password=1", req.url),
-        );
+        return response;
       }
     }
   }
-  return NextResponse.redirect(
-    new URL("/?reset-password=expired", req.url),
+  response.headers.set(
+    "location",
+    new URL("/?reset-password=expired", req.url).toString(),
   );
+  return response;
 }
