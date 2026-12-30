@@ -9,6 +9,7 @@ import {
   isRateLimitMessage,
   retryAfterSeconds,
 } from "@/lib/codeResend";
+import { normalizeEmail } from "@/lib/authInput";
 import {
   isReauthenticationNeeded,
   passwordUpdateErrorMessage,
@@ -31,7 +32,7 @@ function friendlyError(message: string): string {
     return "That email is already confirmed. Sign in instead.";
   }
   if (m.includes("invalid login credentials")) {
-    return "That email or password did not match. Try again, or create an account.";
+    return "That email or password did not match. Tap the eye to check the password, or use Forgot password.";
   }
   if (m.includes("user already registered") || m.includes("already registered")) {
     return "An account with this email already exists. Sign in instead.";
@@ -83,6 +84,9 @@ function PasswordField({
           className={inputClass + " pr-11"}
           type={visible ? "text" : "password"}
           autoComplete={autoComplete}
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
@@ -250,7 +254,7 @@ export default function AuthPanel({
     }
     setBusy(true);
     const { data, error } = await supabase.auth.signUp({
-      email,
+      email: normalizeEmail(email),
       password,
       options: {
         emailRedirectTo: `${window.location.origin}/auth/callback`,
@@ -301,7 +305,7 @@ export default function AuthPanel({
     }
     setBusy(true);
     const { error } = await supabase.auth.verifyOtp({
-      email,
+      email: normalizeEmail(email),
       token: code.trim(),
       type: "signup",
     });
@@ -327,7 +331,7 @@ export default function AuthPanel({
     setBusy(true);
     const { error } = await supabase.auth.resend({
       type: "signup",
-      email,
+      email: normalizeEmail(email),
       options: {
         emailRedirectTo: `${window.location.origin}/auth/callback`,
       },
@@ -356,7 +360,7 @@ export default function AuthPanel({
     }
     setBusy(true);
     const { error } = await supabase.auth.signInWithPassword({
-      email,
+      email: normalizeEmail(email),
       password,
     });
     setBusy(false);
@@ -370,7 +374,7 @@ export default function AuthPanel({
         // the code screen with nothing in their inbox.
         const { error: resendError } = await supabase.auth.resend({
           type: "signup",
-          email,
+          email: normalizeEmail(email),
           options: {
             emailRedirectTo: `${window.location.origin}/auth/callback`,
           },
@@ -407,7 +411,7 @@ export default function AuthPanel({
     }
     resetInFlight.current = true;
     setBusy(true);
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    const { error } = await supabase.auth.resetPasswordForEmail(normalizeEmail(email), {
       redirectTo: `${window.location.origin}/auth/reset`,
     });
     resetInFlight.current = false;
@@ -451,7 +455,7 @@ export default function AuthPanel({
       await supabase.auth.signOut({ scope: "local" });
     }
     const { data, error } = await supabase.auth.verifyOtp({
-      email,
+      email: normalizeEmail(email),
       token: code.trim(),
       type: "recovery",
     });
@@ -628,6 +632,9 @@ export default function AuthPanel({
                 className={inputClass + " mt-1"}
                 type="email"
                 autoComplete="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
@@ -863,6 +870,9 @@ export default function AuthPanel({
                 className={inputClass + " mt-1"}
                 type="email"
                 autoComplete="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
