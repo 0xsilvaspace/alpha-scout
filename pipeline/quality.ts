@@ -10,7 +10,8 @@ import type { Deal } from "../lib/deals";
 import { resolveDeal } from "../lib/classify";
 import { compatibleNearMatch, sameOpportunity, siteKeys } from "./dedupe";
 import { EXTRACT_TRACKS } from "./extract";
-import { AGGREGATOR_HOST, hostOf, isSiteRoot, sameProgramme, titleKeys } from "./normalize";
+import { AGGREGATOR_HOST, applyRouteIssue, hostOf, isSiteRoot, sameProgramme, titleKeys } from "./normalize";
+export { applyRouteIssue };
 
 export interface CategoryFix {
   id: number;
@@ -70,7 +71,7 @@ export function duplicateGroups(deals: Deal[]): { key: string; ids: number[]; ti
 
 /** A1: the listing links to the organiser's own page (not an aggregator, short link or homepage). */
 export function isDirectLink(d: Pick<Deal, "sourceUrl">): boolean {
-  return !AGGREGATOR_HOST.test(hostOf(d.sourceUrl)) && !isSiteRoot(d.sourceUrl);
+  return !AGGREGATOR_HOST.test(hostOf(d.sourceUrl)) && !isSiteRoot(d.sourceUrl) && !applyRouteIssue(d.sourceUrl);
 }
 
 /**

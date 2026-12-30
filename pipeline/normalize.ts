@@ -202,6 +202,31 @@ const MONEY_SIGNAL =
   /[$€£₦]|\b(usd|eur|gbp|ngn|chf|cad|kes|zar|aud)\b|\d[\d,.]*\s*(k|m|million|bn)\b|fully[- ]funded|\bfunded\b|stipend|scholarships?|tuition|\bgrants?\b|prizes?|\bawards?\b|funding|allowance|fellowships?|salary|\bpaid\b|travel|accommodation|cash|bursar/i;
 
 /** Board home pages and generic careers pages: never a role's own link. */
+/**
+ * Direct-apply rule (Kenneth, 30 Dec 2026, CODESRIA): the published
+ * link must open where the user can see how to apply, claim or sign
+ * up for that specific opportunity. Announcement, news, blog, FAQ,
+ * help, docs, category and index pages, and PDFs, are not that page,
+ * even when official. Returns the reason, or null when the URL shape
+ * is a direct route. A URL that itself names the apply, register,
+ * claim or signup route is exempt, as are apply and form hosts.
+ */
+const APPLY_ROUTE_SEGMENT = /(^|\/)(apply|apply-now|how-to-apply|application-form|register|registration|sign-?up|claim|join-now|submit|enrol|enroll|open-account|create-account|get-started|start-free|try-free|download|install)(\/|$)/i;
+const NON_APPLY_SEGMENT = /(^|\/)(news|blog|announcements?|press|faq|help|support|category|tag|docs?|resources?|articles?|stories|insights)(\/|$)/i;
+const INDEX_PATH = /^\/?(opportunities|scholarships|grants|fellowships|internships|jobs|careers|vacancies|openings|programmes?|calls?|explore|browse)\/?$/i;
+export function applyRouteIssue(url: string): string | null {
+  let u: URL;
+  try { u = new URL(url); } catch { return "link is not a valid URL"; }
+  const host = u.hostname.replace(/^www\./, "");
+  const path = u.pathname;
+  if (/^(apply|forms?|app|portal|my)\./.test(host)) return null;
+  if (/\.pdf($|[?#])/i.test(url) || /\/file-download\//i.test(path)) return "links to a document, not the application page";
+  if (APPLY_ROUTE_SEGMENT.test(path)) return null;
+  if (NON_APPLY_SEGMENT.test(path)) return "links to an announcement, news, blog, FAQ, help, docs or category page, not the direct application page";
+  if (INDEX_PATH.test(path)) return "links to a listing index page, not the specific application page";
+  return null;
+}
+
 export function isBoardHome(url: string): boolean {
   let u: URL;
   try {
@@ -322,6 +347,7 @@ export function decide(
   if (!expires && !posted && isJobBoardInternship({ track: ex.track, source_url: sourceUrl, lead_url: ctx.itemUrl }))
     return { keep: false, status: "quarantined", reason: "job-board posting with no date and no deadline (could be months old)" };
   const confirmedOfficial = ctx.sourceRole === "official" || Boolean(official);
+  const routeIssue = applyRouteIssue(sourceUrl);
   // A homepage is never the place to apply.
   if (isSiteRoot(sourceUrl)) return { keep: false, status: "quarantined", reason: "no programme page (only a homepage)" };
   // Outside jobs and internships (where a job board's page is often the
@@ -339,8 +365,8 @@ export function decide(
 
   // Unclear eligibility: keep it, but hold it back from the site until
   // the Verifier (next stage) confirms it on the funder's page.
-  const status: Decision["status"] = eligibleOpen && !needsOrganiser ? "active" : "quarantined";
-  const heldFor = !eligibleOpen ? "eligibility unclear" : "waiting for the organiser's link";
+  const status: Decision["status"] = eligibleOpen && !needsOrganiser && !routeIssue ? "active" : "quarantined";
+  const heldFor = routeIssue ? `no direct application page: ${routeIssue}` : !eligibleOpen ? "eligibility unclear" : "waiting for the organiser's link";
 
   return {
     keep: true,

@@ -28,7 +28,7 @@ import {
 } from "./config";
 import { db, finishRun, selectAll, startRun, type OpportunityRow } from "./db";
 import { categoryFixes, duplicateGroups, metrics, pastTextDeadline } from "./quality";
-import { hasEligibilityEvidence, hostOf, isBoardHome, isValidDeal, lintDeal, rowToDeal } from "./normalize";
+import { applyRouteIssue, hasEligibilityEvidence, hostOf, isBoardHome, isValidDeal, lintDeal, rowToDeal } from "./normalize";
 import { isRepostHost } from "./verify";
 import { compatibleNearMatch, sameOpportunity } from "./dedupe";
 import { platformIntake, quotaState, type JobLike } from "./quotas";
@@ -93,7 +93,13 @@ export function buildFeed(
       invalid.push({ id: d.id, title: d.title });
       continue;
     }
-    fresh.push(d);
+    // Direct-apply rule: never publish verified on an announcement,
+    // index, docs or document link. Hold as pending (hidden on site)
+    // until the direct application page is linked.
+    const routeIssue = applyRouteIssue(d.sourceUrl);
+    fresh.push(routeIssue && d.verification === "verified"
+      ? { ...d, verification: "pending" as const, riskNote: [d.riskNote, `Held pending: ${routeIssue}.`].filter(Boolean).join(" ") }
+      : d);
   }
   const lintHeldIds = new Set(lintHeld.map((h) => h.id));
   const freshIds = new Set(fresh.map((d) => d.id));
@@ -132,7 +138,13 @@ export function buildFeed(
     .map((d) => lintDeal(d))
     .filter((l) => !l.hold && !pastTextDeadline(l.deal, today))
     .map((l) => l.deal)
-    .filter(isValidDeal);
+    .filter(isValidDeal)
+    .map((d) => {
+      const routeIssue = applyRouteIssue(d.sourceUrl);
+      return routeIssue && d.verification === "verified"
+        ? { ...d, verification: "pending" as const, riskNote: [d.riskNote, `Held pending: ${routeIssue}.`].filter(Boolean).join(" ") }
+        : d;
+    });
   const deals = [...fresh, ...carriedOver].sort((a, b) => a.id - b.id);
 
   const byTrack: Record<string, number> = {};
@@ -189,6 +201,8 @@ export function readiness(
   if (/not confirmed on the official page/i.test(String((row as any)?.check_note ?? ""))) why.push("deadline not confirmed on the official page");
   // Pre-share checks (29 Dec 2026).
   if ((d.track === "jobs" || d.track === "internships") && isBoardHome(d.sourceUrl)) why.push("links to a board or careers home page, not the role's own posting");
+  const routeIssue = applyRouteIssue(d.sourceUrl);
+  if (routeIssue) why.push(`no direct application page: ${routeIssue}`);
   if (UMBRELLA_TITLE.test(d.title)) why.push("an umbrella page covering several programmes: split it into one row per university or role");
   const today = ctx.today ?? new Date().toISOString().slice(0, 10);
   if (d.expiresOn && d.expiresOn < today) why.push("expired");

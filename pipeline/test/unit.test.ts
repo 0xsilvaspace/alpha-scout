@@ -680,7 +680,7 @@ test("accuracy plan: category (lib/classify.ts), duplicates and metrics", () => 
   assert.equal(isDirectLink({ sourceUrl: "https://www2.fundsforngos.org/fellowships/x" }), false);
   assert.equal(isDirectLink({ sourceUrl: "https://www.hfg.org/african-fellows/" }), true);
   const m = metrics(
-    [d({ id: 1, verification: "verified", sourceUrl: "https://funder.org/call" }), d({ id: 2, verification: "pending", sourceUrl: "https://www.opportunitydesk.org/x" })],
+    [d({ id: 1, verification: "verified", sourceUrl: "https://funder.org/call/apply" }), d({ id: 2, verification: "pending", sourceUrl: "https://www.opportunitydesk.org/x" })],
     new Map([[1, { last_verified_at: "2026-12-04T00:00:00Z" }], [2, { first_seen_at: "2026-11-25T00:00:00Z" }]]),
     { checked: 10, outcomes: { "dead-once": 1 } },
     "2026-12-05T12:00:00Z",
@@ -858,4 +858,43 @@ test("pre-share: ready flags re-check umbrellas, expiry, staleness, duplicates a
   assert.match(readiness({ ...base, id: 5001, title: "Some Scholarship 2027 for Nigerians" }, row, { today: "2026-12-29", live: [liveRow] }).notReadyBecause.join(), /duplicate of live #77/);
   const jobs = Array.from({ length: 20 }, (_, i) => ({ ...base, id: 900 + i, track: "jobs", title: `Turing role ${i}`, sourceUrl: "https://turing.com/x" }));
   assert.match(readiness({ ...base, id: 5002, track: "jobs", title: "Turing - Python Engineer", sourceUrl: "https://work.turing.com/r/abc" }, row, { today: "2026-12-29", liveJobs: jobs }).notReadyBecause.join(), /platform cap/);
+});
+
+import { applyRouteIssue } from "../normalize";
+test("direct-apply rule: announcement, index, docs and document links are held (CODESRIA, 30 Dec 2026)", () => {
+  for (const u of [
+    "https://www.undp.org/kenya/news/call-applications-join-timbuktoo",
+    "https://example.org/blog/free-credits",
+    "https://example.org/faq/",
+    "https://docs.example.com/docs/rate-limits",
+    "https://nigeria.assp.org/category/news/",
+    "https://example.org/scholarships",
+    "https://example.org/guidelines.pdf",
+    "https://www.adeanet.org/en/file-download/download/public/1770",
+  ]) assert.ok(applyRouteIssue(u), u);
+  for (const u of [
+    "https://apply.codesria.org/grants-subventions/",
+    "https://example.org/scholarships/apply-now",
+    "https://example.org/register",
+    "https://jobs.lever.co/acme/4c2f-uuid",
+    "https://example.org/pricing",
+    "https://example.org/opportunities/expert-role-20-hr",
+  ]) assert.equal(applyRouteIssue(u), null, u);
+  // Extraction holds an announcement link quarantined, never active.
+  const held = decide(ex({ track: "grants", title: "Example Research Grant 2027", estimatedValue: "$10,000 grant", officialUrl: "https://example.org/news/call-for-applications" }), { ...ctx, allowedLinks: ["https://example.org/news/call-for-applications"] });
+  assert.equal(held.keep, true);
+  assert.equal(held.status, "quarantined");
+  assert.match(held.reason, /no direct application page/);
+  // Verifier: official announcement with no visible apply route moves
+  // to the direct page when linked, else holds pending, never verified.
+  const moved = judge(vrow({ source_url: "https://codesria.org/call-for-proposals-x/", verification: "verified" }), ok,
+    reading({ hasApplyRoute: false, officialUrl: "https://apply.codesria.org/grants-subventions/" }),
+    "h", ["https://apply.codesria.org/grants-subventions/"], T, NOW);
+  assert.equal(moved.outcome, "moved-to-official");
+  assert.equal(moved.patch.source_url, "https://apply.codesria.org/grants-subventions/");
+  assert.equal(moved.patch.verification, "pending");
+  const noRoute = judge(vrow({ source_url: "https://codesria.org/call-for-proposals-x/", verification: "verified" }), ok,
+    reading({ hasApplyRoute: false, officialUrl: "" }), "h", [], T, NOW);
+  assert.equal(noRoute.outcome, "unclear");
+  assert.equal(noRoute.patch.verification, "pending");
 });

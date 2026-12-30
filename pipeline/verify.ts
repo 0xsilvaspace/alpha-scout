@@ -113,6 +113,8 @@ export interface Reading {
   /** A4: the main amount exactly as the page states it ("" if none), and in US dollars (0 if none). */
   valueOnPage?: string;
   valueUsdOnPage?: number;
+  /** True only when this page itself shows a visible apply, register, submit, claim or signup route for THIS opportunity. */
+  hasApplyRoute?: boolean;
 }
 
 const SCHEMA = {
@@ -138,8 +140,9 @@ const SCHEMA = {
           costOnPage: { type: "STRING", enum: ["truly-free", "free-tier", "free-trial-card", "paid", "unclear"] },
           valueOnPage: { type: "STRING" },
           valueUsdOnPage: { type: "NUMBER" },
+          hasApplyRoute: { type: "BOOLEAN" },
         },
-        required: ["ref", "pageMatches", "isOfficialPage", "state", "deadline", "openToNigerians", "feeRequired", "officialUrl", "note", "eligibilityEvidence", "noValue", "closedEvidence", "costOnPage", "valueOnPage", "valueUsdOnPage"],
+        required: ["ref", "pageMatches", "isOfficialPage", "state", "deadline", "openToNigerians", "feeRequired", "officialUrl", "note", "eligibilityEvidence", "noValue", "closedEvidence", "costOnPage", "valueOnPage", "valueUsdOnPage", "hasApplyRoute"],
       },
     },
   },
@@ -159,7 +162,8 @@ For each listing you get what Alpha Scout says about it and the text of the web 
 - openToNigerians: "yes" ONLY if the page itself says who can apply and that includes Nigerians (Nigeria, all of Africa, sub-Saharan Africa, developing/low- and middle-income countries, worldwide, all countries, any nationality, international applicants); copy those exact words into eligibilityEvidence. "no" if it limits applicants to other named countries, citizens, residents or regions. "unclear" otherwise, including when it is simply held in some country. Leave eligibilityEvidence "" unless "yes".
 - feeRequired: true if applicants must pay to take part: application, processing, activation, registration, entry or team fees. Adding a card or payment method that is not charged is NOT a fee, and neither is an optional paid upgrade.
 - For free tools, credits, plans and accounts: state "open" only if the page itself shows the free offer available now (a free plan, $0 price, or the credit amount). If the free offer is gone or only a paid plan is shown, state "closed".
-- officialUrl: if this is not the official page, or it is a generic or shared page that does not name this listing, the URL of the page that does (chosen ONLY from the links listed, e.g. the product-specific page); otherwise "".
+- hasApplyRoute: true ONLY if this page itself shows a clearly visible way to apply, register, submit, claim or sign up for THIS opportunity (an Apply button or link, an application form, a signup or claim button). An announcement or call page with no visible apply route is false, even if the opportunity is real. A URL printed only inside an image or poster is false.
+- officialUrl: if this is not the official page, or it is a generic or shared page that does not name this listing, or hasApplyRoute is false, the URL of the direct application, claim or signup page for this opportunity (chosen ONLY from the links listed); otherwise "".
 - noValue: true ONLY if the page itself says there is no money, funded place or prize for this opportunity ("no awards", "recognition only", "unpaid", "self-funded", "no stipend"), or if the listing claims a cash amount, grant or prize that the page plainly contradicts. Otherwise false, including when the page simply does not mention money.
 - costOnPage: what getting it costs, per the page: "truly-free" (free with no card and no trial, e.g. a giveaway, free credits, a free product), "free-tier" (a free plan of a paid product, no card needed), "free-trial-card" (a free trial that needs a card), "paid" (payment or subscription before access), "unclear" if the page doesn't say. For scholarships, fellowships, grants, jobs and similar, "truly-free" unless applicants must pay.
 - valueOnPage: the main amount the page states for this opportunity, copied as written ("EUR 1,400 a month", "$50,000 in prizes", "$300 in credits"), or "" if it states none. valueUsdOnPage: that amount in US dollars (largest single cash figure), 0 if none.
@@ -465,6 +469,23 @@ export function judge(
       return {
         outcome: "reopened", remove: false, reason: "the organiser's page shows it open",
         patch: { ...schedule, status: "active", status_reason: null, status_changed_at: checkedAt, check_note: "the organiser's page shows it open; released", next_check_at: nextCheck(row, today, now) },
+      };
+    }
+    // Direct-apply rule (Kenneth, 30 Dec 2026, CODESRIA): an official
+    // announcement page with no visible apply route never verifies.
+    // Move to the direct application page when the page links to it,
+    // otherwise hold pending with the gap named.
+    if (reading.isOfficialPage && reading.hasApplyRoute === false && reading.state === "open") {
+      const allowed = new Set(links.map(normalizeUrl));
+      if (reading.officialUrl && allowed.has(normalizeUrl(reading.officialUrl)) && !isSiteRoot(reading.officialUrl) && normalizeUrl(reading.officialUrl) !== normalizeUrl(row.source_url)) {
+        return {
+          outcome: "moved-to-official", remove: false, reason: "announcement page has no visible apply route; moved to the direct application page",
+          patch: { ...schedule, page_hash: null, source_url: reading.officialUrl, lead_url: row.lead_url ?? row.source_url, verification: "pending", check_note: "moved to the direct application page; confirming there", next_check_at: checkedAt },
+        };
+      }
+      return {
+        outcome: "unclear", remove: false, reason: "official page shows no visible apply route and no direct application page was linked",
+        patch: { ...schedule, verification: "pending", check_note: "no visible apply route on the official page; direct application page not found yet", next_check_at: new Date(now + 3 * DAY - 3_600_000).toISOString() },
       };
     }
     // Not open yet (29 Dec 2026): never live. Held and watched on the

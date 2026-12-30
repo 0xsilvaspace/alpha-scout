@@ -1019,6 +1019,10 @@ const LEVELS = new Set([
   "graduate", "undergraduate", "postgraduate", "doctoral",
   "postdoctoral", "bachelor", "phd", "diploma",
 ]);
+const SECTORS = new Set([
+  "greentech", "edtech", "agritech", "healthtech", "creativetech",
+  "fintech", "cleantech", "biotech", "medtech", "legaltech",
+]);
 const AUDIENCES = new Set([
   "student", "researcher", "developer", "startup", "founder",
   "teacher", "educator", "journalist", "artist", "farmer", "youth",
@@ -1071,6 +1075,7 @@ function distinguishingSets(title: string): Set<string>[] {
     pick(LANGUAGES),
     pick(LEVELS),
     pick(AUDIENCES),
+    pick(SECTORS),
     directionTokens(title),
   ];
 }
@@ -1410,10 +1415,33 @@ const UNOFFICIAL_PENDING_HOST =
  * shown as pending (Claude verification, 29 Dec 2026). They
  * stay in the feed data and return if verified.
  */
-const HELD_PENDING_IDS = new Set([1157, 1158]);
+const HELD_PENDING_IDS = new Set([1157, 1158, 230, 901, 924, 934, 964, 1188, 1475]);
+
+/**
+ * Direct-apply rule (30 Dec 2026): a pending listing whose link is an
+ * announcement, news, blog, FAQ, help, docs, category or index page,
+ * or a document, stays hidden until it links to the direct
+ * application, claim or signup page. Mirrors applyRouteIssue in
+ * pipeline/normalize.ts.
+ */
+const NON_APPLY_LINK =
+  /\/(news|blog|announcements?|press|faq|help|support|category|tag|docs?|resources?|articles?|stories|insights)(\/|$)|\/(opportunities|scholarships|grants|fellowships|internships|jobs|careers|vacancies|openings|programmes?|calls?|explore|browse)\/?$|\.pdf($|[?#])|\/file-download\//i;
+const APPLY_LINK = /(^|\/)(apply|apply-now|how-to-apply|application-form|register|registration|sign-?up|claim|join-now|submit|enrol|enroll|open-account|create-account|get-started|start-free|try-free|download|install)(\/|$)/i;
+export function hasNonApplyLink(url: string): boolean {
+  try {
+    const u = new URL(url);
+    if (/^(apply|forms?|app|portal|my)\./.test(u.hostname.replace(/^www\./, ""))) return false;
+    if (/\.pdf($|[?#])/i.test(url) || /\/file-download\//i.test(u.pathname)) return true;
+    if (APPLY_LINK.test(u.pathname)) return false;
+    return NON_APPLY_LINK.test(u.pathname);
+  } catch {
+    return true;
+  }
+}
 
 export function isPubliclyDisplayable(deal: Deal): boolean {
   if (deal.verification === "verified") return true;
+  if (hasNonApplyLink(deal.sourceUrl)) return false;
   if (HELD_PENDING_IDS.has(deal.id)) return false;
   try {
     return !UNOFFICIAL_PENDING_HOST.test(new URL(deal.sourceUrl).hostname.replace(/^www\./, ""));
