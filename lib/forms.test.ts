@@ -42,7 +42,7 @@ test("search filters live and Enter only dismisses the keyboard", () => {
 test("forgot password uses Supabase reset flow without revealing accounts", () => {
   const auth = component("AuthPanel.tsx");
   assert.match(auth, /Forgot password\?/);
-  assert.match(auth, /resetPasswordForEmail\(email/);
+  assert.match(auth, /resetPasswordForEmail\(normalizeEmail\(email\)/);
   assert.match(auth, /\/auth\/reset/);
   assert.match(auth, /If an account exists for that email/);
   assert.match(auth, /updateUser\(/);
