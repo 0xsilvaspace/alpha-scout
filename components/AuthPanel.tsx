@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Eye, EyeOff, LogOut, X } from "lucide-react";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import {
@@ -9,6 +9,10 @@ import {
   isRateLimitMessage,
   retryAfterSeconds,
 } from "@/lib/codeResend";
+import {
+  isReauthenticationNeeded,
+  passwordUpdateErrorMessage,
+} from "@/lib/passwordReset";
 
 type Mode = "signin" | "signup" | "check-email" | "forgot" | "reset";
 
@@ -138,6 +142,22 @@ export default function AuthPanel({
   // resend (Kenneth, 30 Dec 2026). Kept across mode switches and
   // panel closes so it cannot be bypassed by reopening the panel.
   const [resendCooldown, setResendCooldown] = useState(0);
+  // Same two minute wait for password reset emails, so the user
+  // can see a code was requested and repeated taps cannot burn
+  // the daily email allowance or invalidate the newest code
+  // (Kenneth, 30 Dec 2026).
+  const [resetCooldown, setResetCooldown] = useState(0);
+  const [resetSent, setResetSent] = useState(false);
+  // Secure password change can ask for a reauthentication nonce
+  // when the session is not fresh. Collect it in the reset panel
+  // instead of failing with a misleading expired message.
+  const [needsReauth, setNeedsReauth] = useState(false);
+  const [reauthCode, setReauthCode] = useState("");
+  // Synchronous guard: busy state alone lets a fast double tap or
+  // Enter plus click fire twice before React re-renders, which
+  // can consume a one-time code or repeat a password update and
+  // surface the second call's error over the first success.
+  const resetInFlight = useRef(false);
 
   useEffect(() => {
     if (resendCooldown <= 0) return;
@@ -147,8 +167,20 @@ export default function AuthPanel({
     return () => window.clearTimeout(timer);
   }, [resendCooldown]);
 
+  useEffect(() => {
+    if (resetCooldown <= 0) return;
+    const timer = window.setTimeout(() => {
+      setResetCooldown((s) => Math.max(0, s - 1));
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [resetCooldown]);
+
   const startResendCooldown = (seconds = RESEND_COOLDOWN_SECONDS) => {
     setResendCooldown((current) => Math.max(current, seconds));
+  };
+
+  const startResetCooldown = (seconds = RESEND_COOLDOWN_SECONDS) => {
+    setResetCooldown((current) => Math.max(current, seconds));
   };
 
   // Clear every field whenever the panel opens, and whenever the
@@ -162,6 +194,8 @@ export default function AuthPanel({
     setCode("");
     setError("");
     setNotice("");
+    setNeedsReauth(false);
+    setReauthCode("");
   };
 
   const switchMode = (next: Mode) => {
@@ -361,7 +395,7 @@ export default function AuthPanel({
   };
 
   const handleForgotPassword = async () => {
-    if (busy) return;
+    if (busy || resetCooldown > 0 || resetInFlight.current) return;
     resetMessages();
     if (!supabase) {
       setError("Password reset is not set up yet. Try again later.");
@@ -371,46 +405,97 @@ export default function AuthPanel({
       setError("Enter your email address first.");
       return;
     }
+    resetInFlight.current = true;
     setBusy(true);
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/auth/reset`,
     });
+    resetInFlight.current = false;
     setBusy(false);
     if (error) {
       // Rate limits and provider errors are safe to show; account
-      // existence is never revealed either way.
+      // existence is never revealed either way. Honour any wait
+      // Supabase asks for in the countdown too.
+      const wait = retryAfterSeconds(error.message);
+      if (wait) startResetCooldown(wait);
       setError(friendlyError(error.message));
       return;
     }
+    setResetSent(true);
+    startResetCooldown();
     setNotice(
-      "If an account exists for that email, a password reset email is on its way. Open the link in this browser, or enter the code from the email below. Check spam too.",
+      "If an account exists for that email, a password reset email is on its way. It can take a minute to arrive. Check spam too. Enter the code below, or open the link. Only the newest code works.",
     );
   };
 
   const handleResetCode = async () => {
-    if (busy) return;
+    if (busy || resetInFlight.current) return;
     resetMessages();
     if (!supabase) {
       setError("Password reset is not set up yet. Try again later.");
       return;
     }
+    if (!email || code.trim().length !== 6) {
+      setError("Enter your email and the 6-digit code from the reset email.");
+      return;
+    }
+    resetInFlight.current = true;
     setBusy(true);
-    const { error } = await supabase.auth.verifyOtp({
+    // Clear any existing signed-in session first. Verifying a
+    // recovery code on top of an old session can leave that old
+    // session in place, and the password update then fails as
+    // not a recovery session or asks for reauthentication,
+    // which used to surface as a false expired message.
+    const { data: existing } = await supabase.auth.getSession();
+    if (existing.session) {
+      await supabase.auth.signOut({ scope: "local" });
+    }
+    const { data, error } = await supabase.auth.verifyOtp({
       email,
       token: code.trim(),
       type: "recovery",
     });
+    resetInFlight.current = false;
     setBusy(false);
     if (error) {
       setError(friendlyError(error.message));
       return;
     }
+    if (!data.session) {
+      setError(
+        "That code was accepted but no reset session started. Request a new code and try again.",
+      );
+      return;
+    }
     setCode("");
+    setNeedsReauth(false);
+    setReauthCode("");
     setMode("reset");
   };
 
+  const handleResendReauth = async () => {
+    if (busy || resetCooldown > 0 || resetInFlight.current) return;
+    resetMessages();
+    if (!supabase) return;
+    resetInFlight.current = true;
+    setBusy(true);
+    const { error } = await supabase.auth.reauthenticate();
+    resetInFlight.current = false;
+    setBusy(false);
+    if (error) {
+      const wait = retryAfterSeconds(error.message);
+      if (wait) startResetCooldown(wait);
+      setError(friendlyError(error.message));
+      return;
+    }
+    startResetCooldown();
+    setNotice(
+      "A new confirmation code is on its way to your email. It can take a minute to arrive. Check spam too. Only the newest code works.",
+    );
+  };
+
   const handleSetNewPassword = async () => {
-    if (busy) return;
+    if (busy || resetInFlight.current) return;
     resetMessages();
     if (!supabase) {
       setError("Password reset is not set up yet. Try again later.");
@@ -424,16 +509,58 @@ export default function AuthPanel({
       setError("Passwords do not match. Enter the same password in both fields.");
       return;
     }
+    if (needsReauth && reauthCode.trim().length !== 6) {
+      setError("Enter the 6-digit confirmation code from your email.");
+      return;
+    }
+    resetInFlight.current = true;
     setBusy(true);
-    const { error } = await supabase.auth.updateUser({ password });
-    setBusy(false);
-    if (error) {
+    // Confirm a session actually exists before updating, so a
+    // lost recovery session gets fresh-code guidance instead of
+    // a generic failure.
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData.session) {
+      resetInFlight.current = false;
+      setBusy(false);
+      if (!email && userEmail) setEmail(userEmail);
+      setMode("forgot");
       setError(
-        "That reset link has expired or was already used. Request a new one from Forgot password on the sign-in form.",
+        "That reset session has ended. Request a new code below and use it straight away.",
       );
       return;
     }
+    const { error } = await supabase.auth.updateUser(
+      needsReauth
+        ? { password, nonce: reauthCode.trim() }
+        : { password },
+    );
+    if (error && isReauthenticationNeeded(error) && !needsReauth) {
+      // Secure password change with a session that is not fresh:
+      // email a nonce and collect it here, then retry the update
+      // with it. The reset code itself was fine.
+      const { error: reauthError } = await supabase.auth.reauthenticate();
+      resetInFlight.current = false;
+      setBusy(false);
+      setNeedsReauth(true);
+      setReauthCode("");
+      if (reauthError) {
+        const wait = retryAfterSeconds(reauthError.message);
+        if (wait) startResetCooldown(wait);
+        setError(friendlyError(reauthError.message));
+      } else {
+        startResetCooldown();
+        setError(passwordUpdateErrorMessage(error));
+      }
+      return;
+    }
+    resetInFlight.current = false;
+    setBusy(false);
+    if (error) {
+      setError(passwordUpdateErrorMessage(error));
+      return;
+    }
     clearForm();
+    setResetSent(false);
     setNotice("Your password has been updated. You are signed in.");
     setMode("signin");
     onClose();
@@ -484,8 +611,8 @@ export default function AuthPanel({
         </div>
 
         {mode === "forgot" ? (
+          <div className="mt-4">
           <form
-            className="mt-4"
             onSubmit={(e) => {
               e.preventDefault();
               void handleForgotPassword();
@@ -514,30 +641,46 @@ export default function AuthPanel({
             ) : null}
             <button
               type="submit"
-              disabled={busy || !email}
+              disabled={busy || !email || resetCooldown > 0}
               className="mt-4 w-full rounded-md bg-green-800 px-4 py-2.5 text-sm font-medium text-white hover:bg-green-900 disabled:opacity-50"
             >
-              {busy ? "Please wait..." : "Send reset email"}
+              {busy
+                ? "Please wait..."
+                : resetCooldown > 0
+                  ? `Send a new reset email in ${formatResendCooldown(resetCooldown)}`
+                  : resetSent
+                    ? "Send a new reset email"
+                    : "Send reset email"}
             </button>
+          </form>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void handleResetCode();
+            }}
+          >
             <label className="mt-4 block text-xs font-medium text-stone-600">
               Code from the reset email
               <input
                 className={inputClass + " mt-1"}
                 inputMode="numeric"
                 autoComplete="one-time-code"
+                maxLength={6}
                 value={code}
-                onChange={(e) => setCode(e.target.value)}
+                onChange={(e) =>
+                  setCode(e.target.value.replace(/[^0-9]/g, "").slice(0, 6))
+                }
                 placeholder="6-digit code"
               />
             </label>
             <button
-              type="button"
+              type="submit"
               disabled={busy || !email || code.trim().length !== 6}
-              onClick={() => void handleResetCode()}
               className="mt-2 w-full rounded-md border border-green-800 px-4 py-2.5 text-sm font-medium text-green-800 hover:bg-green-50 disabled:opacity-50"
             >
               Use code instead
             </button>
+          </form>
             <div className="mt-4 border-t border-stone-200 pt-3 text-center text-sm text-stone-600">
               Remembered it?{" "}
               <button
@@ -548,7 +691,7 @@ export default function AuthPanel({
                 Sign in
               </button>
             </div>
-          </form>
+          </div>
         ) : mode === "reset" ? (
           <form
             className="mt-4"
@@ -578,6 +721,36 @@ export default function AuthPanel({
               placeholder="Enter the same password again"
               inputClass={inputClass}
             />
+            {needsReauth ? (
+              <>
+                <label className="mt-3 block text-xs font-medium text-stone-600">
+                  Confirmation code from your email
+                  <input
+                    className={inputClass + " mt-1"}
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    value={reauthCode}
+                    onChange={(e) =>
+                      setReauthCode(
+                        e.target.value.replace(/[^0-9]/g, "").slice(0, 6),
+                      )
+                    }
+                    placeholder="6-digit code"
+                  />
+                </label>
+                <button
+                  type="button"
+                  disabled={busy || resetCooldown > 0}
+                  onClick={() => void handleResendReauth()}
+                  className="mt-2 w-full rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:border-stone-400 disabled:opacity-50"
+                >
+                  {resetCooldown > 0
+                    ? `Send a new code in ${formatResendCooldown(resetCooldown)}`
+                    : "Send a new code"}
+                </button>
+              </>
+            ) : null}
             {notice ? (
               <p className="mt-2 text-sm text-green-800">{notice}</p>
             ) : null}
@@ -586,7 +759,12 @@ export default function AuthPanel({
             ) : null}
             <button
               type="submit"
-              disabled={busy || !password || !confirmPassword}
+              disabled={
+                busy ||
+                !password ||
+                !confirmPassword ||
+                (needsReauth && reauthCode.trim().length !== 6)
+              }
               className="mt-4 w-full rounded-md bg-green-800 px-4 py-2.5 text-sm font-medium text-white hover:bg-green-900 disabled:opacity-50"
             >
               {busy ? "Please wait..." : "Set new password"}
