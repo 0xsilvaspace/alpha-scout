@@ -1,8 +1,8 @@
 /**
  * ALPHA SCOUT — seed data.
  *
- * The 831 deals below are copied from the Alpha Scout listings board
- * (daily feed sync, 2026-12-31T00:00:24.682Z): same ids, titles, tracks, estimated values,
+ * The 834 deals below are copied from the Alpha Scout listings board
+ * (daily feed sync, 2026-12-31T22:59:39.786Z): same ids, titles, tracks, estimated values,
  * valueUsd, eligibility, costType, expiry dates, source URLs, requirements,
  * action steps, verification status and risk notes. Values, dates and links
  * are unchanged; listing notes are written for a general audience.
@@ -13541,6 +13541,54 @@ export const DEALS_PART2: Deal[] = [
     actionSteps: "1. Open page. 2. Download app verify ID. 3. Create USD Account in wallet.",
     verification: "verified",
     riskNote: "Virtual card separate $5 setup, do not buy expecting $0.",
+    status: "active",
+  },
+  {
+    id: 1672,
+    title: "NVIDIA Inception Program for AI Startups, Free Membership, Cloud Credits and Training",
+    track: "ai-tools",
+    estimatedValue: "Free membership, free self-paced training, free cloud credits (amount unstated), preferred pricing, partner offers",
+    valueUsd: null,
+    eligibility: "Official page: AI startups any funding stage, no fees, deadlines or cohorts, no country restriction stated; Nigeria not excluded.",
+    costType: "truly-free",
+    expiresOn: null,
+    sourceUrl: "https://www.nvidia.com/en-us/startups/",
+    requirements: "Officially incorporated company under 10 years old, working website, clear NVIDIA technology use case, at least one active founder. Consulting, crypto, cloud providers, resellers and public companies excluded.",
+    actionSteps: "1. Open the official NVIDIA Inception page. 2. Submit an application with business and product details. 3. Keep company and product profile updated in the portal.",
+    verification: "verified",
+    riskNote: "Cloud credit amount not stated on official page; no cash grant.",
+    status: "active",
+  },
+  {
+    id: 1673,
+    title: "Bioceb Erasmus Mundus Joint Master 2027-2029, Biological and Chemical Engineering for a Sustainable Bioeconomy",
+    track: "scholarships",
+    estimatedValue: "Participation costs covered plus EUR 1,400/month for up to 24 months (max EUR 33,600)",
+    valueUsd: 39000,
+    eligibility: "Official page sets no nationality restriction; Nigerians not excluded. Mobility in at least 2 countries.",
+    costType: "truly-free",
+    expiresOn: "2027-01-19",
+    sourceUrl: "https://bioceb.eu/Application-procedure.html",
+    requirements: "BSc in engineering or science with strong biology-related background; English B2 (IELTS 6.5, TOEFL iBT 92 or equivalent); CV, motivation letter, degree, transcripts, two reference letters.",
+    actionSteps: "1. Open the official Bioceb application page. 2. Click Apply here to the AgroParisTech portal. 3. Upload documents, referees upload letters. 4. Validate before 19 January 2027, 11:30 a.m. Paris time.",
+    verification: "verified",
+    riskNote: "Scholarship for highest-ranked applicants; self-funded admission possible without it.",
+    status: "active",
+  },
+  {
+    id: 1674,
+    title: "i-MESC Erasmus Mundus Joint Master 2027-2029, Materials for Energy Storage and Conversion",
+    track: "scholarships",
+    estimatedValue: "EUR 1,400/month for 24 months (max EUR 33,600) plus fee waiver for scholarship holders",
+    valueUsd: 39000,
+    eligibility: "Official apply page open for Class 23; students from all over the world can apply, Nigerians not excluded.",
+    costType: "truly-free",
+    expiresOn: "2027-01-26",
+    sourceUrl: "https://i-mesc.eu/application/student",
+    requirements: "Bachelor degree 180 ECTS in chemistry, physics, chemical engineering, materials science or related; English B2; documents and video presentation. Funding not guaranteed for every selected student.",
+    actionSteps: "1. Open the official i-MESC apply page. 2. Register an account. 3. Complete Class 23 application on a computer. 4. Submit before 26 January 2027, 12:00 p.m. Paris time.",
+    verification: "verified",
+    riskNote: "Deadline labelled indicative on official page; submit early and recheck.",
     status: "active",
   },
 ];
