@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T22:59:55.334Z",
-  "count": 835,
+  "generatedAt": "2026-12-31T00:00:24.682Z",
+  "count": 831,
   "deals": [
     {
       "id": 25,
@@ -272,22 +272,6 @@
       "actionSteps": "1. Open the source page and read the official terms. 2. Check eligibility and the deadline. 3. Prepare the required documents. 4. Submit the free application before the deadline.",
       "verification": "verified",
       "riskNote": "Turing Senior Software Engineer, Python (LLM Evaluation & Repository Validation), rolling, 3-month contract, build verifiable SWE tasks from public repo histories, tech-lead level, Python, repos with 500+ stars, 20 hrs/week with PST overlap, Dockerization and test-coverage evaluation. Nigeria named verbatim in the eligible-country list. Pay not stated on the official page text read.",
-      "status": "active"
-    },
-    {
-      "id": 99,
-      "title": "micro1 – Principal Engineer / Professor, Technical Expert, $80–$185/hr, Remote",
-      "track": "jobs",
-      "estimatedValue": "$80-$185/hr remote expert contract",
-      "valueUsd": 130,
-      "eligibility": "Remote worldwide per listing; micro1 roles are global - confirm Nigeria eligibility",
-      "costType": "truly-free",
-      "expiresOn": null,
-      "sourceUrl": "https://jobs.micro1.ai/post/954f5912-19a0-45c9-bcad-ab62ace16283",
-      "requirements": "Principal engineer / professor-level technical expertise",
-      "actionSteps": "1. Open sourceUrl and confirm the role is still open. 2. Apply on jobs.micro1.ai. 3. Complete the AI interview.",
-      "verification": "verified",
-      "riskNote": "micro1 Principal Engineer/Professor, $80-185/hr, remote contractor, Masters/PhD + principal-level experience, role live on jobs.micro1.ai. Deadline 30 Dec is aggregator-only.",
       "status": "active"
     },
     {
@@ -6960,22 +6944,6 @@
       "status": "active"
     },
     {
-      "id": 1165,
-      "title": "REPRC-EfD Research Grant for Female African Early-Career Researchers: Early Childhood Development and the Future of Work in Africa",
-      "track": "scholarships",
-      "estimatedValue": "US$10,000 research grant for a 12-month project, plus mentorship, research training and policy-engagement opportunities",
-      "valueUsd": 10000,
-      "eligibility": "Female African nationals with a PhD obtained no more than 5 years before the deadline, in economics or a related field; affiliated with an African university, research institution, think tank or policy institution. Nigeria, Ghana and Cote d'Ivoire particularly encouraged.",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-30",
-      "sourceUrl": "https://reprcefdng.org/attp/call-for-applications/research-grants-and-capacity-building-programme-for-female-early-career-researchers",
-      "requirements": "Completed PhD (applicants without a PhD are ineligible); cover letter; research proposal max 3,000 words including a policy engagement strategy (max 500 words) and detailed budget; CV max 3 pages; one recent academic writing sample; evidence of PhD completion and date; evidence of institutional affiliation; motivation statement max 500 words.",
-      "actionSteps": "1. Read the call on the official REPRC-EfD page and download the call documents. 2. Prepare cover letter, 3,000-word proposal with policy strategy and budget, 3-page CV, writing sample, PhD evidence, affiliation evidence and 500-word motivation statement. 3. Email the complete package to reprc.efd@unn.edu.ng before 30 Dec 2026, 23:59.",
-      "verification": "verified",
-      "riskNote": "PhD obtained no more than 5 years before the deadline; female African nationals only; application by email to reprc.efd@unn.edu.ng; applicants without a completed PhD are ineligible.",
-      "status": "active"
-    },
-    {
       "id": 1167,
       "title": "Director of Research and AI, Community Health Impact Coalition (CHIC) (Remote)",
       "track": "jobs",
@@ -8354,23 +8322,6 @@
       "actionSteps": "1. Open the Amagicsoft Magic NTFS for Mac product page via the source article. 2. Enter your email to claim a free lifetime Basic activation code before 28 Feb 2027. 3. Install the app and activate with the code.",
       "verification": "verified",
       "riskNote": "Free lifetime Basic activation codes through 28 Feb 2027, claimed by email on the product page (per Amagicsoft's 3 Dec 2026 release); from 1 Mar 2027 Basic becomes paid ($10 per the release). Note: the product page headline reads 'Free for 1 Year' and lists a $14.95 one-time purchase tier, so confirm the lifetime Basic terms on the claim form.",
-      "status": "active",
-      "postedOn": null
-    },
-    {
-      "id": 1294,
-      "title": "ATF AI Challenge 2026-2027: Free AI Training and $10,000 Nigeria Prize Pool",
-      "track": "software",
-      "estimatedValue": "$10,000 prize pool in Nigeria; free AI School training, certificate, mentorship and compute credits for top teams",
-      "valueUsd": 10000,
-      "eligibility": "Based in Ghana, Kenya, Nigeria or South Africa; university student or graduated in the last 3 years; no prior AI or coding experience needed.",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-30",
-      "sourceUrl": "https://www.atfchallenge.org/",
-      "requirements": "University student or graduated within the last 3 years; based in Nigeria (or Ghana, Kenya, South Africa); able to set aside about 2 hours a day for 1-2 weeks to finish the AI School; passionate about technology.",
-      "actionSteps": "1. Open https://www.atfchallenge.org/ and click Enroll now. 2. Enroll by 15 Dec 2026 to join Cohort 3 (enrollment open until 30 Dec 2026). 3. Complete the AI School by 30 Dec 2026. 4. Register a team 11-22 Jan 2027, build from 15 Feb 2027, submit MVP by 30 Apr 2027.",
-      "verification": "verified",
-      "riskNote": "Enroll by 15 Dec 2026 to join Cohort 3; enrollment open until 30 Dec 2026 per the live official page. One secondary source cites a 30 Nov enrolment close from an earlier page version; the live official page says 30 Dec, which governs. Source post URL is the THiNK LinkedIn company page; the exact post URL was not retrievable via public search.",
       "status": "active",
       "postedOn": null
     },
@@ -12588,23 +12539,6 @@
       "riskNote": "Verified on the official page 29 Dec 2026 (field-broadening batch, Kenneth directive to serve more domains). Official SUFONAMA FAQ and Tuition Fees and Scholarships pages opened 29 Dec 2026, 15 January non-EU deadline stated. Added to repo feed on pre-share branch; must also be saved to the Space before the next sync after merge or the sync will drop this repo-only row, and the repo id must be aligned if saveDeals reassigns it.",
       "status": "active",
       "placement": "international"
-    },
-    {
-      "id": 1589,
-      "title": "ILRI Postdoctoral Scientist Feed and Forage Technologies, Abuja Nigeria, Open to National and International Applicants",
-      "track": "jobs",
-      "estimatedValue": "Three-year renewable contract at job level HG16, competitive international salary and benefits package including pension, medical and life insurance, education, housing, security, relocation and home leave allowances. No salary figure stated.",
-      "valueUsd": null,
-      "eligibility": "Post location Abuja, Nigeria. The official page states the position is open to both national and international applicants. ILRI does not charge a fee at any stage.",
-      "costType": "truly-free",
-      "expiresOn": "2026-12-30",
-      "sourceUrl": "https://ilri.simplicant.com/jobs/63156-postdoctoral-scientist-feed-and-forage-technologies-feed-expert/detail",
-      "requirements": "PhD in forage production and utilization, forage science, animal nutrition, pasture and range management, agronomy or closely related field, awarded within the last four years. Hands-on experience with high-quality cassava peel mash, black soldier fly larvae and improved forage technologies, knowledge of feed issues across Nigeria's agro-ecological zones, peer-reviewed publications, statistical analysis in R, GenStat, SAS or Python. Cover letter and CV with three referees, reference REAP/2385/2026.",
-      "actionSteps": "1. Open the official posting and read the full role description. 2. Check the eligibility, location and experience requirements against your background. 3. Prepare your CV and any documents the form asks for. 4. Submit the free application on the official form before the deadline, or while the posting is open if no deadline is stated.",
-      "verification": "verified",
-      "riskNote": "Verified on the official page 29 Dec 2026 (field-broadening batch, Kenneth directive to serve more domains). Official ILRI recruitment page opened 29 Dec 2026, Abuja location, apply on or before 30 December 2026. Urgent, closes tomorrow. Added to repo feed on pre-share branch; must also be saved to the Space before the next sync after merge or the sync will drop this repo-only row, and the repo id must be aligned if saveDeals reassigns it.",
-      "status": "active",
-      "placement": "nigeria"
     },
     {
       "id": 1590,
