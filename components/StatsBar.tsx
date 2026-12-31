@@ -14,7 +14,7 @@ interface StatsBarProps {
 
 export default function StatsBar({
   activeCount,
-  activeLabel = "Active deals",
+  activeLabel = "Active opportunities",
   expiringCount,
   savedCount,
   verifiedCount,

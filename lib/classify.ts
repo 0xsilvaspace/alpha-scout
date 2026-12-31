@@ -999,9 +999,11 @@ function tokensOf(fragment: string): string[] {
  * Distinguishing title categories. Listings that differ only by one of
  * these tokens are different opportunities: a language variant (Welo
  * Hausa, Igbo and Yoruba), a programme level (Aradel graduate and
- * undergraduate), an audience (Tavily student and researcher plans)
- * or a service direction (Speech-to-Text and Text-to-Speech). Two
- * listings whose category sets both exist and differ never merge,
+ * undergraduate), an audience (Tavily student and researcher plans),
+ * a sector track (UNDP timbuktoo GreenTech, AgriTech, EdTech,
+ * MineTech and CreativeTech grants, which share one application
+ * form) or a service direction (Speech-to-Text and Text-to-Speech).
+ * Two listings whose category sets both exist and differ never merge,
  * whatever URL, title key or alias they share.
  */
 const LANGUAGES = new Set([
@@ -1022,6 +1024,14 @@ const LEVELS = new Set([
 const AUDIENCES = new Set([
   "student", "researcher", "developer", "startup", "founder",
   "teacher", "educator", "journalist", "artist", "farmer", "youth",
+]);
+const SECTORS = new Set([
+  "greentech", "agritech", "agtech", "edtech", "healthtech",
+  "medtech", "creativetech", "minetech", "fintech", "proptech",
+  "insurtech", "legaltech", "foodtech", "cleantech", "climatetech",
+  "biotech", "regtech", "govtech", "spacetech", "sportstech",
+  "traveltech", "hrtech", "martech", "adtech", "wealthtech",
+  "femtech", "aquatech", "nanotech", "deeptech",
 ]);
 
 /**
@@ -1071,6 +1081,7 @@ function distinguishingSets(title: string): Set<string>[] {
     pick(LANGUAGES),
     pick(LEVELS),
     pick(AUDIENCES),
+    pick(SECTORS),
     directionTokens(title),
   ];
 }
@@ -1238,7 +1249,7 @@ export function bestOf(group: Deal[]): Deal {
  * alias) is split by alias before the best entry is picked. A shared
  * URL or title key merges only when the titles are compatible, and
  * listings with conflicting distinguishing categories (language,
- * level, audience, direction) never merge at all. Every pair sharing
+ * level, audience, sector, direction) never merge at all. Every pair sharing
  * a key is tested, not just the first owner: a compatible pair must
  * still merge when an incompatible listing claimed the key first
  * (the combined Mercor and micro1 listing behind the Mercor roles).

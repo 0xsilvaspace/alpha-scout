@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "about": "Shared dedupe fixture for the app (lib/classify.ts dedupeDeals), the sync (sync-feed.py) and the pipeline (pipeline/dedupe.ts, store, Guardian). Each case lists rows and the expected partition: every inner list is one opportunity, shown exactly once; a list of one id must stay visible on its own. Which row of a group is kept is not asserted (it depends on today's date via expiry). Add a case whenever a dedupe bug is fixed.",
   "cases": [
     {
@@ -8,17 +8,17 @@
       "rows": [
         {
           "id": 962,
-          "title": "Welo Data \u2014 AI Trainers Network, Hausa (Nigeria)",
+          "title": "Welo Data — AI Trainers Network, Hausa (Nigeria)",
           "sourceUrl": "https://jobs.lever.co/weloglobal/8c05c2f5-4df1-4310-99f5-11dc8531d73c"
         },
         {
           "id": 1044,
-          "title": "Welo Data \u2014 AI Trainers Network, Igbo (Nigeria)",
+          "title": "Welo Data — AI Trainers Network, Igbo (Nigeria)",
           "sourceUrl": "https://jobs.lever.co/weloglobal?location=Nigeria"
         },
         {
           "id": 1054,
-          "title": "Welo Data \u2014 AI Trainers Network, Yoruba (Nigeria)",
+          "title": "Welo Data — AI Trainers Network, Yoruba (Nigeria)",
           "sourceUrl": "https://jobs.lever.co/weloglobal/05ee9513-d7fe-4b20-b179-9ae8b3dc08cb"
         }
       ],
@@ -63,23 +63,23 @@
       "rows": [
         {
           "id": 1196,
-          "title": "IBM Watson Speech-to-Text Lite \u2014 500 Min/Month",
+          "title": "IBM Watson Speech-to-Text Lite — 500 Min/Month",
           "sourceUrl": "https://lanmao.ai/zh/o/ibm-watson-speech-to-text-lite-500-min/",
           "verification": "pending"
         },
         {
           "id": 1197,
-          "title": "IBM Watson Text-to-Speech Lite \u2014 10,000 Chars/Month",
+          "title": "IBM Watson Text-to-Speech Lite — 10,000 Chars/Month",
           "sourceUrl": "https://www.ibm.com/cloud/watson-text-to-speech"
         },
         {
           "id": 1238,
-          "title": "Google Cloud Text-to-Speech \u2014 Free Monthly Tier",
+          "title": "Google Cloud Text-to-Speech — Free Monthly Tier",
           "sourceUrl": "https://cloud.google.com/text-to-speech/pricing"
         },
         {
           "id": 1240,
-          "title": "Google Cloud Speech-to-Text \u2014 Free Monthly Tier, 60 Min",
+          "title": "Google Cloud Speech-to-Text — Free Monthly Tier, 60 Min",
           "sourceUrl": "https://cloud.google.com/speech-to-text/pricing",
           "verification": "pending"
         }
@@ -104,7 +104,7 @@
       "rows": [
         {
           "id": 45,
-          "title": "Mercor \u2013 Software Developers (Must Own MacBook), $50\u2013$60/hr (remote)",
+          "title": "Mercor – Software Developers (Must Own MacBook), $50–$60/hr (remote)",
           "sourceUrl": "https://work.mercor.com/explore",
           "verification": "pending"
         },
@@ -115,22 +115,22 @@
         },
         {
           "id": 457,
-          "title": "Mercor \u2014 Chip Design Expert (RTL Design & Verification), $100/hr Remote",
+          "title": "Mercor — Chip Design Expert (RTL Design & Verification), $100/hr Remote",
           "sourceUrl": "https://work.mercor.com/explore"
         },
         {
           "id": 671,
-          "title": "Mercor \u2013 Remote AI Expert Contracts ($30-$175/hr)",
+          "title": "Mercor – Remote AI Expert Contracts ($30-$175/hr)",
           "sourceUrl": "https://work.mercor.com/explore"
         },
         {
           "id": 1080,
-          "title": "Mercor \u2014 LLM Red Team Specialist (Failure Modes & Edge Cases), $60\u2013$90/hr, Remote",
+          "title": "Mercor — LLM Red Team Specialist (Failure Modes & Edge Cases), $60–$90/hr, Remote",
           "sourceUrl": "https://www.talent.com/view?id=631822006113607449"
         },
         {
           "id": 1081,
-          "title": "Mercor \u2014 Senior Software Engineering Experts, $120\u2013$180/hr, Remote",
+          "title": "Mercor — Senior Software Engineering Experts, $120–$180/hr, Remote",
           "sourceUrl": "https://www.talent.com/view?id=643707474828861415",
           "verification": "pending"
         }
@@ -166,7 +166,7 @@
         },
         {
           "id": 470,
-          "title": "ASCOMP PDF Imager Pro \u2014 Free Lifetime Licence (Normally $13.90)",
+          "title": "ASCOMP PDF Imager Pro — Free Lifetime Licence (Normally $13.90)",
           "sourceUrl": "https://www.ascompsoftware.com/fullversion/?ref=a143&l=9BV4H"
         },
         {
@@ -224,32 +224,32 @@
       "rows": [
         {
           "id": 378,
-          "title": "Tavily Student Plan \u2014 4 Months of Project Plan Free (4,000 Credits/Month)",
+          "title": "Tavily Student Plan — 4 Months of Project Plan Free (4,000 Credits/Month)",
           "sourceUrl": "https://tavily.com/pricing"
         },
         {
           "id": 529,
-          "title": "Tavily \u2014 Researcher Plan (1,000 free credits/month)",
+          "title": "Tavily — Researcher Plan (1,000 free credits/month)",
           "sourceUrl": "https://www.tavily.com/pricing"
         },
         {
           "id": 1232,
-          "title": "Databricks Trial \u2014 Up to $400 Usage, 14 Days, No Card",
+          "title": "Databricks Trial — Up to $400 Usage, 14 Days, No Card",
           "sourceUrl": "https://docs.databricks.com/aws/en/getting-started/free-trial-vs-free-edition"
         },
         {
           "id": 1315,
-          "title": "Databricks Free Edition \u2014 Forever-Free Serverless Workspace",
+          "title": "Databricks Free Edition — Forever-Free Serverless Workspace",
           "sourceUrl": "https://docs.databricks.com/aws/en/getting-started/free-trial-vs-free-edition"
         },
         {
           "id": 1029,
-          "title": "OpenTrain AI \u2014 Remote AI/Data Jobs in Nigeria (labelling, transcription, evaluation)",
+          "title": "OpenTrain AI — Remote AI/Data Jobs in Nigeria (labelling, transcription, evaluation)",
           "sourceUrl": "https://www.opentrain.ai/jobs/country/nigeria"
         },
         {
           "id": 1188,
-          "title": "OpenTrain AI \u2014 Audio Annotation Language Expert (Nigeria), $15-$45/hr",
+          "title": "OpenTrain AI — Audio Annotation Language Expert (Nigeria), $15-$45/hr",
           "sourceUrl": "https://www.opentrain.ai/jobs/category/audio-speech"
         }
       ],
@@ -284,12 +284,12 @@
         },
         {
           "id": 617,
-          "title": "Speechmatics \u2014 $100 free speech-to-text credit, no card required",
+          "title": "Speechmatics — $100 free speech-to-text credit, no card required",
           "sourceUrl": "https://www.speechmatics.com/pricing"
         },
         {
           "id": 1393,
-          "title": "Speechmatics \u2014 $100 free speech-to-text credit, no card required",
+          "title": "Speechmatics — $100 free speech-to-text credit, no card required",
           "sourceUrl": "https://www.speechmatics.com/pricing",
           "verification": "pending"
         }
@@ -307,12 +307,12 @@
       "rows": [
         {
           "id": 379,
-          "title": "FLOP Network Genesis Airdrop \u2014 4.4B $FLOP Proposed for Testnet Miners, Validators and Agents",
+          "title": "FLOP Network Genesis Airdrop — 4.4B $FLOP Proposed for Testnet Miners, Validators and Agents",
           "sourceUrl": "https://flop.finance/testnet/"
         },
         {
           "id": 444,
-          "title": "FLOP Network Public Testnet + Airdrop \u2014 Starts 24 Nov 2026",
+          "title": "FLOP Network Public Testnet + Airdrop — Starts 24 Nov 2026",
           "sourceUrl": "https://flop.finance/testnet"
         },
         {
@@ -346,7 +346,7 @@
       "rows": [
         {
           "id": 75,
-          "title": "Google Gemini API Free Tier \u2014 free input and output tokens on Flash models",
+          "title": "Google Gemini API Free Tier — free input and output tokens on Flash models",
           "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
         },
         {
@@ -372,7 +372,7 @@
         },
         {
           "id": 1225,
-          "title": "Figma Starter \u2014 500 AI Credits/Month",
+          "title": "Figma Starter — 500 AI Credits/Month",
           "sourceUrl": "https://www.figma.com/pricing/"
         }
       ],
@@ -411,7 +411,7 @@
       "rows": [
         {
           "id": 127,
-          "title": "micro1 \u2014 Remote AI Trainer / Domain Expert Opportunities",
+          "title": "micro1 — Remote AI Trainer / Domain Expert Opportunities",
           "sourceUrl": "https://jobs.micro1.ai"
         },
         {
@@ -426,7 +426,7 @@
         },
         {
           "id": 671,
-          "title": "Mercor \u2013 Remote AI Expert Contracts ($30-$175/hr)",
+          "title": "Mercor – Remote AI Expert Contracts ($30-$175/hr)",
           "sourceUrl": "https://work.mercor.com/explore"
         }
       ],
@@ -442,7 +442,7 @@
       ]
     },
     {
-      "name": "UNDP timbuktoo sector grants separate",
+      "name": "UNDP timbuktoo sector grants sharing one application form stay visible, identical HealthTech rows merge (sector, 31 Dec 2026)",
       "rows": [
         {
           "id": 251,
@@ -453,6 +453,11 @@
           "id": 252,
           "title": "UNDP timbuktoo Launchpad Grant - AgriTech Startups",
           "sourceUrl": "https://www.undp.org/ghana/press-releases/call-applications-join-pan-african-incubation-programme-agritech-startups"
+        },
+        {
+          "id": 1366,
+          "title": "UNDP timbuktoo Launchpad - HealthTech Startups",
+          "sourceUrl": "https://www.undp.org/rwanda/blog/call-applications-pan-african-timbuktoo-launchpad-healthtech-startups"
         }
       ],
       "partition": [
@@ -461,6 +466,16 @@
         ],
         [
           252
+        ],
+        [
+          253
+        ],
+        [
+          254
+        ],
+        [
+          255,
+          1366
         ]
       ]
     },
@@ -595,6 +610,59 @@
         [
           1310,
           1380
+        ]
+      ]
+    },
+    {
+      "name": "UNDP timbuktoo sector grants sharing one application form stay visible, identical HealthTech rows merge (sector, 31 Dec 2026)",
+      "rows": [
+        {
+          "id": 251,
+          "title": "UNDP timbuktoo Launchpad Grant - GreenTech Startups",
+          "sourceUrl": "https://airtable.com/appYbpSCCV1VosC1M/pagMQfKHj9mIYPFyN/form"
+        },
+        {
+          "id": 252,
+          "title": "UNDP timbuktoo Launchpad Grant - AgriTech Startups",
+          "sourceUrl": "https://airtable.com/appYbpSCCV1VosC1M/pagMQfKHj9mIYPFyN/form"
+        },
+        {
+          "id": 253,
+          "title": "UNDP timbuktoo Launchpad Grant - EdTech Startups",
+          "sourceUrl": "https://airtable.com/appYbpSCCV1VosC1M/pagMQfKHj9mIYPFyN/form"
+        },
+        {
+          "id": 254,
+          "title": "UNDP timbuktoo Launchpad Grant - MineTech Startups",
+          "sourceUrl": "https://www.undp.org/zambia/press-releases/call-applications-join-pan-african-minetech-startup-incubation-programme"
+        },
+        {
+          "id": 255,
+          "title": "UNDP timbuktoo Launchpad - HealthTech Startups",
+          "sourceUrl": "https://airtable.com/appYbpSCCV1VosC1M/pagMQfKHj9mIYPFyN/form"
+        },
+        {
+          "id": 1366,
+          "title": "UNDP timbuktoo Launchpad - HealthTech Startups",
+          "sourceUrl": "https://www.undp.org/rwanda/blog/call-applications-pan-african-timbuktoo-launchpad-healthtech-startups"
+        }
+      ],
+      "partition": [
+        [
+          251
+        ],
+        [
+          252
+        ],
+        [
+          253
+        ],
+        [
+          254
+        ],
+        [
+          255,
+          1366
         ]
       ]
     }
