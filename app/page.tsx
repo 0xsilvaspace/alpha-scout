@@ -115,7 +115,7 @@ const TABS: { id: Tab; label: string; icon: typeof LayoutGrid }[] = [
   { id: "software", label: "Software", icon: AppWindow },
   { id: "banking", label: "Banking", icon: Banknote },
   { id: "crypto", label: "Crypto & Web3", icon: Coins },
-  { id: "expiring", label: "Expiring soon", icon: CalendarClock },
+  { id: "expiring", label: "Closing soon", icon: CalendarClock },
   { id: "archive", label: "Archive", icon: Archive },
 ];
 
