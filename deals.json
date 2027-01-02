@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T22:58:28.213Z",
-  "count": 812,
+  "generatedAt": "2027-01-02T00:00:28.321Z",
+  "count": 809,
   "deals": [
     {
       "id": 25,
@@ -6478,22 +6478,6 @@
       "status": "active"
     },
     {
-      "id": 1128,
-      "title": "INTERACT-Africa Cohort 3 Credit-Seeking Postgraduate Mobility Scholarships 2026/2027",
-      "track": "scholarships",
-      "estimatedValue": "EUR 1,230/month for PhD (up to 10 months) or EUR 890/month for MSc (up to 6 months), covering travel, visa, accommodation, settling-in, plus insurance",
-      "valueUsd": null,
-      "eligibility": "African nationals residing in Africa, enrolled in an accredited Master's or PhD at an African university; host must be outside your country of citizenship or residence; Nigeria qualifies under Target Group 2",
-      "costType": "truly-free",
-      "expiresOn": "2027-01-01",
-      "sourceUrl": "https://interactafrica.mu.ac.ke/call-for-applications-cohort-3-credit-seeking-postgraduate-mobility-scholarships-2026-2027/",
-      "requirements": "Currently enrolled MSc/PhD at an accredited African university; apply to only one mobility programme; transcripts, CV, proof of enrolment, home-university support letter, supervisor-signed work plan, motivation statement and two recommendation letters (one from supervisor), all as PDFs",
-      "actionSteps": "1. Open the official INTERACT-Africa Cohort 3 call page and read the eligibility and host list. 2. Pick one mobility programme at a host institution outside your country of citizenship or residence. 3. Prepare transcripts, CV, proof of enrolment, support letter, supervisor-signed work plan, motivation statement and two recommendation letters as PDFs. 4. Submit via the official application portal before 1 Jan 2027, 11:59 PM EAT.",
-      "verification": "verified",
-      "riskNote": "Short-term research mobility only, not a full degree scholarship; must be enrolled at an African university and apply to a host outside your country of citizenship or residence.",
-      "status": "active"
-    },
-    {
       "id": 1130,
       "title": "EMAI Erasmus Mundus Master 2027 - Artificial Intelligence (NEW)",
       "track": "scholarships",
@@ -10562,22 +10546,6 @@
       "postedOn": null
     },
     {
-      "id": 1496,
-      "title": "Sophie Danforth Conservation Grants, Roger Williams Park Zoo",
-      "track": "grants",
-      "estimatedValue": "Conservation grant for threatened wildlife and habitat projects; current award amount not stated, past awards shown up to $1,000",
-      "valueUsd": null,
-      "eligibility": "No nationality restriction. Applicants must be affiliated with an organisation such as an NGO or university that can receive funds; funding goes to organisations, not individuals.",
-      "costType": "truly-free",
-      "expiresOn": "2027-01-01",
-      "sourceUrl": "https://www.rwpzoo.org/danforth-conservation-grants/",
-      "requirements": "Organisation affiliation required. Application form with literature cited and detailed budget, CV of two pages maximum, two signed recommendation letters dated within the past year, and a W-8 tax form for non-US applicants. Strict rule: no AI drafting, editing or generating any part of the application; limited mechanical AI use only if fully disclosed.",
-      "actionSteps": "1. Read the official Danforth page and guidelines. 2. Prepare the form, budget, CV and two recommendation letters without AI drafting. 3. Email all materials to SophieDanforth@rwpzoo.org. 4. Submit by 1 January 2027; only complete applications are considered.",
-      "verification": "verified",
-      "riskNote": "Verified on official Roger Williams Park Zoo page 29 Dec 2026: applications open through 1 Jan 2027, no nationality restriction, organisation-affiliated applicants only, no individual awards, current amount not stated, past awards up to $1,000, strict AI drafting ban with disclosure only for mechanical use. Added to repo feed on pre-share branch; must also be saved to the Space before the next sync after merge or the sync will drop this repo-only row.",
-      "status": "active"
-    },
-    {
       "id": 1497,
       "title": "Canonical Associate Linux Support Engineer (Globally Remote)",
       "track": "jobs",
@@ -12036,23 +12004,6 @@
       "actionSteps": "1. Open the official posting and read the full role description. 2. Check the eligibility, location and experience requirements against your background. 3. Prepare your CV and any documents the form asks for. 4. Submit the free application on the official form before the deadline, or while the posting is open if no deadline is stated.",
       "verification": "verified",
       "riskNote": "Verified on the official page 29 Dec 2026 (field-broadening batch, Kenneth directive to serve more domains). Official Cowrywise Breezy HR role page opened 29 Dec 2026, NGN salary band stated, role listed under Ikeja and Lagos openings. Added to repo feed on pre-share branch; must also be saved to the Space before the next sync after merge or the sync will drop this repo-only row, and the repo id must be aligned if saveDeals reassigns it.",
-      "status": "active",
-      "placement": "nigeria"
-    },
-    {
-      "id": 1583,
-      "title": "UNICEF Nigeria Partnerships Specialist P-3, Temporary Appointment, Nigeria",
-      "track": "jobs",
-      "estimatedValue": "Temporary Appointment supporting UNICEF Nigeria strategic partnerships, donor reporting and resource mobilisation for the 2028 to 2032 Country Programme. Salary not stated on the official page.",
-      "valueUsd": null,
-      "eligibility": "Location field states Nigeria. The body says support the UNICEF Nigeria partnerships agenda and encourages applications from all qualified candidates regardless of nationality. UNICEF does not charge a processing fee at any stage.",
-      "costType": "truly-free",
-      "expiresOn": "2027-01-01",
-      "sourceUrl": "https://careers.pageuppeople.com/671/ci/en-us/job/595412",
-      "requirements": "Advanced university degree in international relations, political science, communications, international development or relevant technical field; minimum 5 years progressively responsible experience in public affairs, programme management, resource mobilisation or external relations, including partnership development and donor engagement; fluency in English required.",
-      "actionSteps": "1. Open the official posting and read the full role description. 2. Check the eligibility, location and experience requirements against your background. 3. Prepare your CV and any documents the form asks for. 4. Submit the free application on the official form before the deadline, or while the posting is open if no deadline is stated.",
-      "verification": "verified",
-      "riskNote": "Verified on the official page 29 Dec 2026 (field-broadening batch, Kenneth directive to serve more domains). Official UNICEF Careers vacancy opened 29 Dec 2026, advertised 18 Dec 2026, closes 1 Jan 2027. Re-advertisement, previous applicants need not re-apply. Added to repo feed on pre-share branch; must also be saved to the Space before the next sync after merge or the sync will drop this repo-only row, and the repo id must be aligned if saveDeals reassigns it.",
       "status": "active",
       "placement": "nigeria"
     },
